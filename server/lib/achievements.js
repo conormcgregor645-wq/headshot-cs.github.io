@@ -1,10 +1,12 @@
 "use strict";
-// Достижения: сервер сам проверяет их по своей статистике и один раз начисляет ТК за каждое выполненное.
+// TasherCoin — ровно один коин, TasherCoins — несколько
+const tcw = n => Math.abs(+n) === 1 ? "TasherCoin" : "TasherCoins";
+// Достижения: сервер сам проверяет их по своей статистике и один раз начисляет TasherCoins за каждое выполненное.
 // Список совпадает с сайтом (index.html: ACH_METRIC) — сверку делает test/achievements.js.
-// Награда — по редкости, как на сайте: обычное 150, редкое 450, эпическое 1 500, легендарное 4 500 ТК.
+// Награда — по редкости, как на сайте: обычное 150, редкое 450, эпическое 1 500, легендарное 4 500 TasherCoins.
 // Выплата один раз на игрока и достижение (таблица ach_paid); тем, кто ещё не заходил на сайт, — копится до входа.
 
-const RAR = [[50, 150], [20, 450], [5, 1500], [0, 4500]]; // [процент игроков от, ТК]
+const RAR = [[50, 150], [20, 450], [5, 1500], [0, 4500]]; // [процент игроков от, TasherCoins]
 const tkFor = pct => RAR.find(r => pct >= r[0])[1];
 
 const WG = {
@@ -184,7 +186,7 @@ function makeAchievements({ db, tx, addMoney, PTS, now = Date.now, log = console
         done.push({ n: d.n, tk: d.tk });
       }
     });
-    for (const d of done) log.log(`[ach] ${sid} получил «${d.n}» +${d.tk} ТК`);
+    for (const d of done) log.log(`[ach] ${sid} получил «${d.n}» +${d.tk} ${tcw(d.tk)}`);
     return done;
   }
 
@@ -192,7 +194,7 @@ function makeAchievements({ db, tx, addMoney, PTS, now = Date.now, log = console
   function checkAll() {
     let n = 0, tk = 0;
     for (const r of db.prepare("SELECT sid FROM gplayers").all()) for (const d of check(r.sid)) { n++; tk += d.tk; }
-    if (n) log.log(`[ach] начислено ${n} достижений на ${tk} ТК`);
+    if (n) log.log(`[ach] начислено ${n} достижений на ${tk} ${tcw(tk)}`);
     return { n, tk };
   }
 

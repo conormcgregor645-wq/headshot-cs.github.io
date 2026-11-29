@@ -9,7 +9,7 @@ const DATA = path.join(__dirname, "..", "data");
 const W = JSON.parse(fs.readFileSync(path.join(DATA, "wdata.json"), "utf8"));
 const CASES = JSON.parse(fs.readFileSync(path.join(DATA, "cases.json"), "utf8"));
 const CASE_BY_K = new Map(CASES.map(c => [c.k, c]));
-// цены агентов для апгрейда — из кейса «Агенты» (фиксированная цена предмета в кейсе, как при выпадении); "Агент CT|имя" → ТК
+// цены агентов для апгрейда — из кейса «Агенты» (фиксированная цена предмета в кейсе, как при выпадении); "Агент CT|имя" → TasherCoins
 const AGENT_P = new Map();
 for (const c of CASES) if (c.k === "cagents") for (const it of c.items || []) if (/^Агент (CT|T)$/.test(it[0]) && it[6] > 0) AGENT_P.set(it[0] + "|" + it[1], Math.max(AGENT_P.get(it[0] + "|" + it[1]) || 0, it[6]));
 const W_BY_N = new Map(W.map(w => [w.n, w]));

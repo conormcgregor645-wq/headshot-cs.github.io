@@ -331,7 +331,7 @@ const call = async (cookie, p, body, h = {}) => { const r = await fetch(B + p, b
     jadd("TASHERFUN special_win invis ct");
     await new Promise(z => setTimeout(z, 1500));
     const says = RCMDS.filter(c => /^say /.test(c));
-    ok(says.length === 1 && /^say \[TASHER\] Особый раунд «Невидимки» выиграл спецназ: \+50 ТК каждому игроку команды$/.test(says[0]), "в чат игры — только итог особого раунда (эйс и серии молча)", RCMDS);
+    ok(says.length === 1 && /^say \[TASHER\] Особый раунд «Невидимки» выиграл спецназ: \+50 TasherCoins каждому игроку команды$/.test(says[0]), "в чат игры — только итог особого раунда (эйс и серии молча)", RCMDS);
     const fu = (await call("", "/api/fun")).j;
     ok(fu.modes.wh === "Все с ВХ" && Object.keys(fu.modes).length === 13 && fu.ace.tk === 100 && !fu.bounties && !fu.bounty, "/api/fun: правила бонусов, награды за голову нет", fu);
   }

@@ -1,4 +1,6 @@
 "use strict";
+// TasherCoin — ровно один коин, TasherCoins — несколько
+const tcw = n => Math.abs(+n) === 1 ? "TasherCoin" : "TasherCoins";
 // Боевой пропуск: сезон, 50 уровней по 2000 опыта. Опыт — за игру на сервере (по журналу), выигранные раунды и задания дня.
 // Две ветки наград: бесплатная и премиум (покупается за рубли с баланса, открывает премиум-награды всех уровней, в том числе уже пройденных).
 // Награды забираются кнопкой на сайте до конца сезона.
@@ -14,11 +16,11 @@ const SEASONS = [
 ];
 const mskDay = t => new Date(t + MSK).toISOString().slice(0, 10);
 
-// награды по уровням: t — tk | case | cos | status | boost (k: tk2 — ×2 ТК за игру, xp2 — ×2 опыт пропуска; h — часов)
+// награды по уровням: t — tk | case | cos | status | boost (k: tk2 — ×2 TasherCoins за игру, xp2 — ×2 опыт пропуска; h — часов)
 // Бесплатная ветка — кейсы подешевле, обычное оформление из магазина и VIP на 3 дня в конце; премиум — дорогие кейсы,
 // все эксклюзивы сезона (Winter Ops)
 // (ножи, перчатки, Prime/«цветные» люксы) и немного статусов (ELITE/LEGEND на 3 дня, KING на 7). Все кейсы — из server/data/cases.json,
-// оформление — из cosmetics.json; уже купленное оформление конвертируется в ТК через give().
+// оформление — из cosmetics.json; уже купленное оформление конвертируется в TasherCoins через give().
 function rewards() {
   const C = k => ({ t: "case", k }), O = id => ({ t: "cos", id }), S = (tier, d) => ({ t: "status", tier, d }), B = (k, h) => ({ t: "boost", k, h });
   const FREE = {
@@ -119,9 +121,9 @@ function makePass({ db, tx, addMoney, giveItem, rollCase, caseByK, cosById, addG
   function give(u, rw, lv) {
     const note = `Боевой пропуск, уровень ${lv}`;
     switch (rw.t) {
-      case "tk": addMoney(u.id, "tk", rw.v, "pass", "lv" + lv, { what: `${note}: ${rw.v} ТК` }); return `${rw.v} ТК`;
+      case "tk": addMoney(u.id, "tk", rw.v, "pass", "lv" + lv, { what: `${note}: ${rw.v} ${tcw(rw.v)}` }); return `${rw.v} ${tcw(rw.v)}`;
       case "case": {
-        const c = caseByK(rw.k); if (!c) { addMoney(u.id, "tk", 500, "pass", "lv" + lv, { what: `${note}: 500 ТК` }); return "500 ТК"; }
+        const c = caseByK(rw.k); if (!c) { addMoney(u.id, "tk", 500, "pass", "lv" + lv, { what: `${note}: 500 TasherCoins` }); return "500 TasherCoins"; }
         // кейс не открывается сразу: он копится и открывается бесплатно во вкладке «Кейсы»
         db.prepare("INSERT INTO case_free(user_id,k,n) VALUES(?,?,1) ON CONFLICT(user_id,k) DO UPDATE SET n=n+1").run(u.id, c.k);
         return `Кейс «${c.n}» — открой бесплатно во вкладке «Кейсы»`;
@@ -130,7 +132,7 @@ function makePass({ db, tx, addMoney, giveItem, rollCase, caseByK, cosById, addG
         const it = cosById(rw.id);
         if (!it) return "";
         if (db.prepare("SELECT 1 FROM cos_own WHERE user_id=? AND item_id=?").get(u.id, it.id)) {
-          const v = it.p * 10; addMoney(u.id, "tk", v, "pass", "lv" + lv, { what: `${note}: «${it.n}» уже было — ${v} ТК` }); return `${v} ТК вместо «${it.n}» (уже было)`;
+          const v = it.p * 10; addMoney(u.id, "tk", v, "pass", "lv" + lv, { what: `${note}: «${it.n}» уже было — ${v} ${tcw(v)}` }); return `${v} ${tcw(v)} вместо «${it.n}» (уже было)`;
         }
         db.prepare("INSERT INTO cos_own(user_id,item_id,created_at) VALUES(?,?,?)").run(u.id, it.id, now()); return `«${it.n}»`;
       }
@@ -138,7 +140,7 @@ function makePass({ db, tx, addMoney, giveItem, rollCase, caseByK, cosById, addG
       case "boost": {
         const t = now(), until = Math.max(boostUntil(u.steamid, rw.k), t) + rw.h * 3600e3;
         db.prepare("INSERT INTO boost(sid,kind,until) VALUES(?,?,?) ON CONFLICT(sid,kind) DO UPDATE SET until=excluded.until").run(u.steamid, rw.k, until);
-        return `${rw.k === "tk2" ? "×2 ТК за игру" : "×2 опыт пропуска"} на ${rw.h} ч`;
+        return `${rw.k === "tk2" ? "×2 TasherCoins за игру" : "×2 опыт пропуска"} на ${rw.h} ч`;
       }
     }
     return "";

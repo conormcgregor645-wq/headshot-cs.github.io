@@ -191,9 +191,9 @@ public partial class TasherStyle
             if (!sameDay) continue;
             for (var i = 0; i < qb.L.Count; i++)
                 if (qa.L[i].D == 0 && qb.L[i].D == 1)
-                    p.PrintToChat($"{Prefix}{ChatColors.Lime}Задание выполнено:{ChatColors.Default} {qb.L[i].N} — {ChatColors.Gold}+{qb.L[i].R} ТК");
+                    p.PrintToChat($"{Prefix}{ChatColors.Lime}Задание выполнено:{ChatColors.Default} {qb.L[i].N} — {ChatColors.Gold}+{qb.L[i].R} {Tc(qb.L[i].R)}");
             if (qa.B == 0 && qb.B == 1)
-                p.PrintToChat($"{Prefix}{ChatColors.Gold}Все задания дня выполнены!{ChatColors.Default} Бонус {ChatColors.Gold}+{qb.Bt} ТК");
+                p.PrintToChat($"{Prefix}{ChatColors.Gold}Все задания дня выполнены!{ChatColors.Default} Бонус {ChatColors.Gold}+{qb.Bt} {Tc(qb.Bt)}");
         }
     }
 
@@ -263,18 +263,21 @@ public partial class TasherStyle
         }
     }
 
-    [ConsoleCommand("css_tk", "Твой баланс ТК")]
+    // TasherCoin — ровно один коин, TasherCoins — несколько
+    private static string Tc(long n) => Math.Abs(n) == 1 ? "TasherCoin" : "TasherCoins";
+
+    [ConsoleCommand("css_tk", "Твой баланс TasherCoins")]
     public void OnTk(CCSPlayerController? player, CommandInfo cmd)
     {
         if (player is not { IsValid: true } || player.IsBot) return;
         if (!InfoReady(player, out var i)) return;
         if (i.Tk < 0)
         {
-            player.PrintToChat($"{Prefix}Ты ещё не заходил на {ChatColors.Lime}{Config.Site}{ChatColors.Default} — там тебя ждут {ChatColors.Gold}{Num(i.TkPending)} ТК{ChatColors.Default} за игру. Войди через Steam!");
+            player.PrintToChat($"{Prefix}Ты ещё не заходил на {ChatColors.Lime}{Config.Site}{ChatColors.Default} — там тебя ждут {ChatColors.Gold}{Num(i.TkPending)} {Tc(i.TkPending)}{ChatColors.Default} за игру. Войди через Steam!");
             return;
         }
         var mult = i.EarnMult is "1" or "" ? "" : $" (×{i.EarnMult} за статус)";
-        player.PrintToChat($"{Prefix}Баланс: {ChatColors.Gold}{Num(i.Tk + i.TkPending)} ТК{ChatColors.Default} · сегодня за игру {i.EarnToday}{(i.EarnCap > 0 ? $"/{i.EarnCap}" : "")}{mult}");
+        player.PrintToChat($"{Prefix}Баланс: {ChatColors.Gold}{Num(i.Tk + i.TkPending)} {Tc(i.Tk + i.TkPending)}{ChatColors.Default} · сегодня за игру {i.EarnToday}{(i.EarnCap > 0 ? $"/{i.EarnCap}" : "")}{mult}");
     }
 
     [ConsoleCommand("css_quests", "Задания дня")]
@@ -287,11 +290,11 @@ public partial class TasherStyle
         foreach (var x in q.L)
         {
             var state = x.D == 1 ? $"{ChatColors.Lime}выполнено" : $"{ChatColors.Yellow}{x.H}/{x.G}";
-            player.PrintToChat($" {state}{ChatColors.Default} · {x.N} · {ChatColors.Gold}+{x.R} ТК");
+            player.PrintToChat($" {state}{ChatColors.Default} · {x.N} · {ChatColors.Gold}+{x.R} {Tc(x.R)}");
         }
         player.PrintToChat(q.B == 1
-            ? $" {ChatColors.Lime}Бонус за все три получен: +{q.Bt} ТК"
-            : $" За все три задания — ещё {ChatColors.Gold}+{q.Bt} ТК");
+            ? $" {ChatColors.Lime}Бонус за все три получен: +{q.Bt} {Tc(q.Bt)}"
+            : $" За все три задания — ещё {ChatColors.Gold}+{q.Bt} {Tc(q.Bt)}");
     }
 
     [ConsoleCommand("css_pass", "Боевой пропуск")]

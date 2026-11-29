@@ -1,4 +1,6 @@
 "use strict";
+// TasherCoin — ровно один коин, TasherCoins — несколько
+const tcw = n => Math.abs(+n) === 1 ? "TasherCoin" : "TasherCoins";
 // Фортуна: один бесплатный приз в сутки (по Москве). Приз выбирает сервер.
 // Призы и шансы — те же, что показаны на сайте (WR/WSEG в разметке).
 const crypto = require("node:crypto");
@@ -8,7 +10,7 @@ const SEGS = [
   [0, { tk: 300 }], [1, { tk: 3000 }], [0, { tk: 600 }], [2, { tk: 9000 }], [0, { tk: 900 }], [1, { rub: 25 }],
   [3, { tier: "LEGEND", d: 14 }], [0, { tk: 1200 }], [2, { rub: 50 }], [1, { tier: "VIP", d: 7 }], [3, { rub: 250 }], [2, { tier: "PREMIUM", d: 7 }],
 ];
-const STREAK_BONUS = 6000; // за 7 дней подряд, ТК (ТК в Фортуне удвоены 23.11.2026)
+const STREAK_BONUS = 6000; // за 7 дней подряд, TasherCoins (TasherCoins в Фортуне удвоены 23.11.2026)
 const mskDay = t => new Date(t + 3 * 3600e3).toISOString().slice(0, 10);
 const rand = n => crypto.randomInt(n);
 
@@ -18,7 +20,7 @@ function pick() {
   const opts = SEGS.map((s, i) => [s, i]).filter(([s]) => s[0] === r);
   return { r, i: opts[rand(opts.length)][1] };
 }
-const prizeText = p => p.tk ? `${p.tk.toLocaleString("ru-RU")} ТК` : p.rub ? `${p.rub} ₽ на баланс` : `${p.tier} на ${p.d} дней`;
+const prizeText = p => p.tk ? `${p.tk.toLocaleString("ru-RU")} ${tcw(p.tk)}` : p.rub ? `${p.rub} ₽ на баланс` : `${p.tier} на ${p.d} дней`;
 
 function makeWheel({ db, tx, addMoney, addGrant, statusOf, onStatus = () => {}, now = Date.now, pickFn = pick }) {
   const getRow = uid => db.prepare("SELECT * FROM wheel WHERE user_id=?").get(uid) || { last: "", streak: 0, again: 0, prize: null };

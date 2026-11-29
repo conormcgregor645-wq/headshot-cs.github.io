@@ -1,11 +1,11 @@
 "use strict";
-// ТК за игру на сервере: начисляются по журналу CS2 и за время в игре.
+// TasherCoins за игру на сервере: начисляются по журналу CS2 и за время в игре.
 // Сначала копятся в базе (earn_pending), раз в 30 секунд зачисляются на счёт — одной строкой в журнале операций.
 // Кто ещё не заходил на сайт, получит накопленное при первом входе через Steam.
 
-// сколько ТК за что (до множителя статуса)
+// сколько TasherCoins за что (до множителя статуса)
 const RATES = { kill: 5, killBot: 1, hs: 1, assist: 2, plant: 3, defuse: 5, roundWin: 2, minute: 1 };
-const DAILY_CAP = 0; // лимита на ТК за игру в сутки нет (0 — без лимита; было 2000 до множителя)
+const DAILY_CAP = 0; // лимита на TasherCoins за игру в сутки нет (0 — без лимита; было 2000 до множителя)
 const MULT = { VIP: 1.1, PREMIUM: 1.2, ELITE: 1.3, LEGEND: 1.5, TITAN: 1.75, KING: 2 };
 const mskDay = t => new Date(t + 3 * 3600e3).toISOString().slice(0, 10);
 
@@ -52,11 +52,11 @@ function makeEarn({ db, tx, addMoney, statusOf, eventMult = () => 1, boostMult =
       try {
         tx(() => {
           const whole = Math.floor(r.tk);
-          addMoney(r.uid, "tk", whole, "game", null, { what: "ТК за игру на сервере" });
+          addMoney(r.uid, "tk", whole, "game", null, { what: "TasherCoins за игру на сервере" });
           db.prepare("UPDATE earn_pending SET tk=tk-? WHERE sid=?").run(whole, r.sid);
         });
         n++;
-      } catch (e) { log.error("[earn] не удалось зачислить ТК:", e.message); }
+      } catch (e) { log.error("[earn] не удалось зачислить TasherCoins:", e.message); }
     }
     return n;
   }

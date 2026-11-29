@@ -1,4 +1,6 @@
 "use strict";
+// TasherCoin — ровно один коин, TasherCoins — несколько
+const tcw = n => Math.abs(+n) === 1 ? "TasherCoin" : "TasherCoins";
 // TASHER: сервер сайта. Node.js 22+, без сторонних библиотек.
 // Запуск: node --env-file=.env app.js   (или через systemd, см. deploy/)
 process.removeAllListeners("warning");
@@ -45,7 +47,7 @@ const CFG = {
   staticDir: path.resolve(ENV.STATIC_DIR || path.join(__dirname, "..")),
   steamKey: ENV.STEAM_API_KEY || "",
   owners: new Set((ENV.OWNER_STEAMIDS || "").split(/[,\s]+/).filter(Boolean)),
-  startTk: Math.max(0, +(ENV.START_TK ?? 3000) || 0), // стартовый бонус ТК новым игрокам
+  startTk: Math.max(0, +(ENV.START_TK ?? 3000) || 0), // стартовый бонус TasherCoins новым игрокам
   sessionDays: +(ENV.SESSION_DAYS || 30),
   devLogin: ENV.DEV_LOGIN === "1",
   // связь с WeaponPaints: файл настроек mysql (пусто — выключено) и файл номеров раскрасок
@@ -161,7 +163,7 @@ setInterval(() => { try { db.prepare("DELETE FROM sessions WHERE expires_at<?").
 function addMoney(uid, cur, delta, kind, ref, meta) {
   if (!["tk", "rub"].includes(cur) || !Number.isInteger(delta)) throw new Error("bad money op");
   const u = db.prepare(`SELECT ${cur} AS v FROM users WHERE id=?`).get(uid);
-  const after = u.v + delta; if (after < 0) bad(cur === "tk" ? `Не хватает ${(-after).toLocaleString("ru-RU")} ТК` : `Не хватает ${(-after).toLocaleString("ru-RU")} ₽`, 402);
+  const after = u.v + delta; if (after < 0) bad(cur === "tk" ? `Не хватает ${(-after).toLocaleString("ru-RU")} ${tcw((-after))}` : `Не хватает ${(-after).toLocaleString("ru-RU")} ₽`, 402);
   db.prepare(`UPDATE users SET ${cur}=? WHERE id=?`).run(after, uid);
   db.prepare("INSERT INTO ledger(user_id,cur,delta,after,kind,ref,meta,created_at) VALUES(?,?,?,?,?,?,?,?)").run(uid, cur, delta, after, kind, ref || null, meta ? JSON.stringify(meta) : null, now());
   return after;
@@ -341,7 +343,7 @@ post("/api/market/buy", ctx => {
 post("/api/upgrade", ctx => {
   const u = needUser(ctx); rateLimit("up:" + u.id, 6, 10e3);
   const t = G.upTarget(ctx.body.target); if (!t) bad("Цель апгрейда не найдена");
-  const tkStake = Math.floor(+ctx.body.tk || 0); if (!(tkStake >= 0 && tkStake <= 1e9)) bad("Неверная ставка ТК");
+  const tkStake = Math.floor(+ctx.body.tk || 0); if (!(tkStake >= 0 && tkStake <= 1e9)) bad("Неверная ставка TasherCoins");
   const ids = Array.isArray(ctx.body.ids) ? ctx.body.ids : []; if (ids.length > 6) bad("Можно поставить до 6 скинов");
   const out = tx(db, () => {
     const rows = ids.length ? takeItems(u.id, ids, "upgraded") : [];
@@ -418,7 +420,7 @@ get("/api/stats", ctx => {
   const q = String(ctx.query.get("period") || ""); const period = /^\d{4}-\d{2}$/.test(q) || q === "all" ? q : GL.month(now());
   return { period, players: statsTop(period) };
 });
-// рейтинг по ТК (без призов): у кого больше всего Тащер Коинов на балансе сайта, кэш на 30 секунд
+// рейтинг по TasherCoins (без призов): у кого больше всего TasherCoins на балансе сайта, кэш на 30 секунд
 let TK_TOP = { t: 0, v: null };
 get("/api/top/tk", () => {
   if (!TK_TOP.v || now() - TK_TOP.t > 30e3) {
@@ -450,7 +452,7 @@ if (CFG.gameLogUnit && require.main === module) {
       if (msg.startsWith("TASHERFUN ")) { try { FUN.marker(msg.trim(), t, STATS.state.warm); } catch (e) { console.error("[fun]", e.message); } return; }
       if (msg.charCodeAt(0) !== 76 /* L */) return;
       const ev = GL.parseLine(msg), warm = STATS.state.warm; STATS.apply(ev);
-      // ТК за игру (разминку не считаем)
+      // TasherCoins за игру (разминку не считаем)
       try {
         EARN.apply(ev, warm);
         QUESTS.apply(ev, warm);
@@ -474,7 +476,7 @@ if (CFG.gameLogUnit && require.main === module) {
 const runAllAwards = () => { try { CTL.runAwards(); } catch (e) { console.error("[awards]", e); } try { if (CLANS.runAwards()) styleSync(); } catch (e) { console.error("[clan awards]", e); } };
 if (CFG.gameLogUnit && require.main === module) { setTimeout(runAllAwards, 15e3).unref(); setInterval(runAllAwards, 600e3).unref(); }
 
-// ---------- ТК за игру ----------
+// ---------- TasherCoins за игру ----------
 const statusTier = (() => { let m = new Map(), at = 0; return sid => { if (now() - at > 30e3) { m = new Map(CTL.statuses().map(s => [s.sid, s.t])); at = now(); } return m.get(sid) || null; }; })();
 const EVENTS = makeEvents({ db });
 // ---------- боевой пропуск ----------
@@ -545,11 +547,11 @@ if (CFG.gameLogUnit && require.main === module) {
 
 // ---------- ежедневные задания ----------
 const QUESTS = makeQuests({ db, tx: fn => tx(db, fn), addMoney, eventMult: t => EVENTS.mult("quest", t), onDone: done => {
-  for (const d of done) { console.log(`[quests] ${d.sid} выполнил${d.week ? " задание недели" : ""} «${d.q.n}» +${d.reward} ТК`); try { PASS.quest(d.sid, d.q.id === "all" ? "all" : d.q.lv); } catch (e) { console.error("[pass]", e.message); } }
+  for (const d of done) { console.log(`[quests] ${d.sid} выполнил${d.week ? " задание недели" : ""} «${d.q.n}» +${d.reward} ${tcw(d.reward)}`); try { PASS.quest(d.sid, d.q.id === "all" ? "all" : d.q.lv); } catch (e) { console.error("[pass]", e.message); } }
   infoSoon(); // плагин сразу напишет игроку «Задание выполнено»
 } });
 get("/api/quests", ctx => ({ quests: QUESTS.state(ctx.user ? ctx.user.steamid : null) }));
-// ---------- достижения: разовая награда ТК за каждое выполненное ----------
+// ---------- достижения: разовая награда TasherCoins за каждое выполненное ----------
 const ACH = makeAchievements({ db, tx: fn => tx(db, fn), addMoney, PTS: GL.PTS });
 // при запуске — проверить всех (в том числе выплатить за уже выполненное), потом раз в минуту — тех, кто играет
 setTimeout(() => { try { ACH.checkAll(); } catch (e) { console.error("[ach]", e.message); } }, 20e3).unref();
@@ -676,7 +678,7 @@ const TIER_ORD = Object.keys(TIER_P);
 const tierOk = (sid, need) => { const s = CTL.statuses().find(x => x.sid === sid); return !!s && TIER_ORD.indexOf(s.t) >= TIER_ORD.indexOf(need); };
 const PERIODS = { 30: 0, 90: 0.1, 180: 0.2 };
 const tierPrice = (tier, days) => Math.round(TIER_P[tier] * days / 30 * (1 - PERIODS[days]) / 10) * 10 - 1;
-// предметы, убранные из магазина: один раз возвращаем деньги за купленные (₽ на баланс), за полученные из пропуска — 500 ТК
+// предметы, убранные из магазина: один раз возвращаем деньги за купленные (₽ на баланс), за полученные из пропуска — 500 TasherCoins
 function retireItems(key, ids, why, { freeTk = 500 } = {}) {
   if (db.prepare("SELECT 1 FROM meta WHERE k=?").get(key)) return;
   tx(db, () => {

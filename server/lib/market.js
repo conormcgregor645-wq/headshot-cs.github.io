@@ -1,5 +1,7 @@
 "use strict";
-// Торговая площадка: игроки продают скины друг другу за ТК. Сайт берёт комиссию 5% с продавца.
+// TasherCoin — ровно один коин, TasherCoins — несколько
+const tcw = n => Math.abs(+n) === 1 ? "TasherCoin" : "TasherCoins";
+// Торговая площадка: игроки продают скины друг другу за TasherCoins. Сайт берёт комиссию 5% с продавца.
 // Выставленный скин уходит из инвентаря (state='market') и не может участвовать в апгрейде, джекпоте или продаже сайту.
 // Продажа сайту (в инвентаре) остаётся как была — по цене скина, без комиссии.
 
@@ -7,7 +9,7 @@ const FEE = 0.05;
 const MAX_LOTS = 30;           // открытых лотов у одного игрока
 const PAGE = 48;
 const feeOf = price => (price >= 2 ? Math.max(1, Math.round(price * FEE)) : 0);
-// цена лота: от 1 ТК до трёх цен сайта (но не меньше 100 ТК) — защита от опечаток
+// цена лота: от 1 TasherCoin до трёх цен сайта (но не меньше 100 TasherCoins) — защита от опечаток
 const maxPrice = v => Math.max(100, Math.round(v * 3));
 
 function makeMarket({ db, tx, addMoney, itemValue, catOf, now = Date.now, log = console }) {
@@ -23,8 +25,8 @@ function makeMarket({ db, tx, addMoney, itemValue, catOf, now = Date.now, log = 
       const it = db.prepare("SELECT * FROM items WHERE id=? AND user_id=? AND state='inv'").get(itemId, u.id);
       if (!it) throw Object.assign(new Error("Предмет не найден или уже использован"), { code: 409 });
       const v = Math.max(1, itemValue(it));
-      if (!Number.isInteger(price) || price < 1) throw Object.assign(new Error("Цена — целое число ТК, от 1"), { code: 400 });
-      if (price > maxPrice(v)) throw Object.assign(new Error(`Слишком высокая цена: не больше ${maxPrice(v).toLocaleString("ru-RU")} ТК для этого скина`), { code: 400 });
+      if (!Number.isInteger(price) || price < 1) throw Object.assign(new Error("Цена — целое число TasherCoins, от 1"), { code: 400 });
+      if (price > maxPrice(v)) throw Object.assign(new Error(`Слишком высокая цена: не больше ${maxPrice(v).toLocaleString("ru-RU")} ${tcw(maxPrice(v))} для этого скина`), { code: 400 });
       const n = db.prepare("SELECT COUNT(*) n FROM market WHERE seller_id=? AND state='open'").get(u.id).n;
       if (n >= MAX_LOTS) throw Object.assign(new Error(`Можно выставить не больше ${MAX_LOTS} скинов одновременно`), { code: 409 });
       db.prepare("UPDATE items SET state='market', closed_at=? WHERE id=?").run(now(), it.id);
@@ -56,7 +58,7 @@ function makeMarket({ db, tx, addMoney, itemValue, catOf, now = Date.now, log = 
       db.prepare("UPDATE items SET user_id=?, state='inv', closed_at=NULL, src='market', src_ref=? WHERE id=?").run(u.id, String(m.id), m.item_id);
       db.prepare("DELETE FROM loadout WHERE item_id=?").run(m.item_id);
       db.prepare("UPDATE market SET state='sold', buyer_id=?, fee=?, closed_at=? WHERE id=?").run(u.id, fee, now(), m.id);
-      log.log(`[market] ${u.name || u.id} купил ${name} у ${m.seller} за ${m.price} ТК (комиссия ${fee})`);
+      log.log(`[market] ${u.name || u.id} купил ${name} у ${m.seller} за ${m.price} ${tcw(m.price)} (комиссия ${fee})`);
       return { tk, item: pubLot(m).it, price: m.price, sellerId: m.seller_id };
     });
   }
