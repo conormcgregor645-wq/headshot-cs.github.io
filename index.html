@@ -1049,7 +1049,7 @@ nav a.on{box-shadow:inset 3px 0 0 var(--accent)}
 .t6-art,.mode-card,.a3-img,.ccard .cov{background-size:cover;transition:background-size .5s var(--ease),transform .5s var(--ease)}
 .t6:hover .t6-art{transform:scale(1.04)}
 .t6{overflow:hidden}
-.mode-card{transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.mode-card{transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
 .mode-card:hover{transform:translateY(-6px) scale(1.01);box-shadow:0 22px 50px rgba(181,232,83,0.250)}
 .a3-img{transition:filter .4s}
 .a3:hover .a3-img{filter:brightness(1.15)}
@@ -1058,7 +1058,7 @@ nav a.on{box-shadow:inset 3px 0 0 var(--accent)}
 /* полоски прогресса оживают */
 .bar span,.a-bar span{transition:width 1s var(--ease)}
 .bar span{position:relative;overflow:hidden}
-.bar span::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);transform:translateX(-100%);animation:shine 2.6s ease-in-out infinite}
+.bar span::after{content:none}
 @keyframes shine{60%,100%{transform:translateX(100%)}}
 /* появление страниц и карточек */
 .view.enter{animation:viewIn .4s var(--ease)}
@@ -1173,7 +1173,7 @@ footer{border-top:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
 .rail::before{content:none}
 .rail::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 40% at 0% 0%,rgba(181,232,83,0.140),transparent 70%);z-index:-1;pointer-events:none}
 .logo{gap:12px;padding:6px 10px 8px}
-.emb3d{display:grid;place-items:center;filter:drop-shadow(0 4px 10px rgba(181,232,83,0.450));transition:transform .5s var(--ease)}
+.emb3d{display:grid;place-items:center;filter:drop-shadow(0 4px 10px rgba(181,232,83,0.450));transition:transform .3s var(--ease)}
 .emb3d img{display:block;width:48px;height:48px}
 .logo:hover .emb3d{transform:translateY(-2px) rotate(-6deg) scale(1.08)}
 .logo:hover svg{transform:none}
@@ -1278,10 +1278,12 @@ button.pf-role{cursor:pointer}button.pf-role:hover{border-color:color-mix(in srg
 .pf-panel .pf-h2{margin-top:14px}
 .pf-hr{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .pf-hr .ghost{padding:8px 16px;font-size:13px}
-.pf-rows{display:flex;flex-direction:column;gap:6px}
-.pf-rows>div{display:flex;justify-content:space-between;align-items:center;gap:14px;background:var(--panel-2);border-radius:10px;padding:14px 16px;font-size:14px}
+.pf-rows{display:flex;flex-direction:column;gap:0;background:var(--panel-2);border-radius:14px;padding:2px 0;overflow:hidden}
+.pf-rows>div{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 18px;font-size:14px;border-top:1px solid rgba(255,255,255,.05)}
+.pf-rows>div:first-child{border-top:0}
+.pf-rows span{color:var(--muted)!important;font-weight:600!important}
 .pf-rows span{font-weight:700;color:var(--fg)}
-.pf-rows b{font-weight:600;text-align:right}
+.pf-rows b{font-weight:700;text-align:right;font-variant-numeric:tabular-nums;min-width:0;overflow-wrap:anywhere}
 .pf-hist span{display:flex;flex-direction:column;gap:2px;font-weight:600}
 .pf-hist small{font-size:12px;color:var(--muted);font-weight:500}
 .pf-hist b{font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -1538,7 +1540,7 @@ button.pf-role{cursor:pointer}button.pf-role:hover{border-color:color-mix(in srg
 .mk-tabs{margin-bottom:14px;width:max-content}
 .mk-tabs button i{font-style:normal;margin-left:6px;opacity:.75}
 .mk-wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;align-items:start}
-.mk-tools{display:grid;grid-template-columns:minmax(0,1fr) 150px 150px 170px;gap:8px;margin-bottom:12px}
+.mk-tools{display:grid;grid-template-columns:minmax(0,1fr) 150px 172px 176px;gap:8px;margin-bottom:12px}
 .mk-tools input,.mk-tools select,.mk-pin input{min-width:0;height:42px;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--fg);font:inherit;font-size:14px;padding:0 12px}
 .mk-tools input:focus,.mk-tools select:focus,.mk-pin input:focus{outline:0;border-color:var(--accent)}
 .iv.mk-c .mk-pr{display:flex;align-items:baseline;gap:6px;margin-top:2px}.iv.mk-c .mk-pr b{font-size:17px;font-weight:900;font-style:italic}
@@ -1724,7 +1726,7 @@ button.pf-role{cursor:pointer}button.pf-role:hover{border-color:color-mix(in srg
 .pp-facts b{display:block;font:900 22px/1 var(--f-display);color:#fff;font-variant-numeric:tabular-nums}.pp-facts span{display:block;margin-top:5px;font-size:12px;color:#a8a191}
 .pp-buy{display:flex;align-items:center;gap:16px;padding-left:28px;border-left:1px solid rgba(255,255,255,.08)}.pp-buy>b{font:900 28px/1 var(--f-display);color:#fff;white-space:nowrap}
 .pp-btn{position:relative;overflow:hidden;border:0;border-radius:14px;padding:14px 26px;font:900 16px/1 var(--f-display);color:#1a1205;background:linear-gradient(180deg,#ffe07a,#f0aa22);cursor:pointer;white-space:nowrap;box-shadow:0 8px 24px rgba(240,170,34,.3)}
-.pp-btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-100%);animation:ppShine 3.2s ease-in-out infinite}
+.pp-btn::after{content:none}
 @keyframes ppShine{0%,55%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
 .pp-on{display:flex;align-items:center;gap:12px;border-radius:18px;padding:12px 18px;margin-bottom:34px;background:linear-gradient(90deg,rgba(245,196,81,.18),transparent 70%);border:1px solid rgba(245,196,81,.45)}
 .pp-on b{color:#f5c451}.pp-on span:last-child{color:#c9bfa6;font-size:14px}
@@ -2047,7 +2049,7 @@ nav a.on svg{filter:drop-shadow(0 0 6px rgba(181,232,83,0.800))}
 .fx-left{font-size:13px;color:var(--muted)}.fx-left b{color:var(--fg);font-variant-numeric:tabular-nums}
 .st{position:relative;width:100%;height:190px;overflow:hidden;border-radius:18px;background:linear-gradient(180deg,#151214,#100e0f);box-shadow:inset 0 0 0 1px var(--line);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .st-row{display:flex;gap:10px;padding:20px 0 20px 0;will-change:transform}
-.st-it{flex:none;width:140px;height:150px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:linear-gradient(180deg,#221d20,#171416);border-bottom:4px solid var(--c);box-shadow:inset 0 -50px 40px -36px var(--c);transition:transform .4s var(--ease),box-shadow .4s}
+.st-it{flex:none;width:140px;height:150px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:linear-gradient(180deg,#221d20,#171416);border-bottom:4px solid var(--c);box-shadow:inset 0 -50px 40px -36px var(--c);transition:transform .25s var(--ease),box-shadow .25s}
 .st-it small{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--c)}
 .st-it b{font-size:22px;font-weight:900;font-style:italic;white-space:nowrap}
 .st-it span{font-size:11px;color:var(--muted)}
@@ -3416,9 +3418,49 @@ footer nav a:hover,footer nav a:focus-visible{color:var(--fg);text-decoration-co
 .rtt.urgent .rtt-k,.rtt.urgent .rtt-u:last-child b{color:#ff8a5c}
 .rtt.urgent .rtt-bar i{background:linear-gradient(90deg,#f5c451,#ff6a3d)}
 @media (max-width:600px){.rtt{padding:18px 16px 16px}.rtt-d{gap:4px}.rtt-d>i{font-size:20px}.rtt-u{padding:2px 0 0}.rtt-u span{font-size:11px}}
+
+/* ===== полировка по аудиту (Vercel Web Interface Guidelines, Jakub Krehel better-*, Emil Kowalski) ===== */
+/* к содержимому — для клавиатуры и экранных чтецов */
+.skip{position:fixed;left:16px;top:-60px;z-index:2147483000;padding:10px 16px;border-radius:12px;background:var(--accent);color:var(--on-accent);font-weight:800;text-decoration:none;transition:top .15s cubic-bezier(.23,1,.32,1)}
+.skip:focus{top:12px}
+main:focus{outline:none}
+/* телефон: без серой вспышки и задержки двойного тапа */
+a,button,[role=button],[role=tab],label,select,summary,.sv,.md-card,.t6,.pd,.rt-row{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+/* прокрутка внутри окон не уводит страницу под ними */
+.modal,.sheet,.drawer,.tm-list,.srv-modal,.mm,.ck-bar{overscroll-behavior:contain}
+/* поля ввода: заметное кольцо фокуса с клавиатуры (рамка-акцент была только цветом) */
+input:focus-visible,select:focus-visible,textarea:focus-visible{box-shadow:0 0 0 3px rgba(181,232,83,.28)!important}
+/* родной select в тёмной теме Windows */
+select{background-color:var(--panel);color:var(--fg)}
+select option{background-color:var(--panel);color:var(--fg)}
+/* цифры не прыгают: цены, балансы, счётчики */
+.val,.pr,.mk-pr,.mk-st b,.tkc,.co-bal b,#csBal,#invVal,.pf-srv-r,.t6 .pr b,.md-n,.cs-bal b,.up-card h3 b,.jp-bank,.hero-meta b,.sv-cnt,.przc{font-variant-numeric:tabular-nums}
+/* аватарки и фото: тонкий контур, чтобы край не растворялся в тёмном фоне */
+.av img,.pd-av img,.pf-av img{outline:1px solid rgba(255,255,255,.1);outline-offset:-1px}
+/* подъём карточек при наведении — только там, где есть мышь: на телефоне наведение «залипает» после тапа */
+@media (hover:none){.t6:hover,.md-card:hover,.sv:hover,.pd:hover,.mode-card:hover,.srv:hover,.tc:hover,.hn:hover,.nw:hover,.pm:hover,.ext:hover,.st-it:hover,.cs-sec:hover,.a3:hover,.ccard:hover,.wcard:hover,.hs:hover,.ht:hover{transform:none}}
+/* рейтинг на телефоне: три приза в один ряд */
+@media (max-width:560px){.rt-prizes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.rt-prizes li{min-width:0;padding:9px 10px}.rt-prizes li span{font-size:12px}}
+/* системная настройка «уменьшить движение»: никаких бесконечных и длинных анимаций нигде на сайте */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* рейтинг на телефоне: место · игрок · очки, без горизонтальной прокрутки; вся статистика — в профиле по нажатию */
+@media (max-width:700px){
+  .rt-wrap{overflow:visible}
+  .rt,.rt.rt-tkl{min-width:0}
+  .rt .rt-row,.rt-all .rt-row,.rt-tkl .rt-row,.rt-clan .rt-row{grid-template-columns:34px minmax(0,1fr) auto;gap:10px;padding:0 12px;height:56px}
+  .rt .rt-row>span:nth-child(n+4){display:none}
+  .rt .rt-row.has-bg>.pbx,.rt .rt-row.has-bg>.rt-sh{display:block}
+  .rt .rt-h{height:auto;padding:4px 12px 2px}
+  .rt .rt-h span:first-child{font-size:0}.rt .rt-h span:first-child::before{content:"№";font-size:13px}
+  .rt .rt-row>span:nth-child(3){justify-content:flex-end;text-align:right}
+  .rt-pl{font-size:15px}.rt-row.top .rt-pl{font-size:20px}
+  .rt-pts{height:28px;padding:0 10px 0 16px}.rt-pts span{font-size:14px}
+}
 </style>
 </head>
 <body>
+<a class="skip" href="#" id="skipLink">Перейти к содержимому</a>
 
 
 <canvas id="fx" aria-hidden="true"></canvas>
@@ -3457,7 +3499,7 @@ footer nav a:hover,footer nav a:focus-visible{color:var(--fg);text-decoration-co
     </div>
   </aside>
 
-  <main>
+  <main id="main" tabindex="-1">
     <div class="ny-garland" id="nyGarland" aria-hidden="true"></div>
     <header class="top">
       <div class="now"><div class="pulse" aria-hidden="true"></div><span>Сейчас играют</span><b id="online">0</b></div>
@@ -6442,6 +6484,9 @@ if(SRV){try{srvPurchasesSet(SRV.purchases);SRV_EARN=SRV.earn||null;if(SRV.quests
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&logged){srvSync();srvTickets()}});
   // страница восстановлена из памяти браузера (кнопка «Назад»): сверяем баланс и вход с сервером
   addEventListener("pageshow",e=>{if(e.persisted)api("/api/me").then(d=>{if(!!d.user!==logged||(d.user&&d.user.id!==ME.id))location.reload();else if(logged)srvSync()}).catch(()=>{})})}
+
+// «Перейти к содержимому»: фокус на основную часть, без смены адреса (адрес — это навигация сайта)
+$("skipLink").addEventListener("click",e=>{e.preventDefault();const m=document.querySelector("main");m.focus();m.scrollIntoView({block:"start"})});
 </script>
 
 </body>
