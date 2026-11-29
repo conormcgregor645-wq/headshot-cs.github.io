@@ -635,6 +635,7 @@ post("/api/clans/upgrade", clanAct((u, b) => CLANS.upgrade(u, b)));
 
 // ---------- стиль в игре (плагин TASHER Style) ----------
 function styleRows() {
+  expireModels(true, true);
   const st = new Map(CTL.statuses().map(s => [s.sid, s.t])), rows = new Map();
   const row = sid => { let r = rows.get(sid); if (!r) rows.set(sid, r = { sid, tier: st.get(sid) || null, clanTag: "", clanColor: "", nick: "", tag: "", smokeHex: "", killFx: "", killSnd: "", trailHex: "", tracerHex: "", mvpSnd: "", model: "", wmodel: "" }); return r; };
   for (const sid of st.keys()) row(sid);
@@ -714,7 +715,33 @@ retireItems("trail_cleanup_refund", { list: ["tr_3", "tr_7", "sm_9"] }, "ора�
 })();
 const COSM = new Map(JSON.parse(fs.readFileSync(path.join(__dirname, "data", "cosmetics.json"), "utf8")).map(x => [x.id, x]));
 const COS_EQ_CATS = ["frame", "bg", "rbg", "rrow", "nick", "smoke", "tag", "kill", "snd", "trail", "tracer", "model", "wknife", "wpistol", "wgun"]; // что надевается (свой тег покупается отдельно — /api/cos/tag)
-function userCos(u) { let eq = {}; try { eq = JSON.parse(u.cos_eq || "{}"); } catch (e) {} delete eq.badge; return { own: db.prepare("SELECT item_id FROM cos_own WHERE user_id=? ORDER BY created_at").all(u.id).map(r => r.item_id), eq, tag: u.cos_tag || "", img: cosImgState(u.steamid) }; }
+// модели на срок: цена от базовой цены модели (it.p) — неделя 35 %, месяц 70 %, год 5 цен (на 40 % выгоднее помесячно)
+const MDL_DAYS = { 7: 0.35, 30: 0.7, 365: 5 };
+const mdlPrice = (it, days) => Math.max(19, Math.round(it.p * MDL_DAYS[days] / 10) * 10 - 1);
+// истёкшие модели: забираем и снимаем с игрока (раз в минуту и перед каждым показом оформления)
+let MDL_SWEEP = 0;
+function expireModels(force, quiet) {
+  const t = now(); if (!force && t - MDL_SWEEP < 5000) return; MDL_SWEEP = t;
+  const gone = db.prepare("SELECT user_id, item_id FROM cos_own WHERE until IS NOT NULL AND until<=?").all(t);
+  if (!gone.length) return;
+  tx(db, () => {
+    for (const r of gone) {
+      db.prepare("DELETE FROM cos_own WHERE user_id=? AND item_id=?").run(r.user_id, r.item_id);
+      const u = db.prepare("SELECT cos_eq FROM users WHERE id=?").get(r.user_id); let eq = {}; try { eq = JSON.parse(u && u.cos_eq || "{}"); } catch (e) {}
+      if (eq.model === r.item_id) { delete eq.model; db.prepare("UPDATE users SET cos_eq=? WHERE id=?").run(JSON.stringify(eq), r.user_id); }
+    }
+  });
+  console.log(`[shop] истёк срок моделей: ${gone.length}`);
+  if (!quiet) styleSync();
+}
+if (require.main === module) setInterval(() => expireModels(true), 60e3).unref();
+function userCos(u) {
+  expireModels(); let eq = {}; try { eq = JSON.parse(u.cos_eq || "{}"); } catch (e) {} delete eq.badge;
+  const rows = db.prepare("SELECT item_id, until FROM cos_own WHERE user_id=? ORDER BY created_at").all(u.id);
+  const until = {}; for (const r of rows) if (r.until) until[r.item_id] = r.until;
+  if (eq.model && !rows.some(r => r.item_id === eq.model)) delete eq.model; // срок модели истёк (в базе уже снята, а u прочитан раньше)
+  return { own: rows.map(r => r.item_id), until, eq, tag: u.cos_tag || "", img: cosImgState(u.steamid) };
+}
 
 // ---- свои картинки для рейтинга: «Свой фон рейтинга» (подиум) и «Своя полоска» (строка таблицы) ----
 // Размер строго как у картинок магазина — сайт сам предлагает обрезать и сжимает в JPEG этого размера.
@@ -831,6 +858,7 @@ post("/api/shop/cos", ctx => {
   const it = COSM.get(String(ctx.body.id || "")); if (!it || !COS_EQ_CATS.includes(it.cat) || it.cat === "tag") bad("Такого предмета нет");
   if (it.v === "img:custom") bad("Загрузи свою картинку кнопкой на карточке — это и есть покупка", 409);
   if (it.vip) bad(`«${it.n}» не продаётся — это модель привилегии ${it.vip}`, 403);
+  if (it.cat === "model" && !db.prepare("SELECT 1 FROM cos_own WHERE user_id=? AND item_id=?").get(u.id, it.id)) bad("Модели покупаются на срок — выбери срок на карточке", 409);
   if (it.ex && !db.prepare("SELECT 1 FROM cos_own WHERE user_id=? AND item_id=?").get(u.id, it.id)) bad(`«${it.n}» не продаётся — это награда пропуска «${it.ex}», уровень ${it.lv}`);
   return tx(db, () => {
     const fresh = db.prepare("SELECT * FROM users WHERE id=?").get(u.id);
@@ -845,6 +873,29 @@ post("/api/shop/cos", ctx => {
   });
   })();
   styleSync(); return out;
+});
+// модель персонажа на срок: 7 дней, 30 дней или год; повторная покупка продлевает срок, модель сразу надевается
+post("/api/shop/model", ctx => {
+  const u = needUser(ctx); rateLimit("mdl:" + u.id, 20, 60e3);
+  const it = COSM.get(String(ctx.body.id || "")); if (!it || it.cat !== "model") bad("Такой модели нет");
+  if (it.vip) bad(`«${it.n}» не продаётся — это модель привилегии ${it.vip}`, 403);
+  const days = Number(ctx.body.days); if (!Object.hasOwn(MDL_DAYS, days)) bad("Срок: 7 дней, 30 дней или год");
+  expireModels(true);
+  const price = mdlPrice(it, days), what = `Модель «${it.n}» на ${days === 365 ? "год" : days + " дней"}`;
+  const out = tx(db, () => {
+    const own = db.prepare("SELECT until FROM cos_own WHERE user_id=? AND item_id=?").get(u.id, it.id);
+    if (own && !own.until) bad(`«${it.n}» у тебя навсегда — продлевать не нужно`, 409);
+    const balance = addMoney(u.id, "rub", -price, "shop", "mdl:" + it.id, { what, days });
+    const until = Math.max(now(), own ? own.until : 0) + days * 86400e3;
+    if (own) db.prepare("UPDATE cos_own SET until=? WHERE user_id=? AND item_id=?").run(until, u.id, it.id);
+    else db.prepare("INSERT INTO cos_own(user_id,item_id,created_at,until) VALUES(?,?,?,?)").run(u.id, it.id, now(), until);
+    const fresh = db.prepare("SELECT * FROM users WHERE id=?").get(u.id), eq = userCos(fresh).eq; eq.model = it.id;
+    db.prepare("UPDATE users SET cos_eq=? WHERE id=?").run(JSON.stringify(eq), u.id);
+    return { balance, until, extended: !!own, cos: userCos({ ...fresh, cos_eq: JSON.stringify(eq) }) };
+  });
+  console.log(`[shop] ${u.name}(${u.id}) ${what} за ${price} ₽`);
+  styleSync();
+  return { ...out, price, what, purchases: userPurchases(u.id) };
 });
 // свой тег в чате: латиница и цифры, до 6 символов; каждая смена платная, снять — бесплатно
 post("/api/cos/tag", ctx => {
@@ -1113,6 +1164,18 @@ function serveStatic(req, res, url) {
   });
 }
 
+// цифры для главной: игроков за всё время, убийств и часов за месяц, зарегистрировано на сайте (кэш на минуту)
+let SITE_ST = { t: 0, v: null };
+function siteStats() {
+  if (SITE_ST.v && now() - SITE_ST.t < 60e3) return SITE_ST.v;
+  const v = { users: db.prepare("SELECT COUNT(*) n FROM users").get().n };
+  try {
+    v.players = db.prepare("SELECT COUNT(*) n FROM gplayers").get().n;
+    const m = db.prepare("SELECT COALESCE(SUM(k),0) k, COALESCE(SUM(pt),0) pt FROM gstats WHERE period=?").get(GL.month(now()));
+    v.kills = m.k; v.hours = Math.round(m.pt / 3600);
+  } catch (e) {} // журнала игры нет — только регистрации на сайте
+  SITE_ST = { t: now(), v }; return v;
+}
 // главная страница: сервер вписывает в неё данные вошедшего игрока, чтобы сайт сразу открылся в нужном состоянии
 let INDEX = { mtime: 0, a: "", b: "" };
 function serveIndex(req, res) {
@@ -1129,6 +1192,7 @@ function serveIndex(req, res) {
   data.clans = clansOut(u); { const ev = EVENTS.state(); delete ev.now; data.events = ev; } { const v = JP.view(u); delete v.now; data.jackpot = v; }
   if (GS) data.servers = GS; else if (CFG.gameServers.length) data.servers = []; // опрос ещё не прошёл — страница сама запросит список
   data.bans = CTL.listBans(); data.statuses = CTL.statuses(); data.awards = CTL.listAwards();
+  data.site = siteStats();
   // статистика призёров прошлых месяцев (для их профилей и медалей), даже если в этом месяце они не играли
   if (CFG.gameLogUnit) data.awardsP = [...new Set(data.awards.map(a => a.sid))].slice(0, 60).map(sid => withSkill(STATS.player(sid))).filter(Boolean);
   if (CFG.gameLogUnit) { data.stats = { period: GL.month(now()), players: statsTop(GL.month(now())).slice(0, 100) }; if (u) data.myStats = withSkill(STATS.player(u.steamid)) || null; if (LEAGUES_ENABLED) { data.leagues = SKILL.board(10); if (u) data.mySkill = SKILL.info(u.steamid); } } // UPD: лиги выключены — их данные на страницу не отдаём
