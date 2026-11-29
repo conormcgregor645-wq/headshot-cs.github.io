@@ -737,16 +737,24 @@ function jpegSize(b) {
   }
   return null;
 }
+// Своя картинка рейтинга — это и есть покупка: за одну оплату игрок ставит одну картинку (она уходит на проверку).
+// Сменить её можно только новой покупкой. Поэтому здесь и списываем деньги, и выдаём предмет, и сохраняем картинку.
 post("/api/cos/img", ctx => {
   const u = needUser(ctx); rateLimit("cosimg:" + u.id, 10, 3600e3);
   const cat = String(ctx.body.cat || ""), spec = COS_IMG[cat]; if (!spec) bad("Неизвестная картинка");
-  if (!db.prepare("SELECT 1 FROM cos_own WHERE user_id=? AND item_id=?").get(u.id, spec.item)) bad("Сначала купи этот предмет в магазине", 409);
+  const item = COSM.get(spec.item); if (!item) bad("Предмет не найден");
   const m = /^data:image\/jpeg;base64,([A-Za-z0-9+/=]+)$/.exec(String(ctx.body.data || "")); if (!m) bad("Нужна картинка JPEG");
   const buf = Buffer.from(m[1], "base64"); if (buf.length > 1.5 * 1024 * 1024) bad("Картинка больше 1,5 МБ");
   const sz = jpegSize(buf); if (!sz || sz.w !== spec.w || sz.h !== spec.h) bad(`Нужен размер ${spec.w}×${spec.h}`);
-  db.prepare(`INSERT INTO cos_img(sid, cat, data, status, at) VALUES(?,?,?,'wait',?) ON CONFLICT(sid, cat) DO UPDATE SET data=excluded.data, status='wait', at=excluded.at`).run(u.steamid, cat, m[1], now());
+  const balance = tx(db, () => {
+    const bal = item.p > 0 ? addMoney(u.id, "rub", -item.p, "shop", "cos:" + item.id, { what: `Оформление: ${item.n}` }) : u.rub;
+    if (!db.prepare("SELECT 1 FROM cos_own WHERE user_id=? AND item_id=?").get(u.id, item.id))
+      db.prepare("INSERT INTO cos_own(user_id,item_id,created_at) VALUES(?,?,?)").run(u.id, item.id, now());
+    db.prepare(`INSERT INTO cos_img(sid, cat, data, status, at) VALUES(?,?,?,'wait',?) ON CONFLICT(sid, cat) DO UPDATE SET data=excluded.data, status='wait', at=excluded.at`).run(u.steamid, cat, m[1], now());
+    return bal;
+  });
   TOP_CACHE.v = null;
-  return { cos: userCos(db.prepare("SELECT * FROM users WHERE id=?").get(u.id)) };
+  return { balance, cos: userCos(db.prepare("SELECT * FROM users WHERE id=?").get(u.id)), purchases: userPurchases(u.id) };
 });
 // /api/av/<хеш>_full.jpg — копия аватара Steam в кэше на диске (качаем один раз, потом отдаём сами)
 const AV_DIR = path.join(path.dirname(CFG.db), "avcache");
@@ -821,6 +829,7 @@ post("/api/shop/cos", ctx => {
   const u = needUser(ctx); rateLimit("cos:" + u.id, 30, 60e3);
   const out = (() => {
   const it = COSM.get(String(ctx.body.id || "")); if (!it || !COS_EQ_CATS.includes(it.cat) || it.cat === "tag") bad("Такого предмета нет");
+  if (it.v === "img:custom") bad("Загрузи свою картинку кнопкой на карточке — это и есть покупка", 409);
   if (it.vip) bad(`«${it.n}» не продаётся — это модель привилегии ${it.vip}`, 403);
   if (it.ex && !db.prepare("SELECT 1 FROM cos_own WHERE user_id=? AND item_id=?").get(u.id, it.id)) bad(`«${it.n}» не продаётся — это награда пропуска «${it.ex}», уровень ${it.lv}`);
   return tx(db, () => {
@@ -867,6 +876,7 @@ post("/api/cos/eq", ctx => {
     const it = COSM.get(String(ctx.body.id)); if (!it || it.cat !== cat) bad("Такого предмета нет");
     if (it.vip) { if (!tierOk(u.steamid, it.vip)) bad(`«${it.n}» — модель привилегии ${it.vip} и старше`, 403); }
     else if (!db.prepare("SELECT 1 FROM cos_own WHERE user_id=? AND item_id=?").get(u.id, it.id)) bad("Сначала купи этот предмет", 409);
+    if (it.v === "img:custom" && !db.prepare("SELECT 1 FROM cos_img WHERE sid=? AND cat=?").get(u.steamid, cat)) bad("Сначала загрузи свою картинку", 409);
     eq[cat] = it.id;
   }
   db.prepare("UPDATE users SET cos_eq=? WHERE id=?").run(JSON.stringify(eq), u.id);

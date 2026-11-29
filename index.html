@@ -5053,15 +5053,15 @@ document.querySelector('#admTabs [data-t="img"]').addEventListener("click",admIm
 $("admImg").addEventListener("click",async e=>{const b=e.target.closest("[data-aiok]");if(!b)return;b.disabled=true;try{admImgDraw((await api("/api/admin/cosimg",{sid:b.dataset.sid,cat:b.dataset.cat,ok:b.dataset.aiok==="1"})).list||[]);toast(b.dataset.aiok==="1"?"Картинка одобрена":"Картинка отклонена")}catch(err){toast(err.message);b.disabled=false}});
 // свой фон / полоска: выбрать файл, обрезать под точный размер и отправить на проверку
 const CUSZ={rbg:[1200,800,"Свой фон рейтинга"],rrow:[1400,240,"Своя полоска в рейтинге"]};var CU=null;
-function cuOpen(cat){const [w,h,n]=CUSZ[cat];CU={cat,w,h,img:null,z:1,x:0,y:0};$("cuT").textContent=n;$("cuSub").textContent=`Размер ${w}×${h}. Если картинка другого размера — обрежь её здесь.`;
-  $("cuStage").hidden=$("cuCtl").hidden=true;$("cuSave").disabled=true;$("cuMsg").textContent="";$("cuMsg").className="cu-msg";$("cuFile").value="";$("cuModal").hidden=false}
+function cuOpen(cat){const [w,h,n]=CUSZ[cat];const ci=CI.find(x=>x.cat===cat&&x.v==="img:custom"),pr=ci?ci.p:0;CU={cat,w,h,price:pr,img:null,z:1,x:0,y:0};$("cuT").textContent=n;$("cuSub").textContent=`Размер ${w}×${h}. Если картинка другого размера — обрежь её здесь. Покупка — ${fmt(pr)} ₽ за одну картинку, потом она уходит на проверку.`;
+  $("cuStage").hidden=$("cuCtl").hidden=true;$("cuSave").disabled=true;$("cuSave").textContent=`Купить · ${fmt(pr)} ₽`;$("cuMsg").textContent="";$("cuMsg").className="cu-msg";$("cuFile").value="";$("cuModal").hidden=false}
 function cuDraw(){if(!CU||!CU.img)return;const cv=$("cuCv"),g=cv.getContext("2d"),{w,h,img}=CU;cv.width=w;cv.height=h;
   const base=Math.max(w/img.width,h/img.height),s=base*CU.z,dw=img.width*s,dh=img.height*s;
   CU.x=Math.min(0,Math.max(w-dw,CU.x));CU.y=Math.min(0,Math.max(h-dh,CU.y));g.fillStyle="#000";g.fillRect(0,0,w,h);g.drawImage(img,CU.x,CU.y,dw,dh)}
 $("cuFile").onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f||!CU)return;if(f.size>15*1024*1024){$("cuMsg").textContent="Файл больше 15 МБ";$("cuMsg").className="cu-msg err";return}
   const url=URL.createObjectURL(f),img=new Image();img.onload=()=>{CU.img=img;CU.z=1;$("cuZoom").value=1;const base=Math.max(CU.w/img.width,CU.h/img.height);CU.x=(CU.w-img.width*base)/2;CU.y=(CU.h-img.height*base)/2;
     const exact=img.width===CU.w&&img.height===CU.h;$("cuMsg").textContent=exact?"Размер подходит.":`Картинка ${img.width}×${img.height} — нужен ${CU.w}×${CU.h}. Выбери, какую часть оставить: остальное обрежется.`;$("cuMsg").className="cu-msg";
-    $("cuSave").textContent=exact?"Отправить":"Обрезать и отправить";$("cuStage").hidden=false;$("cuCtl").hidden=exact;$("cuSave").disabled=false;cuDraw()};
+    $("cuSave").textContent=(exact?"Купить · ":"Обрезать и купить · ")+fmt(CU.price)+" ₽";$("cuStage").hidden=false;$("cuCtl").hidden=exact;$("cuSave").disabled=false;cuDraw()};
   img.onerror=()=>{$("cuMsg").textContent="Не удалось открыть картинку";$("cuMsg").className="cu-msg err"};img.src=url};
 $("cuZoom").oninput=e=>{if(!CU||!CU.img)return;const nz=+e.target.value,cx=CU.w/2,cy=CU.h/2,k=nz/CU.z;CU.x=cx-(cx-CU.x)*k;CU.y=cy-(cy-CU.y)*k;CU.z=nz;cuDraw()};
 {let drag=null;const st=$("cuStage");st.addEventListener("pointerdown",e=>{if(!CU||!CU.img)return;st.setPointerCapture(e.pointerId);const r=st.getBoundingClientRect();drag={x:e.clientX,y:e.clientY,k:CU.w/r.width}});
@@ -5070,7 +5070,7 @@ $("cuZoom").oninput=e=>{if(!CU||!CU.img)return;const nz=+e.target.value,cx=CU.w/
 const cuClose=()=>{$("cuModal").hidden=true;CU=null};$("cuClose").onclick=$("cuCancel").onclick=cuClose;$("cuModal").onclick=e=>{if(e.target.id==="cuModal")cuClose()};
 $("cuSave").onclick=async()=>{if(!CU||!CU.img)return;cuDraw();let q=.9,data=$("cuCv").toDataURL("image/jpeg",q);while(data.length>1.9e6&&q>.5){q-=.1;data=$("cuCv").toDataURL("image/jpeg",q)}
   $("cuSave").disabled=true;$("cuMsg").textContent="Отправляем…";$("cuMsg").className="cu-msg";let r;try{r=await api("/api/cos/img",{cat:CU.cat,data})}catch(err){$("cuMsg").textContent=err.message;$("cuMsg").className="cu-msg err";$("cuSave").disabled=false;return}
-  if(r.cos)srvCosSet(r.cos);cuClose();toast("Картинка отправлена на проверку — пока её видишь только ты");if(typeof drawCos==="function")drawCos()};
+  if(typeof r.balance==="number")ME.balance=r.balance;if(r.purchases)srvPurchasesSet(r.purchases);if(r.cos)srvCosSet(r.cos);cuClose();toast("Куплено! Картинка на проверке — пока её видишь только ты");cosRefresh();if(typeof drawCos==="function")drawCos()};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-cup]");if(b){e.preventDefault();e.stopPropagation();if(!SRV||!logged){toast("Войди через Steam");return}cuOpen(b.dataset.cup)}},true);
 $("stkClose").onclick=closeStk;$("stkModal").onclick=e=>{if(e.target.id==="stkModal")closeStk()};
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeStk()});
@@ -5822,6 +5822,7 @@ const TIER_ORD=["VIP","PREMIUM","ELITE","LEGEND","TITAN","KING"];
 function hasTier(t){const s=typeof ME!=="undefined"&&ME?srvStatusOf(ME):null;return!!s&&TIER_ORD.indexOf(s.t)>=TIER_ORD.indexOf(t)}
 async function srvCos(it){try{let r;
     if(it.vip&&COS.eq[it.cat]!==it.id&&!hasTier(it.vip)){setShopTab("tiers");toast(`${it.n} — модель привилегии ${it.vip}`);return}
+    if(it.v==="img:custom"&&!COS.own[it.id]){if(ME.balance<it.p){toast(`Не хватает ${fmt(it.p-ME.balance)} ₽`);return}cuOpen(it.cat);return}
     if(COS.eq[it.cat]===it.id)r=await api("/api/cos/eq",{cat:it.cat,id:null});
     else if(it.vip)r=await api("/api/cos/eq",{cat:it.cat,id:it.id});
     else if(COS.own[it.id])r=await api("/api/cos/eq",{cat:it.cat,id:it.id});
@@ -5895,10 +5896,10 @@ function cosSwatch(it){const c=it.cat;
 var FXPAL={rainbow:["#ff4d4d","#ffb84d","#f5f54d","#5dff6b","#4dc3ff","#b06bff"],neon:["#ff2bd6","#2bf0ff"],flame:["#ffd23f","#ff7a1a","#ff2b2b"],aurora:["#7dffb0","#38d3ff","#a78bfa"],gold:["#f5c451","#fff1b8"]};
 // эксклюзив сезона: не продаётся, только награда пропуска — на карточке вместо цены пишем, где взять
 function cosExTxt(it){return`${it.tr==="p"?"Премиум-пропуск":"Пропуск"} ${it.ex} · ур. ${it.lv}`}
-function cosCuNote(it){if(it.v!=="img:custom"||!COS.own[it.id])return"";const im=COS.img&&COS.img[it.cat];return`<button type="button" class="co-up" data-cup="${it.cat}">${im?"Заменить картинку":"Загрузить картинку"}</button>${im?`<small class="co-cus ${im.status==="ok"?"ok":""}">${im.status==="ok"?"Одобрено — видят все":"На проверке — пока видишь только ты"}</small>`:""}`}
+function cosCuNote(it){if(it.v!=="img:custom"||!COS.own[it.id])return"";const im=COS.img&&COS.img[it.cat];return`${im?`<small class="co-cus ${im.status==="ok"?"ok":""}">${im.status==="ok"?"Одобрено — видят все":"На проверке — пока видишь только ты"}</small>`:""}<button type="button" class="co-up" data-cup="${it.cat}">Сменить фото · ${fmt(it.p)} ₽</button>`}
 function cosItem(it){const own=!!COS.own[it.id],eq=COS.eq[it.cat]===it.id,ex=it.ex&&!own;
   return`<div class="co-it${eq?" eq":""}${it.season?" season":""}${it.ex?" ex":""}" data-csp="${it.id}">${it.ex?`<span class="co-exb">Эксклюзив</span>`:""}${cosSwatch(it)}<div class="co-in"><b>${esc(it.n)}</b><small>${[it.anim?"Анимированная":"",it.season?"Сезонная":"",it.ex&&own?"Из пропуска":own?"Куплено":""].filter(Boolean).join(" · ")||"&nbsp;"}</small></div>
-   ${ex?`<a class="co-b co-ex" href="#pass" title="Не продаётся — только награда пропуска">${cosExTxt(it)}</a>`:`<button type="button" class="${eq?"ghost":own?"ghost on":"steam"} co-b" data-cs="${it.id}">${eq?"Снять":own?"Надеть":it.p>0?`${fmt(it.p)} ₽`:"Бесплатно"}</button>`}${cosCuNote(it)}</div>`}
+   ${ex?`<a class="co-b co-ex" href="#pass" title="Не продаётся — только награда пропуска">${cosExTxt(it)}</a>`:`<button type="button" class="${eq?"ghost":own?"ghost on":"steam"} co-b" data-cs="${it.id}">${eq?"Снять":own?"Надеть":it.v==="img:custom"?`Загрузить · ${fmt(it.p)} ₽`:it.p>0?`${fmt(it.p)} ₽`:"Бесплатно"}</button>`}${cosCuNote(it)}</div>`}
 var COSX={};
 function cosSection(cat){const [t,d]=CCAT[cat],L=CI.filter(x=>x.cat===cat);
   if(!L.length&&cat!=="tag")return`<section class="co-sec"><div class="co-sh"><b>${t}</b><span>${d}</span></div><p class="co-soon">Скоро появятся — следи за обновлениями.</p></section>`;
