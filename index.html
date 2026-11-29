@@ -63,6 +63,36 @@
 .md-rar::before{content:"";width:7px;height:7px;transform:rotate(45deg);background:var(--mc);box-shadow:0 0 8px var(--mc)}
 .md-n{font-size:17px;font-weight:900;font-style:italic;line-height:1.15;letter-spacing:.01em;text-wrap:balance;margin-bottom:6px}
 .md-in .co-b{width:100%}
+.md-left{margin:-4px 0 4px;font-size:12px;font-weight:600;color:var(--muted)}
+.md-btns{display:flex;gap:6px;width:100%}.md-btns .co-b{flex:1}
+.md-btns .md-ext{flex:0 0 42px;padding:0;display:grid;place-items:center}
+.md-ext svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.mm{--mc:#9aa3ad;width:min(720px,100%);padding:0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0;overflow:hidden;animation:mmIn .26s cubic-bezier(.23,1,.32,1)}
+.mm.t2{--mc:#4dc3ff}.mm.t3{--mc:#b06bff}.mm.t4{--mc:#f5c451}
+@keyframes mmIn{from{opacity:0;transform:translateY(10px) scale(.98)}}
+.mm-ph{position:relative;min-height:380px;background:radial-gradient(80% 60% at 50% 35%,color-mix(in srgb,var(--mc) 30%,transparent),transparent 70%),#0a0b09;display:grid;place-items:center;border-right:1px solid var(--line)}
+.mm-ph::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--mc);box-shadow:0 0 18px 2px color-mix(in srgb,var(--mc) 60%,transparent)}
+.mm-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.mm-ph svg{width:40%;fill:none;stroke:color-mix(in srgb,var(--mc) 60%,#fff);stroke-width:1.1;opacity:.45}
+.mm-body{position:relative;padding:22px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.mm-body .x{position:absolute;top:14px;right:14px;border:1px solid var(--line);background:var(--panel-2);border-radius:8px;width:32px;height:32px;padding:0;font-weight:700}
+.mm-body h4{margin:0;font-size:26px;font-weight:900;font-style:italic;line-height:1.1;padding-right:40px}
+.mm-st{margin:0 0 6px;font-size:13px;color:var(--muted)}.mm-st b{color:var(--fg)}
+.mm-per{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
+.mm-per button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--panel-2);color:var(--muted);text-align:left;transition:border-color .15s,background .15s,transform .1s cubic-bezier(.23,1,.32,1)}
+.mm-per button:active{transform:scale(.97)}
+.mm-per button span{font-size:12px;font-weight:700}
+.mm-per button b{font-size:18px;font-weight:900;color:var(--fg);font-variant-numeric:tabular-nums}
+.mm-per button small{font-size:11px;font-weight:600}
+.mm-per button[aria-checked="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--panel-2));color:var(--fg)}
+.mm-per button[aria-checked="true"] small{color:var(--accent)}
+.mm-end{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.mm-buy{width:100%;margin-top:auto;background:var(--accent);color:var(--on-accent);border:0;border-radius:12px;padding:14px;font-weight:800;font-size:15px;transition:background .15s,transform .1s cubic-bezier(.23,1,.32,1)}
+.mm-buy:hover{background:#9fd43f}.mm-buy:active{transform:scale(.97)}.mm-buy:disabled{opacity:.6}
+.mm-bal{margin:0;font-size:12px;color:var(--muted);align-self:center}
+.mm .tm-tos{align-self:center;margin:0}
+@media (max-width:640px){.mm{grid-template-columns:1fr;max-height:calc(100dvh - 32px);overflow-y:auto}.mm-ph{min-height:0;aspect-ratio:16/10;border-right:0;border-bottom:1px solid var(--line)}.mm-ph img{object-position:50% 12%}.mm-per button{padding:10px 8px}.mm-per button b{font-size:16px}}
+@media (prefers-reduced-motion:reduce){.mm{animation:none}}
 @media (max-width:640px){.md-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.md-in{padding:40px 10px 12px}.md-n{font-size:15px}.md-head{flex-wrap:wrap}}
 @media (prefers-reduced-motion:reduce){.md-card,.md-ph img{transition:none}.md-card:hover,.md-card:hover .md-ph img{transform:none}}
 </style>
@@ -833,6 +863,11 @@ footer nav{flex-direction:row;gap:16px;flex-wrap:wrap}
 .t6-art{position:relative;margin:0 -14px;aspect-ratio:4/5;background:var(--panel-2) center 30%/cover;display:flex;flex-direction:column;justify-content:space-between;padding:12px 14px}
 .t6-art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,9,11,.55) 0,transparent 22%,transparent 55%,var(--panel) 100%)}
 .t6-art>*{position:relative;z-index:1}
+.t6-btm{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.t6-mdl{display:inline-flex;align-items:center;gap:4px;padding:3px 8px 3px 6px;border-radius:999px;font-size:10px;font-weight:700;line-height:1.3;white-space:nowrap;color:#fff;background:rgba(10,8,9,.6);border:1px solid color-mix(in srgb,var(--tc) 60%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:border-color .2s,background .2s}
+.t6-mdl svg{width:10px;height:10px;flex:none;fill:var(--tc);stroke:none}
+.t6:hover .t6-mdl{background:color-mix(in srgb,var(--tc) 22%,rgba(10,8,9,.7));border-color:var(--tc)}
+@media (prefers-reduced-motion:reduce){.t6-mdl{transition:none}}
 .t6-art .lvl{color:#e8dfe3;text-shadow:0 1px 4px #000}
 .t6-art h3{text-shadow:0 2px 12px rgba(0,0,0,.9);font-size:clamp(18px,1.8vw,24px)!important}
 .t6.god .t6-art h3{background:none!important;color:#d4f58a!important;-webkit-background-clip:border-box!important}
@@ -1398,9 +1433,13 @@ button.pf-role{cursor:pointer}button.pf-role:hover{border-color:color-mix(in srg
 /* ===== таблица рейтинга ===== */
 .rt-wrap{overflow-x:auto;margin-inline:-2px;padding:2px}
 .rt{display:flex;flex-direction:column;gap:6px;min-width:1040px}
-.rt-row{display:grid;grid-template-columns:62px minmax(190px,1.7fr) 140px repeat(6,minmax(78px,.75fr)) 96px;align-items:center;gap:8px;padding:0 16px;height:60px;background:var(--panel);border-radius:12px;cursor:pointer;transition:background .2s,transform .2s var(--ease)}
+.rt-row{display:grid;grid-template-columns:62px minmax(190px,1.7fr) 140px repeat(6,minmax(78px,.75fr)) 96px;align-items:center;gap:8px;padding:0 16px;height:60px;background:var(--panel);border-radius:12px;cursor:pointer;transition:background .15s}
 .rt-clan .rt-row{grid-template-columns:62px minmax(220px,1.8fr) 140px repeat(4,minmax(90px,.8fr)) 150px}
-.rt-row:not(.rt-h):hover{background:var(--panel-2);transform:translateX(3px)}
+.rt-row:not(.rt-h):hover{background:var(--panel-2)}
+.rt-row:not(.rt-h){contain:layout paint}
+/* при прокрутке наведение не срабатывает — строки не мигают под курсором; блестящие значки в строках оживают только при наведении */
+.scrolling .rt-row,.scrolling .pd,.scrolling .srv,.scrolling .md-card,.scrolling .t6{pointer-events:none}
+.rt-row .kb{animation-play-state:paused}.rt-row:hover .kb{animation-play-state:running}
 .rt-row>span{min-width:0}
 /* фон профиля в строке рейтинга: на всю строку, под затемнением, чтобы читались цифры */
 .rt-row.has-bg{position:relative;isolation:isolate}
@@ -3285,6 +3324,119 @@ footer nav a:hover,footer nav a:focus-visible{color:var(--fg);text-decoration-co
   .view.enter,.view.enter *,.modal:not([hidden]),.modal:not([hidden])>*{animation:none!important}
   .pulse,.eyebrow .dot,.sp-live .dot,.drops-h i,.bar span::after,.pp-btn::after,.urc-wave,.wf-pin{animation:none!important}
 }
+
+/* ===== главная (2026-11-29): живой онлайн, ключевой арт, серверы и лидеры месяца ===== */
+:root{--eo:cubic-bezier(.23,1,.32,1);--eio:cubic-bezier(.645,.045,.355,1)}
+::selection{background:color-mix(in srgb,var(--accent) 70%,transparent);color:var(--on-accent)}
+.live-dot{position:relative;display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--live);flex:none}
+.live-dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--live);opacity:0;animation:livePing 2.4s var(--eo) infinite}
+@keyframes livePing{0%{transform:scale(.4);opacity:.7}70%,100%{transform:scale(1.5);opacity:0}}
+.hm{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:clamp(24px,4vw,64px);align-items:center;padding-block:clamp(8px,2vw,24px) clamp(28px,4vw,48px)}
+.hm-txt{display:flex;flex-direction:column;align-items:flex-start;gap:20px;min-width:0}
+.hm-live{display:inline-flex;align-items:center;gap:10px;padding:8px 14px 8px 12px;border-radius:999px;background:color-mix(in srgb,var(--live) 9%,var(--panel));border:1px solid color-mix(in srgb,var(--live) 28%,var(--line));color:var(--fg);font-size:14px;transition:border-color .2s,background .2s}
+.hm-live b{font-variant-numeric:tabular-nums;font-weight:800}
+.hm-live:hover{border-color:color-mix(in srgb,var(--live) 60%,var(--line))}
+.hm h1{margin:0;font-family:var(--f-display);font-weight:900;font-style:italic;font-size:clamp(44px,7vw,96px);line-height:.92;letter-spacing:-.03em;text-wrap:balance;padding-right:.08em}
+.hm-lead{margin:0;max-width:44ch;font-size:clamp(15px,1.25vw,18px);line-height:1.55;color:color-mix(in srgb,var(--fg) 78%,var(--muted))}
+.hm-act{display:flex;flex-wrap:wrap;gap:10px}
+.hm-go,.hm-all{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:14px;font-size:16px;font-weight:800;transition:transform .12s var(--eo),background .2s,border-color .2s,box-shadow .25s var(--eo)}
+.hm-go svg{width:16px;height:16px;fill:currentColor}
+.hm-go{box-shadow:0 10px 30px -10px color-mix(in srgb,var(--accent) 70%,transparent)}
+.hm-go:hover{box-shadow:0 14px 36px -10px color-mix(in srgb,var(--accent) 90%,transparent)}
+.hm-all{border:1px solid var(--line);background:var(--panel);color:var(--fg)}
+.hm-all span{font-size:13px;font-weight:600;color:var(--muted)}
+.hm-all:hover{border-color:color-mix(in srgb,var(--fg) 30%,var(--line))}
+.hm-go:active,.hm-all:active{transform:scale(.97)}
+.hm-facts{display:flex;flex-wrap:wrap;gap:0;margin:6px 0 0}
+.hm-facts>div{padding:2px 20px;border-left:1px solid var(--line)}
+.hm-facts>div:first-child{padding-left:0;border-left:0}
+.hm-facts dt{font-family:var(--f-display);font-weight:800;font-style:italic;font-size:22px;font-variant-numeric:tabular-nums;line-height:1.2}
+.hm-facts dd{margin:0;font-size:13px;color:var(--muted)}
+.hm-art{position:relative;display:block;aspect-ratio:483/640;border-radius:24px;overflow:hidden;isolation:isolate;border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 20px 60px -30px color-mix(in srgb,var(--accent) 45%,transparent);transition:transform .5s var(--eo),box-shadow .5s var(--eo),border-color .3s}
+.hm-art-im{position:absolute;inset:0;z-index:-1;background:var(--card) center 20%/cover;transition:transform .9s var(--eo)}
+.hm-art::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 45%,rgba(8,6,7,.92))}
+.hm-art-in{position:absolute;left:0;right:0;bottom:0;padding:22px 24px;display:flex;flex-direction:column;gap:4px}
+.hm-art-in b{font-family:var(--f-display);font-weight:900;font-style:italic;font-size:clamp(34px,3.4vw,48px);line-height:1;letter-spacing:-.02em;color:#fff}
+.hm-art-in span{font-size:14px;color:#d9d1d4}
+.hm-art:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--accent) 70%,var(--line));box-shadow:0 50px 90px -30px rgba(0,0,0,.85),0 24px 70px -26px color-mix(in srgb,var(--accent) 65%,transparent)}
+.hm-art:hover .hm-art-im{transform:scale(1.04)}
+.hm-row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;margin-bottom:8px}
+.hm-box{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.hm-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.hm-h h2{margin:0;font-size:18px;font-weight:800}
+.hm-h a{font-size:13px;font-weight:700;color:var(--accent);text-underline-offset:3px}
+.hm-h a:hover{text-decoration:underline}
+.hm-none{margin:0;color:var(--muted);font-size:14px;list-style:none}
+.hm-srv{display:flex;flex-direction:column;gap:8px}
+.hs{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr) 120px 40px;align-items:center;gap:14px;padding:8px 8px 8px 8px;border-radius:14px;background:var(--panel-2);border:1px solid transparent;cursor:pointer;transition:border-color .2s,background .2s}
+.hs:hover{border-color:color-mix(in srgb,var(--mc) 50%,var(--line));background:color-mix(in srgb,var(--mc) 6%,var(--panel-2))}
+.hs-im{width:56px;height:40px;border-radius:9px;background:color-mix(in srgb,var(--mc) 30%,var(--ink)) var(--mimg,none) center 40%/cover}
+.hs-n{display:flex;flex-direction:column;min-width:0}
+.hs-n b{font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hs-n small{font-size:12px;color:var(--muted)}
+.hs-c{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.hs-c b{font-size:15px;color:var(--fg)}
+.hs-go{width:40px;height:40px;padding:0;border-radius:11px;display:grid;place-items:center;transition:transform .12s var(--eo)}
+.hs-go svg{width:14px;height:14px;fill:currentColor}
+.hs-go:active{transform:scale(.94)}
+.sv-bar{display:block;height:4px;border-radius:4px;background:color-mix(in srgb,var(--fg) 10%,transparent);overflow:hidden}
+.sv-bar>i{display:block;height:100%;border-radius:inherit;background:var(--mc);transition:width .6s var(--eo)}
+.sv-full .sv-bar>i{background:var(--muted)}
+.hm-top{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.ht{width:100%;display:grid;grid-template-columns:22px 34px minmax(0,1fr) auto;align-items:center;gap:12px;padding:8px 12px 8px 10px;border:1px solid transparent;border-radius:12px;background:var(--panel-2);color:var(--fg);font:inherit;text-align:left;cursor:pointer;transition:border-color .2s}
+.ht:hover{border-color:color-mix(in srgb,var(--mc) 55%,var(--line))}
+.ht-k{font-family:var(--f-display);font-weight:900;font-style:italic;font-size:17px;color:var(--mc);text-align:center}
+.ht .av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px;overflow:hidden}
+.ht-n{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ht-p{font-weight:800;font-size:15px;font-variant-numeric:tabular-nums;color:#ffd84d;display:flex;align-items:baseline;gap:4px}
+.ht-p small{font-size:11px;font-weight:600;color:var(--muted)}
+/* единственный авторский момент: появление главной */
+@media (prefers-reduced-motion:no-preference){
+  #v-play.enter .hm-live,#v-play.enter .hm-lead,#v-play.enter .hm-act,#v-play.enter .hm-facts{animation:hmUp .6s var(--eo) both}
+  #v-play.enter .hm h1{animation:hmClip .8s var(--eo) both}
+  #v-play.enter .hm-lead{animation-delay:.12s}#v-play.enter .hm-act{animation-delay:.2s}#v-play.enter .hm-facts{animation-delay:.28s}
+  #v-play.enter .hm-art{animation:hmArt .9s var(--eo) .05s both}
+}
+@keyframes hmUp{from{opacity:0;transform:translateY(12px)}}
+@keyframes hmClip{from{clip-path:inset(0 0 100% 0);transform:translateY(18px)}to{clip-path:inset(0 0 -10% 0)}}
+@keyframes hmArt{from{opacity:0;transform:scale(.96);filter:blur(8px)}}
+@media (max-width:900px){.hm{grid-template-columns:1fr}.hm-art{aspect-ratio:16/10;order:-1}.hm-art-im{background-position:center 18%}.hm-row{grid-template-columns:1fr}}
+@media (max-width:520px){.hm-act{width:100%}.hm-go,.hm-all{flex:1 1 100%;justify-content:center}.hm-facts>div{padding:2px 12px}.hm-facts dt{font-size:18px}.hs{grid-template-columns:48px minmax(0,1fr) 40px;gap:10px}.hs-im{width:48px;height:36px}.hs-c{display:none}.hm-box{padding:14px}}
+@media (prefers-reduced-motion:reduce){.live-dot::after{animation:none}.hm-art,.hm-art-im,.sv-bar>i{transition:none}}
+
+/* ===== PUBLIC: карточки серверов ===== */
+#mapFilter button small{margin-left:6px;font-size:11px;font-weight:700;opacity:.6;font-variant-numeric:tabular-nums}
+.hero-meta span{display:inline-flex;align-items:center;gap:6px}
+.hero-meta .live-dot{width:7px;height:7px}
+.map-group h3{font-size:17px}
+.sv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,264px),1fr));gap:12px}
+.sv{position:relative;display:flex;flex-direction:column;border-radius:18px;overflow:hidden;isolation:isolate;background:var(--panel);border:1px solid var(--line);cursor:pointer;transition:transform .25s var(--eo),border-color .2s,box-shadow .25s var(--eo)}
+.sv:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--mc) 55%,var(--line));box-shadow:0 18px 40px -20px color-mix(in srgb,var(--mc) 45%,rgba(0,0,0,.8))}
+.sv:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sv-top{position:relative;height:92px;padding:12px;display:flex;justify-content:flex-end;align-items:flex-start;background:color-mix(in srgb,var(--mc) 25%,var(--ink)) var(--mimg,none) center 40%/cover}
+.sv-top::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,6,7,.15),var(--panel));z-index:0}
+.sv-top>*{position:relative;z-index:1}
+.sv:hover .sv-top{background-size:110%}
+.sv-st{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;background:rgba(8,6,7,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:var(--fg)}
+.sv-st::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--live)}
+.sv-hot .sv-st::before{background:var(--t)}
+.sv-full .sv-st::before,.sv-off .sv-st::before{background:var(--muted)}
+.sv-body{display:flex;flex-direction:column;gap:4px;padding:0 16px 16px;margin-top:-18px;position:relative;z-index:1}
+.sv-nm{font-size:16px;font-weight:900;font-style:italic;letter-spacing:.01em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sv-map{font-size:12px;color:var(--muted)}
+.sv-cnt{display:flex;flex-direction:column;gap:7px;margin:10px 0 14px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.sv-cnt b{font-size:20px;font-weight:900;color:var(--fg)}
+.sv-btns{display:flex;gap:8px}
+.sv-play{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;border-radius:12px;font-weight:800;transition:transform .12s var(--eo),filter .2s}
+.sv-play svg{width:13px;height:13px;fill:currentColor}
+.sv-play:active{transform:scale(.97)}
+.sv-play:disabled{opacity:.45;cursor:not-allowed}
+.sv-cp{width:42px;height:42px;border-radius:12px;flex:none}
+.sv.sv-full .sv-play.steam{background:var(--panel-2);color:var(--fg);box-shadow:none;border:1px solid var(--line)}
+.sv-off{opacity:.6}
+.sv-empty{display:flex;flex-direction:column;gap:4px;padding:28px;border-radius:18px;background:var(--panel);border:1px dashed var(--line);text-align:center}
+.sv-empty span{color:var(--muted);font-size:14px}
+@media (prefers-reduced-motion:reduce){.sv,.sv:hover{transition:none;transform:none}}
 </style>
 </head>
 <body>
@@ -3340,19 +3492,31 @@ footer nav a:hover,footer nav a:focus-visible{color:var(--fg);text-decoration-co
 
     <!-- PLAY -->
     <div class="view" id="v-play">
-      <div class="home-hero">
-      <div class="page-head home-head"><h1>Заходи играть</h1><p>Нажми на карточку, чтобы выбрать сервер и подключиться.</p></div>
-      <div class="modes-grid">
-        <a class="mode-card" href="#public"><i class="ny-cap" aria-hidden="true"></i>
-          <div class="mc-head"><b>PUBLIC</b><span><i class="dot"></i><span id="pubOnline">0</span></span></div>
-          <span class="mc-foot"><span id="pubCount">0 серверов</span><span class="go">Открыть</span></span>
+      <section class="hm" aria-labelledby="hmT">
+        <div class="hm-txt">
+          <a class="hm-live" href="#public"><i class="live-dot" aria-hidden="true"></i><span><b id="pubOnline">0</b> <span id="hmLiveW">играют сейчас</span></span></a>
+          <h1 id="hmT">Заходи играть</h1>
+          <p class="hm-lead">Паблик CS2 на 128&nbsp;тиках. Рейтинг месяца с&nbsp;призами, кланы, кейсы и&nbsp;скины, которые видно прямо в&nbsp;игре.</p>
+          <div class="hm-act">
+            <button class="steam hm-go" id="hmQuick" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="7 4 20 12 7 20"/></svg>Быстрая игра</button>
+            <a class="ghost hm-all" href="#public">Все серверы<span id="pubCount">0 серверов</span></a>
+          </div>
+          <dl class="hm-facts" id="hmFacts" hidden></dl>
+        </div>
+        <a class="hm-art" href="#public" aria-label="Открыть серверы PUBLIC"><i class="ny-cap" aria-hidden="true"></i>
+          <span class="hm-art-im" aria-hidden="true"></span>
+          <span class="hm-art-in"><b>PUBLIC</b><span id="hmMaps">Mirage · Dust2 · Inferno</span></span>
         </a>
-      </div>
-      </div>
-      <section class="site-stats">
-        <div class="ss"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7"/><path d="M16 4a3.5 3.5 0 0 1 0 7M18 14c2.4.7 4 3.2 4 7"/></svg><div><small>Всего игроков</small><b id="ssPlayers">0</b></div></div>
-        <div class="ss"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><div><small>Выдано блокировок</small><b id="ssBans">0</b></div></div>
-        <div class="ss"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.5 18.5c1.3-2 3.2-3 5.5-3s4.2 1 5.5 3"/></svg><div><small>Онлайн на сайте</small><b id="ssSite">0</b></div></div>
+      </section>
+      <section class="hm-row">
+        <div class="hm-box">
+          <div class="hm-h"><h2>Сейчас на серверах</h2><a href="#public">Все серверы</a></div>
+          <div class="hm-srv" id="hmSrv"></div>
+        </div>
+        <div class="hm-box">
+          <div class="hm-h"><h2>Лидеры месяца</h2><a href="#stats">Весь рейтинг</a></div>
+          <ol class="hm-top" id="hmTop"></ol>
+        </div>
       </section>
     </div>
 
@@ -3366,7 +3530,7 @@ footer nav a:hover,footer nav a:focus-visible{color:var(--fg);text-decoration-co
           <button class="ghost" id="cmdsBtn"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>Команды режима</button>
           <button class="steam" id="quickBtn"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="7 4 20 12 7 20"/></svg>Быстрая игра</button>
         </div>
-        <div class="hero-meta"><span><b id="pmOnline">0</b> играют</span><span><b id="pmServers">0</b> серверов</span><span><b>128</b> tick</span></div>
+        <div class="hero-meta"><span><i class="live-dot" aria-hidden="true"></i><b id="pmOnline">0</b> играют</span><span><b id="pmServers">0</b> серверов</span><span><b id="pmFree">0</b> свободных мест</span><span><b>128</b> тиков</span></div>
       </section>
 
       <div class="filters">
@@ -3910,6 +4074,21 @@ footer nav a:hover,footer nav a:focus-visible{color:var(--fg);text-decoration-co
   </div>
 </div>
 
+<div class="modal" id="mdlModal" hidden>
+  <div class="sheet mm" role="dialog" aria-modal="true" aria-labelledby="mmT">
+    <div class="mm-ph" id="mmPh"></div>
+    <div class="mm-body">
+      <button class="x" id="mmClose" aria-label="Закрыть">✕</button>
+      <span class="md-rar" id="mmRar"></span><h4 id="mmT"></h4>
+      <p class="mm-st" id="mmSt"></p>
+      <div class="mm-per" id="mmPer" role="radiogroup" aria-label="Срок"></div>
+      <p class="mm-end" id="mmEnd"></p>
+      <button class="primary mm-buy" id="mmBuy">Купить</button>
+      <p class="mm-bal" id="mmBal"></p>
+      <p class="tm-tos">Нажимая «Купить», ты соглашаешься с <a href="#offer">договором оферты</a>.</p>
+    </div>
+  </div>
+</div>
 <div class="scrim" id="scrim" hidden></div>
 <aside class="drawer" id="drawer" hidden aria-label="Профиль игрока"></aside>
 
@@ -4035,29 +4214,55 @@ const SERVERS=[];
 SERVERS.forEach(s=>s.ip=`127.0.0.1:${s.port}`);
 let totalOnline=0;
 function srvCounts(){totalOnline=SERVERS.reduce((a,s)=>a+s.cur,0);$("online").textContent=fmt(totalOnline);$("pubOnline").textContent=fmt(totalOnline);$("pmOnline").textContent=fmt(totalOnline);
-  const n=SERVERS.length;$("pubCount").textContent=n+" "+plural(n,"сервер","сервера","серверов");$("pmServers").textContent=n}
+  $("hmLiveW").textContent=plural(totalOnline,"играет","играют","играют")+" сейчас";
+  const n=SERVERS.length;$("pubCount").textContent=n+" "+plural(n,"сервер","сервера","серверов");$("pmServers").textContent=n;
+  $("pmFree").textContent=fmt(SERVERS.reduce((a,s)=>a+(s.on===false?0:Math.max(0,s.max-s.cur)),0));
+  if(typeof drawHome==="function")drawHome()}
 // настоящие серверы: сайт на VPS вписывает их в страницу и отдаёт свежие по /api/servers
 // имя карты для сайта; карты из Мастерской («workshop/ID/de_dust2_winter», «de_dust2_christmas») — по известной основе
 const mapName=id=>{const raw=String(id||"").replace(/^workshop\/\d+\//,"").toLowerCase(),m=raw.replace(/^[a-z]+_/,"");if(!m)return"—";
   const K={dust2:"Dust2",mirage:"Mirage",inferno:"Inferno",ancient:"Ancient",nuke:"Nuke",anubis:"Anubis",vertigo:"Vertigo",overpass:"Overpass",train:"Train"};
   if(K[m])return K[m];const base=Object.keys(K).find(k=>m.startsWith(k+"_")||m.startsWith(k));return base?K[base]:m[0].toUpperCase()+m.slice(1)};
 function srvServersSet(l){SERVERS.length=0;l.forEach((x,i)=>SERVERS.push({name:String(x.name||"Сервер").slice(0,64),map:x.online?mapName(x.map):"Офлайн",mapId:x.online?String(x.map||""):"не отвечает",port:i,ip:String(x.addr||""),cur:x.online?Math.max(0,x.players|0):0,max:Math.max(1,x.max|0||10),t:0,ct:0,real:1,on:!!x.online,list:Array.isArray(x.list)?x.list.filter(p=>p&&typeof p.n==="string"):[],score:x.score&&Number.isInteger(x.score.ct)&&Number.isInteger(x.score.t)?{ct:x.score.ct,t:x.score.t,warm:!!x.score.warm}:null}));
-  maps=["Все",...new Set(SERVERS.map(s=>s.map))];if(!maps.includes(mapF))mapF="Все";$("mapFilter").innerHTML=maps.map(m=>`<button data-m="${esc(m)}" aria-pressed="${m===mapF}">${esc(m)}</button>`).join("");srvCounts();
+  maps=["Все",...new Set(SERVERS.map(s=>s.map))];if(!maps.includes(mapF))mapF="Все";drawMapF();srvCounts();
   const sm=$("srvModal");if(!sm.hidden&&SERVERS[sm.dataset.i])openServer(+sm.dataset.i,1)}
 const REAL_SRV=!!(window.TSRV&&Array.isArray(window.TSRV.servers));
 function countUp(el,to){let v=0;const st=Math.max(1,Math.round(to/45));const t=setInterval(()=>{v=Math.min(to,v+st);el.textContent=fmt(v);if(v>=to)clearInterval(t)},18)}
-countUp($("ssPlayers"),48912);countUp($("ssBans"),bans.length+3191);countUp($("ssSite"),87);
 const ring=(c,m,col)=>{const r=6,L=2*Math.PI*r;return`<svg class="ring" viewBox="0 0 16 16"><circle cx="8" cy="8" r="${r}" fill="none" stroke="var(--line)" stroke-width="2.4"/><circle cx="8" cy="8" r="${r}" fill="none" stroke="${c>=m?"var(--accent)":col}" stroke-width="2.4" stroke-dasharray="${L*c/m} ${L}" stroke-linecap="round"/></svg>`};
 const ICON_PLAY='<svg viewBox="0 0 24 24"><polygon points="7 4 20 12 7 20"/></svg>',ICON_COPY='<svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>';
 let mapF="Все";
+// фильтр по картам: у каждой карты — сколько на ней играют
+function drawMapF(){const on=m=>SERVERS.filter(s=>m==="Все"||s.map===m).reduce((a,s)=>a+s.cur,0);$("mapFilter").innerHTML=maps.map(m=>`<button data-m="${esc(m)}" aria-pressed="${m===mapF}">${esc(m)}<small>${fmt(on(m))}</small></button>`).join("")}
 let maps=["Все",...new Set(SERVERS.map(s=>s.map))];
-$("mapFilter").innerHTML=maps.map(m=>`<button data-m="${esc(m)}" aria-pressed="${m===mapF}">${esc(m)}</button>`).join("");
+drawMapF();
 if(REAL_SRV)srvServersSet(window.TSRV.servers);else srvCounts();
 $("mapFilter").onclick=e=>{const b=e.target.closest("button");if(!b)return;mapF=b.dataset.m;document.querySelectorAll("#mapFilter button").forEach(x=>x.setAttribute("aria-pressed",x===b));drawServers()};
 $("hideFull").onchange=drawServers;
+// карточка сервера: фото карты, статус по заполненности, игроки полосой, «Играть» и копирование адреса
+function svState(s){return s.on===false?["off","Не отвечает"]:s.cur>=s.max?["full","Полный"]:s.cur>=s.max*.8?["hot","Почти полный"]:["ok","Есть места"]}
+function svCard(s){const i=SERVERS.indexOf(s),[st,stT]=svState(s),pct=Math.min(100,s.cur/s.max*100);
+  return`<article class="sv sv-${st}" style="--mc:${MAPC[s.map]||"#9aa3ad"};${mapBg(s.map)}" data-s="${i}" tabindex="0" role="button" aria-label="${esc(s.name)}: ${s.cur} из ${s.max}, ${stT.toLowerCase()}">
+    <div class="sv-top"><span class="sv-st">${stT}</span></div>
+    <div class="sv-body"><b class="sv-nm">${esc(s.name)}</b><span class="sv-map">${esc(s.mapId)}</span>
+      <div class="sv-cnt"><span><b>${s.cur}</b>/${s.max}</span><i class="sv-bar"><i style="width:${pct}%"></i></i></div>
+      <div class="sv-btns"><button class="steam sv-play" data-connect="${i}" type="button"${s.on===false?" disabled":""}>${ICON_PLAY}Играть</button><button class="icon-btn sv-cp" data-copy="${i}" type="button" title="Скопировать команду подключения" aria-label="Скопировать адрес ${esc(s.name)}">${ICON_COPY}</button></div></div></article>`}
 function drawServers(){const hide=$("hideFull").checked;
   const groups=maps.slice(1).filter(m=>mapF==="Все"||m===mapF).map(m=>[m,SERVERS.filter(s=>s.map===m&&!(hide&&s.cur>=s.max)).sort((a,b)=>b.cur-a.cur)]).filter(g=>g[1].length);
-  $("srvList").innerHTML=groups.length?groups.map(([m,list])=>`<div class="map-group"><h3>${esc(m)}<small>${list.length} ${list.length===1?"сервер":list.length<5?"сервера":"серверов"}</small></h3><div class="srv-grid">${list.map(s=>{const i=SERVERS.indexOf(s);return`<div class="srv ${s.cur>=s.max?"full":""} ${MAPIMG[s.map]?"has-img":""}" style="--mc:${MAPC[s.map]};${mapBg(s.map)}" data-s="${i}" tabindex="0" role="button" aria-label="${esc(s.name)}"><span class="nm">${esc(s.name)}</span><span class="meta">${ring(s.cur,s.max,MAPC[s.map])}<b>${s.cur}/${s.max}</b><code>${esc(s.mapId)}</code></span><span class="btns"><button class="icon-btn play" data-connect="${i}" title="Подключиться" aria-label="Подключиться">${ICON_PLAY}</button><button class="icon-btn" data-copy="${i}" title="Скопировать IP" aria-label="Скопировать IP">${ICON_COPY}</button></span><span class="fill" style="width:${s.cur/s.max*100}%"></span></div>`}).join("")}</div></div>`).join(""):`<div class="note">Нет свободных серверов. Выключи фильтр «Скрыть заполненные».</div>`}
+  setHTML($("srvList"),groups.length?groups.map(([m,list])=>`<section class="map-group"><h3>${esc(m)}<small>${list.length} ${plural(list.length,"сервер","сервера","серверов")} · ${fmt(list.reduce((a,s)=>a+s.cur,0))} ${plural(list.reduce((a,s)=>a+s.cur,0),"игрок","игрока","игроков")}</small></h3><div class="sv-grid">${list.map(svCard).join("")}</div></section>`).join(""):`<div class="sv-empty"><b>Свободных серверов нет</b><span>Все серверы заполнены. Выключи «Скрыть заполненные», чтобы встать в очередь на любой из них.</span></div>`)}
+// главная: самые живые серверы и лидеры месяца (настоящие данные; на демо-странице — примеры)
+function drawHome(){if(!$("hmSrv"))return;
+  const live=[...SERVERS].filter(s=>s.on!==false).sort((a,b)=>b.cur-a.cur).slice(0,4);
+  setHTML($("hmSrv"),live.length?live.map(s=>{const i=SERVERS.indexOf(s),[st,stT]=svState(s);return`<div class="hs sv-${st}" style="--mc:${MAPC[s.map]||"#9aa3ad"};${mapBg(s.map)}" data-s="${i}" tabindex="0" role="button" aria-label="${esc(s.name)}"><i class="hs-im" aria-hidden="true"></i><span class="hs-n"><b>${esc(s.name)}</b><small>${esc(s.map)} · ${stT.toLowerCase()}</small></span><span class="hs-c"><span><b>${s.cur}</b>/${s.max}</span><i class="sv-bar"><i style="width:${Math.min(100,s.cur/s.max*100)}%"></i></i></span><button class="steam hs-go" data-connect="${i}" type="button" aria-label="Играть на ${esc(s.name)}">${ICON_PLAY}</button></div>`}).join(""):`<p class="hm-none">Серверы сейчас не отвечают. Загляни через пару минут.</p>`);
+  const ms=[...new Set(SERVERS.filter(s=>s.on!==false).map(s=>s.map))];$("hmMaps").textContent=ms.length?ms.join(" · "):"Серверы перезапускаются";
+  let bd=null;try{bd=board}catch(e){}if(bd){const top=bd().slice(0,5),col=["#d4f58a","#d5dde8","#e0915f"];
+    setHTML($("hmTop"),top.length?top.map((p,k)=>`<li><button type="button" class="ht" data-p="${esc(p.n)}" style="--mc:${col[k]||"var(--muted)"}"><span class="ht-k">${k+1}</span><i class="av" style="background:${p.c}">${cosAvInner(p.n)||ini(p.n)}</i><span class="ht-n">${esc(p.n)}</span><span class="ht-p">${fmt(monthPts(p))}<small>очков</small></span></button></li>`).join(""):`<li class="hm-none">Рейтинг месяца только начался. Сыграй первым — и окажешься здесь.</li>`)}
+  const st=window.TSRV&&window.TSRV.site;if(st){const mon=new Date().toLocaleDateString("ru-RU",{month:"long"}),F=[];
+    if(st.players)F.push([fmt(st.players),plural(st.players,"игрок заходил","игрока заходили","игроков заходили")+" к нам"]);
+    if(st.kills)F.push([fmt(st.kills),plural(st.kills,"убийство","убийства","убийств")+" в "+({"январь":"январе","февраль":"феврале","март":"марте","апрель":"апреле","май":"мае","июнь":"июне","июль":"июле","август":"августе","сентябрь":"сентябре","октябрь":"октябре","ноябрь":"ноябре","декабрь":"декабре"}[mon]||"этом месяце")]);
+    if(st.hours)F.push([fmt(st.hours),plural(st.hours,"час","часа","часов")+" в игре за месяц"]);
+    if(!F.length&&st.users>=50)F.push([fmt(st.users),plural(st.users,"игрок","игрока","игроков")+" на сайте"]);
+    $("hmFacts").innerHTML=F.map(([v,l])=>`<div><dt>${v}</dt><dd>${l}</dd></div>`).join("");$("hmFacts").hidden=!F.length}}
+$("hmQuick").onclick=()=>$("quickBtn").click();
 drawServers();
 if(REAL_SRV&&!window.TSRV.servers.length)fetch("/api/servers",{credentials:"same-origin"}).then(r=>r.json()).then(d=>{if(Array.isArray(d.servers)&&d.servers.length){srvServersSet(d.servers);drawServers()}}).catch(()=>{});
 if(REAL_SRV){$("connNote").textContent="Открой консоль в CS2 (клавиша ~) и вставь эту команду.";
@@ -4104,8 +4309,8 @@ function connect(i){const s=SERVERS[i];if(!s)return;$("mt").textContent=s.name;c
   modal.hidden=false;$("copy").focus()}
 document.addEventListener("click",e=>{const c=e.target.closest("[data-connect]");if(c){e.stopPropagation();connect(+c.dataset.connect);return}
   const cp=e.target.closest("[data-copy]");if(cp){e.stopPropagation();const s=SERVERS[+cp.dataset.copy];navigator.clipboard?.writeText("connect "+s.ip).then(()=>{cp.innerHTML="OK";setTimeout(()=>cp.innerHTML=ICON_COPY,1500)}).catch(()=>connect(+cp.dataset.copy));return}
-  const sv=e.target.closest(".srv[data-s]");if(sv)openServer(+sv.dataset.s)},true);
-document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches(".srv[data-s]"))openServer(+e.target.dataset.s);if(e.key==="Escape"&&$("drawer").hidden){$("srvModal").hidden=true;$("cmdModal").hidden=true}});
+  const sv=e.target.closest(".srv[data-s],.sv[data-s],.hs[data-s]");if(sv)openServer(+sv.dataset.s)},true);
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches(".srv[data-s],.sv[data-s],.hs[data-s]"))openServer(+e.target.dataset.s);if(e.key==="Escape"&&$("drawer").hidden){$("srvModal").hidden=true;$("cmdModal").hidden=true}});
 $("quickBtn").onclick=()=>{const best=SERVERS.filter(s=>s.cur<s.max-1).sort((a,b)=>b.cur-a.cur)[0];if(best)connect(SERVERS.indexOf(best))};
 const CMDS=[["!menu","настройки: трассеры, след гранат, эффекты и звуки"],["!rank","твои очки и место в рейтинге"],["!top","топ-10 сервера"],["!tk","баланс Тащер Коинов"],["!rs","обнулить счёт за карту"],["!rtv","голосовать за смену карты"],["!nominate","предложить карту"],["!ws","скины оружия, бесплатно (или раздел «Скины» на сайте)"],["!knife","выбор ножа, бесплатно"],["!vip","меню привилегии"],["!medic","аптечка +40 HP (ELITE и выше)"],["!guns","меню оружия (LEGEND и выше)"],["!calladmin","позвать администратора"],["!report","пожаловаться на игрока"]];
 if(window.TSRV)CMDS.splice(0,CMDS.length,["!ws","где выбрать скины: инвентарь на сайте tashercs.ru"],["!wp","обновить скины вручную (обычно не нужно: они ставятся сами)"]);
@@ -5521,8 +5726,10 @@ const CMP=[["Бой (с первого раунда)"],
  ["Своя модель персонажа в игре",[0,0,0,"Флэш","Человек-паук","Бэтмен"]],
  ["Сайт"],
  ["Отметка KING рядом с ником в рейтинге и на сайте",[0,0,0,0,0,1]]];
+// эксклюзивная модель привилегии: плашка на карточке
+const t6Mdl=n=>{const m=(typeof CI!=="undefined"&&CI||[]).find(x=>x.cat==="model"&&x.vip===n);return m?`<span class="t6-mdl" title="Модель ${esc(m.n)} в игре"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>Эксклюзивная модель</span>`:""};
 function drawTiers(){const mine=logged&&ME.vip?ME.vip.tier:null;
-  $("tiers6").innerHTML=T6.map((t,i)=>`<article class="t6 ${t.god?"god":""} ${mine===t.n?"mine":""}" style="--tc:${t.c};--lv:${i}" data-tier="${i}" tabindex="0" role="button" aria-label="${t.n}: подробнее">${t.hot?'<span class="badge">ХИТ</span>':""}<div class="t6-art" style="background-image:url(${TIERIMG[t.k]})"><span class="lvl">УРОВЕНЬ ${i+1}${mine===t.n?' · <span class="mine-l">ТВОЙ</span>':""}</span><h3>${t.n}</h3></div><div class="pr"><span class="from">от</span><b>${fmt(priceOf(t.p,0))} ₽</b><span>за 30 дней</span></div><span class="more2">${mine===t.n?"Продлить":"Подробнее"}</span></article>`).join("")}
+  $("tiers6").innerHTML=T6.map((t,i)=>`<article class="t6 ${t.god?"god":""} ${mine===t.n?"mine":""}" style="--tc:${t.c};--lv:${i}" data-tier="${i}" tabindex="0" role="button" aria-label="${t.n}: подробнее">${t.hot?'<span class="badge">ХИТ</span>':""}<div class="t6-art" style="background-image:url(${TIERIMG[t.k]})"><span class="lvl">УРОВЕНЬ ${i+1}${mine===t.n?' · <span class="mine-l">ТВОЙ</span>':""}</span><div class="t6-btm">${t6Mdl(t.n)}<h3>${t.n}</h3></div></div><div class="pr"><span class="from">от</span><b>${fmt(priceOf(t.p,0))} ₽</b><span>за 30 дней</span></div><span class="more2">${mine===t.n?"Продлить":"Подробнее"}</span></article>`).join("")}
 // окно привилегии
 let tmI=0,tmPer=0;
 function tierPerks(i){const out=[];let cur=null;CMP.forEach(r=>{if(r.length===1){cur={h:r[0].replace(/ \(.*\)/,""),l:[]};out.push(cur);return}const v=r[1][i];if(v===0||["обычный","x1","$800"].includes(v))return;cur.l.push(v===1?r[0]:`${r[0]}: <b>${v}</b>`)});return out.filter(g=>g.l.length)}
@@ -5618,13 +5825,17 @@ const clanTag=p=>{const c=clanOf(p);return c?`<span class="ctag" data-clan="${cl
 const RPRIZE=i=>i===0?{c:"god",t:"KING",tip:"Статус KING на 30 дней"}:i<3?{c:"titan",t:"TITAN",tip:"Статус TITAN на 30 дней"}:i<10?{c:"cash",t:"500 ₽",tip:"500 ₽ на баланс сайта"}:null;
 const rPrizeChip=i=>{const z=RPRIZE(i);return z?`<span class="przc ${z.c}" data-tip="${z.tip}" title="${z.tip}" tabindex="0">${z.t}</span>`:""};
 function rtHead(cols){return`<div class="rt-row rt-h">${cols.map(c=>`<span>${c}</span>`).join("")}</div>`}
+// во время прокрутки отключаем наведение (класс .scrolling на <html>)
+{let st=0;addEventListener("scroll",()=>{const h=document.documentElement;if(!st)h.classList.add("scrolling");clearTimeout(st);st=setTimeout(()=>{h.classList.remove("scrolling");st=0},140)},{passive:true})}
+// перерисовываем, только если что-то поменялось: при обновлении раз в 30 секунд список не мигает и картинки не грузятся заново
+function setHTML(el,h){if(el.__h!==h){el.innerHTML=h;el.__h=h}}
 function drawStats(){const all=board(),q=$("q-stats").value.trim().toLowerCase();
   const pod=all.slice(0,3),col=["#d4f58a","#d5dde8","#e0915f"];
-  $("podM").innerHTML=[1,0,2].filter(k=>pod[k]).map(k=>{const p=pod[k],cl=clanOf(p);return`<button class="pd p${k+1}" data-p="${esc(p.n)}" style="--mc:${col[k]}"><span class="pd-num">${k+1}</span><span class="pd-av" style="--ac:${p.c}">${cosAvInner(p.n)||ini(p.n)}<i>${k+1}</i></span><b class="pd-nm">${esc(p.n)}${kingBadge(p)}</b><small class="pd-cl">${cl?`[${esc(cl.t)}] ${esc(cl.n)}`:"без клана"}</small>${rtPts(monthPts(p),1)}<span class="pd-prize" data-tip="${RPRIZE(k).tip}">Приз: ${RPRIZE(k).t}</span>${(()=>{const bg=podBg(p);return bg?cosLayer(bg)+'<i class="pd-sh" aria-hidden="true"></i>':""})()}</button>`}).join("");
+  setHTML($("podM"),[1,0,2].filter(k=>pod[k]).map(k=>{const p=pod[k],cl=clanOf(p);return`<button class="pd p${k+1}" data-p="${esc(p.n)}" style="--mc:${col[k]}"><span class="pd-num">${k+1}</span><span class="pd-av" style="--ac:${p.c}">${cosAvInner(p.n)||ini(p.n)}<i>${k+1}</i></span><b class="pd-nm">${esc(p.n)}${kingBadge(p)}</b><small class="pd-cl">${cl?`[${esc(cl.t)}] ${esc(cl.n)}`:"без клана"}</small>${rtPts(monthPts(p),1)}<span class="pd-prize" data-tip="${RPRIZE(k).tip}">Приз: ${RPRIZE(k).t}</span>${(()=>{const bg=podBg(p);return bg?cosLayer(bg)+'<i class="pd-sh" aria-hidden="true"></i>':""})()}</button>`}).join(""));
   const rows=all.map((p,i)=>({p,i})).filter(({p})=>!q||p.n.toLowerCase().includes(q));
-  if(REAL_STATS&&!all.length){$("rtList").innerHTML=`<div class="rt-empty">Рейтинг месяца пока пуст. Зайди на сервер — очки начисляются за убийства, хедшоты, помощь, бомбу и выигранные раунды, а за смерть отнимаются.</div>`;return}
+  if(REAL_STATS&&!all.length){setHTML($("rtList"),`<div class="rt-empty">Рейтинг месяца пока пуст. Зайди на сервер — очки начисляются за убийства, хедшоты, помощь, бомбу и выигранные раунды, а за смерть отнимаются.</div>`);return}
   const mk=p=>p.real?p.mk:p.kills,md=p=>p.real?p.md:p.deaths;
-  $("rtList").innerHTML=rtHead(["Место","Игрок","Рейтинг","Убийств","Смертей","Помощи","Хедшотов","K/D",REAL_STATS?"В игре":"Точность","Приз"])+(rows.length?rows.map(({p,i})=>{const bg=rowBg(p);return`<div class="rt-row ${i<3?"top t"+(i+1):""} ${logged&&p===ME?"me":""}${bg?" has-bg"+cosBgCls(bg):""}" data-p="${esc(p.n)}" tabindex="0" role="button"${bg&&cosBg(bg)?` style="${cosBg(bg)}"`:""}><span class="rt-pl">${i+1}</span><span class="rt-who"><i class="av${cosFrame(p.n)}${cosAvInner(p.n)?" hasav":""}" style="background:${p.c}">${cosAvInner(p.n)||ini(p.n)}</i><span class="nm"${cosNick(p.n)}>${esc(p.n)}</span>${cosBadge(p.n)}${kingBadge(p)}${clanTag(p)}</span><span>${rtPts(monthPts(p))}</span>${rc("kill",fmt(mk(p)))}${rc("skull",fmt(md(p)))}${rc("as",fmt(p.real?p.ma:stAs(p)))}${rc("hs",fmt(p.real?p.mhs:stHs(p)))}${rc("kd",(p.real?(md(p)?mk(p)/md(p):mk(p)):p.kd).toFixed(2))}${rc("acc",p.real?ptStr(p.mpt):stAcc(p)+"%")}<span>${rPrizeChip(i)}</span>${bg?cosLayer(bg)+'<i class="rt-sh" aria-hidden="true"></i>':""}</div>`}).join(""):`<div class="rt-empty">Игрок «${esc(q)}» не найден</div>`)}
+  setHTML($("rtList"),rtHead(["Место","Игрок","Рейтинг","Убийств","Смертей","Помощи","Хедшотов","K/D",REAL_STATS?"В игре":"Точность","Приз"])+(rows.length?rows.map(({p,i})=>{const bg=rowBg(p);return`<div class="rt-row ${i<3?"top t"+(i+1):""} ${logged&&p===ME?"me":""}${bg?" has-bg"+cosBgCls(bg):""}" data-p="${esc(p.n)}" tabindex="0" role="button"${bg&&cosBg(bg)?` style="${cosBg(bg)}"`:""}><span class="rt-pl">${i+1}</span><span class="rt-who"><i class="av${cosFrame(p.n)}${cosAvInner(p.n)?" hasav":""}" style="background:${p.c}">${cosAvInner(p.n)||ini(p.n)}</i><span class="nm"${cosNick(p.n)}>${esc(p.n)}</span>${cosBadge(p.n)}${kingBadge(p)}${clanTag(p)}</span><span>${rtPts(monthPts(p))}</span>${rc("kill",fmt(mk(p)))}${rc("skull",fmt(md(p)))}${rc("as",fmt(p.real?p.ma:stAs(p)))}${rc("hs",fmt(p.real?p.mhs:stHs(p)))}${rc("kd",(p.real?(md(p)?mk(p)/md(p):mk(p)):p.kd).toFixed(2))}${rc("acc",p.real?ptStr(p.mpt):stAcc(p)+"%")}<span>${rPrizeChip(i)}</span>${bg?cosLayer(bg)+'<i class="rt-sh" aria-hidden="true"></i>':""}</div>`}).join(""):`<div class="rt-empty">Игрок «${esc(q)}» не найден</div>`))}
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches(".rt-row[data-p]"))openProfile(e.target.dataset.p)});
 $("q-stats").oninput=drawStats;
 function tickMonth(){const now=new Date(),msk=new Date(now.getTime()+3*3600e3);const end=Date.UTC(msk.getUTCFullYear(),msk.getUTCMonth()+1,1);const left=end-msk.getTime();
@@ -5634,7 +5845,7 @@ tickMonth();setInterval(tickMonth,1000);
 if(!SRV){const b=board().filter(p=>p!==ME);ME.m=monthPts(b[9])-137;if(myClan)myClan.month=monthPts(ME)}
 document.documentElement.style.setProperty("--god",`url(${TIERIMG.GOD})`);
 
-drawStats();
+drawStats();drawHome();
 // ---------- навигация ----------
 // время «N мин назад» (используется в джекпоте) и случайная потёртость
 const mkAgo=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?"только что":m<60?`${m} мин`:m<1440?`${Math.round(m/60)} ч`:`${Math.round(m/1440)} д`};
@@ -5814,7 +6025,7 @@ var COS={own:{},eq:{},tag:""};{const o=lsGet("cos1","obj");if(o){if(isObj(o.own)
 const cosSave=()=>{if(SRV)return;try{localStorage.setItem("cos1",JSON.stringify(COS))}catch(e){}};
 // на сервере купленное и надетое хранится в аккаунте; эффекты в игре включает плагин TASHER Style
 const COS_SRV=["frame","bg","rbg","rrow","nick","smoke","tag","kill","snd","trail","tracer","model"];
-function srvCosSet(c){if(!SRV||!c)return;COS.img=c.img&&typeof c.img==="object"?c.img:{};COS.own=Object.fromEntries((Array.isArray(c.own)?c.own:[]).map(id=>[String(id),1]));COS.eq={};COS.tag=typeof c.tag==="string"?c.tag:"";
+function srvCosSet(c){if(!SRV||!c)return;COS.img=c.img&&typeof c.img==="object"?c.img:{};COS.own=Object.fromEntries((Array.isArray(c.own)?c.own:[]).map(id=>[String(id),1]));COS.until=c.until&&typeof c.until==="object"?c.until:{};COS.eq={};COS.tag=typeof c.tag==="string"?c.tag:"";
   if(c.eq&&typeof c.eq==="object")COS_SRV.forEach(k=>{if(typeof c.eq[k]==="string")COS.eq[k]=c.eq[k]})}
 if(SRV){COS={own:{},eq:{},tag:""};srvCosSet(SRV.cos)}
 // модели привилегий: надеть может игрок со статусом не ниже нужного
@@ -5850,6 +6061,7 @@ var CI=[
  {id:"fr_wops",cat:"frame",n:"Winter Ops",p:549,v:"wops",anim:1,ex:"Winter Ops",lv:46,tr:"p"},{id:"bg_i_wops",cat:"bg",n:"Winter Ops",p:249,v:"img:wops",art:1,ex:"Winter Ops",lv:37,tr:"p"},
  {id:"nk_wops",cat:"nick",n:"Иней",p:249,v:"linear-gradient(90deg,#e8f7ff,#9fdcff,#5ef0c8)",grad:1,ex:"Winter Ops",lv:22,tr:"p"},{id:"kl_storm",cat:"kill",n:"Снежная буря",p:299,v:"storm",ex:"Winter Ops",lv:32,tr:"p"},
  {id:"sm_wops",cat:"smoke",n:"Полярный",p:129,v:"#5ef0c8",ex:"Winter Ops",lv:33,tr:"p"},{id:"tr_wops",cat:"trail",n:"Северное сияние",p:99,v:"#7dffb0",ex:"Winter Ops",lv:18,tr:"p"},{id:"tc_wops",cat:"tracer",n:"Иней",p:149,v:"#9fdcff",ex:"Winter Ops",lv:38,tr:"p"}];
+if(typeof drawTiers==="function")drawTiers();
 const CCAT={frame:["Рамки аватара","Обводка аватарки в профиле, рейтинге и джекпоте"],bg:["Фоны профиля","Фон твоего профиля — на всю страницу профиля"],rbg:["Фон в рейтинге","Картинка за твоей карточкой на подиуме, когда ты в топ-3 рейтинга месяца"],rrow:["Полоска в рейтинге","Картинка в твоей строке таблицы рейтинга — видна всем, кто смотрит рейтинг"],
  nick:["Цвет ника","Ник в чате сервера, рейтинге и на сайте"],tag:["Тег в чате","До 6 символов перед ником: [TAG] Ник"],kill:["Эффект убийства",""],snd:["Звук убийства","Слышишь только ты"],smoke:["Цвет дыма","Твои дымовые гранаты"],trail:["Трейл гранат","Белый след есть у всех бесплатно, здесь — цветной. Выключить: !menu в игре"],tracer:["Трассеры пуль","Белые трассеры есть у всех бесплатно, здесь — цветные. Выключить: !menu в игре"],model:["Модели игроков","Твой персонаж в игре вместо стандартного агента — видят все. Выключить: !menu в игре"],wknife:["Ножи","Твой нож в руках вместо стандартного — видят все, и ты от первого лица. Выключить: !menu в игре"],wpistol:["Пистолеты","Модель появляется, когда берёшь этот пистолет"],wgun:["Винтовки и ПП","Модель появляется, когда покупаешь или поднимаешь это оружие"]};
 const CTABS={prof:["nick","frame","bg"],rate:["rbg","rrow"],game:["tag","kill","snd","tracer","smoke","trail"],models:["model"]};
@@ -5987,13 +6199,43 @@ function drawCos(){const box=$("cosBox");if(!box)return;
 // фото моделей: img/models/<v>.webp — персонаж без фона (фон общий, у карточки)
 var MDL_IMG=new Set(["arthurshelby","bluetiger","chevreuse","gandrayda","ishowspeed","logoking","mikuxmas","nagiev","omon1","omon2","santa","thomasshelby","vercetti","wriothesley","xxxtentacion","zerorem"]); // фото img/models/<ключ>.webp, 600×800
 var MDL_ALT={omon2:"omon2_ct",santa:"santa_ct"}; // вторая версия модели (за спецназ) — показывается при наведении
-function mdlCard(it){const vip=it.vip,own=vip?hasTier(vip):!!COS.own[it.id],eq=COS.eq.model===it.id,tier=vip?"t5":it.p>=449?"t4":it.p>=349?"t3":"t2",rar=vip?`Привилегия ${vip}`:{t4:"Легендарная",t3:"Эпическая",t2:"Редкая"}[tier],ph=MDL_IMG.has(it.v);
-  return`<article class="md-card ${tier}${eq?" eq":""}${ph?"":" noph"}"><div class="md-ph">${ph?`<img src="img/models/${esc(it.v)}.webp?v=3" alt="${esc(it.n)}" loading="lazy" decoding="async">${MDL_ALT[it.v]?`<img class="md-alt" src="img/models/${MDL_ALT[it.v]}.webp?v=3" alt="" loading="lazy" decoding="async">`:""}`:`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.2" r="2.7"/><path d="M8.4 21v-6.3L6.3 10l3.4-1.7h4.6l3.4 1.7-2.1 4.7V21M10.6 21v-4.8h2.8V21"/></svg>`}${eq?`<span class="md-tag">Надето</span>`:own&&!vip?`<span class="md-tag own">Куплено</span>`:""}${MDL_ALT[it.v]?`<span class="md-sw" title="Наведи — вторая версия">T / CT</span>`:""}</div>
-   <div class="md-in"><span class="md-rar">${rar}</span><b class="md-n">${esc(it.n)}</b><button type="button" class="${eq?"ghost":own?"ghost on":"steam"} co-b" data-cs="${it.id}">${eq?"Снять":own?"Надеть":vip?`Купить ${vip}`:it.p>0?`${fmt(it.p)} ₽`:"Бесплатно"}</button></div></article>`}
+// модели на срок (как на сервере: MDL_DAYS в app.js): неделя 35 % базовой цены, месяц 70 %, год — 5 цен
+const MDL_PER=[[7,"7 дней",.35],[30,"30 дней",.7],[365,"Год",5]];
+const mdlPrice=(it,k)=>Math.max(19,Math.round(it.p*MDL_PER[k][2]/10)*10-1);
+const mdlLeft=u=>{const d=Math.ceil((u-Date.now())/864e5);return d<=1?"последний день":`ещё ${d} ${plural(d,"день","дня","дней")}`};
+const mdlTier=it=>it.vip?"t5":it.p>=449?"t4":it.p>=349?"t3":"t2";
+const mdlRar=it=>it.vip?`Привилегия ${it.vip}`:{t4:"Легендарная",t3:"Эпическая",t2:"Редкая"}[mdlTier(it)];
+function mdlCard(it){const vip=it.vip,own=vip?hasTier(vip):!!COS.own[it.id],eq=COS.eq.model===it.id,tier=mdlTier(it),rar=mdlRar(it),ph=MDL_IMG.has(it.v),till=own&&!vip&&COS.until&&COS.until[it.id];
+  const btn=own?`<div class="md-btns"><button type="button" class="${eq?"ghost":"ghost on"} co-b" data-cs="${it.id}">${eq?"Снять":"Надеть"}</button>${till?`<button type="button" class="ghost co-b md-ext" data-mbuy="${it.id}" title="Продлить" aria-label="Продлить ${esc(it.n)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg></button>`:""}</div>`:`<button type="button" class="steam co-b" data-mbuy="${it.id}">от ${fmt(mdlPrice(it,0))} ₽</button>`;
+  return`<article class="md-card ${tier}${eq?" eq":""}${ph?"":" noph"}"><div class="md-ph">${ph?`<img src="img/models/${esc(it.v)}.webp?v=3" alt="${esc(it.n)}" loading="lazy" decoding="async">${MDL_ALT[it.v]?`<img class="md-alt" src="img/models/${MDL_ALT[it.v]}.webp?v=3" alt="" loading="lazy" decoding="async">`:""}`:`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.2" r="2.7"/><path d="M8.4 21v-6.3L6.3 10l3.4-1.7h4.6l3.4 1.7-2.1 4.7V21M10.6 21v-4.8h2.8V21"/></svg>`}${eq?`<span class="md-tag">Надето</span>`:own&&!vip?`<span class="md-tag own">${till?"Куплено":"Навсегда"}</span>`:""}${MDL_ALT[it.v]?`<span class="md-sw" title="Наведи — вторая версия">T / CT</span>`:""}</div>
+   <div class="md-in"><span class="md-rar">${rar}</span><b class="md-n">${esc(it.n)}</b>${till?`<span class="md-left">${mdlLeft(till)}</span>`:""}${btn}</div></article>`}
+// окно покупки модели: срок, цена, продление
+let MM=null;
+function mmDraw(){const it=MM.it,till=COS.until&&COS.until[it.id],k=MM.k,pr=mdlPrice(it,k),base=Math.max(Date.now(),till||0),end=new Date(base+MDL_PER[k][0]*864e5);
+  $("mdlModal").querySelector(".mm").className="sheet mm "+mdlTier(it);
+  $("mmPh").innerHTML=MDL_IMG.has(it.v)?`<img src="img/models/${esc(it.v)}.webp?v=3" alt="">`:`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.2" r="2.7"/><path d="M8.4 21v-6.3L6.3 10l3.4-1.7h4.6l3.4 1.7-2.1 4.7V21M10.6 21v-4.8h2.8V21"/></svg>`;
+  $("mmRar").textContent=mdlRar(it);$("mmT").textContent=it.n;
+  $("mmSt").innerHTML=till?`Модель твоя до <b>${new Date(till).toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"})}</b> — продление добавит дни к сроку`:"Модель сразу наденется — меняется со следующего возрождения";
+  const mo=mdlPrice(it,1);
+  $("mmPer").innerHTML=MDL_PER.map((p,i)=>{const v=mdlPrice(it,i),save=i===2?Math.round((1-v/(mo*12))*100):0;return`<button type="button" role="radio" aria-checked="${i===k}" data-k="${i}"><span>${p[1]}</span><b>${fmt(v)} ₽</b><small>${save>0?`выгода ${save}%`:`${fmt(Math.round(v/p[0]*10)/10)} ₽ в день`}</small></button>`}).join("");
+  $("mmEnd").textContent="Будет действовать до "+end.toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"});
+  $("mmBuy").textContent=`${till?"Продлить":"Купить"} за ${fmt(pr)} ₽`;$("mmBal").textContent=`Баланс: ${fmt(ME.balance)} ₽`}
+function mdlOpen(id){const it=CI.find(x=>x.id===id&&x.cat==="model");if(!it||it.vip)return;if(!needLogin())return;MM={it,k:1};mmDraw();$("mdlModal").hidden=false;$("mmBuy").focus()}
+$("mmPer").onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;MM.k=+b.dataset.k;mmDraw()};
+$("mmPer").onkeydown=e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;e.preventDefault();MM.k=(MM.k+(e.key==="ArrowRight"?1:2))%3;mmDraw();$("mmPer").querySelector(`[data-k="${MM.k}"]`).focus()};
+$("mmClose").onclick=()=>$("mdlModal").hidden=true;
+$("mdlModal").onclick=e=>{if(e.target.id==="mdlModal")$("mdlModal").hidden=true};
+$("mmBuy").onclick=async()=>{const it=MM.it,k=MM.k,pr=mdlPrice(it,k),days=MDL_PER[k][0];if(ME.balance<pr){toast(`Не хватает ${fmt(pr-ME.balance)} ₽ — пополни баланс`);return}
+  const b=$("mmBuy");b.disabled=true;try{
+    if(SRV){const r=await api("/api/shop/model",{id:it.id,days});ME.balance=r.balance;srvCosSet(r.cos);srvPurchasesSet(r.purchases)}
+    else{ME.balance-=pr;walletSave();COS.own[it.id]=1;COS.until=COS.until||{};COS.until[it.id]=Math.max(Date.now(),COS.until[it.id]||0)+days*864e5;COS.eq.model=it.id;cosSave()}
+    $("mdlModal").hidden=true;try{drawMe()}catch(_){}cosRefresh();toast(`${it.n}: ${MDL_PER[k][1].toLowerCase()} — модель надета`)}catch(e){toast(e.message)}finally{b.disabled=false}};
 function drawModels(){const box=$("mdlBox");if(!box)return;const L=CI.filter(x=>x.cat==="model"&&!x.vip).sort((a,b)=>(b.vip?100+TIER_ORD.indexOf(b.vip):0)-(a.vip?100+TIER_ORD.indexOf(a.vip):0)||b.p-a.p||a.n.localeCompare(b.n,"ru"));
   box.innerHTML=`<div class="md-head"><span>Модель меняется со следующего возрождения</span><span class="co-bal">Баланс <b>${fmt(ME.balance)} ₽</b></span></div><div class="md-grid">${L.map(mdlCard).join("")}</div>`}
 function cosRefresh(){try{drawChip()}catch(e){}if(curView==="shop"&&shopTab==="models"){keepScroll(drawModels);return}if(curView==="clan")keepScroll(drawClanPage);else if(curView==="me")keepScroll(drawMe);else keepScroll(drawCos)}
 document.addEventListener("click",e=>{if(!e.target.closest("#cosBox,#mdlBox,#clanBankBox,#meBody .pf-cos"))return;let b;
+  if(b=e.target.closest("[data-mbuy]")){mdlOpen(b.dataset.mbuy);return}
+  if((b=e.target.closest("[data-cs]"))&&(()=>{const it=CI.find(x=>x.id===b.dataset.cs);return it&&it.cat==="model"&&!it.vip&&!COS.own[it.id]})()){mdlOpen(b.dataset.cs);return}
   if(b=e.target.closest("[data-cmore]")){const c=b.dataset.cmore;COSX[c]=!COSX[c];cosClamp();return}
   if(b=e.target.closest("[data-cst]")){cosTab=b.dataset.cst;drawCos();return}
   if(e.target.closest("[data-tagt]")){if(!COS.tag)return;if(COS.eq.tag)delete COS.eq.tag;else COS.eq.tag="tag";cosSave();cosRefresh();toast(COS.eq.tag?"Тег надет":"Тег снят");return}
@@ -6056,6 +6298,7 @@ function route(forced){try{closeProfile()}catch(e){}["modal","srvModal","cmdModa
   if(!STKREADY&&["inventory","me","player"].includes(v))try{stkLoad()}catch(e){}
   if(v==="shop")try{setShopTab(shopTab)}catch(e){console.error(e)}
   if(v==="stats")try{drawStats()}catch(e){console.error(e)}
+  if(v==="play")try{drawHome()}catch(e){console.error(e)}
   if(v==="clans")try{drawClans()}catch(e){console.error(e)}
   if(v==="jackpot")try{jpTick();drawJp()}catch(e){console.error(e)}
   try{drawDrops()}catch(e){}
