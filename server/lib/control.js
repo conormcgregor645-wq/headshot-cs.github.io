@@ -147,27 +147,62 @@ function makeControl({ db, tx, stats, month, rcon, servers, maps, log = console,
   }
 
   // ---------- статусы ----------
-  // действующий статус игрока — самый старший из невыданных назад и неистёкших
-  function statuses() {
-    const t = now(), out = new Map();
-    const rows = db.prepare("SELECT * FROM grants WHERE revoked_at IS NULL AND until>? ORDER BY until DESC").all(t);
-    for (const g of rows) {
-      const cur = out.get(g.sid), rank = TIERS.indexOf(g.tier);
-      if (!cur || rank > TIERS.indexOf(cur.t)) out.set(g.sid, { sid: g.sid, t: g.tier, u: g.until, f: g.from_at, src: g.src, note: g.note });
-    }
-    // «действует с» — начало самой ранней из подряд идущих выдач этого статуса
-    for (const s of out.values()) for (const g of rows) if (g.sid === s.sid && g.tier === s.t && g.from_at < s.f) s.f = g.from_at;
-    return [...out.values()].map(s => ({ ...s, n: nameOf(s.sid) || "Игрок", sid2: toSteam2(s.sid) })).sort((a, b) => TIERS.indexOf(b.t) - TIERS.indexOf(a.t) || b.u - a.u);
+  // Привилегии копятся (tier_own): включена ровно одна, у остальных время стоит. Кончилась включённая — сама
+  // включается старшая из оставшихся. Выключить все нельзя: переключаться можно только на другую свою.
+  const rank = t => TIERS.indexOf(t);
+  const activeOf = sid => db.prepare("SELECT * FROM tier_own WHERE sid=? AND active=1").get(sid);
+  function activate(sid, tier, t) {
+    const cur = activeOf(sid);
+    if (cur && cur.tier === tier) return;
+    if (cur) db.prepare("UPDATE tier_own SET active=0, until=0, left_ms=? WHERE sid=? AND tier=?").run(Math.max(0, cur.until - t), sid, cur.tier);
+    const r = db.prepare("SELECT * FROM tier_own WHERE sid=? AND tier=?").get(sid, tier);
+    if (r) db.prepare("UPDATE tier_own SET active=1, until=?, left_ms=0 WHERE sid=? AND tier=?").run(t + Math.max(0, r.left_ms), sid, tier);
   }
-  // выдать статус: та же выдача от админа или из магазина продлевается, иначе новая идёт следом за действующей того же статуса
+  let normAt = -1;
+  function normalize(force) {
+    const t = now(); if (!force && normAt >= 0 && t - normAt < 5000 && t >= normAt) return; normAt = t;
+    db.prepare("DELETE FROM tier_own WHERE (active=1 AND until<=?) OR (active=0 AND left_ms<=0)").run(t);
+    for (const { sid } of db.prepare("SELECT sid FROM tier_own GROUP BY sid HAVING SUM(active)=0").all()) {
+      const top = db.prepare("SELECT tier FROM tier_own WHERE sid=?").all(sid).sort((a, b) => rank(b.tier) - rank(a.tier))[0];
+      if (top) activate(sid, top.tier, t);
+    }
+  }
+  // включённые привилегии всех игроков (для сервера, сайта, рейтинга)
+  function statuses() {
+    normalize(); const t = now();
+    return db.prepare("SELECT * FROM tier_own WHERE active=1 AND until>?").all(t)
+      .map(r => ({ sid: r.sid, t: r.tier, u: r.until, f: r.since, src: r.src, note: r.note, n: nameOf(r.sid) || "Игрок", sid2: toSteam2(r.sid) }))
+      .sort((a, b) => rank(b.t) - rank(a.t) || b.u - a.u);
+  }
+  // все привилегии игрока: включённая и на паузе (для «Услуг» в профиле)
+  function tiersOf(sid) {
+    normalize(); const t = now();
+    return db.prepare("SELECT * FROM tier_own WHERE sid=?").all(sid)
+      .map(r => ({ t: r.tier, on: !!r.active, left: r.active ? Math.max(0, r.until - t) : r.left_ms, u: r.active ? r.until : 0, f: r.since }))
+      .filter(x => x.left > 0).sort((a, b) => rank(b.t) - rank(a.t));
+  }
+  // переключиться на другую свою привилегию (у включённой время встаёт на паузу)
+  function switchTier(sid, tier) {
+    normalize(true);
+    if (!TIERS.includes(tier) || !db.prepare("SELECT 1 FROM tier_own WHERE sid=? AND tier=? AND (active=1 OR left_ms>0)").get(sid, tier)) return { error: "Такой привилегии у тебя нет" };
+    tx(() => activate(sid, tier, now()));
+    onStatusChange();
+    return { tiers: tiersOf(sid), statuses: statuses() };
+  }
+  // выдать привилегию: та же — продлевается (включённой — срок, на паузе — остаток), новая — добавляется.
+  // Включается сразу, если она не младше включённой сейчас; младшая ждёт на паузе.
   function addGrant(sid, tier, days, src, note, by) {
-    const t = now();
-    const ex = db.prepare("SELECT * FROM grants WHERE sid=? AND tier=? AND src IN ('admin','shop') AND revoked_at IS NULL AND until>? ORDER BY until DESC LIMIT 1").get(sid, tier, t);
-    if (ex) { db.prepare("UPDATE grants SET until=? WHERE id=?").run(ex.until + days * DAY, ex.id); return { extended: true, until: ex.until + days * DAY }; }
-    const last = db.prepare("SELECT MAX(until) u FROM grants WHERE sid=? AND tier=? AND revoked_at IS NULL AND until>?").get(sid, tier, t);
-    const from = Math.max(t, (last && last.u) || 0);
-    db.prepare("INSERT INTO grants(sid,tier,src,note,created_at,from_at,until,by_name) VALUES(?,?,?,?,?,?,?,?)").run(sid, tier, src, consoleText(note, 100), t, from, from + days * DAY, by || "");
-    return { extended: from > t, until: from + days * DAY };
+    normalize(true);
+    const t = now(), d = days * DAY;
+    db.prepare("INSERT INTO grants(sid,tier,src,note,created_at,from_at,until,by_name) VALUES(?,?,?,?,?,?,?,?)").run(sid, tier, src, consoleText(note, 100), t, t, t + d, by || "");
+    const r = db.prepare("SELECT * FROM tier_own WHERE sid=? AND tier=?").get(sid, tier);
+    if (r && r.active) db.prepare("UPDATE tier_own SET until=until+? WHERE sid=? AND tier=?").run(d, sid, tier);
+    else if (r) db.prepare("UPDATE tier_own SET left_ms=left_ms+? WHERE sid=? AND tier=?").run(d, sid, tier);
+    else db.prepare("INSERT INTO tier_own(sid,tier,active,until,left_ms,since,src,note) VALUES(?,?,0,0,?,?,?,?)").run(sid, tier, d, t, src, consoleText(note, 100));
+    const cur = activeOf(sid);
+    if (!cur || rank(tier) >= rank(cur.tier)) activate(sid, tier, t);
+    const fin = db.prepare("SELECT * FROM tier_own WHERE sid=? AND tier=?").get(sid, tier);
+    return { extended: !!r, active: !!fin.active, until: fin.active ? fin.until : t + fin.left_ms, left: fin.active ? fin.until - t : fin.left_ms };
   }
   function grant(admin, body) {
     const r = resolve(body.target); if (r.error) return { error: r.error };
@@ -181,7 +216,9 @@ function makeControl({ db, tx, stats, month, rcon, servers, maps, log = console,
   }
   function revoke(admin, sid) {
     if (!/^\d{17}$/.test(String(sid || ""))) return { error: "Неверный SteamID" };
-    const r = db.prepare("UPDATE grants SET revoked_at=? WHERE sid=? AND revoked_at IS NULL AND until>?").run(now(), sid, now());
+    normalize(true);
+    const r = db.prepare("DELETE FROM tier_own WHERE sid=?").run(sid);
+    db.prepare("UPDATE grants SET revoked_at=? WHERE sid=? AND revoked_at IS NULL AND until>?").run(now(), sid, now());
     if (!r.changes) return { error: "У игрока нет действующего статуса", code: 404 };
     log.log(`[admin] ${admin.name}(${admin.id}) снял статусы с ${sid}`);
     onStatusChange();
@@ -200,7 +237,7 @@ function makeControl({ db, tx, stats, month, rcon, servers, maps, log = console,
       top.forEach((p, i) => {
         const place = i + 1, pz = PRIZE(place), note = `${place} место · ${monthRu(prev)}`;
         db.prepare("INSERT INTO awards(period,place,sid,name,pts,created_at) VALUES(?,?,?,?,?,?)").run(prev, place, p.sid, p.n, p.pts, t);
-        if (pz.tier) db.prepare("INSERT INTO grants(sid,tier,src,note,created_at,from_at,until,by_name) VALUES(?,?,?,?,?,?,?,?)").run(p.sid, pz.tier, "award", note, t, t, t + 30 * DAY, "Итоги месяца");
+        if (pz.tier) addGrant(p.sid, pz.tier, 30, "award", note, "Итоги месяца");
         // рубли: на баланс сразу, а если аккаунта на сайте ещё нет — при первом входе
         else if (!(payRub && payRub(p.sid, pz.rub, "Приз рейтинга: " + note)))
           db.prepare("INSERT INTO cash_pending(sid,rub,note,updated_at) VALUES(?,?,?,?) ON CONFLICT(sid) DO UPDATE SET rub=rub+excluded.rub, note=excluded.note, updated_at=excluded.updated_at").run(p.sid, pz.rub, "Приз рейтинга: " + note, t);
@@ -260,7 +297,7 @@ function makeControl({ db, tx, stats, month, rcon, servers, maps, log = console,
     return { error: "Неизвестное действие" };
   }
 
-  return { PRIZE, addGrant, resolve, activeBan, activeMute, activeGag, activeSanctions, listBans, ban, unban, enforce, statuses, grant, revoke, runAwards, listAwards, serverInfo, serverAct, MAPS };
+  return { PRIZE, addGrant, tiersOf, switchTier, resolve, activeBan, activeMute, activeGag, activeSanctions, listBans, ban, unban, enforce, statuses, grant, revoke, runAwards, listAwards, serverInfo, serverAct, MAPS };
 }
 
 module.exports = { makeControl, toSid64, toSteam2, prevMonth, consoleText, TIERS, DEFAULT_MAPS };

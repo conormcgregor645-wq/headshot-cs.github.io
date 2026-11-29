@@ -1301,6 +1301,13 @@ button.pf-role{cursor:pointer}button.pf-role:hover{border-color:color-mix(in srg
 .pf-srv b{display:block;font-family:var(--f-display);font-weight:800;font-size:22px;color:var(--tc);font-style:italic}
 .pf-srv small{font-size:12px;color:var(--muted)}
 .pf-srv-r{display:flex;flex-direction:column;gap:6px;font-size:13px}
+.pf-sub{margin:-6px 0 14px;font-size:13px;color:var(--muted);max-width:62ch}
+.pf-tiers{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.pf-srv.on{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tc) 55%,transparent);background:color-mix(in srgb,var(--tc) 8%,var(--panel-2))}
+.pf-srv.off{opacity:.78}.pf-srv.off .bar span{background:var(--muted)}
+.pf-srv.off:hover{opacity:1}
+.pf-srv-on{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:var(--tc);white-space:nowrap}
+.pf-srv-on svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
 .pf-srv .bar span{background:var(--tc)}
 .pf-bal{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .pf-bal>div{background:var(--panel-2);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
@@ -4074,6 +4081,9 @@ const kingBadge=p=>isKing(p)?`<span class="kb" title="Статус KING">KING</s
 const who=p=>`<span class="who"><i class="av" style="background:${p.c}">${ini(p.n)}</i>${esc(p.n)}${kingBadge(p)}</span>`;
 
 // ---------- профиль ----------
+// «Включить» другую свою привилегию в «Услугах»
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-tsw]");if(!b||!SRV)return;b.disabled=true;
+  try{const r=await api("/api/tier/switch",{tier:b.dataset.tsw});srvTiersSet(r.tiers);srvVipsSet(r.statuses);try{drawMe()}catch(_){}toast(`Включена ${b.dataset.tsw}. В игре — со следующего возрождения`)}catch(err){toast(err.message)}finally{if(b.isConnected)b.disabled=false}});
 function openProfile(n){const p=P(n);if(!p)return;if(logged&&p===ME){pfTab="info";go("me");return}PFN=p.n;pfTabO="info";if(curView!=="player")pfBack=curView;go("player")}
 function closeProfile(){$("drawer").hidden=true;$("scrim").hidden=true}
 $("scrim").onclick=closeProfile;
@@ -4459,12 +4469,15 @@ try{const wl=lsGet("wallet","obj"),num=v=>okNum(v)&&v>=0?Math.floor(v):null;
 let logged=false;try{logged=localStorage.getItem("demoLogin")==="1"}catch(e){}
 // ===== режим работы с сервером: данные приходят в window.TSRV, который сервер вписывает в страницу =====
 const SRV=(typeof window.TSRV==="object"&&window.TSRV)||null;
+// все привилегии игрока: включённая (время идёт) и на паузе — для «Услуг» в профиле
+let MYTIERS=SRV&&Array.isArray(SRV.tiers)?SRV.tiers:[];
+function srvTiersSet(l){if(Array.isArray(l))MYTIERS=l}
 async function api(p,body){let r;try{r=await fetch(p,body?{method:"POST",headers:{"content-type":"application/json","x-tasher":"1"},body:JSON.stringify(body),credentials:"same-origin"}:{credentials:"same-origin"})}catch(e){throw new Error("Нет связи с сервером, проверь интернет")}
   let j=null;try{j=await r.json()}catch(e){}if(!r.ok){if(r.status===401&&logged&&!api.out){api.out=1;toast("Сессия закончилась, войди заново");setTimeout(()=>location.reload(),1200)}throw new Error(j&&j.error||"Сервер не отвечает, попробуй позже")}return j}
 function srvUser(u){Object.assign(ME,{id:u.id,n:u.n,steamid:u.steamid,av:u.av||"",role:u.role,tk:u.tk,balance:u.balance,kills:0,deaths:0,kd:0,hs:0,hrs:0,pts:0,mvp:0,w:[],r:rankIdx(0),vip:null,c:"#b5e853",m:0,created:u.created})}
 function srvSoon(what){if(!SRV)return false;toast((what||"Этот раздел")+" скоро заработает, подключаем к серверу");return true}
 var SRV_EARN=null;
-async function srvSync(){try{const d=await api("/api/me");if(d.user){ME.tk=d.user.tk;ME.balance=d.user.balance;if(Array.isArray(d.achPaid))ACH_PAID=new Set(d.achPaid);if(d.achProg)ACH_PROG=d.achProg;try{srvPurchasesSet(d.purchases);srvCosSet(d.cos);if(d.earn)SRV_EARN=d.earn;if(d.quests)qsSet(d.quests);if(d.pass)psSet(d.pass);if(d.freeCases)FREEC=d.freeCases;if(d.wheel&&!whBusy){srvWheelSet(d.wheel);if(curView==="wheel")drawWheel()}}catch(_){}INV=srvItems(d.items);invSave();srvLoadout(d.loadout);drawChip();try{drawSkins();if(curView==="upgrade"&&!UP.busy)drawUp();if(curView==="me")drawMe()}catch(e){}}else if(logged)location.reload()}catch(e){}}
+async function srvSync(){try{const d=await api("/api/me");if(d.user){srvTiersSet(d.tiers);ME.tk=d.user.tk;ME.balance=d.user.balance;if(Array.isArray(d.achPaid))ACH_PAID=new Set(d.achPaid);if(d.achProg)ACH_PROG=d.achProg;try{srvPurchasesSet(d.purchases);srvCosSet(d.cos);if(d.earn)SRV_EARN=d.earn;if(d.quests)qsSet(d.quests);if(d.pass)psSet(d.pass);if(d.freeCases)FREEC=d.freeCases;if(d.wheel&&!whBusy){srvWheelSet(d.wheel);if(curView==="wheel")drawWheel()}}catch(_){}INV=srvItems(d.items);invSave();srvLoadout(d.loadout);drawChip();try{drawSkins();if(curView==="upgrade"&&!UP.busy)drawUp();if(curView==="me")drawMe()}catch(e){}}else if(logged)location.reload()}catch(e){}}
 if(SRV){document.documentElement.classList.add("on-server");logged=!!SRV.user;if(SRV.user)srvUser(SRV.user)}
 // настоящая статистика с игрового сервера: заменяет примерных игроков (рейтинг месяца, профили)
 const REAL_STATS=!!(SRV&&SRV.stats&&Array.isArray(SRV.stats.players));
@@ -4548,7 +4561,12 @@ function pfPanel(p,own,tab){
     return h}
   if(tab==="skins"){const l=pfLoadout(p,own);
     return`<div class="pf-hr"><h2>Надетые скины</h2>${own?`<a class="ghost" href="#inventory">Открыть инвентарь</a>`:""}</div>`+(l.length?`<div class="pf-skins">${l.map(x=>`<div class="pf-sk" style="--sc:${x.skin?RC[x.skin[5]]:"var(--line)"}"><span class="pic">${art(x.w,x.skin,x.wear,x.stk)}</span><b>${x.st&&x.skin?'<span class="stt">ST</span>':""}${x.w.n}</b><small>${x.skin?x.skin[0]:"Стандартный"}${x.tag?` · «${esc(x.tag)}»`:""}</small>${x.stk&&x.stk.some(Boolean)?`<span class="pf-stkn">${x.stk.filter(Boolean).length} ${plural(x.stk.filter(Boolean).length,"наклейка","наклейки","наклеек")}</span>`:""}</div>`).join("")}</div>`:`<div class="pf-empty">${own?"Пока всё стандартное. Открой кейс и надень скин из инвентаря, он появится здесь.":"Игрок пока не менял скины."}</div>`)}
-  if(tab==="serv"){const st=statusOf(p);if(!st)return`<h2>Услуги</h2><div class="pf-empty">${own?"Активных услуг нет.":"У игрока нет активных услуг."}</div>${own?`<a class="steam pf-cta" href="#shop">Открыть магазин</a>`:""}`;
+  if(tab==="serv"){
+    // своя страница на сайте: все привилегии — включённая и на паузе; переключить можно, выключить все — нет
+    if(own&&SRV&&MYTIERS.length){const DAYMS=864e5;
+      return`<h2>Услуги</h2><p class="pf-sub">Включена одна привилегия, время идёт только у неё. Остальные ждут на паузе, их дни не тратятся.</p><div class="pf-tiers">${MYTIERS.map(x=>{const left=Math.max(1,Math.ceil(x.left/DAYMS)),tot=Math.max(left,30);
+        return`<div class="pf-srv${x.on?" on":" off"}" style="--tc:${TCOL(x.t)}"><div><b>${esc(x.t)}</b><small>${x.on?"Включена":"На паузе"}</small></div><div class="pf-srv-r"><span>${x.on?`до ${dstr(new Date(x.u))}`:"Время стоит"}</span><div class="bar"><span style="width:${Math.min(100,left/tot*100)}%"></span></div><small>осталось ${left} ${plural(left,"день","дня","дней")}</small></div>${x.on?`<span class="pf-srv-on">${svgI(PI.star)}Сейчас действует</span>`:`<button class="ghost" type="button" data-tsw="${esc(x.t)}">Включить</button>`}</div>`}).join("")}</div><a class="steam pf-cta" href="#shop">Продлить или купить</a>`}
+    const st=statusOf(p);if(!st)return`<h2>Услуги</h2><div class="pf-empty">${own?"Активных услуг нет.":"У игрока нет активных услуг."}</div>${own?`<a class="steam pf-cta" href="#shop">Открыть магазин</a>`:""}`;
     const left=Math.max(0,Math.round((st.u-today)/864e5)),tot=Math.max(left,Math.round((st.u-st.f)/864e5))||30;
     return`<h2>Услуги</h2><div class="pf-srv" style="--tc:${TCOL(st.t)}"><div><b>${st.t}</b><small>Привилегия на серверах Public</small></div><div class="pf-srv-r"><span>до ${dstr(st.u)}</span><div class="bar"><span style="width:${left/tot*100}%"></span></div><small>осталось ${left} ${plural(left,"день","дня","дней")}</small></div>${own?`<a class="steam" href="#shop">Продлить</a>`:""}</div>`}
   if(tab==="pay")return`<div class="pf-bal"><div><small>Баланс</small><b>${fmt(ME.balance)} ₽</b><button class="steam" id="pfTop">Пополнить</button></div><div><small>Тащер Коины</small><b class="tkc">${svgI(PI.tk)}${fmt(ME.tk)} ТК</b><span>${SRV&&SRV_EARN?`Сегодня за игру: ${fmt(Math.round(SRV_EARN.base*SRV_EARN.mult))} ТК${SRV_EARN.mult>1?` (×${SRV_EARN.mult} за статус)`:""}${SRV_EARN.pending?` · ещё ${fmt(SRV_EARN.pending)} ТК в пути`:""}`:"Только зарабатываются в игре, купить нельзя"}</span></div></div>
@@ -5676,7 +5694,7 @@ async function srvBuyTier(){const gift=!$("giftFld").hidden,to=gift?$("giftSid")
   if(gift&&!to){$("buyMsg").textContent="Впиши SteamID, ссылку на профиль или ник друга";return}
   if(ME.balance<order.p){$("buyMsg").textContent=`Не хватает ${fmt(order.p-ME.balance)} ₽ на балансе`;return}
   const btn=$("buyPay");btn.disabled=true;$("buyMsg").textContent="";
-  try{const r=await api("/api/shop/tier",{tier:order.tier,days:order.days,gift:to||undefined});ME.balance=r.balance;srvVipsSet(r.statuses);srvPurchasesSet(r.purchases);$("buyModal").hidden=true;
+  try{const r=await api("/api/shop/tier",{tier:order.tier,days:order.days,gift:to||undefined});ME.balance=r.balance;srvVipsSet(r.statuses);srvTiersSet(r.tiers);srvPurchasesSet(r.purchases);$("buyModal").hidden=true;
     vipRedraw();drawChip();try{if(curView==="me")drawMe()}catch(_){}
     toast(gift?`${r.what}: готово, друг получит статус в игре сразу`:`${order.tier} до ${new Date(r.until).toLocaleDateString("ru-RU")}${r.extended?" (продлено)":""}. В игре уже действует`)}
   catch(err){$("buyMsg").textContent=err.message}finally{btn.disabled=false}}

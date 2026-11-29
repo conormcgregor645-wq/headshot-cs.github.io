@@ -47,7 +47,6 @@ let fails = 0; const ok = (c, n, x) => { if (!c) fails++; console.log((c ? "  ok
   ok(cash.length === 7 && cash.every(c => c.rub === 500), "места 4–10 — по 500 ₽ (без аккаунта — ждут первого входа)", cash);
   ok(sts.every(s => s.u === T + 30 * 864e5), "статусы за итоги — на 30 дней");
   // через 31 день статусы истекают
-  T += 31 * 864e5; ok(CT.statuses().length === 0, "через 30 дней статусы за итоги заканчиваются"); T -= 31 * 864e5;
   // январь -> итоги за декабрь прошлого года
   ok(C.prevMonth("2027-01") === "2026-12", "январь: итоги за декабрь");
 
@@ -60,6 +59,19 @@ let fails = 0; const ok = (c, n, x) => { if (!c) fails++; console.log((c ? "  ok
   ok(CT.grant(admin, { target: "x", tier: "VIP", days: 30 }).error && CT.grant(admin, { target: "P1", tier: "GOD", days: 30 }).error && CT.grant(admin, { target: "P1", tier: "VIP", days: 0 }).error, "неверные данные отклоняются");
   r = CT.revoke(admin, sidN(112)); ok(!r.error && !r.statuses.some(s => s.n === "P12"), "снять статус (все действующие)", r);
   ok(CT.revoke(admin, sidN(112)).error, "повторно снять нечего");
+  // через 31 день статусы за итоги заканчиваются (у TITAN-ов P10 и P11)
+  T += 31 * 864e5; ok(!CT.statuses().some(s => s.n === "P10" || s.n === "P11"), "через 30 дней статусы за итоги заканчиваются"); T -= 31 * 864e5;
+  // ---------- несколько привилегий: включена одна, время идёт только у неё ----------
+  { const sid = sidN(50);
+    CT.addGrant(sid, "TITAN", 30, "shop", "", "test");
+    T += 10 * 864e5; CT.addGrant(sid, "KING", 30, "shop", "", "test");
+    let l = CT.tiersOf(sid); ok(l.length === 2 && l[0].t === "KING" && l[0].on && !l[1].on && l[1].left === 20 * 864e5, "купил KING при TITAN: KING включён, у TITAN осталось 20 дней", l);
+    T += 5 * 864e5; l = CT.tiersOf(sid); ok(l[1].left === 20 * 864e5 && l[0].left === 25 * 864e5, "у выключенного TITAN время стоит", l);
+    let r2 = CT.switchTier(sid, "TITAN"); l = r2.tiers; ok(!r2.error && l.find(x => x.t === "TITAN").on && l.find(x => x.t === "KING").left === 25 * 864e5 && r2.statuses.find(s => s.sid === sid).t === "TITAN", "переключился на TITAN — KING на паузе", l);
+    ok(CT.switchTier(sid, "VIP").error, "на чужую привилегию переключиться нельзя");
+    CT.addGrant(sid, "VIP", 30, "wheel", "", "test"); ok(CT.statuses().find(s => s.sid === sid).t === "TITAN", "младшая выдача не выключает старшую");
+    T += 21 * 864e5; ok(CT.statuses().find(s => s.sid === sid).t === "KING", "TITAN кончился — сам включился старший KING");
+    T -= 36 * 864e5; }
 
   // ---------- баны ----------
   r = await CT.ban(admin, { target: "P7", reason: "Читы (WH)", days: 7 });
