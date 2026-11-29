@@ -1478,6 +1478,25 @@ button.pf-role{cursor:pointer}button.pf-role:hover{border-color:color-mix(in srg
 .rt-c{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .rt-c svg{width:17px;height:17px;flex:none;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .rt-empty{padding:30px;text-align:center;color:var(--muted);background:var(--panel);border-radius:12px}
+/* вкладки рейтинга: месяц · за всё время · по ТК */
+.rt-modes{display:inline-flex;gap:4px;padding:4px;margin:4px 0 2px;background:var(--panel);border:1px solid var(--line);border-radius:999px;align-self:flex-start;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.rt-modes::-webkit-scrollbar{display:none}
+.rt-modes button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 18px;border:0;border-radius:999px;background:none;color:var(--muted);font:inherit;font-size:14px;font-weight:800;white-space:nowrap;cursor:pointer;transition:background .18s var(--eo,ease-out),color .18s}
+.rt-modes button small{font-size:11px;font-weight:700;color:inherit;opacity:.75}
+.rt-modes button:hover{color:var(--fg)}
+.rt-modes button[aria-selected="true"]{background:var(--accent);color:var(--on-accent)}
+.rt-modes button:active{transform:scale(.97)}
+.rt-modes button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:560px){.rt-modes{display:flex;width:100%}.rt-modes button{flex:1;justify-content:center;padding:0 10px}.rt-modes button small{display:none}}
+#v-stats.rt-nomonth .rt-prizes,#v-stats.rt-nomonth .rt-timer,#v-stats.rt-nomonth #rtNote{display:none}
+.rt-all .rt-row{grid-template-columns:62px minmax(190px,1.7fr) 140px repeat(6,minmax(78px,.75fr))}
+.rt.rt-tkl{min-width:0}
+.rt-tkl .rt-row{grid-template-columns:62px minmax(180px,1fr) 200px 120px}
+.rt-tkl .rt-row>span:nth-child(n+3){justify-content:flex-start}
+.rt-tkl .rt-h span:nth-child(n+3){text-align:left}
+.rt-tkv{display:inline-flex;align-items:center;gap:7px;font-weight:900;font-size:16px;color:#d4f58a;font-variant-numeric:tabular-nums}
+.rt-tkv svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rt-tkv.big b{font-size:22px;font-style:italic}.rt-tkv.big svg{width:22px;height:22px}
 .przc.tk{background:rgba(181,232,83,0.140);color:#d4f58a}
 /* ===== пьедестал игроков ===== */
 .podium-m{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end}
@@ -3485,8 +3504,8 @@ footer nav a:hover,footer nav a:focus-visible{color:var(--fg);text-decoration-co
     <div class="view" id="v-stats" hidden>
       <section class="rt-head">
         <div class="rt-intro page-head">
-          <h1>Рейтинг месяца</h1>
-          <p>Играй, набирай очки и забирай призы. Лучшие десять игроков получают медаль в профиль.</p>
+          <h1 id="rtTitle">Рейтинг месяца</h1>
+          <p id="rtLead">Играй, набирай очки и забирай призы. Лучшие десять игроков получают медаль в профиль.</p>
           <ul class="rt-prizes" aria-label="Призы месяца">
             <li><b class="pz-king">KING</b><span>1 место · 30 дней</span></li>
             <li><b class="pz-titan">TITAN</b><span>2–3 место · 30 дней</span></li>
@@ -3499,10 +3518,15 @@ footer nav a:hover,footer nav a:focus-visible{color:var(--fg);text-decoration-co
             <span id="mName" hidden></span><b id="mEnd" hidden></b>
           </div>
       </section>
+      <div class="rt-modes" id="rtMode" role="tablist" aria-label="Какой рейтинг показать">
+        <button type="button" role="tab" data-m="month" aria-selected="true">Месяц<small>с призами</small></button>
+        <button type="button" role="tab" data-m="all" aria-selected="false">За всё время</button>
+        <button type="button" role="tab" data-m="tk" aria-selected="false">По ТК</button>
+      </div>
       <section class="podium-m" id="podM" aria-label="Топ-3"></section>
       <input type="search" id="q-stats" placeholder="Найти себя или друга в рейтинге">
       <div class="rt-wrap"><div class="rt" id="rtList"></div></div>
-      <p class="note">Призы выдаются в первый день месяца после проверки победителей на читы. Медаль за место остаётся в профиле навсегда, повторные места складываются: x2, x3 и так далее.</p>
+      <p class="note" id="rtNote">Призы выдаются в первый день месяца после проверки победителей на читы. Медаль за место остаётся в профиле навсегда, повторные места складываются: x2, x3 и так далее.</p>
       <!-- Лиги скрыты по UPD: оставляем только месячный рейтинг и очки. -->
     </div>
 
@@ -4068,7 +4092,7 @@ const players=NICKS.map((n,i)=>{const kills=Math.round(300+R()*5600);const death
   return{id:i,n,kills,deaths,kd:+(kills/deaths).toFixed(2),hs,hrs,pts,mvp:Math.round(kills/18),c:AVC[i%6],r:rankIdx(pts),w:share}});
 const XPL=[];// игроки из итогов месяца, которых нет в рейтинге текущего месяца
 const CLX=[];// участники кланов без статистики за месяц — чтобы их профиль тоже открывался
-const P=n=>players.find(p=>p.n===n)||(typeof guests!=="undefined"&&guests.find(p=>p.n===n))||XPL.find(p=>p.n===n)||CLX.find(p=>p.n===n)||(()=>{try{return logged&&ME.n===n?ME:undefined}catch(e){return undefined}})();
+const P=n=>players.find(p=>p.n===n)||(typeof RTX!=="undefined"&&RTX.find(p=>p.n===n))||(typeof guests!=="undefined"&&guests.find(p=>p.n===n))||XPL.find(p=>p.n===n)||CLX.find(p=>p.n===n)||(()=>{try{return logged&&ME.n===n?ME:undefined}catch(e){return undefined}})();
 const isKing=p=>{try{if(window.TSRV){const s=srvStatusOf(p);return!!s&&s.t==="KING"}return(MEDALS.get(p)||[]).some(m=>m.place<=3&&m.month===LAST_MONTH)}catch(e){return false}};
 // статусы игроков с сервера: SteamID64 -> {t, u, f}
 let SRV_ST=new Map();
@@ -5754,11 +5778,40 @@ function rtHead(cols){return`<div class="rt-row rt-h">${cols.map(c=>`<span>${c}<
 {let st=0;addEventListener("scroll",()=>{const h=document.documentElement;if(!st)h.classList.add("scrolling");clearTimeout(st);st=setTimeout(()=>{h.classList.remove("scrolling");st=0},140)},{passive:true})}
 // перерисовываем, только если что-то поменялось: при обновлении раз в 30 секунд список не мигает и картинки не грузятся заново
 function setHTML(el,h){if(el.__h!==h){el.innerHTML=h;el.__h=h}}
-function drawStats(){const all=board(),q=$("q-stats").value.trim().toLowerCase();
+// вкладки рейтинга: месяц (с призами), за всё время и по ТК — без призов, ничего не сбрасывается
+var RT_MODE="month",RTX=[],RT_ALL=null,RT_TK=null,RT_AT={all:0,tk:0};
+// игрок из ответа сервера: если он уже есть в рейтинге месяца — тот же объект (профиль, оформление), иначе новый
+function rtPlayer(x,i){const sid=String(x.sid||"");let p=sid&&(players.find(q=>q.sid===sid)||RTX.find(q=>q.sid===sid));
+  if(!p){p=statP(x,2000+i);if(SRV&&SRV.user&&sid===ME.steamid)p=ME;else RTX.push(p)}return p}
+function rtLoad(mode){if(!REAL_STATS||Date.now()-RT_AT[mode]<60e3)return;RT_AT[mode]=Date.now();
+  fetch(mode==="all"?"/api/stats?period=all":"/api/top/tk",{credentials:"same-origin"}).then(r=>r.json()).then(d=>{if(!Array.isArray(d.players))return;
+    if(mode==="all")RT_ALL=d.players.map((x,i)=>{const p=rtPlayer(x,i);p.allPts=x.pts|0;p.kills=x.k|0;p.deaths=x.d|0;p.hsN=x.hs|0;p.as=x.a|0;p.pt=x.pt|0;return p});
+    else RT_TK=d.players.map((x,i)=>{const p=rtPlayer(x,i);p.tkb=x.tk|0;if(x.av&&!p.av)p.av=x.av;if(x.on)p.online=true;return p});
+    if(curView==="stats"&&RT_MODE===mode)drawStats()}).catch(()=>{RT_AT[mode]=0})}
+function rtList(){
+  if(RT_MODE==="all"){if(REAL_STATS){rtLoad("all");return(RT_ALL||[]).filter(p=>p.allPts>0)}return board().slice().sort((a,b)=>b.pts-a.pts).map(p=>(p.allPts=p.pts,p))}
+  if(RT_MODE==="tk"){if(REAL_STATS){rtLoad("tk");return RT_TK||[]}return board().map(p=>(p.tkb=p.tkb||Math.round(p.pts*1.7+40),p)).sort((a,b)=>b.tkb-a.tkb)}
+  return board()}
+const rtVal=p=>RT_MODE==="all"?p.allPts|0:RT_MODE==="tk"?p.tkb|0:monthPts(p);
+const tkChip=(v,big)=>`<span class="rt-tkv${big?" big":""}">${svgI(PI.tk)}<b>${fmt(v)}</b></span>`;
+const RT_TXT={month:["Рейтинг месяца","Играй, набирай очки и забирай призы. Лучшие десять игроков получают медаль в профиль."],
+  all:["Рейтинг за всё время","Очки за всё время на сервере — копятся так же, как в рейтинге месяца, но не сбрасываются. Без призов."],
+  tk:["Рейтинг по ТК","У кого больше всего Тащер Коинов на балансе. Без призов."]};
+$("rtMode").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b||b.dataset.m===RT_MODE)return;RT_MODE=b.dataset.m;
+  document.querySelectorAll("#rtMode [data-m]").forEach(x=>x.setAttribute("aria-selected",x===b));drawStats()});
+function drawStats(){const all=rtList(),q=$("q-stats").value.trim().toLowerCase(),mode=RT_MODE,month=mode==="month";
+  $("v-stats").classList.toggle("rt-nomonth",!month);$("rtTitle").textContent=RT_TXT[mode][0];$("rtLead").textContent=RT_TXT[mode][1];
+  $("rtList").classList.toggle("rt-all",mode==="all");$("rtList").classList.toggle("rt-tkl",mode==="tk");
   const pod=all.slice(0,3),col=["#d4f58a","#d5dde8","#e0915f"];
-  setHTML($("podM"),[1,0,2].filter(k=>pod[k]).map(k=>{const p=pod[k],cl=clanOf(p);return`<button class="pd p${k+1}" data-p="${esc(p.n)}" style="--mc:${col[k]}"><span class="pd-num">${k+1}</span><span class="pd-av" style="--ac:${p.c}">${cosAvInner(p.n)||ini(p.n)}<i>${k+1}</i></span><b class="pd-nm">${esc(p.n)}${kingBadge(p)}</b><small class="pd-cl">${cl?`[${esc(cl.t)}] ${esc(cl.n)}`:"без клана"}</small>${rtPts(monthPts(p),1)}<span class="pd-prize" data-tip="${RPRIZE(k).tip}">Приз: ${RPRIZE(k).t}</span>${(()=>{const bg=podBg(p);return bg?cosLayer(bg)+'<i class="pd-sh" aria-hidden="true"></i>':""})()}</button>`}).join(""));
+  setHTML($("podM"),[1,0,2].filter(k=>pod[k]).map(k=>{const p=pod[k],cl=clanOf(p);return`<button class="pd p${k+1}" data-p="${esc(p.n)}" style="--mc:${col[k]}"><span class="pd-num">${k+1}</span><span class="pd-av" style="--ac:${p.c}">${cosAvInner(p.n)||ini(p.n)}<i>${k+1}</i></span><b class="pd-nm">${esc(p.n)}${kingBadge(p)}</b><small class="pd-cl">${cl?`[${esc(cl.t)}] ${esc(cl.n)}`:"без клана"}</small>${mode==="tk"?tkChip(p.tkb|0,1):rtPts(rtVal(p),1)}${month?`<span class="pd-prize" data-tip="${RPRIZE(k).tip}">Приз: ${RPRIZE(k).t}</span>`:""}${(()=>{const bg=podBg(p);return bg?cosLayer(bg)+'<i class="pd-sh" aria-hidden="true"></i>':""})()}</button>`}).join(""));
   const rows=all.map((p,i)=>({p,i})).filter(({p})=>!q||p.n.toLowerCase().includes(q));
-  if(REAL_STATS&&!all.length){setHTML($("rtList"),`<div class="rt-empty">Рейтинг месяца пока пуст. Зайди на сервер — очки начисляются за убийства, хедшоты, помощь, бомбу и выигранные раунды, а за смерть отнимаются.</div>`);return}
+  if(!all.length){const loading=REAL_STATS&&!month&&!(mode==="all"?RT_ALL:RT_TK);
+    setHTML($("rtList"),`<div class="rt-empty">${loading?"Загружаем рейтинг…":month?"Рейтинг месяца пока пуст. Зайди на сервер — очки начисляются за убийства, хедшоты, помощь, бомбу и выигранные раунды, а за смерть отнимаются.":mode==="all"?"Пока никто не набрал очков. Зайди на сервер — очки копятся за каждую игру.":"Пока ни у кого нет ТК. Они начисляются за игру на сервере."}</div>`);return}
+  const who=p=>{const bg=rowBg(p);return{bg,html:`<span class="rt-who"><i class="av${cosFrame(p.n)}${cosAvInner(p.n)?" hasav":""}" style="background:${p.c}">${cosAvInner(p.n)||ini(p.n)}</i><span class="nm"${cosNick(p.n)}>${esc(p.n)}</span>${cosBadge(p.n)}${kingBadge(p)}${clanTag(p)}</span>`}};
+  const row=(p,i,cells)=>{const w=who(p),bg=w.bg;return`<div class="rt-row ${i<3?"top t"+(i+1):""} ${logged&&p===ME?"me":""}${bg?" has-bg"+cosBgCls(bg):""}" data-p="${esc(p.n)}" tabindex="0" role="button"${bg&&cosBg(bg)?` style="${cosBg(bg)}"`:""}><span class="rt-pl">${i+1}</span>${w.html}${cells}${bg?cosLayer(bg)+'<i class="rt-sh" aria-hidden="true"></i>':""}</div>`};
+  const none=q?`<div class="rt-empty">Игрок «${esc(q)}» не найден</div>`:"";
+  if(mode==="all"){setHTML($("rtList"),rtHead(["Место","Игрок","Рейтинг","Убийств","Смертей","Помощи","Хедшотов","K/D",REAL_STATS?"В игре":"Часов"])+(rows.length?rows.map(({p,i})=>row(p,i,`<span>${rtPts(p.allPts|0)}</span>${rc("kill",fmt(p.kills|0))}${rc("skull",fmt(p.deaths|0))}${rc("as",fmt(p.real?p.as|0:stAs(p)))}${rc("hs",fmt(p.real?p.hsN|0:stHs(p)))}${rc("kd",(p.deaths?p.kills/p.deaths:p.kills).toFixed(2))}${rc("acc",p.real?ptStr(p.pt):fmt(p.hrs|0)+" ч")}`)).join(""):none));return}
+  if(mode==="tk"){setHTML($("rtList"),rtHead(["Место","Игрок","Тащер Коины","Статус"])+(rows.length?rows.map(({p,i})=>{const st=statusOf(p);return row(p,i,`<span>${tkChip(p.tkb|0)}</span><span class="rt-c">${st?`<b style="color:${TCOL(st.t)}">${esc(st.t)}</b>`:`<span class="muted">—</span>`}</span>`)}).join(""):none));return}
   const mk=p=>p.real?p.mk:p.kills,md=p=>p.real?p.md:p.deaths;
   setHTML($("rtList"),rtHead(["Место","Игрок","Рейтинг","Убийств","Смертей","Помощи","Хедшотов","K/D",REAL_STATS?"В игре":"Точность","Приз"])+(rows.length?rows.map(({p,i})=>{const bg=rowBg(p);return`<div class="rt-row ${i<3?"top t"+(i+1):""} ${logged&&p===ME?"me":""}${bg?" has-bg"+cosBgCls(bg):""}" data-p="${esc(p.n)}" tabindex="0" role="button"${bg&&cosBg(bg)?` style="${cosBg(bg)}"`:""}><span class="rt-pl">${i+1}</span><span class="rt-who"><i class="av${cosFrame(p.n)}${cosAvInner(p.n)?" hasav":""}" style="background:${p.c}">${cosAvInner(p.n)||ini(p.n)}</i><span class="nm"${cosNick(p.n)}>${esc(p.n)}</span>${cosBadge(p.n)}${kingBadge(p)}${clanTag(p)}</span><span>${rtPts(monthPts(p))}</span>${rc("kill",fmt(mk(p)))}${rc("skull",fmt(md(p)))}${rc("as",fmt(p.real?p.ma:stAs(p)))}${rc("hs",fmt(p.real?p.mhs:stHs(p)))}${rc("kd",(p.real?(md(p)?mk(p)/md(p):mk(p)):p.kd).toFixed(2))}${rc("acc",p.real?ptStr(p.mpt):stAcc(p)+"%")}<span>${rPrizeChip(i)}</span>${bg?cosLayer(bg)+'<i class="rt-sh" aria-hidden="true"></i>':""}</div>`}).join(""):`<div class="rt-empty">Игрок «${esc(q)}» не найден</div>`))}
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches(".rt-row[data-p]"))openProfile(e.target.dataset.p)});

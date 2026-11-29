@@ -418,6 +418,16 @@ get("/api/stats", ctx => {
   const q = String(ctx.query.get("period") || ""); const period = /^\d{4}-\d{2}$/.test(q) || q === "all" ? q : GL.month(now());
   return { period, players: statsTop(period) };
 });
+// рейтинг по ТК (без призов): у кого больше всего Тащер Коинов на балансе сайта, кэш на 30 секунд
+let TK_TOP = { t: 0, v: null };
+get("/api/top/tk", () => {
+  if (!TK_TOP.v || now() - TK_TOP.t > 30e3) {
+    const online = new Set((GS || []).flatMap(s => s.list.filter(p => !p.bot).map(p => p.n)));
+    const rows = db.prepare("SELECT steamid sid, name n, avatar av, tk FROM users WHERE tk>0 AND banned=0 ORDER BY tk DESC, last_login DESC LIMIT 100").all();
+    TK_TOP = { t: now(), v: rows.map(r => ({ sid: r.sid, n: r.n || "Игрок", av: /^https:\/\//.test(r.av) ? r.av : "", tk: r.tk, on: online.has(r.n) })) };
+  }
+  return { players: TK_TOP.v };
+});
 get("/api/stats/player", ctx => {
   const sid = String(ctx.query.get("sid") || ""); if (!/^\d{17}$/.test(sid)) bad("Неверный SteamID");
   const p = STATS.player(sid); if (!p) bad("Игрок ещё не играл на сервере", 404);
