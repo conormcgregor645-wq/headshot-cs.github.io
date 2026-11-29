@@ -21,6 +21,8 @@ public class Plugin(IServiceProvider serviceProvider, Config<VipConfig> coreConf
     public override string ModuleVersion => $"v{typeof(Plugin).Assembly.GetName().Version!.ToString(3)}";
 
     public readonly FakeConVar<bool> EnableConVar = new("css_vip_enable", "", true);
+    // TASHER: меню !menu / !vip — панелью перед глазами с курсором-прицелом (1) или списком в центре экрана (0)
+    public readonly FakeConVar<bool> PanelMenu = new("tasher_menu_panel", "Меню панелью перед глазами (1) или списком в центре экрана (0)", true);
 
     private VipCoreApi _api = null!;
     private PlayersManager _players = null!;

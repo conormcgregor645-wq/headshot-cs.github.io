@@ -113,10 +113,13 @@ public class MenuManager
             var left = exp == 0 ? "навсегда" : $"ещё {Math.Max(1, (int)Math.Ceiling((exp - DateTimeOffset.UtcNow.ToUnixTimeSeconds()) / 86400.0))} дн.";
             title = $"{vip.Group} · {left}";
         }
-        var menu = new VIPCore.Menus.TasherMenu(title, _plugin) { StartTab = startTab };
+        // панель перед глазами (курсор — прицел) или, если tasher_menu_panel 0, список в центре экрана
+        IMenu menu; Action<string> tab;
+        if (_plugin.PanelMenu.Value) { var pm = new VIPCore.Menus.TasherPanel(title, _plugin) { StartTab = startTab }; menu = pm; tab = pm.Tab; }
+        else { var tm = new VIPCore.Menus.TasherMenu(title, _plugin) { StartTab = startTab }; menu = tm; tab = tm.Tab; }
 
         // 1. Привилегия: бонусы, которые можно включать и выключать (снаряжение выдаётся само и здесь не показывается)
-        menu.Tab("Привилегия");
+        tab("Привилегия");
         if (vip != null)
         {
             var features = _featureManager.GetFeatures()
@@ -151,7 +154,7 @@ public class MenuManager
         var toggle = TryCap(SettingsToggleCap);
         if (list != null && toggle != null)
         {
-            menu.Tab("Настройки");
+            tab("Настройки");
             (string Name, int State)[] items;
             try { items = list(player); } catch { items = []; }
             for (var i = 0; i < items.Length; i++)
@@ -167,7 +170,7 @@ public class MenuManager
         }
 
         // 3. Игра: рейтинг, ТК, задания, пропуск — ответ приходит в чат
-        menu.Tab("Игра");
+        tab("Игра");
         foreach (var (name, cmd) in GameItems)
             menu.AddMenuOption(name, (c, _) => { if (c.IsValid) c.ExecuteClientCommandFromServer(cmd); });
 
