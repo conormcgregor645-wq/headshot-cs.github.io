@@ -1,6 +1,8 @@
 using System.Collections.Concurrent;
 using CounterStrikeSharp.API;
 using CounterStrikeSharp.API.Core;
+using CounterStrikeSharp.API.Core.Capabilities;
+using CounterStrikeSharp.API.Modules.Utils;
 using CounterStrikeSharp.API.Modules.Admin;
 using CounterStrikeSharp.API.Modules.Commands;
 using CounterStrikeSharp.API.Modules.Menu;
@@ -44,7 +46,10 @@ public class MenuManager
 
         LoadSortOrder();
 
-        plugin.AddCommand("css_vip", "command that opens the VIP MENU", (player, _) => OpenVipMenu(player));
+        // TASHER: !vip и !menu открывают одно меню с вкладками (как меню закупки): Привилегия · Настройки · Игра
+        plugin.AddCommand("css_vip", "Меню сервера: привилегия, настройки, рейтинг", (player, _) => OpenHub(player, 0));
+        plugin.AddCommand("css_menu", "Меню сервера: привилегия, настройки, рейтинг", (player, _) => OpenHub(player, 1));
+        plugin.AddCommand("css_settings", "Меню сервера: настройки", (player, _) => OpenHub(player, 1));
         plugin.AddCommand("css_vip_admin", "opens the VIP admin menu", OnAdminMenuCommand);
         plugin.AddCommand("css_admin_vip", "opens the VIP admin menu", OnAdminMenuCommand);
         plugin.AddCommandListener("say", OnSayCommand);
@@ -78,59 +83,101 @@ public class MenuManager
         return 1000 + (j >= 0 ? j : TasherOrder.Length);
     }
 
-    private void OpenVipMenu(CCSPlayerController? player)
+    // ---------- TASHER: общее меню ----------
+    // Настройки эффектов живут в плагине TASHER Style; он отдаёт их через возможности плагинов (типы только из .NET и CS#)
+    private static readonly PluginCapability<Func<CCSPlayerController, (string Name, int State)[]>> SettingsCap = new("tasher:settings");
+    private static readonly PluginCapability<Action<CCSPlayerController, int>> SettingsToggleCap = new("tasher:settings_toggle");
+    private const string Site = "tashercs.ru";
+
+    // пункты вкладки «Игра»: название и команда, которую выполняет игрок (ответ приходит в чат)
+    private static readonly (string Name, string Cmd)[] GameItems =
+    [
+        ("Мой рейтинг", "css_rank"), ("Топ-10", "css_top"), ("Баланс ТК", "css_tk"),
+        ("Задания дня", "css_quests"), ("Пропуск", "css_pass"), ("Скины", "css_ws")
+    ];
+
+    private static T? TryCap<T>(PluginCapability<T> cap) where T : class
     {
-        if (player is null) return;
+        try { return cap.Get(); } catch { return null; }
+    }
 
-        if (!_api.IsPlayerVip(player) || !_players.TryGetPlayer(player, out var vipPlayer))
+    private void OpenHub(CCSPlayerController? player, int startTab)
+    {
+        if (player is not { IsValid: true } || player.IsBot) return;
+        var vip = _api.IsPlayerVip(player) && _players.TryGetPlayer(player, out var vp) && vp.IsVip ? vp : null;
+
+        var title = "Меню";
+        if (vip != null)
         {
-            _plugin.PrintToChat(player, _plugin.Translate(player, "vip.NoAccess"));
-            return;
+            var exp = vip.Data!.Expires;
+            var left = exp == 0 ? "навсегда" : $"ещё {Math.Max(1, (int)Math.Ceiling((exp - DateTimeOffset.UtcNow.ToUnixTimeSeconds()) / 86400.0))} дн.";
+            title = $"{vip.Group} · {left}";
+        }
+        var menu = new VIPCore.Menus.TasherMenu(title, _plugin) { StartTab = startTab };
+
+        // 1. Привилегия: бонусы, которые можно включать и выключать (снаряжение выдаётся само и здесь не показывается)
+        menu.Tab("Привилегия");
+        if (vip != null)
+        {
+            var features = _featureManager.GetFeatures()
+                .Where(f => f.Type is not FeatureType.Hide && vip.HasFeature(f.Name) && !EquipmentFeatures.Contains(f.Name))
+                .OrderBy(f => SortKey(f.Name)).ThenBy(f => f.Name).ToList();
+            foreach (var feature in features)
+            {
+                var state = vip.FeatureStates.GetValueOrDefault(feature.Name, FeatureState.NoAccess);
+                var args = new FeatureDisplayArgs
+                {
+                    Controller = player, Feature = feature, State = state,
+                    Display = feature.Type is FeatureType.Toggle ? $"[{MenuStateText(player, state, false)}]" : string.Empty
+                };
+                try { feature.OnFeatureDisplay(args); feature.OnFeatureDisplayEvent?.Invoke(args); }
+                catch (Exception e) { _plugin.Logger.LogError("Exception in OnFeatureDisplay of '{feature}': {e}", feature.Name, e); }
+                var name = _plugin.Translate(player, feature.Name);
+                var vipNow = vip;
+                menu.AddMenuOption(string.IsNullOrEmpty(args.Display) ? name : $"{name} {args.Display}",
+                    (controller, _) => OnFeatureSelected(controller, vipNow, feature), state is FeatureState.NoAccess);
+            }
+            if (features.Count == 0) menu.AddMenuOption("Бонусы выдаются сами", (_, _) => { }, true);
+            menu.AddMenuOption("Продлить", (c, _) => SiteHint(c, "Продлить привилегию", "Магазин → Привилегии"));
+        }
+        else
+        {
+            menu.AddMenuOption("Привилегии нет", (_, _) => { }, true);
+            menu.AddMenuOption("Купить", (c, _) => SiteHint(c, "Привилегии VIP…KING", "Магазин → Привилегии"));
         }
 
-        var menu = _api.CreateMenu(_plugin.Translate(player, "menu.Title", vipPlayer.Group));
-
-        // TASHER: сначала порядок из sort_menu.txt, остальные — в порядке TASHER (снаряжение, потом бонусы), а не по алфавиту
-        var features = _featureManager.GetFeatures()
-            .Where(f => f.Type is not FeatureType.Hide && vipPlayer.HasFeature(f.Name))
-            .OrderBy(f => SortKey(f.Name))
-            .ThenBy(f => f.Name);
-
-        foreach (var feature in features)
+        // 2. Настройки эффектов (из TASHER Style; если он не загружен — вкладки нет)
+        var list = TryCap(SettingsCap);
+        var toggle = TryCap(SettingsToggleCap);
+        if (list != null && toggle != null)
         {
-            // TASHER: снаряжение (HP, броня, сапёр, гранаты, шприц, Zeus) выдаётся автоматически и в меню не показывается —
-            // в меню только бонусы, которые можно включать и выключать
-            if (EquipmentFeatures.Contains(feature.Name)) continue;
-
-            var state = vipPlayer.FeatureStates.GetValueOrDefault(feature.Name, FeatureState.NoAccess);
-
-            var args = new FeatureDisplayArgs
+            menu.Tab("Настройки");
+            (string Name, int State)[] items;
+            try { items = list(player); } catch { items = []; }
+            for (var i = 0; i < items.Length; i++)
             {
-                Controller = player,
-                Feature = feature,
-                State = state,
-                Display = feature.Type is FeatureType.Toggle
-                    ? $"[{MenuStateText(player, state, menu is CenterHtmlMenu or VIPCore.Menus.WasdMenuAdapter or VIPCore.Menus.TasherMenu)}]"
-                    : string.Empty
-            };
-
-            try
-            {
-                feature.OnFeatureDisplay(args);
-                feature.OnFeatureDisplayEvent?.Invoke(args);
+                var idx = i; var it = items[i];
+                var st = it.State switch { 1 => "ВКЛ", 0 => "ВЫКЛ", _ => "КУПИТЬ" };
+                menu.AddMenuOption($"{it.Name} [{st}]", (c, _) =>
+                {
+                    try { toggle(c, idx); } catch (Exception e) { _plugin.Logger.LogError("[TASHER] настройка: {e}", e.Message); }
+                    OpenHub(c, 1);
+                });
             }
-            catch (Exception e)
-            {
-                _plugin.Logger.LogError("Exception in OnFeatureDisplay of '{feature}': {e}", feature.Name, e);
-            }
-
-            var name = _plugin.Translate(player, feature.Name);
-            menu.AddMenuOption(string.IsNullOrEmpty(args.Display) ? name : $"{name} {args.Display}",
-                (controller, _) => OnFeatureSelected(controller, vipPlayer, feature),
-                state is FeatureState.NoAccess);
         }
+
+        // 3. Игра: рейтинг, ТК, задания, пропуск — ответ приходит в чат
+        menu.Tab("Игра");
+        foreach (var (name, cmd) in GameItems)
+            menu.AddMenuOption(name, (c, _) => { if (c.IsValid) c.ExecuteClientCommandFromServer(cmd); });
 
         menu.Open(player);
+    }
+
+    private void SiteHint(CCSPlayerController p, string what, string where)
+    {
+        if (!p.IsValid) return;
+        p.PrintToChat($" {ChatColors.Gold}[TASHER]{ChatColors.Default} {what}: {ChatColors.Lime}{Site}{ChatColors.Default} — {where}");
     }
 
     private void OnFeatureSelected(CCSPlayerController player, VipPlayer vipPlayer, VipFeature feature)
@@ -151,7 +198,7 @@ public class MenuManager
 
         if (!args.Allow)
         {
-            OpenVipMenu(player);
+            OpenHub(player, 0);
             return;
         }
 
@@ -177,7 +224,7 @@ public class MenuManager
         }
 
         if (_coreConfig.Value.ReOpenMenuAfterItemClick && feature.Type is not FeatureType.Selectable)
-            OpenVipMenu(player);
+            OpenHub(player, 0);
     }
 
     private string StateText(CCSPlayerController player, FeatureState state) => state switch

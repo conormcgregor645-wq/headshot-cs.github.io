@@ -203,7 +203,7 @@ public partial class TasherStyle
         var p = Utilities.GetPlayers().FirstOrDefault(x => x is { IsValid: true, IsBot: false } && x.SteamID == sid);
         if (p == null) return;
         ApplyPremierRanking(p);
-        p.PrintToChat($"{Prefix}Команды: {ChatColors.Lime}!menu !rank !top !tk !quests !pass{ChatColors.Default} — настройки, рейтинг, баланс, задания и пропуск");
+        p.PrintToChat($"{Prefix}Меню сервера: {ChatColors.Lime}!menu{ChatColors.Default} (или {ChatColors.Lime}!vip{ChatColors.Default}) — привилегия, настройки, рейтинг, задания и пропуск");
         var info = InfoOf(p);
         if (info == null || info.Tier.Length == 0) return;
         var now = DateTime.UtcNow;

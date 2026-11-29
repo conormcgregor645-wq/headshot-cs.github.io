@@ -1,6 +1,6 @@
-// TASHER: меню !vip (и админ-меню VIP) — список в центре экрана; вкладки и 2 колонки — только если заданы вкладки.
+// TASHER: общее меню !menu / !vip (и админ-меню VIP) — в центре экрана, как меню закупки: вкладки и 2 колонки.
 //   A / D — вкладки, W / S — выбор пункта, E — выбрать (вкл/выкл), R или Tab — закрыть. Пока меню открыто, игрок стоит на месте.
-// Вкладки можно задать через Tab("…") перед пунктами; сейчас !vip показывает только бонусы — одним списком, без вкладок.
+// Вкладки задаются через Tab("…") перед пунктами: Привилегия · Настройки · Игра (MenuManager.OpenHub).
 // Панель в центре экрана держится, только пока её присылают постоянно: её перебивают подсказки игры и другие сообщения,
 // поэтому она отправляется игроку каждый тик (как в стандартном меню CounterStrikeSharp), иначе меню мигает.
 using System.Text;
@@ -37,6 +37,8 @@ public class TasherMenu(string title, BasePlugin plugin) : IMenu
     public List<ChatMenuOption> MenuOptions { get; } = new();
     public PostSelectAction PostSelectAction { get; set; } = PostSelectAction.Close;
     public bool ExitButton { get; set; } = true;
+    /// <summary>С какой вкладки открывать меню (если на ней есть пункты).</summary>
+    public int StartTab { get; set; }
 
     /// <summary>Пункты, добавленные после этого вызова, попадают во вкладку с таким названием.</summary>
     public void Tab(string name) => _tabs.Add(name);
@@ -99,6 +101,7 @@ public class TasherMenu(string title, BasePlugin plugin) : IMenu
 
     private int FirstTab()
     {
+        if (StartTab > 0 && StartTab < TabCount && ItemsOf(StartTab).Count > 0) return StartTab;
         for (var t = 0; t < TabCount; t++) if (ItemsOf(t).Count > 0) return t;
         return 0;
     }
@@ -224,7 +227,7 @@ public class TasherMenu(string title, BasePlugin plugin) : IMenu
     private static (string Name, string State) Split(string text)
     {
         var plain = Clean(text);
-        foreach (var v in new[] { "НЕТ ДОСТУПА", "ВЫКЛ", "ВКЛ", "NO ACCESS", "OFF", "ON" })
+        foreach (var v in new[] { "НЕТ ДОСТУПА", "КУПИТЬ", "ВЫКЛ", "ВКЛ", "NO ACCESS", "OFF", "ON" })
             if (plain.EndsWith(" " + v, StringComparison.OrdinalIgnoreCase))
                 return (plain[..^(v.Length + 1)].Trim(), v.ToUpperInvariant());
         return (plain, "");
@@ -241,8 +244,8 @@ public class TasherMenu(string title, BasePlugin plugin) : IMenu
         sb.Append($"<font color='{nc}'>{(selected ? "<b>" : "")}{Esc(name)}{(selected ? "</b>" : "")}</font>");
         if (state.Length > 0)
         {
-            var c = disabled ? Na : state is "ВКЛ" or "ON" ? On : Off;
-            var label = state is "НЕТ ДОСТУПА" or "NO ACCESS" ? "—" : state;
+            var c = disabled ? Na : state is "ВКЛ" or "ON" ? On : state is "КУПИТЬ" ? Dim : Off;
+            var label = state is "НЕТ ДОСТУПА" or "NO ACCESS" ? "—" : state is "КУПИТЬ" ? "на сайте" : state;
             sb.Append($"<font color='{c}'>&nbsp;{Esc(label)}</font>");
         }
         return sb.ToString();
@@ -275,10 +278,11 @@ public class TasherMenu(string title, BasePlugin plugin) : IMenu
         else
         {
             // одна колонка, если пунктов мало или это меню без вкладок с длинными названиями (админ-меню, список игроков)
-            var cols = tabs ? Cols : 1;
+            // две колонки — только когда все названия вкладки короткие, иначе их пришлось бы обрезать
+            var cols = tabs && items.All(i => Split(m.MenuOptions[i].Text).Name.Length <= 12) ? Cols : 1;
             var sel = Math.Clamp(st.Index, 0, items.Count - 1);
             var totalRows = (items.Count + cols - 1) / cols;
-            var visRows = tabs ? Rows : Rows + 2;
+            var visRows = cols > 1 ? Rows : Rows + 2;
             var selRow = sel / cols;
             var startRow = Math.Clamp(selRow - visRows / 2, 0, Math.Max(0, totalRows - visRows));
             var endRow = Math.Min(totalRows, startRow + visRows);
