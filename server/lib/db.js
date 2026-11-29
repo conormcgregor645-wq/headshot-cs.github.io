@@ -246,6 +246,14 @@ function open(file) {
     `UPDATE users SET cos_eq = json_remove(cos_eq, '$.model') WHERE json_extract(cos_eq, '$.model') IN ('md_spiderman','md_flash','md_batman');`,
     // 26: модели персонажей продаются на срок (7 дней, 30 дней, год): until — до какого времени (NULL — навсегда, так остаются купленные раньше)
     `ALTER TABLE cos_own ADD COLUMN until INTEGER;`,
+    // 27: привилегии копятся: у игрока может быть несколько (TITAN и KING), включена ровно одна, время идёт только у неё.
+    // active=1 — включена, действует до until; active=0 — на паузе, осталось left_ms. grants — журнал выдач (кто, когда, откуда).
+    // Переносим действующие выдачи: у каждой привилегии остаток = её конец − сейчас; включит старшую сам сайт (control.normalize).
+    `CREATE TABLE tier_own(sid TEXT NOT NULL, tier TEXT NOT NULL, active INTEGER NOT NULL DEFAULT 0, until INTEGER NOT NULL DEFAULT 0,
+       left_ms INTEGER NOT NULL DEFAULT 0, since INTEGER NOT NULL, src TEXT NOT NULL DEFAULT '', note TEXT NOT NULL DEFAULT '', PRIMARY KEY(sid, tier));
+     INSERT INTO tier_own(sid, tier, active, until, left_ms, since, src, note)
+       SELECT sid, tier, 0, 0, MAX(until) - CAST(strftime('%s','now') AS INTEGER) * 1000, MIN(from_at), MAX(src), MAX(note)
+       FROM grants WHERE revoked_at IS NULL AND until > CAST(strftime('%s','now') AS INTEGER) * 1000 GROUP BY sid, tier;`,
   ];
   for (let v = ver; v < MIG.length; v++) {
     db.exec("BEGIN");

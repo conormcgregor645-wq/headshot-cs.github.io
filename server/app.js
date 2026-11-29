@@ -238,7 +238,7 @@ get("/api/health", () => ({ ok: true, t: now() }));
 
 get("/api/me", ctx => {
   if (!ctx.user) return { user: null };
-  return { user: pubUser(ctx.user), items: userItems(ctx.user.id), loadout: userLoadout(ctx.user.id), cos: userCos(ctx.user), purchases: userPurchases(ctx.user.id), freeCases: freeCases(ctx.user.id), wheel: WHEEL.state(ctx.user), earn: EARN.today(ctx.user.steamid), quests: QUESTS.state(ctx.user.steamid), achPaid: (ACH.check(ctx.user.steamid), ACH.paid(ctx.user.steamid)), achProg: ACH.progress(ctx.user.steamid), pass: PASS.state(ctx.user.steamid) };
+  return { tiers: CTL.tiersOf(ctx.user.steamid), user: pubUser(ctx.user), items: userItems(ctx.user.id), loadout: userLoadout(ctx.user.id), cos: userCos(ctx.user), purchases: userPurchases(ctx.user.id), freeCases: freeCases(ctx.user.id), wheel: WHEEL.state(ctx.user), earn: EARN.today(ctx.user.steamid), quests: QUESTS.state(ctx.user.steamid), achPaid: (ACH.check(ctx.user.steamid), ACH.paid(ctx.user.steamid)), achProg: ACH.progress(ctx.user.steamid), pass: PASS.state(ctx.user.steamid) };
 });
 
 // надеть / снять предмет за сторону (ct или t)
@@ -850,7 +850,15 @@ post("/api/shop/tier", ctx => {
   });
   console.log(`[shop] ${u.name}(${u.id}) ${what} за ${price} ₽`);
   vipSync();
-  return { ...out, price, what, statuses: CTL.statuses(), purchases: userPurchases(u.id) };
+  return { ...out, price, what, statuses: CTL.statuses(), tiers: CTL.tiersOf(u.steamid), purchases: userPurchases(u.id) };
+});
+// переключить включённую привилегию на другую свою (у прежней время встаёт на паузу); выключить все нельзя
+post("/api/tier/switch", ctx => {
+  const u = needUser(ctx); rateLimit("tsw:" + u.id, 10, 60e3);
+  const r = CTL.switchTier(u.steamid, String(ctx.body.tier || ""));
+  if (r.error) bad(r.error, 409);
+  vipSync(); styleSync(); TOP_CACHE.v = null;
+  return r;
 });
 post("/api/shop/cos", ctx => {
   const u = needUser(ctx); rateLimit("cos:" + u.id, 30, 60e3);
@@ -1191,7 +1199,7 @@ function serveIndex(req, res) {
     INDEX = { mtime: st.mtimeMs, a: html.slice(0, i), b: html.slice(i), tag: sha(html).slice(0, 16) };
   }
   const u = sessionUser(req);
-  const data = u ? { user: pubUser(u), items: userItems(u.id), loadout: userLoadout(u.id), cos: userCos(u), purchases: userPurchases(u.id), freeCases: freeCases(u.id), wheel: WHEEL.state(u), earn: EARN.today(u.steamid), quests: QUESTS.state(u.steamid), achPaid: (ACH.check(u.steamid), ACH.paid(u.steamid)), achProg: ACH.progress(u.steamid), pass: PASS.state(u.steamid) } : { user: null, quests: QUESTS.state(null), pass: PASS.state(null) };
+  const data = u ? { user: pubUser(u), tiers: CTL.tiersOf(u.steamid), items: userItems(u.id), loadout: userLoadout(u.id), cos: userCos(u), purchases: userPurchases(u.id), freeCases: freeCases(u.id), wheel: WHEEL.state(u), earn: EARN.today(u.steamid), quests: QUESTS.state(u.steamid), achPaid: (ACH.check(u.steamid), ACH.paid(u.steamid)), achProg: ACH.progress(u.steamid), pass: PASS.state(u.steamid) } : { user: null, quests: QUESTS.state(null), pass: PASS.state(null) };
   // джекпот без отметки времени сервера — иначе страница никогда не отдавалась бы из кэша (время сверит первый опрос)
   data.owner = CFG.owner; data.pdVer = PD_VER; if (u) data.pdOk = hasConsent(u.steamid);
   data.clans = clansOut(u); { const ev = EVENTS.state(); delete ev.now; data.events = ev; } { const v = JP.view(u); delete v.now; data.jackpot = v; }
