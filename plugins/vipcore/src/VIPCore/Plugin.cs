@@ -21,8 +21,21 @@ public class Plugin(IServiceProvider serviceProvider, Config<VipConfig> coreConf
     public override string ModuleVersion => $"v{typeof(Plugin).Assembly.GetName().Version!.ToString(3)}";
 
     public readonly FakeConVar<bool> EnableConVar = new("css_vip_enable", "", true);
-    // TASHER: меню !menu / !vip — панелью перед глазами с курсором-прицелом (1) или списком в центре экрана (0)
-    public readonly FakeConVar<bool> PanelMenu = new("tasher_menu_panel", "Меню панелью перед глазами (1) или списком в центре экрана (0)", true);
+    // TASHER: вид меню !menu / !vip — из файла tasher_menu.txt в папке настроек VIPCore (пишет deploy/menu-addon.sh):
+    // 2 — интерфейс игры с курсором мыши (нужен аддон tasher_menu), 1 — панель перед глазами (по умолчанию), 0 — список в центре
+    public int MenuMode
+    {
+        get
+        {
+            try
+            {
+                var f = Path.Combine(ConfigSystem.CoreConfigDirectory, "tasher_menu.txt");
+                if (File.Exists(f) && int.TryParse(File.ReadAllText(f).Trim(), out var v) && v is >= 0 and <= 2) return v;
+            }
+            catch { }
+            return 1;
+        }
+    }
 
     private VipCoreApi _api = null!;
     private PlayersManager _players = null!;

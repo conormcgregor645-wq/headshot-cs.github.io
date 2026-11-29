@@ -90,11 +90,24 @@ public class MenuManager
     private const string Site = "tashercs.ru";
 
     // пункты вкладки «Игра»: название и команда, которую выполняет игрок (ответ приходит в чат)
-    private static readonly (string Name, string Cmd)[] GameItems =
+    private static readonly (string Name, string Cmd, string Desc, string Icon)[] GameItems =
     [
-        ("Мой рейтинг", "css_rank"), ("Топ-10", "css_top"), ("Баланс ТК", "css_tk"),
-        ("Задания дня", "css_quests"), ("Пропуск", "css_pass"), ("Скины", "css_ws")
+        ("Мой рейтинг", "css_rank", "Очки и место за месяц", "#"), ("Топ-10", "css_top", "Лучшие игроки месяца", "10"),
+        ("Баланс ТК", "css_tk", "Тащер Коины за игру", "ТК"), ("Задания дня", "css_quests", "Награды за игру сегодня", "!"),
+        ("Пропуск", "css_pass", "Уровень и награды пропуска", "★"), ("Скины", "css_ws", "Скины выбираются на сайте", "AK")
     ];
+    // описания для карточек интерфейса с мышью: бонусы привилегии и настройки эффектов
+    private static readonly Dictionary<string, (string, string)> FeatureInfo = new()
+    {
+        ["Money"] = ("Доплата к деньгам в начале раунда", "$"), ["HealthRegen"] = ("Здоровье восстанавливается вне боя", "+HP"),
+        ["Vampirism"] = ("Часть урона возвращается здоровьем", "HP"),
+    };
+    private static readonly Dictionary<string, (string, string)> SettingInfo = new()
+    {
+        ["Трассеры пуль"] = ("Линия от каждого выстрела", "///"), ["След гранат"] = ("Цветной след броска", "~"),
+        ["Урон у прицела"] = ("Цифры урона при попадании", "-27"), ["Своя модель"] = ("Модель персонажа из магазина", "*"),
+        ["Эффект убийства"] = ("Вспышка на месте убийства", "!"), ["Звук убийства"] = ("Звук при каждом убийстве", "♪"),
+    };
 
     private static T? TryCap<T>(PluginCapability<T> cap) where T : class
     {
@@ -113,10 +126,24 @@ public class MenuManager
             var left = exp == 0 ? "навсегда" : $"ещё {Math.Max(1, (int)Math.Ceiling((exp - DateTimeOffset.UtcNow.ToUnixTimeSeconds()) / 86400.0))} дн.";
             title = $"{vip.Group} · {left}";
         }
-        // панель перед глазами (курсор — прицел) или, если tasher_menu_panel 0, список в центре экрана
-        IMenu menu; Action<string> tab;
-        if (_plugin.PanelMenu.Value) { var pm = new VIPCore.Menus.TasherPanel(title, _plugin) { StartTab = startTab }; menu = pm; tab = pm.Tab; }
-        else { var tm = new VIPCore.Menus.TasherMenu(title, _plugin) { StartTab = startTab }; menu = tm; tab = tm.Tab; }
+        // вид меню — файл tasher_menu.txt (Plugin.MenuMode): 2 — интерфейс игры с мышью (аддон tasher_menu), 1 — панель перед глазами, 0 — список в центре
+        IMenu menu; Action<string> tab; VIPCore.Menus.TasherHud? hud = null;
+        switch (_plugin.MenuMode)
+        {
+            case 2:
+                hud = new VIPCore.Menus.TasherHud(title, _plugin) { StartTab = startTab, SideKey = "Привилегия", SideValue = vip != null ? title : "нет" };
+                hud.Notes["Привилегия"] = vip != null ? "Бонусы привилегии · включаются и выключаются здесь" : "Привилегия даёт бонусы в каждом раунде";
+                hud.Notes["Настройки"] = "Эффекты, которые видишь ты · некупленное — на сайте";
+                hud.Notes["Игра"] = "Ответ придёт в чат";
+                menu = hud; tab = hud.Tab; break;
+            case 1: { var pm = new VIPCore.Menus.TasherPanel(title, _plugin) { StartTab = startTab }; menu = pm; tab = pm.Tab; break; }
+            default: { var tm = new VIPCore.Menus.TasherMenu(title, _plugin) { StartTab = startTab }; menu = tm; tab = tm.Tab; break; }
+        }
+        // описание карточки (видно только в интерфейсе с мышью)
+        void Meta(ChatMenuOption o, string desc, string icon = "", string action = "", string foot = "")
+        {
+            hud?.Describe(o, new VIPCore.Menus.TasherHud.Meta(desc, icon, "", action, foot));
+        }
 
         // 1. Привилегия: бонусы, которые можно включать и выключать (снаряжение выдаётся само и здесь не показывается)
         tab("Привилегия");
@@ -137,16 +164,20 @@ public class MenuManager
                 catch (Exception e) { _plugin.Logger.LogError("Exception in OnFeatureDisplay of '{feature}': {e}", feature.Name, e); }
                 var name = _plugin.Translate(player, feature.Name);
                 var vipNow = vip;
-                menu.AddMenuOption(string.IsNullOrEmpty(args.Display) ? name : $"{name} {args.Display}",
+                var opt = menu.AddMenuOption(string.IsNullOrEmpty(args.Display) ? name : $"{name} {args.Display}",
                     (controller, _) => OnFeatureSelected(controller, vipNow, feature), state is FeatureState.NoAccess);
+                var (fd, fi) = FeatureInfo.GetValueOrDefault(feature.Name, ("Бонус привилегии", "+"));
+                Meta(opt, fd, fi);
             }
-            if (features.Count == 0) menu.AddMenuOption("Бонусы выдаются сами", (_, _) => { }, true);
-            menu.AddMenuOption("Продлить", (c, _) => SiteHint(c, "Продлить привилегию", "Магазин → Привилегии"));
+            if (features.Count == 0) Meta(menu.AddMenuOption("Бонусы выдаются сами", (_, _) => { }, true), "HP, броня и гранаты — при каждом возрождении", "+", foot: "Работает");
+            Meta(menu.AddMenuOption("Продлить", (c, _) => { VIPCore.Menus.TasherHud.Close(c); SiteHint(c, "Продлить привилегию", "Магазин → Привилегии"); }),
+                $"Добавить дни на {Site}", "+", "На сайте");
         }
         else
         {
-            menu.AddMenuOption("Привилегии нет", (_, _) => { }, true);
-            menu.AddMenuOption("Купить", (c, _) => SiteHint(c, "Привилегии VIP…KING", "Магазин → Привилегии"));
+            Meta(menu.AddMenuOption("Привилегии нет", (_, _) => { }, true), "HP, броня, гранаты, деньги и своя модель", "VIP", foot: "Не куплена");
+            Meta(menu.AddMenuOption("Купить", (c, _) => { VIPCore.Menus.TasherHud.Close(c); SiteHint(c, "Привилегии VIP…KING", "Магазин → Привилегии"); }),
+                $"VIP…KING на {Site}", "$", "На сайте");
         }
 
         // 2. Настройки эффектов (из TASHER Style; если он не загружен — вкладки нет)
@@ -161,18 +192,21 @@ public class MenuManager
             {
                 var idx = i; var it = items[i];
                 var st = it.State switch { 1 => "ВКЛ", 0 => "ВЫКЛ", _ => "КУПИТЬ" };
-                menu.AddMenuOption($"{it.Name} [{st}]", (c, _) =>
+                var so = menu.AddMenuOption($"{it.Name} [{st}]", (c, _) =>
                 {
                     try { toggle(c, idx); } catch (Exception e) { _plugin.Logger.LogError("[TASHER] настройка: {e}", e.Message); }
                     OpenHub(c, 1);
                 });
+                var (sd, si) = SettingInfo.GetValueOrDefault(it.Name, ("Личная настройка", "*"));
+                Meta(so, sd, si);
             }
         }
 
         // 3. Игра: рейтинг, ТК, задания, пропуск — ответ приходит в чат
         tab("Игра");
-        foreach (var (name, cmd) in GameItems)
-            menu.AddMenuOption(name, (c, _) => { if (c.IsValid) c.ExecuteClientCommandFromServer(cmd); });
+        foreach (var (name, cmd, desc, icon) in GameItems)
+            Meta(menu.AddMenuOption(name, (c, _) => { if (!c.IsValid) return; VIPCore.Menus.TasherHud.Close(c); c.ExecuteClientCommandFromServer(cmd); }),
+                desc, icon, "Показать в чате");
 
         menu.Open(player);
     }

@@ -1,0 +1,399 @@
+/* TASHER: меню сервера (!menu / !vip) — в стиле меню закупки CS2.
+   Panorama CSS: px и %, flow-children вместо flex, visibility: collapse вместо display: none. */
+
+.tm-root
+{
+	width: 100%;
+	height: 100%;
+}
+
+.tm-dialog
+{
+	width: 1180px;
+	horizontal-align: center;
+	vertical-align: center;
+	flow-children: down;
+	padding: 26px 30px 20px;
+	background-color: rgba(13, 16, 20, 0.95);
+	border: 1px solid rgba(228, 174, 57, 0.28);
+	border-top: 3px solid #e4ae39;
+	border-radius: 4px;
+	box-shadow: rgba(0, 0, 0, 0.75) 0px 0px 40px 0px;
+	opacity: 1;
+	transform: translateY(0px);
+	transition-property: opacity, transform;
+	transition-duration: 0.16s;
+	transition-timing-function: ease-out;
+}
+
+.tm-dialog.TmHidden
+{
+	visibility: collapse;
+	opacity: 0;
+	transform: translateY(12px);
+}
+
+/* ---------- шапка ---------- */
+.tm-head
+{
+	width: 100%;
+	flow-children: right;
+	margin-bottom: 18px;
+}
+
+.tm-head-l
+{
+	width: fill-parent-flow(1.0);
+	flow-children: down;
+}
+
+.tm-kicker
+{
+	font-size: 15px;
+	font-weight: bold;
+	letter-spacing: 4px;
+	text-transform: uppercase;
+	color: #e4ae39;
+}
+
+.tm-title
+{
+	font-size: 40px;
+	font-weight: black;
+	letter-spacing: 3px;
+	text-transform: uppercase;
+	color: #f2f4f6;
+	margin-top: 2px;
+}
+
+.tm-head-r
+{
+	flow-children: down;
+	vertical-align: center;
+	margin-right: 22px;
+}
+
+.tm-side-k
+{
+	horizontal-align: right;
+	font-size: 13px;
+	font-weight: bold;
+	letter-spacing: 3px;
+	text-transform: uppercase;
+	color: #8b93a1;
+}
+
+.tm-side-v
+{
+	horizontal-align: right;
+	font-size: 32px;
+	font-weight: black;
+	color: #ffcf40;
+}
+
+.tm-close
+{
+	width: 56px;
+	height: 48px;
+	vertical-align: center;
+	background-color: rgba(255, 255, 255, 0.04);
+	border: 1px solid rgba(255, 255, 255, 0.16);
+	border-radius: 3px;
+	transition-property: background-color, border;
+	transition-duration: 0.12s;
+}
+
+.tm-close Label
+{
+	horizontal-align: center;
+	vertical-align: center;
+	font-size: 22px;
+	font-weight: bold;
+	color: #cfd4da;
+}
+
+.tm-close:hover
+{
+	sound: "UIPanorama.generic_button_rollover";
+	background-color: rgba(219, 68, 55, 0.22);
+	border-color: #db4437;
+}
+
+.tm-close:active
+{
+	sound: "UIPanorama.submenu_select";
+}
+
+/* ---------- вкладки ---------- */
+.tm-tabs
+{
+	width: 100%;
+	flow-children: right;
+	margin-bottom: 18px;
+}
+
+.tm-tab
+{
+	width: fill-parent-flow(1.0);
+	height: 46px;
+	margin-right: 10px;
+	background-color: rgba(36, 42, 50, 0.85);
+	border: 1px solid rgba(255, 255, 255, 0.06);
+	border-radius: 3px;
+	transition-property: background-color, border;
+	transition-duration: 0.12s;
+}
+
+.tm-tab Label
+{
+	horizontal-align: center;
+	vertical-align: center;
+	font-size: 16px;
+	font-weight: bold;
+	letter-spacing: 4px;
+	text-transform: uppercase;
+	color: #c3c9d1;
+}
+
+.tm-tab:hover
+{
+	sound: "UIPanorama.generic_button_rollover";
+	background-color: rgba(54, 62, 72, 0.95);
+	border-color: rgba(228, 174, 57, 0.45);
+}
+
+.tm-tab.TmActive
+{
+	background-color: rgba(228, 174, 57, 0.14);
+	border: 2px solid #e4ae39;
+}
+
+.tm-tab.TmActive Label
+{
+	color: #ffcf40;
+}
+
+.tm-tab.TmHidden
+{
+	visibility: collapse;
+}
+
+.tm-section
+{
+	font-size: 15px;
+	font-weight: bold;
+	letter-spacing: 4px;
+	text-transform: uppercase;
+	color: #8b93a1;
+	margin-bottom: 10px;
+}
+
+/* ---------- карточки ---------- */
+.tm-grid
+{
+	width: 100%;
+	flow-children: right-wrap;
+}
+
+.tm-card
+{
+	width: 271px;
+	height: 214px;
+	margin: 0px 12px 12px 0px;
+	flow-children: down;
+	padding: 14px 16px 12px;
+	background-color: gradient(linear, 0% 0%, 0% 100%, from(rgba(40, 46, 54, 0.92)), to(rgba(26, 30, 36, 0.92)));
+	border: 1px solid rgba(228, 174, 57, 0.35);
+	border-radius: 3px;
+	brightness: 1;
+	transition-property: background-color, border, brightness;
+	transition-duration: 0.12s;
+}
+
+.tm-card:hover
+{
+	sound: "UIPanorama.generic_button_rollover";
+	border-color: #e4ae39;
+	brightness: 1.18;
+}
+
+.tm-card:active
+{
+	sound: "UIPanorama.submenu_select";
+	brightness: 0.95;
+}
+
+.tm-card.TmHidden
+{
+	visibility: collapse;
+}
+
+.tm-card-top
+{
+	width: 100%;
+	flow-children: right;
+	margin-bottom: 8px;
+}
+
+.tm-card-icon
+{
+	width: fill-parent-flow(1.0);
+	font-size: 26px;
+	font-weight: black;
+	color: #e4ae39;
+}
+
+.tm-card-badge
+{
+	vertical-align: top;
+	font-size: 12px;
+	font-weight: bold;
+	letter-spacing: 1px;
+	padding: 3px 8px;
+	color: #e4ae39;
+	border: 1px solid rgba(228, 174, 57, 0.6);
+	border-radius: 2px;
+}
+
+.tm-card-name
+{
+	font-size: 20px;
+	font-weight: black;
+	letter-spacing: 1px;
+	text-transform: uppercase;
+	color: #f2f4f6;
+}
+
+.tm-card-desc
+{
+	width: 100%;
+	height: 42px;
+	margin-top: 4px;
+	font-size: 14px;
+	color: #9aa3ad;
+}
+
+.tm-card-act
+{
+	width: 100%;
+	height: 34px;
+	margin-top: 8px;
+	background-color: rgba(228, 174, 57, 0.10);
+	border: 1px solid rgba(228, 174, 57, 0.7);
+	border-radius: 2px;
+}
+
+.tm-card-act Label
+{
+	horizontal-align: center;
+	vertical-align: center;
+	font-size: 14px;
+	font-weight: bold;
+	letter-spacing: 2px;
+	text-transform: uppercase;
+	color: #ffcf40;
+}
+
+.tm-card-foot
+{
+	width: 100%;
+	margin-top: 6px;
+}
+
+.tm-card-state
+{
+	font-size: 13px;
+	font-weight: bold;
+	letter-spacing: 1px;
+	text-transform: uppercase;
+	color: #8b93a1;
+}
+
+/* состояния карточки */
+.tm-card.TmOn
+{
+	border-color: rgba(61, 220, 151, 0.55);
+}
+
+.tm-card.TmOn .tm-card-state,
+.tm-card.TmOn .tm-card-icon
+{
+	color: #3ddc97;
+}
+
+.tm-card.TmOn .tm-card-act
+{
+	background-color: rgba(61, 220, 151, 0.08);
+	border-color: rgba(61, 220, 151, 0.6);
+}
+
+.tm-card.TmOn .tm-card-act Label
+{
+	color: #8ff0c4;
+}
+
+.tm-card.TmOff .tm-card-state
+{
+	color: #ff6b6b;
+}
+
+.tm-card.TmBuy .tm-card-act
+{
+	background-color: rgba(181, 232, 83, 0.10);
+	border-color: rgba(181, 232, 83, 0.7);
+}
+
+.tm-card.TmBuy .tm-card-act Label
+{
+	color: #d4f58a;
+}
+
+.tm-card.TmLocked
+{
+	background-color: rgba(30, 33, 38, 0.85);
+	border-color: rgba(255, 255, 255, 0.08);
+	brightness: 0.7;
+}
+
+.tm-card.TmLocked:hover
+{
+	brightness: 0.8;
+}
+
+.tm-card.TmLocked .tm-card-act
+{
+	background-color: rgba(219, 68, 55, 0.10);
+	border-color: rgba(219, 68, 55, 0.6);
+}
+
+.tm-card.TmLocked .tm-card-act Label
+{
+	color: #ff8a80;
+}
+
+/* ---------- подвал ---------- */
+.tm-foot
+{
+	width: 100%;
+	flow-children: right;
+	margin-top: 8px;
+	padding-top: 12px;
+	border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.tm-status
+{
+	width: fill-parent-flow(1.0);
+	font-size: 16px;
+	font-weight: bold;
+	color: #d6dbe1;
+}
+
+.tm-hint
+{
+	font-size: 14px;
+	font-weight: bold;
+	letter-spacing: 2px;
+	text-transform: uppercase;
+	color: #8b93a1;
+}

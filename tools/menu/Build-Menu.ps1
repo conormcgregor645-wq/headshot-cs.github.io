@@ -1,0 +1,69 @@
+﻿# TASHER: меню сервера (!menu / !vip) как меню закупки CS2 — аддон Мастерской с разметкой Panorama.
+#
+# Что делает (на твоём компьютере, сервер не трогает):
+#   1. Создаёт аддон tasher_menu в CS2 Workshop Tools (content\csgo_addons\tasher_menu) с разметкой меню
+#      (tasher_menu.xml) и стилями (tasher_menu.css) из этой папки.
+#   2. Компилирует их resourcecompiler'ом в game\csgo_addons\tasher_menu (игра читает только скомпилированные _c).
+#   3. Дальше — Workshop Manager: New -> tasher_menu -> опубликовать (один раз), потом Update при изменениях.
+#
+# Запуск (PowerShell, из папки со скриптом):
+#   powershell -ExecutionPolicy Bypass -File .\Build-Menu.ps1
+#     -CS2Path — папка игры, если CS2 стоит не в стандартной библиотеке Steam
+#
+# Отдельный аддон, а не аддон моделей: меню нужна строка AllowCustomGameUI в addoninfo.txt — аддон моделей не трогаем.
+
+param(
+    [string]$CS2Path = "C:\Program Files (x86)\Steam\steamapps\common\Counter-Strike Global Offensive",
+    [string]$Addon = "tasher_menu"
+)
+$ErrorActionPreference = "Stop"
+$utf8 = New-Object System.Text.UTF8Encoding($false)
+function Say($ok, $msg) { if ($ok) { Write-Host "  OK  $msg" -ForegroundColor Green } else { Write-Host "  !!  $msg" -ForegroundColor Red } }
+
+$here = Split-Path -Parent $MyInvocation.MyCommand.Path
+$RC = "$CS2Path\game\bin\win64\resourcecompiler.exe"
+$CONTENT = "$CS2Path\content\csgo_addons\$Addon"
+$GAME = "$CS2Path\game\csgo_addons\$Addon"
+Write-Host "`nTASHER: меню сервера -> аддон '$Addon'`n" -ForegroundColor Cyan
+
+if (-not (Test-Path $RC)) { Say $false "нет resourcecompiler.exe: $RC — поставь CS2 Workshop Tools (в Steam: CS2 -> Свойства -> DLC) или укажи -CS2Path"; exit 1 }
+foreach ($f in @("tasher_menu.xml", "tasher_menu.css")) {
+    if (-not (Test-Path "$here\$f")) { Say $false "нет $f рядом со скриптом"; exit 1 }
+}
+
+# 1. исходники в аддон
+$cl = "$CONTENT\panorama\layout\custom_game"; $cs = "$CONTENT\panorama\styles\custom_game"
+$gl = "$GAME\panorama\layout\custom_game"; $gs = "$GAME\panorama\styles\custom_game"
+New-Item -ItemType Directory -Force -Path $cl, $cs, $gl, $gs | Out-Null
+[IO.File]::WriteAllText("$cl\tasher_menu.vxml", [IO.File]::ReadAllText("$here\tasher_menu.xml"), $utf8)
+[IO.File]::WriteAllText("$cs\tasher_menu.vcss", [IO.File]::ReadAllText("$here\tasher_menu.css"), $utf8)
+[IO.File]::WriteAllText("$CONTENT\panorama\preprocessor_config.txt", "`"PanzipCfg`"`r`n{`r`n    `"BlockDefs`"`r`n    {`r`n    }`r`n}`r`n", $utf8)
+$info = @'
+<!-- kv3 encoding:text:version{e21c7f3c-8a33-41c5-9977-a76d3a32aa0d} format:generic:version{7412167c-06e9-4698-aff2-e63eb59037e7} -->
+{
+    IsPlayable = false
+    Panorama =
+    {
+        AllowCustomGameUI = true
+        AddonLayoutPath = "panorama/layout/custom_game/"
+    }
+}
+'@
+[IO.File]::WriteAllText("$CONTENT\addoninfo.txt", $info, $utf8)
+Say $true "исходники в $CONTENT"
+
+# 2. компиляция
+& $RC -game "$CS2Path\game\csgo" -i "$cs\tasher_menu.vcss" -i "$cl\tasher_menu.vxml" -f -nop4 -v
+if ($LASTEXITCODE -ne 0) { Say $false "resourcecompiler завершился с ошибкой $LASTEXITCODE — пришли вывод выше"; exit 1 }
+$ok = $true
+foreach ($o in @("$gl\tasher_menu.vxml_c", "$gs\tasher_menu.vcss_c")) {
+    if (Test-Path $o) { Say $true "скомпилировано: $o" } else { Say $false "нет файла: $o"; $ok = $false }
+}
+if (-not $ok) { exit 1 }
+Copy-Item "$CONTENT\addoninfo.txt" "$GAME\addoninfo.txt" -Force
+
+Write-Host "`nГотово. Дальше:" -ForegroundColor Cyan
+Write-Host "  1. Открой CS2 Workshop Tools -> Workshop Manager (кнопка в окне выбора аддона)."
+Write-Host "  2. Первый раз: New -> папка '$Addon' -> в списке содержимого должны быть [vxml_c] и [vcss_c] -> название 'TASHER меню', видимость Public -> Submit."
+Write-Host "     Потом при изменениях: выбери аддон -> Update."
+Write-Host "  3. Пришли ID аддона (цифры из ссылки steamcommunity.com/sharedfiles/filedetails/?id=...)."
