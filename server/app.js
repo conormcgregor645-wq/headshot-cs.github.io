@@ -372,7 +372,7 @@ async function pollServers() {
   } catch (e) {}
 }
 if (CFG.gameServers.length && require.main === module) { pollServers(); setInterval(pollServers, 10e3).unref(); }
-get("/api/servers", async () => { if (!GS && CFG.gameServers.length) await pollServers(); return { servers: GS || [] }; });
+get("/api/servers", async () => { if (!GS && CFG.gameServers.length) await pollServers(); return { servers: GS || [], online: siteOnline() }; });
 
 // ---------- статистика игроков ----------
 // лига игрока: sr — сила, lg — номер лиги (null — калибровка), cl — сколько событий осталось до конца калибровки
@@ -1164,6 +1164,11 @@ function serveStatic(req, res, url) {
   });
 }
 
+// «онлайн на сайте»: кто открывал страницу или обращался к сайту за последние 2 минуты (открытая вкладка опрашивает
+// /api/servers раз в 15 секунд). Храним только в памяти хэш IP и время, на диск ничего не пишется.
+const SEEN = new Map();
+function siteSeen(req) { SEEN.set(sha(clientIp(req) || "?").slice(0, 16), now()); if (SEEN.size > 20000) for (const [k, t] of SEEN) if (now() - t > 120e3) SEEN.delete(k); }
+function siteOnline() { const t = now(); let n = 0; for (const [k, v] of SEEN) { if (t - v > 120e3) SEEN.delete(k); else n++; } return n; }
 // цифры для главной: игроков за всё время, убийств и часов за месяц, зарегистрировано на сайте (кэш на минуту)
 let SITE_ST = { t: 0, v: null };
 function siteStats() {
@@ -1192,7 +1197,7 @@ function serveIndex(req, res) {
   data.clans = clansOut(u); { const ev = EVENTS.state(); delete ev.now; data.events = ev; } { const v = JP.view(u); delete v.now; data.jackpot = v; }
   if (GS) data.servers = GS; else if (CFG.gameServers.length) data.servers = []; // опрос ещё не прошёл — страница сама запросит список
   data.bans = CTL.listBans(); data.statuses = CTL.statuses(); data.awards = CTL.listAwards();
-  data.site = siteStats();
+  data.site = { ...siteStats(), online: siteOnline() };
   // статистика призёров прошлых месяцев (для их профилей и медалей), даже если в этом месяце они не играли
   if (CFG.gameLogUnit) data.awardsP = [...new Set(data.awards.map(a => a.sid))].slice(0, 60).map(sid => withSkill(STATS.player(sid))).filter(Boolean);
   if (CFG.gameLogUnit) { data.stats = { period: GL.month(now()), players: statsTop(GL.month(now())).slice(0, 100) }; if (u) data.myStats = withSkill(STATS.player(u.steamid)) || null; if (LEAGUES_ENABLED) { data.leagues = SKILL.board(10); if (u) data.mySkill = SKILL.info(u.steamid); } } // UPD: лиги выключены — их данные на страницу не отдаём
@@ -1212,6 +1217,7 @@ const SEC_HEADERS = { "x-content-type-options": "nosniff", "referrer-policy": "s
 const server = http.createServer(async (req, res) => {
   for (const [k, v] of Object.entries(SEC_HEADERS)) res.setHeader(k, v);
   let url; try { url = new URL(req.url, CFG.site); } catch (e) { return send(res, 400, "bad url"); }
+  if (url.pathname === "/" || url.pathname.startsWith("/api/")) siteSeen(req);
   try {
     if (url.pathname.startsWith("/auth/")) { if (await authRoutes(req, res, url)) return; return send(res, 404, "Not found"); }
     if (url.pathname === "/api/clans/img" && req.method === "GET") return clanImg(req, res, url);

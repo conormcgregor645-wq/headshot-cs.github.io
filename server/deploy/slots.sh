@@ -17,7 +17,7 @@ for f in /etc/systemd/system/cs2.service /etc/systemd/system/cs2.service.d/*.con
 done
 [ "$changed" = 1 ] || { echo "не нашёл -maxplayers в команде запуска CS2 (cs2.service)"; exit 1; }
 # видимое число мест не должно резать настоящее
-for f in "$CSGO/cfg/server.cfg" "$CSGO/cfg/gamemode_competitive_server.cfg"; do
+for f in "$CSGO/cfg/server.cfg" "$CSGO/cfg/gamemode_competitive_server.cfg" "$CSGO/cfg/gamemode_casual_server.cfg"; do
   [ -f "$f" ] && sed -i '/^sv_visiblemaxplayers/d' "$f"
 done
 systemctl daemon-reload
