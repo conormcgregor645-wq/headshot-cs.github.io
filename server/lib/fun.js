@@ -1,7 +1,9 @@
 "use strict";
+// TasherCoin — ровно один коин, TasherCoins — несколько
+const tcw = n => Math.abs(+n) === 1 ? "TasherCoin" : "TasherCoins";
 // Игровые бонусы по журналу CS2: первая кровь, эйс (5 убийств за раунд) и победа в особом раунде
 // (раунд выбирает плагин TasherStyle и пишет в консоль строку «TASHERFUN special_win <режим> <ct|t>»).
-// ТК — зарегистрированным сразу на счёт, остальным копятся до первого входа на сайт. Разминка, тимкиллы и самоубийства не считаются.
+// TasherCoins — зарегистрированным сразу на счёт, остальным копятся до первого входа на сайт. Разминка, тимкиллы и самоубийства не считаются.
 // В чат игры пишем только итог особого раунда; первая кровь и эйс — молча (в игре у убившего только звук).
 
 const FIRST_BLOOD = { human: 20, bot: 5 };
@@ -27,7 +29,7 @@ function makeFun({ db, tx, addMoney, addXp = () => 0, eventMult = () => 1, inGam
   let lastSpecial = 0;
   const fresh = t => now() - t < 90e3; // объявляем только свежее (при перечитывании журнала после перезапуска — молча)
 
-  // начислить ТК (с суточным лимитом и множителем «Счастливого часа»); вернёт, сколько начислено
+  // начислить TasherCoins (с суточным лимитом и множителем «Счастливого часа»); вернёт, сколько начислено
   function pay(sid, tk, what, ref, t) {
     if (!sid || !(tk > 0)) return 0;
     let got = 0;
@@ -42,8 +44,8 @@ function makeFun({ db, tx, addMoney, addXp = () => 0, eventMult = () => 1, inGam
         else pend.run(sid, got, now());
       });
     } catch (e) { log.error("[fun]", e.message); got = 0; }
-    if (got) log.log(`[fun] ${sid} +${got} ТК: ${what}`);
-    // счётчик для достижений (первая кровь, эйс) — даже если ТК уже не начислились
+    if (got) log.log(`[fun] ${sid} +${got} ${tcw(got)}: ${what}`);
+    // счётчик для достижений (первая кровь, эйс) — даже если TasherCoins уже не начислились
     const kind = String(ref).split(":")[0];
     if (kind === "fb" || kind === "ace") { try { db.prepare("INSERT INTO fun_count(sid,kind,n) VALUES(?,?,1) ON CONFLICT(sid,kind) DO UPDATE SET n=n+1").run(sid, kind); } catch (e) { log.error("[fun] count", e.message); } }
     return got;
@@ -87,7 +89,7 @@ function makeFun({ db, tx, addMoney, addXp = () => 0, eventMult = () => 1, inGam
     const win = inGame().filter(([, tm]) => tm === team).map(([sid]) => sid);
     let got = 0;
     for (const sid of win) { const g = pay(sid, SPECIAL.tk, `Победа в особом раунде «${MODES[kind]}»`, `special:${t}`, t); if (g) xp(sid, SPECIAL.xp, t); got = Math.max(got, g); }
-    if (fresh(t)) say(`[TASHER] Особый раунд «${MODES[kind]}» выиграл ${team === "ct" ? "спецназ" : "террористы"}${win.length ? `: +${got || SPECIAL.tk} ТК каждому игроку команды` : ""}`);
+    if (fresh(t)) say(`[TASHER] Особый раунд «${MODES[kind]}» выиграл ${team === "ct" ? "спецназ" : "террористы"}${win.length ? `: +${got || SPECIAL.tk} ${tcw(got || SPECIAL.tk)} каждому игроку команды` : ""}`);
     return { kind, team, win };
   }
 

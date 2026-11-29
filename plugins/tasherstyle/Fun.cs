@@ -2,9 +2,9 @@
 // Особый раунд — раз в 2–3 раунда (не в разминку, не в пистолетный и не в овертайм). Режимы двух видов:
 //  • одинаковое оружие у всех (ножи, Deagle, AWP, скауты, Zeus, 1 HP, гранаты, невидимки с ножами) — закупка и подбор чужого запрещены;
 //  • правило поверх обычной игры (все с ВХ, только в голову, распрыжка, вампиры, бесконечные патроны) — закупка как обычно.
-// Итог раунда плагин пишет в консоль строкой «TASHERFUN special_win <режим> <ct|t>» — сайт читает журнал и начисляет ТК победителям.
+// Итог раунда плагин пишет в консоль строкой «TASHERFUN special_win <режим> <ct|t>» — сайт читает журнал и начисляет TasherCoins победителям.
 // UPD: дополнительных звуков в игре нет (ни серий, ни начала особого раунда) — слышен только купленный звук убийства (Effects.cs).
-// Первая кровь и эйс по-прежнему дают ТК и опыт пропуска — их считает сайт по журналу (server/lib/fun.js).
+// Первая кровь и эйс по-прежнему дают TasherCoins и опыт пропуска — их считает сайт по журналу (server/lib/fun.js).
 using System.Drawing;
 using System.Globalization;
 using CounterStrikeSharp.API;
@@ -243,7 +243,7 @@ public partial class TasherStyle
         if (m.Gravity > 0) SetCvar("sv_gravity", m.Gravity.ToString(CultureInfo.InvariantCulture), "800");
         if (kind == "hs") SetCvar("mp_damage_headshot_only", "1", "0");
         if (kind == "bhop") { SetCvar("sv_autobunnyhopping", "1", "0"); SetCvar("sv_enablebunnyhopping", "1", "0"); }
-        Server.PrintToChatAll($"{Prefix}{ChatColors.Gold}ОСОБЫЙ РАУНД: {m.Name}!{ChatColors.Default} {m.Hint}. Победившей команде — бонус ТК");
+        Server.PrintToChatAll($"{Prefix}{ChatColors.Gold}ОСОБЫЙ РАУНД: {m.Name}!{ChatColors.Default} {m.Hint}. Победившей команде — бонус TasherCoins");
         foreach (var p in Utilities.GetPlayers())
             if (p is { IsValid: true, IsBot: false, IsHLTV: false }) p.PrintToCenter($"ОСОБЫЙ РАУНД: {m.Name}");
         // UPD: без звука начала особого раунда — объявление только в чате и по центру экрана.
@@ -348,7 +348,7 @@ public partial class TasherStyle
     {
         if (_special == null) return HookResult.Continue;
         var team = e.Winner == 3 ? "ct" : e.Winner == 2 ? "t" : null;
-        // строка для сайта (он начисляет ТК победителям и пишет в чат)
+        // строка для сайта (он начисляет TasherCoins победителям и пишет в чат)
         if (team != null) Console.WriteLine($"TASHERFUN special_win {_specialKind} {team}");
         _resetNext.Clear();
         if (!_special.Free)

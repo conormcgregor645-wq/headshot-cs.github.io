@@ -400,7 +400,7 @@ const bal = u => db.prepare("SELECT tk, rub FROM users WHERE id=?").get(u.id);
   let st = P.state(sid); ok(st.me.lv === 5 && st.me.unclaimed === 5 && st.me.into === 10, "уровень 5, 5 бесплатных наград ждут", st.me);
   ok(thr(() => P.claim(u, { track: "p", lv: 1 }), /премиум/), "премиум-награду без премиума не забрать");
   const tk0 = bal(u).tk;
-  let r = P.claim(u, { track: "f", lv: 1 }); ok(r.got[0].txt === "110 ТК" && bal(u).tk === tk0 + 110, "забрал уровень 1: 110 ТК", r);
+  let r = P.claim(u, { track: "f", lv: 1 }); ok(r.got[0].txt === "110 TasherCoins" && bal(u).tk === tk0 + 110, "забрал уровень 1: 110 ТК", r);
   ok(thr(() => P.claim(u, { track: "f", lv: 1 }), /Уже получено/), "дважды не забрать");
   r = P.claim(u, { all: true }); ok(r.got.length === 4 && r.got.some(g => g.lv === 5 && /Кейс «Пистолетный»/.test(g.txt)) && db.prepare("SELECT n FROM case_free WHERE user_id=? AND k='pistol'").get(u.id).n === 1 && db.prepare("SELECT COUNT(*) n FROM items WHERE user_id=? AND src='pass'").get(u.id).n === 0, "«Забрать всё»: ТК и кейс копится для бесплатного открытия", r.got);
   ok(P.state(sid).me.unclaimed === 0, "всё получено");
@@ -413,7 +413,7 @@ const bal = u => db.prepare("SELECT tk, rub FROM users WHERE id=?").get(u.id);
   db.prepare("INSERT INTO cos_own(user_id,item_id,created_at) VALUES(?,?,?)").run(u.id, "fr_winter", T1);
   const t1 = bal(u).tk; ong = 0; grants.length = 0;
   r = P.claim(u, { track: "p", lv: 50 });
-  ok(grants.length === 1 && grants[0][1] === "KING" && grants[0][2] === 7 && ong === 1 && r.got.some(g => /2990 ТК вместо «Зима 2026»/.test(g.txt)) && bal(u).tk === t1 + 2990, "уровень 50: KING на 7 дней, уже купленная рамка — ТК", r.got);
+  ok(grants.length === 1 && grants[0][1] === "KING" && grants[0][2] === 7 && ong === 1 && r.got.some(g => /2990 TasherCoins вместо «Зима 2026»/.test(g.txt)) && bal(u).tk === t1 + 2990, "уровень 50: KING на 7 дней, уже купленная рамка — ТК", r.got);
   r = P.claim(u, { track: "f", lv: 10 }); ok(db.prepare("SELECT 1 FROM cos_own WHERE user_id=? AND item_id='sm_0'").get(u.id) && r.got[0].txt === "«Лайм»", "оформление из пропуска — в «Моих вещах»");
   // бусты: ×2 опыт на 24 ч (ур. 6), повторный буст продлевает срок; ×2 ТК — множитель для заработка за игру
   ok(P.boostMult(sid, "xp2", T1) === 1, "до буста множитель 1");
@@ -465,7 +465,7 @@ const bal = u => db.prepare("SELECT tk, rub FROM users WHERE id=?").get(u.id);
   // особый раунд: победителям по 50 ТК и 30 опыта
   team = [[hs, "ct"], [other, "t"], [third, "ct"]]; said.length = 0; xps.length = 0; b0 = tk0(); const p2 = pend(third), po = pend(other);
   ok(F.marker("TASHERFUN special_win wh ct", T2 += 60e3) && tk0() === b0 + 50 && pend(third) === p2 + 50 && pend(other) === po, "особый раунд «Все с ВХ»: +50 ТК победившей команде", tk0() - b0);
-  ok(said.some(m => /Особый раунд «Все с ВХ» выиграл спецназ: \+50 ТК каждому/.test(m)) && xps.filter(x => x[1] === 30).length === 2, "объявление и опыт за особый раунд", said);
+  ok(said.some(m => /Особый раунд «Все с ВХ» выиграл спецназ: \+50 TasherCoins каждому/.test(m)) && xps.filter(x => x[1] === 30).length === 2, "объявление и опыт за особый раунд", said);
   ok(F.marker("TASHERFUN special_win wh ct", T2 + 5e3) === null, "повтор в том же раунде не платит");
   ok(F.marker("TASHERFUN special_win rm_rf ct", T2 + 60e3) === null && F.marker("TASHERFUN special_win knife x", T2 + 90e3) === null && F.marker("xTASHERFUN special_win knife ct", T2 + 120e3) === null, "чужие строки не принимаются");
   ok(F.marker("TASHERFUN special_win awp t", T2 + 200e3, true) === null, "в разминке не платит");

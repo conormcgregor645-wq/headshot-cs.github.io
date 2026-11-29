@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Tasher CS2</title>
-<meta name="description" content="Tasher — сервера CS2 Public: ежемесячный рейтинг с призами, достижения, кланы, кейсы, апгрейд и джекпот за ТК.">
+<meta name="description" content="Tasher — сервера CS2 Public: ежемесячный рейтинг с призами, достижения, кланы, кейсы, апгрейд и джекпот за TasherCoins.">
 <meta property="og:title" content="Tasher — сервера CS2">
 <meta property="og:description" content="Public 5x5 с рейтингом, кланами, достижениями и бесплатными скинами. Заходи играть.">
 <meta property="og:type" content="website">
@@ -1478,6 +1478,25 @@ button.pf-role{cursor:pointer}button.pf-role:hover{border-color:color-mix(in srg
 .rt-c{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .rt-c svg{width:17px;height:17px;flex:none;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .rt-empty{padding:30px;text-align:center;color:var(--muted);background:var(--panel);border-radius:12px}
+/* вкладки рейтинга: месяц · за всё время · по TasherCoins */
+.rt-modes{display:inline-flex;gap:4px;padding:4px;margin:4px 0 2px;background:var(--panel);border:1px solid var(--line);border-radius:999px;align-self:flex-start;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.rt-modes::-webkit-scrollbar{display:none}
+.rt-modes button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 18px;border:0;border-radius:999px;background:none;color:var(--muted);font:inherit;font-size:14px;font-weight:800;white-space:nowrap;cursor:pointer;transition:background .18s var(--eo,ease-out),color .18s}
+.rt-modes button small{font-size:11px;font-weight:700;color:inherit;opacity:.75}
+.rt-modes button:hover{color:var(--fg)}
+.rt-modes button[aria-selected="true"]{background:var(--accent);color:var(--on-accent)}
+.rt-modes button:active{transform:scale(.97)}
+.rt-modes button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:560px){.rt-modes{display:flex;width:100%}.rt-modes button{flex:1;justify-content:center;padding:0 10px}.rt-modes button small{display:none}}
+#v-stats.rt-nomonth .rt-prizes,#v-stats.rt-nomonth #rtTimer,#v-stats.rt-nomonth #rtNote{display:none}
+.rt-all .rt-row{grid-template-columns:62px minmax(190px,1.7fr) 140px repeat(6,minmax(78px,.75fr))}
+.rt.rt-tkl{min-width:0}
+.rt-tkl .rt-row{grid-template-columns:62px minmax(180px,1fr) 200px 120px}
+.rt-tkl .rt-row>span:nth-child(n+3){justify-content:flex-start}
+.rt-tkl .rt-h span:nth-child(n+3){text-align:left}
+.rt-tkv{display:inline-flex;align-items:center;gap:7px;font-weight:900;font-size:16px;color:#d4f58a;font-variant-numeric:tabular-nums}
+.rt-tkv svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rt-tkv.big b{font-size:22px;font-style:italic}.rt-tkv.big svg{width:22px;height:22px}
 .przc.tk{background:rgba(181,232,83,0.140);color:#d4f58a}
 /* ===== пьедестал игроков ===== */
 .podium-m{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end}
@@ -1957,7 +1976,7 @@ nav a.on svg{filter:drop-shadow(0 0 6px rgba(181,232,83,0.800))}
 .own-link .cnt{margin-left:auto;min-width:20px;height:20px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 6px}
 @media (max-width:640px){.tk-reasons{grid-template-columns:1fr}.tk-stats{grid-template-columns:1fr 1fr}.tk-card{flex-wrap:wrap}.tk-side{flex-direction:row;align-items:center;width:100%;justify-content:space-between}.tk-foot .steam{width:100%;justify-content:center}}
 
-/* достижения: прогресс цифрами и награда ТК */
+/* достижения: прогресс цифрами и награда TasherCoins */
 .a-prog{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12px;color:var(--muted);margin-top:auto}
 .a-prog b{font-size:13px;font-weight:800;color:var(--fg);font-variant-numeric:tabular-nums}
 .a3.done .a-prog span{color:var(--live);font-weight:700}.a3.done .a-bar span{background:var(--live)}
@@ -3376,6 +3395,27 @@ footer nav a:hover,footer nav a:focus-visible{color:var(--fg);text-decoration-co
 .sv-empty{display:flex;flex-direction:column;gap:4px;padding:28px;border-radius:18px;background:var(--panel);border:1px dashed var(--line);text-align:center}
 .sv-empty span{color:var(--muted);font-size:14px}
 @media (prefers-reduced-motion:reduce){.sv,.sv:hover{transition:none;transform:none}}
+
+/* ===== таймер итогов месяца ===== */
+.rtt{position:relative;display:flex;flex-direction:column;gap:14px;padding:22px 24px 20px;border-radius:22px;border:1px solid rgba(245,196,81,.22);background:radial-gradient(90% 120% at 100% 0%,rgba(245,196,81,.10),transparent 60%),var(--panel);box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 24px 50px -24px rgba(0,0,0,.7)}
+.rtt-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.rtt-k{font-size:13px;font-weight:800;color:#f5c451}
+.rtt-when{font-size:13px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.rtt-d{display:flex;align-items:flex-start;gap:8px}
+.rtt-d>i{align-self:center;margin-top:-20px;font-style:normal;font-size:28px;font-weight:800;color:rgba(245,196,81,.55)}
+.rtt-u{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 2px 0;overflow:hidden}
+.rtt-u b{display:block;font-family:var(--f-display);font-size:clamp(30px,3.2vw,44px);font-weight:900;font-style:italic;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--fg)}
+.rtt-u span{font-size:12px;font-weight:600;color:var(--muted)}
+.rtt-u:last-child b{color:#f5c451}
+@media (prefers-reduced-motion:no-preference){.rtt-u b.rtt-in{animation:rttIn .22s cubic-bezier(.23,1,.32,1)}}
+@keyframes rttIn{from{transform:translateY(-35%);opacity:0}}
+.rtt-bar{height:6px;border-radius:6px;background:rgba(255,255,255,.07);overflow:hidden}
+.rtt-bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#b5e853,#f5c451);transition:width .6s cubic-bezier(.23,1,.32,1)}
+.rtt-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.rtt.urgent{border-color:rgba(255,106,61,.5);background:radial-gradient(90% 120% at 100% 0%,rgba(255,106,61,.14),transparent 60%),var(--panel)}
+.rtt.urgent .rtt-k,.rtt.urgent .rtt-u:last-child b{color:#ff8a5c}
+.rtt.urgent .rtt-bar i{background:linear-gradient(90deg,#f5c451,#ff6a3d)}
+@media (max-width:600px){.rtt{padding:18px 16px 16px}.rtt-d{gap:4px}.rtt-d>i{font-size:20px}.rtt-u{padding:2px 0 0}.rtt-u span{font-size:11px}}
 </style>
 </head>
 <body>
@@ -3452,7 +3492,7 @@ footer nav a:hover,footer nav a:focus-visible{color:var(--fg);text-decoration-co
       <section class="mode-hero" style="--img:var(--photo)">
         <a class="back" href="#play"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>Все режимы</a>
         <h1>PUBLIC</h1>
-        <p>Классический режим: террористы закладывают бомбу, спецназ защищает точки и обезвреживает заряд. Рейтинг, очки и ТК работают на всех серверах режима.</p>
+        <p>Классический режим: террористы закладывают бомбу, спецназ защищает точки и обезвреживает заряд. Рейтинг, очки и TasherCoins работают на всех серверах режима.</p>
         <div class="actions">
           <button class="ghost" id="cmdsBtn"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>Команды режима</button>
           <button class="steam" id="quickBtn"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="7 4 20 12 7 20"/></svg>Быстрая игра</button>
@@ -3485,24 +3525,36 @@ footer nav a:hover,footer nav a:focus-visible{color:var(--fg);text-decoration-co
     <div class="view" id="v-stats" hidden>
       <section class="rt-head">
         <div class="rt-intro page-head">
-          <h1>Рейтинг месяца</h1>
-          <p>Играй, набирай очки и забирай призы. Лучшие десять игроков получают медаль в профиль.</p>
+          <h1 id="rtTitle">Рейтинг месяца</h1>
+          <p id="rtLead">Играй, набирай очки и забирай призы. Лучшие десять игроков получают медаль в профиль.</p>
           <ul class="rt-prizes" aria-label="Призы месяца">
             <li><b class="pz-king">KING</b><span>1 место · 30 дней</span></li>
             <li><b class="pz-titan">TITAN</b><span>2–3 место · 30 дней</span></li>
             <li><b class="pz-cash">500 ₽</b><span>4–10 место · на баланс</span></li>
           </ul>
         </div>
-          <div class="rt-timer">
-            <small>До подведения итогов</small>
-            <div class="tparts"><div class="tp"><b id="tD">0</b><span>дней</span></div><span class="colon">:</span><div class="tp"><b id="tH">00</b><span>часов</span></div><span class="colon">:</span><div class="tp"><b id="tM">00</b><span>минут</span></div><span class="colon">:</span><div class="tp"><b id="tS">00</b><span>секунд</span></div></div>
+          <div class="rtt" id="rtTimer" role="timer" aria-label="До итогов месяца">
+            <div class="rtt-top"><span class="rtt-k">Итоги месяца через</span><span class="rtt-when" id="rttWhen"></span></div>
+            <div class="rtt-d">
+              <div class="rtt-u"><b id="tD">0</b><span id="tDl">дней</span></div><i aria-hidden="true">:</i>
+              <div class="rtt-u"><b id="tH">00</b><span>часов</span></div><i aria-hidden="true">:</i>
+              <div class="rtt-u"><b id="tM">00</b><span>минут</span></div><i aria-hidden="true">:</i>
+              <div class="rtt-u"><b id="tS">00</b><span>секунд</span></div>
+            </div>
+            <div class="rtt-bar" aria-hidden="true"><i id="rttBar"></i></div>
+            <div class="rtt-foot"><span id="rttPct"></span></div>
             <span id="mName" hidden></span><b id="mEnd" hidden></b>
           </div>
       </section>
+      <div class="rt-modes" id="rtMode" role="tablist" aria-label="Какой рейтинг показать">
+        <button type="button" role="tab" data-m="month" aria-selected="true">Месяц<small>с призами</small></button>
+        <button type="button" role="tab" data-m="all" aria-selected="false">За всё время</button>
+        <button type="button" role="tab" data-m="tk" aria-selected="false">По TasherCoins</button>
+      </div>
       <section class="podium-m" id="podM" aria-label="Топ-3"></section>
       <input type="search" id="q-stats" placeholder="Найти себя или друга в рейтинге">
       <div class="rt-wrap"><div class="rt" id="rtList"></div></div>
-      <p class="note">Призы выдаются в первый день месяца после проверки победителей на читы. Медаль за место остаётся в профиле навсегда, повторные места складываются: x2, x3 и так далее.</p>
+      <p class="note" id="rtNote">Призы выдаются в первый день месяца после проверки победителей на читы. Медаль за место остаётся в профиле навсегда, повторные места складываются: x2, x3 и так далее.</p>
       <!-- Лиги скрыты по UPD: оставляем только месячный рейтинг и очки. -->
     </div>
 
@@ -3516,12 +3568,12 @@ footer nav a:hover,footer nav a:focus-visible{color:var(--fg);text-decoration-co
       </div>
       <div id="clanMine"></div>
       <div class="rt-wrap"><div class="rt rt-clan" id="clanGrid"></div></div>
-      <p class="note">Кланы с 1 по 5 место получают призовой фонд в ТК: 120 000, 80 000, 50 000, 30 000 и 20 000. Фонд делится поровну между участниками клана, которые сыграли за месяц не меньше 10 часов. Итоги подводятся 1-го числа в 00:00 МСК.</p>
+      <p class="note">Кланы с 1 по 5 место получают призовой фонд в TasherCoins: 120 000, 80 000, 50 000, 30 000 и 20 000. Фонд делится поровну между участниками клана, которые сыграли за месяц не меньше 10 часов. Итоги подводятся 1-го числа в 00:00 МСК.</p>
     </div>
 
     <!-- ACHIEVEMENTS -->
     <div class="view" id="v-ach" hidden>
-      <div class="page-head"><h1>Достижения</h1><p>Выполняй условия на сервере, получай значки в профиль и награды в ТК. Чем реже достижение, тем больше за него дают.</p></div>
+      <div class="page-head"><h1>Достижения</h1><p>Выполняй условия на сервере, получай значки в профиль и награды в TasherCoins. Чем реже достижение, тем больше за него дают.</p></div>
       <div class="ach-who" id="achWho" hidden></div>
       <div class="ach-sum" id="achSum"></div>
       <div class="ach-tools"><div class="seg" id="achFilter" role="group" aria-label="Категория"></div><input type="search" id="achQ" placeholder="Поиск достижения"></div>
@@ -3550,7 +3602,7 @@ footer nav a:hover,footer nav a:focus-visible{color:var(--fg);text-decoration-co
     <div class="view" id="v-quests" hidden><div id="qBody"></div></div>
     <div class="view" id="v-pass" hidden><div id="psBody"></div></div>
     <div class="view" id="v-upgrade" hidden>
-      <div class="page-head"><h1>Апгрейд</h1><p>Поставь скины и ТК, выбери скин дороже и попробуй прокачать. Чем дороже цель, тем ниже шанс.</p></div>
+      <div class="page-head"><h1>Апгрейд</h1><p>Поставь скины и TasherCoins, выбери скин дороже и попробуй прокачать. Чем дороже цель, тем ниже шанс.</p></div>
       <div id="upBody"></div>
     </div>
 
@@ -3589,7 +3641,7 @@ footer nav a:hover,footer nav a:focus-visible{color:var(--fg);text-decoration-co
             <details><summary>Оплатил, но привилегии нет</summary><p>Привилегия выдаётся за 1–5 минут. Перезайди на сервер. Если через 15 минут её нет, создай обращение в теме «Оплата» и укажи почту из чека.</p></details>
             <details><summary>Скины не видно на сервере</summary><p>Проверь в инвентаре, что скин надет. Скины применяются после возрождения. Вывести их в Steam нельзя, они работают только на наших серверах.</p></details>
             <details><summary>Бан выдан по ошибке</summary><p>Выбери тему «Бан или мут». Если есть демка или запись экрана, приложи ссылку на неё.</p></details>
-            <details><summary>Не начислились ТК</summary><p>ТК начисляются за игру на сервере: 5 ТК за убийство игрока (+1 за хедшот), 1 ТК за убийство бота, 2 за помощь, 3 за установку бомбы, 5 за разминирование, 2 за победу команды в раунде и 1 ТК за каждую минуту в игре. Разминка не считается. Статус увеличивает начисление: VIP ×1.1, PREMIUM ×1.2, ELITE ×1.3, LEGEND ×1.5, TITAN ×1.75, KING ×2. Лимита в сутки нет. Сверху — бонусы: первая кровь в раунде (+20 ТК) и эйс (+100 ТК). На счёт ТК приходят примерно раз в 30 секунд; если ты ещё не входил на сайт, накопленное придёт при первом входе через Steam.</p></details>
+            <details><summary>Не начислились TasherCoins</summary><p>TasherCoins начисляются за игру на сервере: 5 TasherCoins за убийство игрока (+1 за хедшот), 1 TasherCoin за убийство бота, 2 за помощь, 3 за установку бомбы, 5 за разминирование, 2 за победу команды в раунде и 1 TasherCoin за каждую минуту в игре. Разминка не считается. Статус увеличивает начисление: VIP ×1.1, PREMIUM ×1.2, ELITE ×1.3, LEGEND ×1.5, TITAN ×1.75, KING ×2. Лимита в сутки нет. Сверху — бонусы: первая кровь в раунде (+20 TasherCoins) и эйс (+100 TasherCoins). На счёт TasherCoins приходят примерно раз в 30 секунд; если ты ещё не входил на сайт, накопленное придёт при первом входе через Steam.</p></details>
           </section>
           <section class="tk-mine" id="tkMine"></section>
         </aside>
@@ -3606,7 +3658,7 @@ footer nav a:hover,footer nav a:focus-visible{color:var(--fg);text-decoration-co
 
     <!-- ADMIN -->
     <div class="view" id="v-admin" hidden>
-      <div class="page-head"><h1>Админ-панель</h1><p>Управление сервером без программиста: баны, статусы, ТК и правила.</p></div>
+      <div class="page-head"><h1>Админ-панель</h1><p>Управление сервером без программиста: баны, статусы, TasherCoins и правила.</p></div>
       <div class="note warn demo-only">Демо-версия. На настоящем сайте сюда попадут только администраторы: роль проверяется после входа через Steam. Изменения сейчас сразу видны на сайте, но пропадут после перезагрузки страницы.</div>
       <div class="adm-tiles" id="admTiles"></div>
       <div class="seg" id="admTabs" role="group" aria-label="Раздел">
@@ -3662,8 +3714,8 @@ footer nav a:hover,footer nav a:focus-visible{color:var(--fg);text-decoration-co
         <form class="box adm-form" id="fEv" novalidate>
           <h3>Новое событие</h3>
           <div class="fgrid">
-            <label class="fld">Название<input id="evTitle" maxlength="40" placeholder="Например: Ночь двойных ТК"></label>
-            <label class="fld">Что даёт<select id="evKind"><option value="tk2">ТК за игру ×2</option><option value="xp2">Опыт пропуска ×2</option><option value="quest2">Награды за задания ×2</option></select></label>
+            <label class="fld">Название<input id="evTitle" maxlength="40" placeholder="Например: Ночь двойных TasherCoins"></label>
+            <label class="fld">Что даёт<select id="evKind"><option value="tk2">TasherCoins за игру ×2</option><option value="xp2">Опыт пропуска ×2</option><option value="quest2">Награды за задания ×2</option></select></label>
             <label class="fld">Когда<select id="evType"><option value="week">Каждую неделю</option><option value="once">Один раз</option></select></label>
           </div>
           <div class="ev-days" id="evDays" role="group" aria-label="Дни недели"></div>
@@ -3678,10 +3730,10 @@ footer nav a:hover,footer nav a:focus-visible{color:var(--fg);text-decoration-co
       </section>
       <section class="adm-pane" data-pane="tk" hidden>
         <form class="box adm-form" id="fTk" novalidate>
-          <h3>Выдать или списать ТК, рубли и опыт пропуска</h3>
+          <h3>Выдать или списать TasherCoins, рубли и опыт пропуска</h3>
           <div class="fgrid">
             <label class="fld">Игрок<input id="tkNick" list="tkNicks" required maxlength="32" placeholder="Ник игрока" autocomplete="off"><datalist id="tkNicks"></datalist></label>
-            <label class="fld">Валюта<select id="tkCur"><option value="tk">ТК (Тащер Коины)</option><option value="rub">Рубли на баланс</option><option value="xp">Опыт пропуска (2 000 = 1 уровень)</option></select></label>
+            <label class="fld">Валюта<select id="tkCur"><option value="tk">TasherCoins</option><option value="rub">Рубли на баланс</option><option value="xp">Опыт пропуска (2 000 = 1 уровень)</option></select></label>
             <label class="fld">Сумма<input id="tkAmt" type="number" min="1" step="1" required placeholder="500" inputmode="numeric"></label>
             <label class="fld">Действие<select id="tkOp"><option value="1">Начислить</option><option value="-1">Списать</option></select></label>
             <label class="fld">Причина<input id="tkWhy" maxlength="80" placeholder="Например: компенсация за технические работы"></label>
@@ -3709,20 +3761,20 @@ footer nav a:hover,footer nav a:focus-visible{color:var(--fg);text-decoration-co
     <!-- SKINS -->
     <div class="view" id="v-skins" hidden>
       <div class="note sk-gate" id="skGate">Ты не вошёл. Кейсы можно посмотреть, а чтобы открывать их и собирать инвентарь, войди через Steam. <button class="ghost" data-login>Войти</button></div>
-      <section class="cs-warn"><span class="cs-warn-ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div><b>Скины только для игры на серверах Tasher</b><p>Всё, что выпадает из кейсов, работает только у нас на серверах. Скины нельзя вывести в Steam, продать или обменять на деньги. Ненужный скин можно продать сайту за ТК.</p></div></section>
-      <div class="cs-top"><span class="cs-bal">Баланс <b id="csBal">0 ТК</b></span></div>
+      <section class="cs-warn"><span class="cs-warn-ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div><b>Скины только для игры на серверах Tasher</b><p>Всё, что выпадает из кейсов, работает только у нас на серверах. Скины нельзя вывести в Steam, продать или обменять на деньги. Ненужный скин можно продать сайту за TasherCoins.</p></div></section>
+      <div class="cs-top"><span class="cs-bal">Баланс <b id="csBal">0 TasherCoins</b></span></div>
       <section id="csCases"><div class="cs-grid" id="csGrid"></div></section>
 
     </div>
 
     <div class="view" id="v-inventory" hidden>
-      <div class="page-head"><h1>Инвентарь</h1><p>Все твои скины и агенты. Надевай их для игры на серверах, клей наклейки или продавай за ТК.</p></div>
-      <section id="csInv"><div class="cs-inv-tools"><div class="inv-val">Стоимость инвентаря <b id="invVal">0 ТК</b></div><div class="seg" id="invF" role="group" aria-label="Фильтр"><button data-f="all" aria-pressed="true">Все</button><button data-f="on" aria-pressed="false">Надето</button></div><button class="ghost inv-dall" id="invDall" type="button">Продать всё</button><select id="invSort" aria-label="Сортировка"><option value="r">Сначала редкие</option><option value="n">Сначала новые</option></select></div><div class="cs-inv" id="invGrid"></div></section>
+      <div class="page-head"><h1>Инвентарь</h1><p>Все твои скины и агенты. Надевай их для игры на серверах, клей наклейки или продавай за TasherCoins.</p></div>
+      <section id="csInv"><div class="cs-inv-tools"><div class="inv-val">Стоимость инвентаря <b id="invVal">0 TasherCoins</b></div><div class="seg" id="invF" role="group" aria-label="Фильтр"><button data-f="all" aria-pressed="true">Все</button><button data-f="on" aria-pressed="false">Надето</button></div><button class="ghost inv-dall" id="invDall" type="button">Продать всё</button><select id="invSort" aria-label="Сортировка"><option value="r">Сначала редкие</option><option value="n">Сначала новые</option></select></div><div class="cs-inv" id="invGrid"></div></section>
     </div>
 
 
     <div class="view" id="v-market" hidden>
-      <div class="page-head"><h1>Торговая площадка</h1><p>Покупай скины у других игроков и продавай свои за ТК. Комиссия площадки — 5% с продавца. Продать сайту мгновенно, без комиссии, можно в инвентаре.</p></div>
+      <div class="page-head"><h1>Торговая площадка</h1><p>Покупай скины у других игроков и продавай свои за TasherCoins. Комиссия площадки — 5% с продавца. Продать сайту мгновенно, без комиссии, можно в инвентаре.</p></div>
       <div id="mkBody"></div>
     </div>
 
@@ -3762,8 +3814,8 @@ footer nav a:hover,footer nav a:focus-visible{color:var(--fg);text-decoration-co
         <p>6.1. По итогам каждого календарного месяца игрок, занявший 1 место в рейтинге, получает Привилегию «KING» на 30 дней, игроки на 2–3 местах — Привилегию «TITAN» на 30 дней, игроки на 4–10 местах — 500 рублей на баланс сайта (баланс расходуется только на покупки на сайте и не выводится). Все игроки из первой десятки получают памятную медаль в профиль.</p>
         <p>6.2. Перед выдачей призов победители проверяются на нарушение правил. Нарушители исключаются из рейтинга, приз переходит следующему игроку.</p>
         <p>6.3. Баланс Сайта можно использовать только для оплаты услуг на Сайте. Вывод и обмен на деньги невозможен.</p>
-        <p>6.4. Тащер Коины (ТК) — внутренняя игровая валюта проекта. ТК начисляются за игру на серверах, за достижения и в разделе «Фортуна». ТК нельзя купить за деньги. ТК не являются денежными средствами, не возвращаются и не обмениваются на рубли.</p>
-        <p>6.5. Скины из раздела «Кейсы» — внутриигровое оформление, которое работает только на серверах проекта. Скины не являются предметами Steam, их нельзя вывести за пределы проекта, продать или обменять на деньги. Скин можно продать Сайту за ТК или использовать в разделах «Апгрейд» и «Джекпот». Содержимое кейса, результат апгрейда и победитель джекпота определяются случайно с шансами, указанными на Сайте.</p>
+        <p>6.4. TasherCoins (Тащер Коины) — внутренняя игровая валюта проекта. TasherCoins начисляются за игру на серверах, за достижения и в разделе «Фортуна». TasherCoins нельзя купить за деньги. TasherCoins не являются денежными средствами, не возвращаются и не обмениваются на рубли.</p>
+        <p>6.5. Скины из раздела «Кейсы» — внутриигровое оформление, которое работает только на серверах проекта. Скины не являются предметами Steam, их нельзя вывести за пределы проекта, продать или обменять на деньги. Скин можно продать Сайту за TasherCoins или использовать в разделах «Апгрейд» и «Джекпот». Содержимое кейса, результат апгрейда и победитель джекпота определяются случайно с шансами, указанными на Сайте.</p>
         <p>6.6. Призы раздела «Фортуна» и клановые призы выдаются бесплатно. Исполнитель вправе менять их состав и шансы, публикуя актуальные условия на Сайте.</p>
         <h2>7. Реквизиты Исполнителя</h2>
         <p data-own="card"></p>
@@ -3939,9 +3991,9 @@ footer nav a:hover,footer nav a:focus-visible{color:var(--fg);text-decoration-co
     <label class="fld">Название<input id="ncNameIn" maxlength="24" placeholder="Например, Волки Севера" required></label>
     <label class="fld">Тег (2–5 символов)<input id="ncTagIn" maxlength="5" placeholder="WOLF" required pattern="[A-Za-zА-Яа-яЁё0-9]{2,5}"></label>
     <div class="fld">Цвет рамки<div class="nc-colors" id="ncColors"></div></div>
-    <div class="nc-price"><div><span>Стоимость</span><b>50 000 ТК</b></div><div><span>У тебя</span><b id="ncHave">0 ТК</b></div></div>
+    <div class="nc-price"><div><span>Стоимость</span><b>50 000 TasherCoins</b></div><div><span>У тебя</span><b id="ncHave">0 TasherCoins</b></div></div>
     <p id="ncMsg"></p>
-    <div class="row"><button type="button" id="ncClose">Отмена</button><button type="submit" class="primary" id="ncSubmit">Создать за 50 000 ТК</button></div>
+    <div class="row"><button type="button" id="ncClose">Отмена</button><button type="submit" class="primary" id="ncSubmit">Создать за 50 000 TasherCoins</button></div>
   </form>
 </div>
 
@@ -4052,6 +4104,8 @@ function lsGet(k,kind){try{const v=JSON.parse(localStorage.getItem(k)||"null");r
 (function(){const T=window.TSRV;if(!T||typeof T!=="object")return;try{const uid=T.user?String(T.user.id):"",cur=localStorage.getItem("srvUid");
   if(cur===null||(uid&&cur!==uid)){["cos1","myClan","myClanImg","clanBank","clanBank2","clanMade","jp1","ntf1","tickets","tkLog","tkSpent","wallet","wheel","inv2","caseDay","skins","demoLogin","tkSeen"].forEach(k=>localStorage.removeItem(k));localStorage.setItem("srvUid",uid)}}catch(e){}})();
 const NF=new Intl.NumberFormat("ru-RU"),fmt=n=>NF.format(n).replace(/\s/g,"\u202f");
+// TasherCoin — ровно один коин, TasherCoins — несколько (и валюта вообще)
+const tcw=n=>Math.abs(+n)===1?"TasherCoin":"TasherCoins";
 function rng(seed){return()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646}}
 const R=rng(11);
 
@@ -4068,7 +4122,7 @@ const players=NICKS.map((n,i)=>{const kills=Math.round(300+R()*5600);const death
   return{id:i,n,kills,deaths,kd:+(kills/deaths).toFixed(2),hs,hrs,pts,mvp:Math.round(kills/18),c:AVC[i%6],r:rankIdx(pts),w:share}});
 const XPL=[];// игроки из итогов месяца, которых нет в рейтинге текущего месяца
 const CLX=[];// участники кланов без статистики за месяц — чтобы их профиль тоже открывался
-const P=n=>players.find(p=>p.n===n)||(typeof guests!=="undefined"&&guests.find(p=>p.n===n))||XPL.find(p=>p.n===n)||CLX.find(p=>p.n===n)||(()=>{try{return logged&&ME.n===n?ME:undefined}catch(e){return undefined}})();
+const P=n=>players.find(p=>p.n===n)||(typeof RTX!=="undefined"&&RTX.find(p=>p.n===n))||(typeof guests!=="undefined"&&guests.find(p=>p.n===n))||XPL.find(p=>p.n===n)||CLX.find(p=>p.n===n)||(()=>{try{return logged&&ME.n===n?ME:undefined}catch(e){return undefined}})();
 const isKing=p=>{try{if(window.TSRV){const s=srvStatusOf(p);return!!s&&s.t==="KING"}return(MEDALS.get(p)||[]).some(m=>m.place<=3&&m.month===LAST_MONTH)}catch(e){return false}};
 // статусы игроков с сервера: SteamID64 -> {t, u, f}
 let SRV_ST=new Map();
@@ -4229,7 +4283,7 @@ document.addEventListener("click",e=>{const c=e.target.closest("[data-connect]")
   const sv=e.target.closest(".srv[data-s],.sv[data-s],.hs[data-s]");if(sv)openServer(+sv.dataset.s)},true);
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches(".srv[data-s],.sv[data-s],.hs[data-s]"))openServer(+e.target.dataset.s);if(e.key==="Escape"&&$("drawer").hidden){$("srvModal").hidden=true;$("cmdModal").hidden=true}});
 $("quickBtn").onclick=()=>{const best=SERVERS.filter(s=>s.cur<s.max-1).sort((a,b)=>b.cur-a.cur)[0];if(best)connect(SERVERS.indexOf(best))};
-const CMDS=[["!menu","меню сервера (то же, что !vip): привилегия, настройки эффектов, рейтинг, задания"],["!rank","твои очки и место в рейтинге"],["!top","топ-10 сервера"],["!tk","баланс Тащер Коинов"],["!rs","обнулить счёт за карту"],["!rtv","голосовать за смену карты"],["!nominate","предложить карту"],["!ws","скины оружия, бесплатно (или раздел «Скины» на сайте)"],["!knife","выбор ножа, бесплатно"],["!vip","меню привилегии"],["!medic","аптечка +40 HP (ELITE и выше)"],["!guns","меню оружия (LEGEND и выше)"],["!calladmin","позвать администратора"],["!report","пожаловаться на игрока"]];
+const CMDS=[["!menu","меню сервера (то же, что !vip): привилегия, настройки эффектов, рейтинг, задания"],["!rank","твои очки и место в рейтинге"],["!top","топ-10 сервера"],["!tk","баланс TasherCoins"],["!rs","обнулить счёт за карту"],["!rtv","голосовать за смену карты"],["!nominate","предложить карту"],["!ws","скины оружия, бесплатно (или раздел «Скины» на сайте)"],["!knife","выбор ножа, бесплатно"],["!vip","меню привилегии"],["!medic","аптечка +40 HP (ELITE и выше)"],["!guns","меню оружия (LEGEND и выше)"],["!calladmin","позвать администратора"],["!report","пожаловаться на игрока"]];
 if(window.TSRV)CMDS.splice(0,CMDS.length,["!ws","где выбрать скины: инвентарь на сайте tashercs.ru"],["!wp","обновить скины вручную (обычно не нужно: они ставятся сами)"]);
 $("cmdList").innerHTML=CMDS.map(([c,d])=>`<div><code>${c}</code><span>${d}</span></div>`).join("");
 $("cmdsBtn").onclick=()=>{$("cmdModal").hidden=false;$("cmClose").focus()};
@@ -4261,7 +4315,7 @@ const ACH_ART=[
  ["Особое","Легенда сервера","Получи все остальные достижения",0.4,["m",15]]
 ];
 // без картинок: n = место под картинку из ChatGPT (номер = порядок в листах промптов)
-const ACH_NEW=[["Стрельба", "Новобранец", "Сделай 100 убийств",85,["n",0,"target"]], ["Стрельба", "Боец", "Сделай 1 000 убийств",52,["n",1,"target"]], ["Стрельба", "Опытный стрелок", "Сделай 5 000 убийств",20,["n",2,"target"]], ["Стрельба", "Машина войны", "Сделай 10 000 убийств",9,["n",3,"skull"]], ["Стрельба", "Живая легенда", "Сделай 50 000 убийств",1,["n",4,"skull"]], ["Стрельба", "Меткий глаз", "Сделай 100 убийств в голову",74,["n",5,"crosshair"]], ["Стрельба", "Снайперский инстинкт", "Сделай 500 убийств в голову",38,["n",6,"crosshair"]], ["Стрельба", "Мастер хедшотов", "Сделай 5 000 убийств в голову",5,["n",7,"skull"]], ["Стрельба", "Безупречный", "Сделай 10 000 убийств в голову",2,["n",8,"crown"]], ["Стрельба", "Открывающий", "Открой раунд первым убийством 500 раз",11,["n",9,"target"]], ["Стрельба", "Эйс-машина", "Сделай 5 убийств за один раунд 25 раз",2,["n",13,"crown"]], ["Оружие", "Калаш", "Сделай 100 убийств из AK-47",70,["n",31,"gun"]], ["Оружие", "Мастер калаша", "Сделай 1 000 убийств из AK-47",30,["n",32,"gun"]], ["Оружие", "Легенда АК", "Сделай 5 000 убийств из AK-47",7,["n",33,"gun"]], ["Оружие", "Эмка", "Сделай 100 убийств из M4A4",60,["n",34,"gun"]], ["Оружие", "Глушитель", "Сделай 100 убийств из M4A1-S",58,["n",35,"gun"]], ["Оружие", "Снайпер-ветеран", "Сделай 1 000 убийств из AWP",10,["n",36,"scope"]], ["Оружие", "Глаз бога", "Сделай 3 000 убийств из AWP",3,["n",37,"scope"]], ["Оружие", "Скаут", "Сделай 50 убийств из SSG 08",25,["n",38,"scope"]], ["Оружие", "Дигл", "Сделай 100 убийств из Desert Eagle",52,["n",39,"pistol"]], ["Оружие", "Король дигла", "Сделай 1 000 убийств из Desert Eagle",12,["n",40,"pistol"]], ["Оружие", "Юсп", "Сделай 100 убийств из USP-S",60,["n",42,"pistol"]], ["Оружие", "Мастер USP-S", "Сделай 1 000 убийств из USP-S",14,["n",43,"pistol"]], ["Оружие", "Глок", "Сделай 100 убийств из Glock-18",55,["n",44,"pistol"]], ["Оружие", "Тройка", "Сделай 100 убийств из Five-SeveN, Tec-9 или CZ75-Auto",26,["n",45,"pistol"]], ["Оружие", "Ковбой", "Сделай 50 убийств из R8 Revolver",6,["n",46,"pistol"]], ["Оружие", "Винтовочник", "Сделай 1 000 убийств из Galil AR, FAMAS, AUG или SG 553",12,["n",47,"gun"]], ["Оружие", "Пистолет-пулемётчик", "Сделай 500 убийств из любых пистолетов-пулемётов",23,["n",48,"gun"]], ["Оружие", "Дробовик", "Сделай 250 убийств из дробовиков",11,["n",49,"gun"]], ["Оружие", "Пулемётчик", "Сделай 100 убийств из Negev или M249",4,["n",50,"gun"]], ["Оружие", "Электрик", "Убей противника из Zeus x27",30,["n",51,"bolt"]], ["Оружие", "Финка", "Убей противника ножом",55,["n",52,"knife"]], ["Оружие", "Резник", "Сделай 100 убийств ножом",2,["n",53,"knife"]], ["Оружие", "Подрывник", "Сделай 10 убийств осколочной гранатой",35,["n",54,"grenade"]], ["Оружие", "Поджигатель", "Сделай 50 убийств коктейлем Молотова или зажигательной гранатой",10,["n",55,"fire"]], ["Оружие", "Обманщик", "Убей противника ложной гранатой",0.8,["n",56,"grenade"]], ["Оружие", "Арсенал", "Сделай хотя бы одно убийство из 20 разных видов оружия",9,["n",57,"gun"]], ["Командная игра", "Первые шаги", "Сыграй 100 раундов",82,["n",58,"users"]], ["Командная игра", "Ветеран раундов", "Сыграй 5 000 раундов",12,["n",59,"users"]], ["Командная игра", "Победитель", "Выиграй 100 раундов",78,["n",60,"trophy"]], ["Командная игра", "Чемпион", "Выиграй 1 000 раундов",35,["n",61,"trophy"]], ["Командная игра", "Непобедимый", "Выиграй 5 000 раундов",9,["n",62,"trophy"]], ["Командная игра", "Сапёр-новичок", "Установи бомбу 10 раз",70,["n",63,"bomb"]], ["Командная игра", "Подрывных дел мастер", "Установи бомбу 500 раз",6,["n",64,"bomb"]], ["Командная игра", "Кусачки", "Обезвредь бомбу 10 раз",48,["n",65,"cutter"]], ["Командная игра", "Главный сапёр", "Обезвредь бомбу 200 раз",5,["n",66,"cutter"]], ["Командная игра", "Помощник", "Сделай 100 помощей в убийствах",60,["n",70,"hand"]], ["Командная игра", "Правая рука", "Сделай 2 000 помощей в убийствах",4,["n",71,"hand"]], ["Верность", "Добро пожаловать", "Зайди на сервер впервые",99,["n",93,"flag"]], ["Верность", "Завсегдатай", "Проведи на сервере 10 часов",80,["n",94,"clock"]], ["Верность", "Свой человек", "Проведи на сервере 50 часов",45,["n",95,"clock"]], ["Верность", "Старожил", "Проведи на сервере 500 часов",4,["n",96,"clock"]], ["Верность", "Часть сервера", "Проведи на сервере 1 000 часов",1,["n",97,"clock"]], ["Сообщество", "Основатель", "Создай свой клан",3,["n",107,"flag"]], ["Сообщество", "Клан-чемпион", "Займи с кланом 1 место в рейтинге за месяц",0.3,["n",109,"crown"]], ["Сообщество", "Поддержка проекта", "Купи любую привилегию",6,["n",110,"star"]], ["Сообщество", "Исполнительный", "Заработай 1 000 ТК за игру на сервере",40,["n",111,"check"]], ["Сообщество", "Трудоголик", "Заработай 10 000 ТК за игру на сервере",8,["n",112,"check"]], ["Очки", "Золотая лихорадка", "Набери 5 000 очков за месяц",55,["n",114,"rank"]], ["Очки", "Хранитель", "Набери 10 000 очков за месяц",30,["n",115,"rank"]], ["Очки", "Орёл", "Набери 20 000 очков за месяц",9,["n",116,"rank"]], ["Очки", "Высший класс", "Набери 30 000 очков за месяц",4,["n",117,"rank"]], ["Очки", "Король месяца", "Займи 1 место в рейтинге месяца",0.5,["n",118,"rank"]], ["Очки", "В десятке", "Займи место в топ-10 рейтинга по итогам месяца",4,["n",130,"trophy"]], ["Сообщество", "Деловой", "Выполни 10 заданий",45,["n",131,"check"]], ["Сообщество", "Человек слова", "Выполни 100 заданий",10,["n",132,"check"]], ["Пропуск", "Сезонный боец", "Дойди до 10 уровня боевого пропуска",40,["n",133,"rank"]], ["Пропуск", "Ветеран сезона", "Дойди до 25 уровня боевого пропуска",15,["n",134,"rank"]], ["Пропуск", "Покоритель сезона", "Дойди до 50 уровня боевого пропуска",3,["n",135,"crown"]], ["Пропуск", "Премиум-боец", "Купи премиум-пропуск",8,["n",136,"star"]], ["Сообщество", "Командный дух", "Вступи в клан",35,["n",137,"users"]], ["Сообщество", "Модник", "Купи 5 предметов оформления",10,["n",138,"star"]], ["Сообщество", "Азарт", "Открой 100 кейсов",20,["n",139,"coin"]]];
+const ACH_NEW=[["Стрельба", "Новобранец", "Сделай 100 убийств",85,["n",0,"target"]], ["Стрельба", "Боец", "Сделай 1 000 убийств",52,["n",1,"target"]], ["Стрельба", "Опытный стрелок", "Сделай 5 000 убийств",20,["n",2,"target"]], ["Стрельба", "Машина войны", "Сделай 10 000 убийств",9,["n",3,"skull"]], ["Стрельба", "Живая легенда", "Сделай 50 000 убийств",1,["n",4,"skull"]], ["Стрельба", "Меткий глаз", "Сделай 100 убийств в голову",74,["n",5,"crosshair"]], ["Стрельба", "Снайперский инстинкт", "Сделай 500 убийств в голову",38,["n",6,"crosshair"]], ["Стрельба", "Мастер хедшотов", "Сделай 5 000 убийств в голову",5,["n",7,"skull"]], ["Стрельба", "Безупречный", "Сделай 10 000 убийств в голову",2,["n",8,"crown"]], ["Стрельба", "Открывающий", "Открой раунд первым убийством 500 раз",11,["n",9,"target"]], ["Стрельба", "Эйс-машина", "Сделай 5 убийств за один раунд 25 раз",2,["n",13,"crown"]], ["Оружие", "Калаш", "Сделай 100 убийств из AK-47",70,["n",31,"gun"]], ["Оружие", "Мастер калаша", "Сделай 1 000 убийств из AK-47",30,["n",32,"gun"]], ["Оружие", "Легенда АК", "Сделай 5 000 убийств из AK-47",7,["n",33,"gun"]], ["Оружие", "Эмка", "Сделай 100 убийств из M4A4",60,["n",34,"gun"]], ["Оружие", "Глушитель", "Сделай 100 убийств из M4A1-S",58,["n",35,"gun"]], ["Оружие", "Снайпер-ветеран", "Сделай 1 000 убийств из AWP",10,["n",36,"scope"]], ["Оружие", "Глаз бога", "Сделай 3 000 убийств из AWP",3,["n",37,"scope"]], ["Оружие", "Скаут", "Сделай 50 убийств из SSG 08",25,["n",38,"scope"]], ["Оружие", "Дигл", "Сделай 100 убийств из Desert Eagle",52,["n",39,"pistol"]], ["Оружие", "Король дигла", "Сделай 1 000 убийств из Desert Eagle",12,["n",40,"pistol"]], ["Оружие", "Юсп", "Сделай 100 убийств из USP-S",60,["n",42,"pistol"]], ["Оружие", "Мастер USP-S", "Сделай 1 000 убийств из USP-S",14,["n",43,"pistol"]], ["Оружие", "Глок", "Сделай 100 убийств из Glock-18",55,["n",44,"pistol"]], ["Оружие", "Тройка", "Сделай 100 убийств из Five-SeveN, Tec-9 или CZ75-Auto",26,["n",45,"pistol"]], ["Оружие", "Ковбой", "Сделай 50 убийств из R8 Revolver",6,["n",46,"pistol"]], ["Оружие", "Винтовочник", "Сделай 1 000 убийств из Galil AR, FAMAS, AUG или SG 553",12,["n",47,"gun"]], ["Оружие", "Пистолет-пулемётчик", "Сделай 500 убийств из любых пистолетов-пулемётов",23,["n",48,"gun"]], ["Оружие", "Дробовик", "Сделай 250 убийств из дробовиков",11,["n",49,"gun"]], ["Оружие", "Пулемётчик", "Сделай 100 убийств из Negev или M249",4,["n",50,"gun"]], ["Оружие", "Электрик", "Убей противника из Zeus x27",30,["n",51,"bolt"]], ["Оружие", "Финка", "Убей противника ножом",55,["n",52,"knife"]], ["Оружие", "Резник", "Сделай 100 убийств ножом",2,["n",53,"knife"]], ["Оружие", "Подрывник", "Сделай 10 убийств осколочной гранатой",35,["n",54,"grenade"]], ["Оружие", "Поджигатель", "Сделай 50 убийств коктейлем Молотова или зажигательной гранатой",10,["n",55,"fire"]], ["Оружие", "Обманщик", "Убей противника ложной гранатой",0.8,["n",56,"grenade"]], ["Оружие", "Арсенал", "Сделай хотя бы одно убийство из 20 разных видов оружия",9,["n",57,"gun"]], ["Командная игра", "Первые шаги", "Сыграй 100 раундов",82,["n",58,"users"]], ["Командная игра", "Ветеран раундов", "Сыграй 5 000 раундов",12,["n",59,"users"]], ["Командная игра", "Победитель", "Выиграй 100 раундов",78,["n",60,"trophy"]], ["Командная игра", "Чемпион", "Выиграй 1 000 раундов",35,["n",61,"trophy"]], ["Командная игра", "Непобедимый", "Выиграй 5 000 раундов",9,["n",62,"trophy"]], ["Командная игра", "Сапёр-новичок", "Установи бомбу 10 раз",70,["n",63,"bomb"]], ["Командная игра", "Подрывных дел мастер", "Установи бомбу 500 раз",6,["n",64,"bomb"]], ["Командная игра", "Кусачки", "Обезвредь бомбу 10 раз",48,["n",65,"cutter"]], ["Командная игра", "Главный сапёр", "Обезвредь бомбу 200 раз",5,["n",66,"cutter"]], ["Командная игра", "Помощник", "Сделай 100 помощей в убийствах",60,["n",70,"hand"]], ["Командная игра", "Правая рука", "Сделай 2 000 помощей в убийствах",4,["n",71,"hand"]], ["Верность", "Добро пожаловать", "Зайди на сервер впервые",99,["n",93,"flag"]], ["Верность", "Завсегдатай", "Проведи на сервере 10 часов",80,["n",94,"clock"]], ["Верность", "Свой человек", "Проведи на сервере 50 часов",45,["n",95,"clock"]], ["Верность", "Старожил", "Проведи на сервере 500 часов",4,["n",96,"clock"]], ["Верность", "Часть сервера", "Проведи на сервере 1 000 часов",1,["n",97,"clock"]], ["Сообщество", "Основатель", "Создай свой клан",3,["n",107,"flag"]], ["Сообщество", "Клан-чемпион", "Займи с кланом 1 место в рейтинге за месяц",0.3,["n",109,"crown"]], ["Сообщество", "Поддержка проекта", "Купи любую привилегию",6,["n",110,"star"]], ["Сообщество", "Исполнительный", "Заработай 1 000 TasherCoins за игру на сервере",40,["n",111,"check"]], ["Сообщество", "Трудоголик", "Заработай 10 000 TasherCoins за игру на сервере",8,["n",112,"check"]], ["Очки", "Золотая лихорадка", "Набери 5 000 очков за месяц",55,["n",114,"rank"]], ["Очки", "Хранитель", "Набери 10 000 очков за месяц",30,["n",115,"rank"]], ["Очки", "Орёл", "Набери 20 000 очков за месяц",9,["n",116,"rank"]], ["Очки", "Высший класс", "Набери 30 000 очков за месяц",4,["n",117,"rank"]], ["Очки", "Король месяца", "Займи 1 место в рейтинге месяца",0.5,["n",118,"rank"]], ["Очки", "В десятке", "Займи место в топ-10 рейтинга по итогам месяца",4,["n",130,"trophy"]], ["Сообщество", "Деловой", "Выполни 10 заданий",45,["n",131,"check"]], ["Сообщество", "Человек слова", "Выполни 100 заданий",10,["n",132,"check"]], ["Пропуск", "Сезонный боец", "Дойди до 10 уровня боевого пропуска",40,["n",133,"rank"]], ["Пропуск", "Ветеран сезона", "Дойди до 25 уровня боевого пропуска",15,["n",134,"rank"]], ["Пропуск", "Покоритель сезона", "Дойди до 50 уровня боевого пропуска",3,["n",135,"crown"]], ["Пропуск", "Премиум-боец", "Купи премиум-пропуск",8,["n",136,"star"]], ["Сообщество", "Командный дух", "Вступи в клан",35,["n",137,"users"]], ["Сообщество", "Модник", "Купи 5 предметов оформления",10,["n",138,"star"]], ["Сообщество", "Азарт", "Открой 100 кейсов",20,["n",139,"coin"]]];
 const CORDER=Object.keys(CATC);
 const ACHS=[...ACH_ART,...ACH_NEW].map((a,i)=>[a,i]).sort((x,y)=>CORDER.indexOf(x[0][0])-CORDER.indexOf(y[0][0])||x[1]-y[1]).map(x=>x[0]);
 const ACH_NEWIMG=(ACHIMG.new||[]);
@@ -4281,7 +4335,7 @@ function achCard(a){const r=rarity(a[3]);const src=achSrc(a);const col=achColor(
   const img=src?`<div class="a3-img" style="background-image:url(${src})">${a[4][0]!=="m"||ACHGOLD[ACHS.indexOf(a)]?svgIco(a,"bi"):""}`:`<div class="a3-img ph" style="--ic:${col}"><svg class="bigi" viewBox="0 0 24 24">${AIC[achIconKey(a)]||AIC.star}</svg>${svgIco(a,"bi")}`;
   const pr=ACHPR?ACHPR[ACHS.indexOf(a)]:null,t=pr?pr.t:targetOf(a),cur=pr?Math.min(pr.cur,t):0,done=pr&&pr.done,na=pr&&pr.na;
   const lbl=done?"Выполнено":na?"Пока не отслеживается":ACHPR?"Прогресс":"Войди, чтобы видеть прогресс";
-  return`<article class="a3 ${done?"done":""}${na?" na":""}" style="--rc:${r[2]}">${img}${a[0]==="Ивент"?'<span class="lim">ИВЕНТ</span>':""}</div><div class="a3-body"><h3>${a[1]}</h3><p>${a[2]}</p><div class="a-prog"><span>${lbl}</span><b>${na?"—":`${fmt(cur)} / ${fmt(t)}`}</b></div><div class="a-bar"><span style="width:${t&&!na?Math.max(done?100:0,cur/t*100):0}%"></span></div><div class="a-foot"><span><span class="rar">${r[1]}</span> · ${String(a[3]).replace(".",",")}%</span><span class="tkr" title="${done&&BAN_SRV?"Награда начислена":"Награда за достижение"}">${done&&BAN_SRV?"✓ ":""}+${fmt(achTK(a))} ТК</span></div></div></article>`}
+  return`<article class="a3 ${done?"done":""}${na?" na":""}" style="--rc:${r[2]}">${img}${a[0]==="Ивент"?'<span class="lim">ИВЕНТ</span>':""}</div><div class="a3-body"><h3>${a[1]}</h3><p>${a[2]}</p><div class="a-prog"><span>${lbl}</span><b>${na?"—":`${fmt(cur)} / ${fmt(t)}`}</b></div><div class="a-bar"><span style="width:${t&&!na?Math.max(done?100:0,cur/t*100):0}%"></span></div><div class="a-foot"><span><span class="rar">${r[1]}</span> · ${String(a[3]).replace(".",",")}%</span><span class="tkr" title="${done&&BAN_SRV?"Награда начислена":"Награда за достижение"}">${done&&BAN_SRV?"✓ ":""}+${fmt(achTK(a))} ${tcw(achTK(a))}</span></div></div></article>`}
 function drawAch(){const P2=ACHFOR&&P(ACHFOR);if(!P2)ACHFOR=null;ACHPR=P2?achProgress(P2):isLg()?achProgress():null;
   {const b=$("achWho");if(b){if(P2||ACHPR){const dn=ACHPR.filter(x=>x.done).length;b.hidden=false;b.innerHTML=`<div class="aw-l"><i class="aw-av" style="--ac:${(P2||ME).c}">${ini((P2||ME).n)}</i><div><small>${P2?"Достижения игрока":"Твои достижения"}</small><b>${esc((P2||ME).n)}</b></div></div><div class="aw-p"><b>${dn}</b><small>из ${ACHS.length} выполнено</small><div class="aw-bar"><span style="width:${dn/ACHS.length*100}%"></span></div></div><div class="aw-f seg" role="group" aria-label="Показать">${[["all","Все"],["done","Выполненные"],["todo","Не выполненные"]].map(([k,t])=>`<button type="button" data-achd="${k}" aria-pressed="${achDone===k}">${t}</button>`).join("")}</div>${P2?`<div class="aw-b"><button class="ghost" type="button" data-achback>К профилю</button>${isLg()?'<button class="ghost" type="button" data-achmine>Мои достижения</button>':""}</div>`:""}`}else b.hidden=true}}
   const hd=$("v-ach").querySelector(".page-head h1");if(hd)hd.textContent=P2?`Достижения · ${P2.n}`:"Достижения";
@@ -4290,7 +4344,7 @@ function drawAch(){const P2=ACHFOR&&P(ACHFOR);if(!P2)ACHFOR=null;ACHPR=P2?achPro
   $("achMore").hidden=list.length<=achShown;$("achMore").textContent=`Показать ещё (${list.length-achShown})`}
 drawAch();
 const rarest=[...ACHS].sort((a,b)=>a[3]-b[3])[0];
-$("achSum").innerHTML=`<div><b>${ACHS.length}</b>достижений</div><div><b>${ACAT.length-1}</b>категорий</div><div><b>${fmt(ACHS.reduce((s,a)=>s+achTK(a),0))} ТК</b>награда за все достижения</div><div><b>${rarest[1]}</b>самое редкое · ${String(rarest[3]).replace(".",",")}%</div>`;
+$("achSum").innerHTML=`<div><b>${ACHS.length}</b>достижений</div><div><b>${ACAT.length-1}</b>категорий</div><div><b>${fmt(ACHS.reduce((s,a)=>s+achTK(a),0))} ${tcw(ACHS.reduce((s,a)=>s+achTK(a),0))}</b>награда за все достижения</div><div><b>${rarest[1]}</b>самое редкое · ${String(rarest[3]).replace(".",",")}%</div>`;
 // ===== Достижения по настоящей статистике сервера =====
 // Считается то, что сервер реально записывает: убийства, хедшоты, помощи, раунды, победы, бомба, часы, стволы, очки месяца.
 // Остальное (прострелы, флешки, клатчи, серии дней…) пока не отслеживается — без выдуманного прогресса.
@@ -4372,10 +4426,10 @@ const CPRZ=[120000,80000,50000,30000,20000];
 const clanEach=(c,k)=>Math.floor(CPRZ[k]/Math.max(1,c.members.length));
 const clanKills=c=>c.members.reduce((s,m)=>s+m.kills,0);
 function drawClans(){const list=ranked();const q=$("clanQ").value.trim().toLowerCase();
-  $("clanPodium").innerHTML=[1,0,2].map(k=>{const c=list[k];if(!c)return"<div></div>";const i=clans.indexOf(c);return`<button class="pod p${k+1}" data-clan="${i}" style="--pc:${PLACE[k][0]};--pg:${PLACE[k][1]}"><span class="num">#${k+1}</span><span class="ava" style="${avaStyle(c)}">${avaHTML(c)}</span><span class="pl">#${k+1}</span><b>${esc(c.n)}</b><small>${fmt(score(c))} ${plural(score(c),"очко","очка","очков")}</small><span class="pod-meta"><span>${c.members.length}/${c.slots||30} игроков</span><span>У/С ${c.kd.toFixed(2)}</span></span><span class="pd-prize">${fmt(CPRZ[k])} ТК · ≈${fmt(clanEach(c,k))} каждому</span></button>`}).join("");
-  $("clanMine").innerHTML=myClan?"":`<div class="cl-cta"><div><b>У тебя нет клана</b><span>Создай свой за 50 000 ТК или подай заявку в любой клан из рейтинга.</span></div><button class="steam" id="newClanBtn">Создать клан</button></div>`;
+  $("clanPodium").innerHTML=[1,0,2].map(k=>{const c=list[k];if(!c)return"<div></div>";const i=clans.indexOf(c);return`<button class="pod p${k+1}" data-clan="${i}" style="--pc:${PLACE[k][0]};--pg:${PLACE[k][1]}"><span class="num">#${k+1}</span><span class="ava" style="${avaStyle(c)}">${avaHTML(c)}</span><span class="pl">#${k+1}</span><b>${esc(c.n)}</b><small>${fmt(score(c))} ${plural(score(c),"очко","очка","очков")}</small><span class="pod-meta"><span>${c.members.length}/${c.slots||30} игроков</span><span>У/С ${c.kd.toFixed(2)}</span></span><span class="pd-prize">${fmt(CPRZ[k])} ${tcw(CPRZ[k])} · ≈${fmt(clanEach(c,k))} каждому</span></button>`}).join("");
+  $("clanMine").innerHTML=myClan?"":`<div class="cl-cta"><div><b>У тебя нет клана</b><span>Создай свой за 50 000 TasherCoins или подай заявку в любой клан из рейтинга.</span></div><button class="steam" id="newClanBtn">Создать клан</button></div>`;
   const rows=list.map((c,k)=>[c,k]).filter(([c])=>!q||c.n.toLowerCase().includes(q)||c.t.toLowerCase().includes(q));
-  $("clanGrid").innerHTML=rtHead(["Место","Клан","Рейтинг","Игроков","Убийств","Средний У/С","Побед","Приз"])+(rows.length?rows.map(([c,k])=>`<div class="rt-row ${k<3?"top t"+(k+1):""} ${c===myClan?"me":""}" data-clan="${clans.indexOf(c)}" tabindex="0" role="button"><span class="rt-pl">${k+1}</span><span class="rt-who"><span class="cl-av" style="${avaStyle(c)}">${avaHTML(c)}</span><span class="nm">${esc(c.n)}</span><span class="ctag">${esc(c.t)}</span></span><span>${rtPts(score(c))}</span>${rc("users",c.members.length+"/"+(c.slots||30))}${rc("kill",fmt(clanKills(c)))}${rc("kd",c.members.length?c.kd.toFixed(2):"—")}${rc("win",c.wins)}<span>${k<5?`<span class="przc ${k===0?"god":k===1?"leg":"tk"}" title="≈${fmt(clanEach(c,k))} ТК каждому из ${c.members.length}">${fmt(CPRZ[k])} ТК</span>`:""}</span></div>`).join(""):`<div class="rt-empty">${q?`Клан «${esc(q)}» не найден`:"Кланов пока нет — создай первый"}</div>`);
+  $("clanGrid").innerHTML=rtHead(["Место","Клан","Рейтинг","Игроков","Убийств","Средний У/С","Побед","Приз"])+(rows.length?rows.map(([c,k])=>`<div class="rt-row ${k<3?"top t"+(k+1):""} ${c===myClan?"me":""}" data-clan="${clans.indexOf(c)}" tabindex="0" role="button"><span class="rt-pl">${k+1}</span><span class="rt-who"><span class="cl-av" style="${avaStyle(c)}">${avaHTML(c)}</span><span class="nm">${esc(c.n)}</span><span class="ctag">${esc(c.t)}</span></span><span>${rtPts(score(c))}</span>${rc("users",c.members.length+"/"+(c.slots||30))}${rc("kill",fmt(clanKills(c)))}${rc("kd",c.members.length?c.kd.toFixed(2):"—")}${rc("win",c.wins)}<span>${k<5?`<span class="przc ${k===0?"god":k===1?"leg":"tk"}" title="≈${fmt(clanEach(c,k))} ${tcw(clanEach(c,k))} каждому из ${c.members.length}">${fmt(CPRZ[k])} ${tcw(CPRZ[k])}</span>`:""}</span></div>`).join(""):`<div class="rt-empty">${q?`Клан «${esc(q)}» не найден`:"Кланов пока нет — создай первый"}</div>`);
   const nb=$("newClanBtn");if(nb)nb.onclick=tryNewClan}
 function clanCard(c,k,preview){const pc=k<3?PLACE[k][0]:c.c;return`<div class="ccard" ${preview?"":`data-clan="${clans.indexOf(c)}" tabindex="0" role="button"`} style="--pc:${pc}"><span class="cov ${c.cover?"":"gen"}" style="${c.cover?`background-image:url(${c.cover})`:`--cc:${c.c}`}"></span><span class="ava" style="${avaStyle(c)}">${avaHTML(c)}</span><span class="pl">#${k+1}</span><span class="cn"><span>${esc(c.n)}</span><span class="tagchip">${esc(c.t)}</span></span><span class="crow">Игроков<b>${ICO_USERS}${c.members.length}/${c.slots||30}</b></span><span class="crow">Рейтинг<b>${ICO_CROWN}${fmt(score(c))}</b></span></div>`}
 document.querySelectorAll("#clanPeriod button").forEach(b=>b.onclick=()=>{period=b.dataset.p;document.querySelectorAll("#clanPeriod button").forEach(x=>x.setAttribute("aria-pressed",x===b));drawClans()});
@@ -4426,23 +4480,23 @@ let clanMade=false;try{clanMade=localStorage.getItem("clanMade")==="1"}catch(e){
 function tryNewClan(){if(!logged){toast("Сначала войди через Steam");return}
   if(myClan){toast("У тебя уже есть клан");return}
   if(clanMade&&!SRV){toast("Клан можно создать только один раз");return}
-  if(ME.tk<CLAN_COST){toast(`Не хватает ${fmt(CLAN_COST-ME.tk)} ТК. ТК начисляются за игру на сервере`);return}
+  if(ME.tk<CLAN_COST){toast(`Не хватает ${fmt(CLAN_COST-ME.tk)} ${tcw(CLAN_COST-ME.tk)}. TasherCoins начисляются за игру на сервере`);return}
   openNewClan()}
-function openNewClan(){$("ncHave").textContent=fmt(ME.tk)+" ТК";$("clanModal").hidden=false;$("ncMsg").textContent="";$("ncMsg").className="";ncPrev();$("ncNameIn").focus()}
+function openNewClan(){$("ncHave").textContent=fmt(ME.tk)+" "+tcw(ME.tk);$("clanModal").hidden=false;$("ncMsg").textContent="";$("ncMsg").className="";ncPrev();$("ncNameIn").focus()}
 $("ncClose").onclick=()=>$("clanModal").hidden=true;
 $("clanModal").onclick=e=>{if(e.target.id==="clanModal")$("clanModal").hidden=true};
 $("clanForm").onsubmit=e=>{e.preventDefault();const n=$("ncNameIn").value.trim(),t=$("ncTagIn").value.trim().toUpperCase();
   if(SRV){const btn=$("ncSubmit");btn.disabled=true;$("ncMsg").textContent="Создаём…";$("ncMsg").className="ok";
-    api("/api/clans/create",{name:n,tag:t,color:draft.c,ava:draft.ava,cover:draft.cover}).then(r=>{srvClansApply(r);ME.tk=r.me.tk;drawChip();$("clanModal").hidden=true;toast(`Клан [${t}] создан. Списано 50 000 ТК`);const i=clans.indexOf(myClan);if(i>=0)openClan(i);else drawClans()})
+    api("/api/clans/create",{name:n,tag:t,color:draft.c,ava:draft.ava,cover:draft.cover}).then(r=>{srvClansApply(r);ME.tk=r.me.tk;drawChip();$("clanModal").hidden=true;toast(`Клан [${t}] создан. Списано 50 000 TasherCoins`);const i=clans.indexOf(myClan);if(i>=0)openClan(i);else drawClans()})
       .catch(err=>{$("ncMsg").textContent=err.message;$("ncMsg").className=""}).finally(()=>{btn.disabled=false});return}
   if(clans.some(c=>c.t===t)){$("ncMsg").textContent=`Тег [${t}] уже занят, придумай другой.`;$("ncMsg").className="";return}
   if(clans.some(c=>c.n.toLowerCase()===n.toLowerCase())){$("ncMsg").textContent="Клан с таким названием уже есть.";$("ncMsg").className="";return}
-  if(clanMade||ME.tk<CLAN_COST){$("ncMsg").textContent="Создать клан не получится: не хватает ТК или клан уже создавался.";return}
+  if(clanMade||ME.tk<CLAN_COST){$("ncMsg").textContent="Создать клан не получится: не хватает TasherCoins или клан уже создавался.";return}
   ME.tk-=CLAN_COST;clanMade=true;walletSave();
   myClan={n,t,c:draft.c,d:"Новый клан. Описание можно будет добавить в настройках.",members:[ME],pts:ME.pts,month:monthPts(ME),wins:0,kd:ME.kd,cover:draft.cover,ava:draft.ava};clans.push(myClan);
   try{localStorage.setItem("clanMade","1");localStorage.setItem("tkSpent",String(CLAN_COST));localStorage.setItem("myClan",JSON.stringify({n,t,c:draft.c}))}catch(e){}
   try{localStorage.setItem("myClanImg",JSON.stringify({ava:draft.ava,cover:draft.cover}))}catch(e){}
-  $("clanModal").hidden=true;drawClans();drawChip();toast(`Клан [${t}] создан. Списано 50 000 ТК`);openClan(clans.length-1)};
+  $("clanModal").hidden=true;drawClans();drawChip();toast(`Клан [${t}] создан. Списано 50 000 TasherCoins`);openClan(clans.length-1)};
 document.addEventListener("keydown",e=>{if(e.key==="Escape")$("clanModal").hidden=true});
 {const cb=$("clanBnrNew");if(cb)cb.onclick=tryNewClan}
 
@@ -4534,7 +4588,7 @@ function pfHTML(p,own){const st=statusOf(p),cl=clanOf(p)||(own?myClan:null),on=i
   ${st||cl?`<div class="pf-tags">${st?`<span class="pf-role" style="--tc:${TCOL(st.t)}"><i></i>${st.t}</span>`:""}${cl?`<button class="pf-role" data-clan="${clans.indexOf(cl)}"><i style="background:${cl.c}"></i>[${esc(cl.t)}] ${esc(cl.n)}</button>`:""}</div>`:""}
   <span class="pf-on ${on?"on":""}">${on?"В сети":"Был в сети "+dts(lastIn(p),1)}</span></div>
   ${pfBadges(p)}
-  <div class="pf-stats">${tkOf(p)==null?`<div><small>В игре</small><b>${svgI(PI.info)}<span>${ptStr(p.pt).replace(/ /g,"\u00a0")}</span></b></div>`:`<div><small>Тащер Коины</small><b>${svgI(PI.tk)}${fmt(tkOf(p))}</b></div>`}<div><small>Убийств</small><b>${svgI(PI.kill)}${fmt(p.kills)}</b></div><div><small>Смертей</small><b>${svgI(PI.skull)}${fmt(p.deaths)}</b></div><div><small>Хедшотов</small><b>${svgI(PI.hs)}${p.hs}%</b></div><div><small>У/С</small><b>${p.kd.toFixed(2)}</b></div></div></section>
+  <div class="pf-stats">${tkOf(p)==null?`<div><small>В игре</small><b>${svgI(PI.info)}<span>${ptStr(p.pt).replace(/ /g,"\u00a0")}</span></b></div>`:`<div><small>TasherCoins</small><b>${svgI(PI.tk)}${fmt(tkOf(p))}</b></div>`}<div><small>Убийств</small><b>${svgI(PI.kill)}${fmt(p.kills)}</b></div><div><small>Смертей</small><b>${svgI(PI.skull)}${fmt(p.deaths)}</b></div><div><small>Хедшотов</small><b>${svgI(PI.hs)}${p.hs}%</b></div><div><small>У/С</small><b>${p.kd.toFixed(2)}</b></div></div></section>
   <div class="pf-tabs" role="tablist">${tabs.map(([k,n,ic])=>`<button role="tab" data-pft="${k}" aria-selected="${k===cur}">${svgI(PI[ic])}<span>${n}</span></button>`).join("")}</div>
   <section class="pf-panel">${pfPanel(p,own,cur)}</section>`}
 function pfRows(rows){return`<div class="pf-rows">${rows.map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join("")}</div>`}
@@ -4569,7 +4623,7 @@ function pfPanel(p,own,tab){
     const st=statusOf(p);if(!st)return`<h2>Услуги</h2><div class="pf-empty">${own?"Активных услуг нет.":"У игрока нет активных услуг."}</div>${own?`<a class="steam pf-cta" href="#shop">Открыть магазин</a>`:""}`;
     const left=Math.max(0,Math.round((st.u-today)/864e5)),tot=Math.max(left,Math.round((st.u-st.f)/864e5))||30;
     return`<h2>Услуги</h2><div class="pf-srv" style="--tc:${TCOL(st.t)}"><div><b>${st.t}</b><small>Привилегия на серверах Public</small></div><div class="pf-srv-r"><span>до ${dstr(st.u)}</span><div class="bar"><span style="width:${left/tot*100}%"></span></div><small>осталось ${left} ${plural(left,"день","дня","дней")}</small></div>${own?`<a class="steam" href="#shop">Продлить</a>`:""}</div>`}
-  if(tab==="pay")return`<div class="pf-bal"><div><small>Баланс</small><b>${fmt(ME.balance)} ₽</b><button class="steam" id="pfTop">Пополнить</button></div><div><small>Тащер Коины</small><b class="tkc">${svgI(PI.tk)}${fmt(ME.tk)} ТК</b><span>${SRV&&SRV_EARN?`Сегодня за игру: ${fmt(Math.round(SRV_EARN.base*SRV_EARN.mult))} ТК${SRV_EARN.mult>1?` (×${SRV_EARN.mult} за статус)`:""}${SRV_EARN.pending?` · ещё ${fmt(SRV_EARN.pending)} ТК в пути`:""}`:"Только зарабатываются в игре, купить нельзя"}</span></div></div>
+  if(tab==="pay")return`<div class="pf-bal"><div><small>Баланс</small><b>${fmt(ME.balance)} ₽</b><button class="steam" id="pfTop">Пополнить</button></div><div><small>TasherCoins</small><b class="tkc">${svgI(PI.tk)}${fmt(ME.tk)} ${tcw(ME.tk)}</b><span>${SRV&&SRV_EARN?`Сегодня за игру: ${fmt(Math.round(SRV_EARN.base*SRV_EARN.mult))} ${tcw(Math.round(SRV_EARN.base*SRV_EARN.mult))}${SRV_EARN.mult>1?` (×${SRV_EARN.mult} за статус)`:""}${SRV_EARN.pending?` · ещё ${fmt(SRV_EARN.pending)} ${tcw(SRV_EARN.pending)} в пути`:""}`:"Только зарабатываются в игре, купить нельзя"}</span></div></div>
     <h2 class="pf-h2">История пополнений и покупок</h2>${PURCHASES.length?`<div class="pf-rows pf-hist">${PURCHASES.map(([d,t,s])=>`<div><span><small>${dts(d)}</small>${esc(t)}</span><b class="${s?"":"gift"}">${s?"−"+fmt(s)+" ₽":"Приз"}</b></div>`).join("")}</div>`:`<div class="pf-empty">Пополнений и покупок пока не было</div>`}`;
   if(tab==="set")return`<h2>Настройки</h2><div id="setSlot"></div>`;
   if(tab==="mine")return pfMine();
@@ -4787,7 +4841,7 @@ CASES.forEach(c=>{const r=rng(1000+(c.seed||c.p||5));const sh=a=>a.map(x=>[r(),x
   if(c.knife)add("knife",[5],c.k==="king"?6:10);if(c.gloves)add("gloves",[5],8);
   c.items=items;const ev=c.odds.reduce((s,o,r)=>s+o/100*DW[r],0)*(1-((c.knife||0)+(c.gloves||0))/100)+((c.knife||0)+(c.gloves||0))/100*DW[5];
   c.k2=(.7*(c.p||c.v))/ev});
-// цены LIS-SKINS (минимальная цена по качеству), 1 ₽ = 1 ТК
+// цены LIS-SKINS (минимальная цена по качеству), 1 ₽ = 1 TasherCoin
 const wIdx=f=>f<.07?0:f<.15?1:f<.38?2:f<.45?3:4;
 const skArr=(sk,st)=>st==="sv"?(sk[12]||[]):(st&&sk[10]&&sk[10].some(x=>x))?sk[10]:sk[9]||[];
 function skPrice(w,sk,wear,st){const a=skArr(sk,st);const i=wIdx(wear);let v=null;for(let d=0;d<5&&v==null;d++){v=a[i-d]??a[i+d]??null}if(v==null)return 0;return Math.round(v*(st===true&&!(sk[10]&&sk[10].some(x=>x))?1.4:1))}
@@ -4915,20 +4969,20 @@ function invCard(it){const w=invW(it),sk=invSk(it);if(!w||!sk)return"";const on=
   const sides=w.c==="item"?[]:sidesOf(w);
   return`<article class="iv${on?" on":""}" style="--rc:${RC[it.r]}"><div class="iv-top">${wr?`<span class="iv-w" style="--wc:${["#3ddc97","#9be15d","#f5c451","#ff8a3d","#eb4b4b"][wIdx(it.wear)]}">${WSH[wIdx(it.wear)]} <i>•</i> ${it.wear.toFixed(it.wear<.01?4:3)}</span>`:`<span class="iv-w" style="--wc:var(--rc)">${RN[it.r]}</span>`}${itBadge(it,"st-badge")}</div>
   <span class="pic">${art(w,sk,it.wear,it.stk||null)}</span>
-  <small class="iv-wn">${itPre(it)}${w.n}</small><b class="iv-sn">${sk[0]==="Vanilla"?"Обычный":sk[0]}</b><span class="val">${fmt(itDust(it))} ТК</span>
+  <small class="iv-wn">${itPre(it)}${w.n}</small><b class="iv-sn">${sk[0]==="Vanilla"?"Обычный":sk[0]}</b><span class="val">${fmt(itDust(it))} ${tcw(itDust(it))}</span>
   <div class="iv-acts">${sides.length?`<div class="iv-eq">${sides.map(sd=>{const o=onSide(it,sd),tn=sd==="ct"?"CT":"T";return`<button class="iv-sd ${sd}${o?" on":""}" data-ieq="${it.id}" data-side="${sd}" title="${o?"Снять":"Надеть"} за ${sd==="ct"?"спецназ":"террористов"}" aria-pressed="${o}">${o?`<svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>${tn}`:`Надеть ${tn}`}</button>`}).join("")}</div>`:""}
   ${STK_OK(w)||SRV?`<div class="iv-tools">${STK_OK(w)?`<button class="iv-tl" data-istk="${it.id}"><svg viewBox="0 0 24 24"><path d="M4 4h16v10l-6 6H4z"/><path d="M14 20v-6h6"/></svg>Наклейки</button>`:""}${SRV?`<button class="iv-tl" data-imk="${it.id}" title="Выставить на площадку другим игрокам"><svg viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v2a3 3 0 0 1-18 0z"/><path d="M5 13v7h14v-7"/></svg>Площадка</button>`:""}</div>`:""}
-  <button class="iv-del" data-idel="${it.id}" title="Продать сайту за ТК">Продать за ${fmt(itSell(it))} ТК</button></div></article>`}
+  <button class="iv-del" data-idel="${it.id}" title="Продать сайту за TasherCoins">Продать за ${fmt(itSell(it))} ${tcw(itSell(it))}</button></div></article>`}
 function drawInv(){const list=INV.filter(it=>invF==="all"||isOnIt(it)).sort($("invSort").value==="r"?(a,b)=>b.r-a.r||b.t-a.t:(a,b)=>b.t-a.t);
   $("invGrid").innerHTML=list.map(invCard).join("")||`<div class="pf-empty cs-empty">${!logged?"Войди через Steam, чтобы собирать скины.":invF==="on"?"Ничего не надето. Нажми «Надеть» на любом скине.":"Инвентарь пуст. Открой бесплатный ежедневный кейс, чтобы получить первый скин."}${logged&&invF==="all"?'<button class="steam" data-gocases>К кейсам</button>':""}</div>`;
-  {const free=INV.filter(it=>!isOnIt(it)),sum=free.reduce((s,it)=>s+itSell(it),0);const b=$("invDall");b.hidden=!free.length;b.textContent=`Продать всё сайту +${fmt(sum)} ТК`}
-  $("invCnt").textContent=INV.length?INV.length:"";$("invVal").textContent=fmt(INV.reduce((s,it)=>s+itDust(it),0))+" ТК"}
+  {const free=INV.filter(it=>!isOnIt(it)),sum=free.reduce((s,it)=>s+itSell(it),0);const b=$("invDall");b.hidden=!free.length;b.textContent=`Продать всё сайту +${fmt(sum)} ${tcw(sum)}`}
+  $("invCnt").textContent=INV.length?INV.length:"";$("invVal").textContent=fmt(INV.reduce((s,it)=>s+itDust(it),0))+" "+tcw(INV.reduce((s,it)=>s+itDust(it),0))}
 function drawSkGrid(){drawInv()}function drawCols(){}
-function drawSkins(){$("skGate").hidden=logged;$("csBal").textContent=logged?fmt(ME.tk)+" ТК":"—";$("csCases").hidden=false;drawCases();drawInv()}
+function drawSkins(){$("skGate").hidden=logged;$("csBal").textContent=logged?fmt(ME.tk)+" "+tcw(ME.tk):"—";$("csCases").hidden=false;drawCases();drawInv()}
 
 $("invF").onclick=e=>{const b=e.target.closest("[data-f]");if(!b)return;invF=b.dataset.f;$("invF").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));drawInv()};
 $("invSort").onchange=drawInv;
-$("invDall").onclick=()=>{if(!needLogin())return;const free=INV.filter(it=>!isOnIt(it));if(!free.length)return;const n=free.length,sum=dust(free);drawSkins();toast(`Продано сайту ${n} ${plural(n,"предмет","предмета","предметов")}: +${fmt(sum)} ТК. Надетые остались`)};
+$("invDall").onclick=()=>{if(!needLogin())return;const free=INV.filter(it=>!isOnIt(it));if(!free.length)return;const n=free.length,sum=dust(free);drawSkins();toast(`Продано сайту ${n} ${plural(n,"предмет","предмета","предметов")}: +${fmt(sum)} ${tcw(sum)}. Надетые остались`)};
 const slotCls=n=>{const w=W.find(x=>x.n===n);return w&&(w.c==="knife"||w.c==="gloves")?w.c:null};
 function slotClear(m,wn){const c=slotCls(wn);if(!c)return;Object.keys(m).forEach(k=>{if(k!==wn&&slotCls(k)===c)delete m[k]})}
 [SKST.sets,SKST.setsT].forEach(m=>{const seen={};Object.keys(m||{}).forEach(k=>{const c=slotCls(k);if(!c)return;if(seen[c])delete m[k];else seen[c]=1})});
@@ -4946,7 +5000,7 @@ $("invGrid").addEventListener("click",e=>{const g=e.target.closest("[data-gocase
   const q=e.target.closest("[data-ieq],[data-istk],[data-idel]");if(!q||!needLogin())return;const id=q.dataset.ieq||q.dataset.istk||q.dataset.idel,it=INV.find(x=>x.id===id);if(!it)return;
   if(q.dataset.ieq){const sd=q.dataset.side,on=!onSide(it,sd);equip(it,on,sd);drawInv();const tn=sd==="ct"?"за спецназ (CT)":"за террористов (T)";toast(on?`${it.w} | ${it.s}: надето ${tn}${SRV?". На сервере появится сразу":""}`:`${it.w}: снято ${tn}`)}
   else if(q.dataset.istk)openStkItem(it);
-  else{const sum=dust([it]);drawSkins();toast(`Продано сайту: +${fmt(sum)} ТК`)}});
+  else{const sum=dust([it]);drawSkins();toast(`Продано сайту: +${fmt(sum)} ${tcw(sum)}`)}});
 // открытие ×1–×5
 const stSkin=it=>{const w=invW(it),sk=invSk(it);return`<div class="st-it sk" style="--c:${RC[it.r]}">${sk&&sk[6]?`<span class="skw ok"><img src="${skImg(sk)}" data-s="${skSteam(sk)}" alt="" decoding="async" ${IMGFB}></span>`:art(w,sk,0)}<b>${w.n}</b><span>${sk[0]}</span></div>`};
 let csCur=null;
@@ -4966,16 +5020,16 @@ function drawCasePage(){const c=CASES[CZ];if(!c)return;const free=!c.p,used=free
   $("czBack").onclick=()=>{czCancel();csTab="cases";go("skins")};czBind()}
 function czTopHTML(c,free,used){
   if(czState==="spin")return`<div class="cz-stage n${czN}">${Array.from({length:czN},()=>`<div class="st cs-st"><div class="st-row"></div><span class="st-mk"></span></div>`).join("")}</div><div class="cz-skip"><button class="ghost" id="czSkip" type="button">Пропустить<svg viewBox="0 0 24 24"><path d="M5 5l8 7-8 7zM13 5l8 7-8 7z"/></svg></button></div>`;
-  if(czState==="res"){const wins=csCur.wins,n=wins.length;return`<div class="cs-big n${n}">${wins.map((it,k)=>{const w=invW(it),sk=invSk(it);return`<div class="cs-bw" style="--rc:${RC[it.r]};--d:${k*90}ms"><span class="pic">${art(w,sk,it.wear)}</span><b>${itPre(it)}${w.n}</b><span class="nm">${sk[0]}</span>${it.sp?`<span class="sp-t">✦ ${SP[it.sp].n}</span>`:""}<span class="val">${fmt(itDust(it))} ТК</span></div>`}).join("")}</div>
-    <div class="cz-acts"><button class="ghost" id="czSell">Продать ${n>1?"всё ":""}сайту · +${fmt(csCur.wins.reduce((s,it)=>s+itSell(it),0))} ТК</button><button class="steam" id="czTake">Забрать</button></div>`}
+  if(czState==="res"){const wins=csCur.wins,n=wins.length;return`<div class="cs-big n${n}">${wins.map((it,k)=>{const w=invW(it),sk=invSk(it);return`<div class="cs-bw" style="--rc:${RC[it.r]};--d:${k*90}ms"><span class="pic">${art(w,sk,it.wear)}</span><b>${itPre(it)}${w.n}</b><span class="nm">${sk[0]}</span>${it.sp?`<span class="sp-t">✦ ${SP[it.sp].n}</span>`:""}<span class="val">${fmt(itDust(it))} ${tcw(itDust(it))}</span></div>`}).join("")}</div>
+    <div class="cz-acts"><button class="ghost" id="czSell">Продать ${n>1?"всё ":""}сайту · +${fmt(csCur.wins.reduce((s,it)=>s+itSell(it),0))} ${tcw(csCur.wins.reduce((s,it)=>s+itSell(it),0))}</button><button class="steam" id="czTake">Забрать</button></div>`}
   return`<div class="cz-hero"><div class="cz-art">${caseArt(c)}</div><div class="cz-info"><h1 style="color:${c.c}">${c.n}</h1><p>${c.d}</p>
     ${free?"":`<div class="seg cz-x" id="czX" role="group" aria-label="Сколько открыть">${[1,2,3,4,5].map(n=>`<button data-n="${n}" aria-pressed="${n===czN}">×${n}</button>`).join("")}</div>`}
     ${freeN(c)?`<div class="cz-ps"><button class="cz-psb" id="czPs" type="button">Открыть ×${Math.min(czN,freeN(c))} бесплатно</button><span>Из пропуска: <b>${freeN(c)}</b> ${plural(freeN(c),"кейс","кейса","кейсов")}</span></div>`:""}
-    <div class="cz-row"><button class="steam cz-go" id="czGo" ${used?"disabled":""}>${used?`Следующий через <span class="csLeft">${csLeft()}</span>`:free?"Открыть бесплатно":`Открыть ×${czN} за ${fmt(c.p*czN)} ТК`}</button><button class="cz-fast" id="czFastB" type="button" role="switch" aria-checked="${czFast}" title="Быстрое открытие: прокрутка за 1,5 секунды"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span>Быстро</span></button></div>
-    ${logged?`<span class="cz-bal">Баланс: <b>${fmt(ME.tk)} ТК</b></span>`:`<span class="cz-bal">Войди через Steam, чтобы открывать кейсы</span>`}</div></div>`}
+    <div class="cz-row"><button class="steam cz-go" id="czGo" ${used?"disabled":""}>${used?`Следующий через <span class="csLeft">${csLeft()}</span>`:free?"Открыть бесплатно":`Открыть ×${czN} за ${fmt(c.p*czN)} ${tcw(c.p*czN)}`}</button><button class="cz-fast" id="czFastB" type="button" role="switch" aria-checked="${czFast}" title="Быстрое открытие: прокрутка за 1,5 секунды"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span>Быстро</span></button></div>
+    ${logged?`<span class="cz-bal">Баланс: <b>${fmt(ME.tk)} ${tcw(ME.tk)}</b></span>`:`<span class="cz-bal">Войди через Steam, чтобы открывать кейсы</span>`}</div></div>`}
 function czRenderTop(){const c=CASES[CZ],free=!c.p,used=free&&csDay===mskDay();$("czTop").innerHTML=czTopHTML(c,free,used);czBind()}
 function czBind(){{const f=$("czFastB");if(f)f.onclick=()=>{czFast=!czFast;try{localStorage.setItem("czFast",czFast?"1":"0")}catch(e){}f.setAttribute("aria-checked",czFast)};const k=$("czSkip");if(k)k.onclick=czSkip}const x=$("czX");if(x)x.onclick=e=>{const b=e.target.closest("[data-n]");if(!b)return;czN=+b.dataset.n;czRenderTop()};
-  const g=$("czGo");if(g)g.onclick=()=>czOpen(false);const gp=$("czPs");if(gp)gp.onclick=()=>czOpen(true);const a=$("czSell");if(a)a.onclick=()=>{const l=csCur.wins.filter(w=>INV.some(x=>x.id===w.id)),n=l.length,sum=dust(l);czState="idle";czRenderTop();drawInv();toast(`Продано сайту ${n} ${plural(n,"предмет","предмета","предметов")}: +${fmt(sum)} ТК`)};
+  const g=$("czGo");if(g)g.onclick=()=>czOpen(false);const gp=$("czPs");if(gp)gp.onclick=()=>czOpen(true);const a=$("czSell");if(a)a.onclick=()=>{const l=csCur.wins.filter(w=>INV.some(x=>x.id===w.id)),n=l.length,sum=dust(l);czState="idle";czRenderTop();drawInv();toast(`Продано сайту ${n} ${plural(n,"предмет","предмета","предметов")}: +${fmt(sum)} ${tcw(sum)}`)};
   const t=$("czTake");if(t)t.onclick=()=>{const n=csCur.wins.length;czState="idle";czRenderTop();toast(n>1?"Скины добавлены в инвентарь":"Скин добавлен в инвентарь")}}
 // звук открытия кейса (Web Audio, тихо)
 const SND={get on(){return SET.caseSound!==false},ctx:null,last:0};
@@ -4989,7 +5043,7 @@ function czSkip(){if(czState!=="spin"||!csCur)return;czTok++;sndWin(Math.max(...
 async function czOpen(ps){if(!needLogin()||czBusy)return;const D=czFast?1500:5600;const c=CASES[CZ],n=ps?Math.max(1,Math.min(czN,freeN(c))):c.p?czN:1;
   if(ps&&!freeN(c)){toast("Бесплатных кейсов из пропуска нет");return}
   if(!ps&&!c.p&&csDay===mskDay()){toast("Бесплатный кейс уже открыт сегодня");return}
-  if(!ps&&c.p&&ME.tk<c.p*n){toast(`Не хватает ${fmt(c.p*n-ME.tk)} ТК. Их можно заработать в игре: за убийства, часы на сервере, достижения и Фортуну`);return}
+  if(!ps&&c.p&&ME.tk<c.p*n){toast(`Не хватает ${fmt(c.p*n-ME.tk)} ${tcw(c.p*n-ME.tk)}. Их можно заработать в игре: за убийства, часы на сервере, достижения и Фортуну`);return}
   let wins;
   if(SRV){czBusy=true;try{const r=await api("/api/cases/open",ps?{k:c.k,n,free:true}:{k:c.k,n});ME.tk=r.tk;if(r.freeCases)FREEC=r.freeCases;if(!c.p&&!ps)csDay=mskDay();drawChip();wins=r.items;czBusy=false}catch(e){czBusy=false;if(/уже открыт/.test(e.message)){csDay=mskDay();czRenderTop()}toast(e.message);return}}
   else{if(c.p){ME.tk-=c.p*n;walletSave();drawChip()}else csDay=mskDay();wins=Array.from({length:n},()=>rollCase(c))}
@@ -5026,7 +5080,7 @@ function upFxStart(dur,win,t){if(upNA())return;const top=document.querySelector(
   // скины ставки летят в кольцо
   document.querySelectorAll(".up-stake .up-slot.on").forEach((el,k)=>{const r=el.getBoundingClientRect(),cl=el.cloneNode(true);cl.className="up-slot on upx-fly";cl.style.cssText+=`;position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;margin:0;z-index:60`;document.body.appendChild(cl);el.style.opacity=".15";
     const dx=rr.left+rr.width/2-(r.left+r.width/2),dy=rr.top+rr.height/2-(r.top+r.height/2);cl.animate([{transform:"none",opacity:1},{transform:`translate(${dx*.3}px,${dy*.3-30}px) scale(1.05) rotate(${k%2?-8:8}deg)`,opacity:1,offset:.4},{transform:`translate(${dx}px,${dy}px) scale(.15) rotate(${k%2?-40:40}deg)`,opacity:0,filter:"brightness(3)"}],{duration:700,delay:k*70,easing:"cubic-bezier(.5,0,.7,.4)",fill:"forwards"}).onfinish=()=>{cl.remove();upPart(ring,rr.width/2,rr.height/2,"#d4f58a",8,60,6,500)}});
-  const tk=document.querySelector(".up-tk input");if(tk&&UP.tk){const r=tk.getBoundingClientRect(),coin=document.createElement("i");coin.className="upx-coin";coin.textContent=fmt(UP.tk)+" ТК";coin.style.cssText=`left:${r.left+20}px;top:${r.top}px`;document.body.appendChild(coin);const dx=rr.left+rr.width/2-r.left-20,dy=rr.top+rr.height/2-r.top;coin.animate([{transform:"none",opacity:1},{transform:`translate(${dx}px,${dy}px) scale(.3)`,opacity:0}],{duration:800,easing:"cubic-bezier(.5,0,.7,.4)",fill:"forwards"}).onfinish=()=>coin.remove()}
+  const tk=document.querySelector(".up-tk input");if(tk&&UP.tk){const r=tk.getBoundingClientRect(),coin=document.createElement("i");coin.className="upx-coin";coin.textContent=fmt(UP.tk)+" "+tcw(UP.tk);coin.style.cssText=`left:${r.left+20}px;top:${r.top}px`;document.body.appendChild(coin);const dx=rr.left+rr.width/2-r.left-20,dy=rr.top+rr.height/2-r.top;coin.animate([{transform:"none",opacity:1},{transform:`translate(${dx}px,${dy}px) scale(.3)`,opacity:0}],{duration:800,easing:"cubic-bezier(.5,0,.7,.4)",fill:"forwards"}).onfinish=()=>coin.remove()}
   // напряжение в конце: цель дрожит, сердце бьётся
   const tg=document.querySelector(".up-target");setTimeout(()=>{if(tg)tg.classList.add("upx-tense");ring.classList.add("upx-tense");try{tone(70,.18,"sine",.05);tone(70,.18,"sine",.04,.28);tone(70,.18,"sine",.05,.9);tone(70,.18,"sine",.04,1.18)}catch(e){}},dur-1500)}
 function upFxEnd(win,t){return new Promise(res=>{const top=document.querySelector(".up-top"),ring=document.querySelector(".up-ring"),tg=document.querySelector(".up-target");if(top)top.classList.remove("upx-live");if(tg)tg.classList.remove("upx-tense");if(ring)ring.classList.remove("upx-tense");
@@ -5037,7 +5091,7 @@ function upFxEnd(win,t){return new Promise(res=>{const top=document.querySelecto
   if(win){upPart(ring,cx,cy,"#d4f58a",40,rr.width*1.1,8,1300,40);upPart(ring,cx,cy,col,30,rr.width*.9,7,1200,30);upPart(ring,cx,cy,"#fff",14,rr.width*.6,4,900,0);upConfetti(["#d4f58a","#b5e853",col,"#ffffff","#3ddc97"]);
     if(tg)tg.classList.add("upx-won");
     // карточка выигрыша
-    const ov=document.createElement("div");ov.className="upx-reveal";ov.style.setProperty("--rc",col);ov.innerHTML=`<div class="upx-rays"></div><div class="upx-card"><span class="pic">${art(t.w,t.sk,WBR[t.i][0]+.01)}</span><small>Апгрейд удался</small><b>${esc(t.w.n)}</b><span class="nm">${esc(t.sk[0]==="Vanilla"?"Обычный":t.sk[0])}</span><em>${fmt(t.p)} ТК</em></div>`;
+    const ov=document.createElement("div");ov.className="upx-reveal";ov.style.setProperty("--rc",col);ov.innerHTML=`<div class="upx-rays"></div><div class="upx-card"><span class="pic">${art(t.w,t.sk,WBR[t.i][0]+.01)}</span><small>Апгрейд удался</small><b>${esc(t.w.n)}</b><span class="nm">${esc(t.sk[0]==="Vanilla"?"Обычный":t.sk[0])}</span><em>${fmt(t.p)} ${tcw(t.p)}</em></div>`;
     document.body.appendChild(ov);const close=()=>{if(!ov.isConnected)return;ov.classList.add("out");setTimeout(()=>ov.remove(),350)};ov.onclick=close;setTimeout(close,2600);setTimeout(res,450)}
   else{upPart(ring,cx,cy,"#eb4b4b",22,rr.width*.7,6,900,60);upPart(ring,cx,cy,"#3a2a2f",16,rr.width*.6,8,1000,80);
     if(tg){tg.classList.add("upx-lost");const cr=document.createElement("i");cr.className="upx-crack";tg.appendChild(cr)}
@@ -5061,24 +5115,24 @@ function upGoal(){const s=upStake();if(!s)return null;const f=UP.f;if(f[0]==="x"
 function upTargetsHTML(){const s=upStake(),q=UP.q.trim().toLowerCase(),g=upGoal();let l=upAll().filter(x=>(s?x.p>s*1.2:x.p>=50)&&(!UP.lo||x.p>=+UP.lo)&&(!UP.hi||x.p<=+UP.hi));
   if(q){const tk=q.split(/\s+/);l=l.filter(x=>{const n=((x.st?"stattrak st ":"")+x.w.n+" "+x.sk[0]+" "+(EN_W[x.w.n]||"")).toLowerCase();return tk.every(t=>n.includes(t))})}
   const total=l.length,lim=UP.lim||60;if(g)l=l.slice().sort((a,b)=>Math.abs(Math.log(a.p/g))-Math.abs(Math.log(b.p/g))||a.p-b.p).slice(0,lim);else l=l.slice(0,lim);
-  return l.map(x=>{const k=x.k,on=UP.t&&UP.t.k===k;return`<button class="up-it" type="button" data-upt="${esc(k)}" aria-pressed="${!!on}" style="--rc:${RC[x.sk[5]]}">${itBadge(x,"up-stt")}<span class="pic">${art(x.w,x.sk,WBR[x.i][0]+.01)}</span><b>${x.w.n}</b><span class="nm">${x.sk[0]==="Vanilla"?"Обычный":x.sk[0]}</span><em>${x.van?"—":WSH[x.i]}${s?` · ${Math.min(UP_MAX,s/x.p*UP_EDGE*100).toFixed(1)}%`:""}</em><span class="pr">${fmt(x.p)} ТК</span></button>`}).join("")+(total>l.length?`<button class="ghost up-more" type="button" data-upmore>Показать ещё · найдено ${fmt(total)}</button>`:"")||`<div class="up-empty">Ничего не найдено</div>`}
+  return l.map(x=>{const k=x.k,on=UP.t&&UP.t.k===k;return`<button class="up-it" type="button" data-upt="${esc(k)}" aria-pressed="${!!on}" style="--rc:${RC[x.sk[5]]}">${itBadge(x,"up-stt")}<span class="pic">${art(x.w,x.sk,WBR[x.i][0]+.01)}</span><b>${x.w.n}</b><span class="nm">${x.sk[0]==="Vanilla"?"Обычный":x.sk[0]}</span><em>${x.van?"—":WSH[x.i]}${s?` · ${Math.min(UP_MAX,s/x.p*UP_EDGE*100).toFixed(1)}%`:""}</em><span class="pr">${fmt(x.p)} ${tcw(x.p)}</span></button>`}).join("")+(total>l.length?`<button class="ghost up-more" type="button" data-upmore>Показать ещё · найдено ${fmt(total)}</button>`:"")||`<div class="up-empty">Ничего не найдено</div>`}
 function upInvHTML(){const l=INV.filter(it=>{const w=invW(it);return w&&!isOnIt(it)}).sort((a,b)=>itDust(b)-itDust(a));
   if(!logged)return`<div class="up-empty">Войди через Steam, чтобы ставить скины.</div>`;
   if(!l.length)return`<div class="up-empty">Нет свободных скинов. Надетые скины в апгрейд не ставятся. <a href="#skins">Открыть кейс</a></div>`;
-  return l.map(it=>{const w=invW(it),sk=invSk(it),on=UP.sel.includes(it.id),full=!on&&UP.sel.length>=6;return`<button class="up-it${full?" dis":""}" type="button" data-upi="${it.id}" aria-pressed="${on}" style="--rc:${RC[it.r]}">${itBadge(it,"up-stt")}<span class="pic">${art(w,sk,it.wear)}</span><b>${w.n}</b><span class="nm">${sk[0]}</span><em>${it.fx?"":WSH[wIdx(it.wear)]}</em><span class="pr">${fmt(itDust(it))} ТК</span></button>`}).join("")}
+  return l.map(it=>{const w=invW(it),sk=invSk(it),on=UP.sel.includes(it.id),full=!on&&UP.sel.length>=6;return`<button class="up-it${full?" dis":""}" type="button" data-upi="${it.id}" aria-pressed="${on}" style="--rc:${RC[it.r]}">${itBadge(it,"up-stt")}<span class="pic">${art(w,sk,it.wear)}</span><b>${w.n}</b><span class="nm">${sk[0]}</span><em>${it.fx?"":WSH[wIdx(it.wear)]}</em><span class="pr">${fmt(itDust(it))} ${tcw(itDust(it))}</span></button>`}).join("")}
 function upRing(ch){const C=2*Math.PI*90;return`<svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="upGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d4f58a"/><stop offset="1" stop-color="#b5e853"/></linearGradient></defs><circle class="bg" cx="100" cy="100" r="90"/>${Array.from({length:60},(_,k)=>{const a=k*6*Math.PI/180,r1=k%5?77:74,r2=80;return`<line class="tk" x1="${100+r1*Math.cos(a)}" y1="${100+r1*Math.sin(a)}" x2="${100+r2*Math.cos(a)}" y2="${100+r2*Math.sin(a)}"/>`}).join("")}<circle class="win" id="upArc" cx="100" cy="100" r="90" stroke-dasharray="${C*ch/100} ${C}"/></svg>`}
 function drawUp(){UP.sel=UP.sel.filter(id=>{const it=INV.find(x=>x.id===id);return it&&!isOnIt(it)});if(UP.tk>ME.tk)UP.tk=Math.max(0,ME.tk);
   const s=upStake(),ch=upChance(),t=UP.t,r=UP.res;
   const slots=Array.from({length:6},(_,k)=>{const id=UP.sel[k],it=id&&INV.find(x=>x.id===id);if(!it)return`<div class="up-slot">${k===0?"Выбери скины ниже":""}</div>`;const w=invW(it),sk=invSk(it);return`<div class="up-slot on" data-upi="${it.id}" style="--rc:${RC[it.r]}" title="Убрать">${art(w,sk,it.wear)}<small>${fmt(itDust(it))}</small></div>`}).join("");
-  const tgt=t?`<div class="up-target" style="--rc:${RC[t.sk[5]]}"><span class="pic">${art(t.w,t.sk,WBR[t.i][0]+.01)}</span><b>${itPre(t)}${t.w.n}</b><span class="nm">${t.sk[0]==="Vanilla"?"Обычный":t.sk[0]}</span><em>${t.van?"Без износа":wearName(WBR[t.i][0]+.01)}${t.sp?` · <span class="sp-t">✦ ${SP[t.sp].n}</span>`:""}</em><span class="pr">${fmt(t.p)} ТК${s?` · ×${(t.p/s).toFixed(2)}`:""}</span></div>`:`<div class="up-target"><div class="up-empty">Выбери скин, который хочешь получить</div></div>`;
+  const tgt=t?`<div class="up-target" style="--rc:${RC[t.sk[5]]}"><span class="pic">${art(t.w,t.sk,WBR[t.i][0]+.01)}</span><b>${itPre(t)}${t.w.n}</b><span class="nm">${t.sk[0]==="Vanilla"?"Обычный":t.sk[0]}</span><em>${t.van?"Без износа":wearName(WBR[t.i][0]+.01)}${t.sp?` · <span class="sp-t">✦ ${SP[t.sp].n}</span>`:""}</em><span class="pr">${fmt(t.p)} ${tcw(t.p)}${s?` · ×${(t.p/s).toFixed(2)}`:""}</span></div>`:`<div class="up-target"><div class="up-empty">Выбери скин, который хочешь получить</div></div>`;
   const cen=r&&!UP.busy?`<div class="up-c ${r.win?"win":"lose"}"><b>${r.win?"Есть!":"Мимо"}</b><small>${r.win?"Скин в инвентаре":"Ставка сгорела"}</small></div>`:`<div class="up-c"><b>${ch?ch.toFixed(ch<10?2:1):"0"}%</b><small>Шанс</small></div>`;
   $("upBody").className="up-s-"+UP.st;$("upBody").innerHTML=`<section class="up-top">
-   <div class="up-card"><h3>Ставка <b>${fmt(s)} ТК</b></h3><div class="up-stake">${slots}</div>
-    <div class="up-tk"><input id="upTk" type="number" min="0" step="1" inputmode="numeric" placeholder="Добавить ТК" value="${UP.tk||""}" ${logged?"":"disabled"}><button type="button" id="upMax">Макс.</button></div>
-    <small style="color:var(--muted)">Баланс: <b style="color:var(--accent)">${logged?fmt(ME.tk):"—"} ТК</b></small></div>
+   <div class="up-card"><h3>Ставка <b>${fmt(s)} ${tcw(s)}</b></h3><div class="up-stake">${slots}</div>
+    <div class="up-tk"><input id="upTk" type="number" min="0" step="1" inputmode="numeric" placeholder="Добавить TasherCoins" value="${UP.tk||""}" ${logged?"":"disabled"}><button type="button" id="upMax">Макс.</button></div>
+    <small style="color:var(--muted)">Баланс: <b style="color:var(--accent)">${logged?fmt(ME.tk):"—"} TasherCoins</b></small></div>
    <div class="up-mid">${UP.st==="e"?upPortal(ch,t):UP.st==="f"?upLane(ch,t,s):UP.st==="g"?upReactor(ch):UP.st==="c"?`<div class="up-x">${t&&s?`×${(t.p/s).toFixed(2)}`:"×—"}</div><div class="up-bar"><div class="up-bar-tr"><i class="up-bar-win" id="upArc" style="width:${ch}%"></i><i class="up-bar-mk" id="upNeedle" style="left:${UP.pos||0}%"></i></div></div>${cen}`:UP.st==="d"?`<div class="up-ring"><div class="up-dial" id="upDial" style="transform:rotate(${UP.dang||0}deg)">${upRing(ch)}</div><div class="up-needle"></div>${cen}</div>`:`<div class="up-ring">${upRing(ch)}<div class="up-needle" id="upNeedle" style="transform:rotate(${UP.ang||0}deg)"><i class="up-trail"></i></div>${cen}</div>`}
     <button class="steam up-go" id="upGo" type="button" ${!t||!s||UP.busy?"disabled":""}>${UP.busy?"Крутим…":!s?"Выбери ставку":!t?"Выбери цель":"Апгрейд"}</button></div>
-   <div class="up-card" style="--uc:${t?RC[t.sk[5]]:"var(--accent)"}"><h3>Цель ${t?`<b>${fmt(t.p)} ТК</b>`:""}</h3>${tgt}</div>
+   <div class="up-card" style="--uc:${t?RC[t.sk[5]]:"var(--accent)"}"><h3>Цель ${t?`<b>${fmt(t.p)} ${tcw(t.p)}</b>`:""}</h3>${tgt}</div>
   </section>
   <section class="up-lists">
    <div class="up-list"><div class="up-lh"><h3>Мои скины</h3><span style="color:var(--muted);font-size:13px">до 6 штук</span></div><div class="up-grid" id="upInv">${upInvHTML()}</div></div>
@@ -5098,14 +5152,14 @@ function upRandom(){const s=upStake(),g=upGoal();UP.fix=0;if(!s||!g)return;const
   let x;for(let k=0;k<6;k++){x=pool[Math.floor(Math.random()*pool.length)];if(!UP.t||x.k!==UP.t.k)break}UP.t={...x,k:x.k};
   if(pct){UP.fix=pct;UP.fixK=UP.t.k;UP.fixS=s}}
 function upFlash(){const c=document.querySelector(".up-target");if(c)c.animate([{transform:"scale(.92)",opacity:.3},{transform:"scale(1)",opacity:1}],{duration:320,easing:"cubic-bezier(.2,.8,.2,1)"})}
-function upSoft(){const s=upStake(),ch=upChance(),C=2*Math.PI*90;const a=$("upArc");if(UP.st==="f"){const tr=$("upLn");if(tr)tr.innerHTML=upTiles(ch,UP.t,null)}if(a){if(UP.st==="e")a.setAttribute("stroke-dasharray",`${2*Math.PI*94*ch/100} 999`);else if(UP.st==="g")a.style.height=ch+"%";else if(UP.st==="c")a.style.width=ch+"%";else a.setAttribute("stroke-dasharray",`${C*ch/100} ${C}`)}const ux=document.querySelector(".up-x");if(ux)ux.textContent=UP.t&&s?`×${(UP.t.p/s).toFixed(2)}`:"×—";const c=document.querySelector(".up-c");if(c&&!UP.res)c.innerHTML=`<b>${ch?ch.toFixed(ch<10?2:1):"0"}%</b><small>Шанс</small>`;const h=document.querySelector(".up-card h3 b");if(h)h.textContent=fmt(s)+" ТК";$("upTg").innerHTML=upTargetsHTML();$("upGo").disabled=!UP.t||!s||UP.busy;if(!UP.busy)$("upGo").textContent=!s?"Выбери ставку":!UP.t?"Выбери цель":"Апгрейд"}
+function upSoft(){const s=upStake(),ch=upChance(),C=2*Math.PI*90;const a=$("upArc");if(UP.st==="f"){const tr=$("upLn");if(tr)tr.innerHTML=upTiles(ch,UP.t,null)}if(a){if(UP.st==="e")a.setAttribute("stroke-dasharray",`${2*Math.PI*94*ch/100} 999`);else if(UP.st==="g")a.style.height=ch+"%";else if(UP.st==="c")a.style.width=ch+"%";else a.setAttribute("stroke-dasharray",`${C*ch/100} ${C}`)}const ux=document.querySelector(".up-x");if(ux)ux.textContent=UP.t&&s?`×${(UP.t.p/s).toFixed(2)}`:"×—";const c=document.querySelector(".up-c");if(c&&!UP.res)c.innerHTML=`<b>${ch?ch.toFixed(ch<10?2:1):"0"}%</b><small>Шанс</small>`;const h=document.querySelector(".up-card h3 b");if(h)h.textContent=fmt(s)+" "+tcw(s);$("upTg").innerHTML=upTargetsHTML();$("upGo").disabled=!UP.t||!s||UP.busy;if(!UP.busy)$("upGo").textContent=!s?"Выбери ставку":!UP.t?"Выбери цель":"Апгрейд"}
 document.addEventListener("click",e=>{if(curView!=="upgrade"||UP.busy)return;
   const i=e.target.closest("[data-upi]");if(i){if(!needLogin())return;const id=i.dataset.upi,k=UP.sel.indexOf(id);if(k>=0)UP.sel.splice(k,1);else if(UP.sel.length<6)UP.sel.push(id);else{toast("Можно поставить до 6 скинов");return}UP.res=null;if(UP.auto&&upStake())upRandom();else if(UP.t&&UP.t.p<=upStake()*1.2)UP.t=null;drawUp();return}
   const t=e.target.closest("[data-upt]");if(t){const x=upAll().find(z=>z.k===t.dataset.upt);if(!x)return;const s=upStake();if(s&&x.p<=s*1.2){toast("Цель должна стоить хотя бы в 1,2 раза дороже ставки");return}UP.t={...x,k:t.dataset.upt};UP.auto=false;UP.res=null;drawUp();return}
   const us=e.target.closest("[data-ups]");if(us){UP.st=us.dataset.ups;try{localStorage.setItem("upStyle",UP.st)}catch(x){}UP.res=null;drawUp();return}
   if(e.target.closest("[data-upmore]")){UP.lim=(UP.lim||60)+120;$("upTg").innerHTML=upTargetsHTML();return}
-  const f=e.target.closest("[data-upf]");if(f){UP.f=f.dataset.upf;UP.auto=true;if(!upStake()){document.querySelectorAll("[data-upf]").forEach(b=>b.setAttribute("aria-pressed",b===f));$("upTg").innerHTML=upTargetsHTML();toast("Сначала выбери скины или ТК для ставки");return}upRandom();UP.res=null;drawUp();upFlash()}});
-async function upSpin(){if(!needLogin()||UP.busy)return;const s=upStake(),t=UP.t;if(!t||!s)return;if(t.p<=s*(UP.fix&&UP.fixK===t.k?1.05:1.2)){toast("Цель должна стоить хотя бы в 1,2 раза дороже ставки");return}if(UP.tk>ME.tk){toast("Не хватает ТК");return}
+  const f=e.target.closest("[data-upf]");if(f){UP.f=f.dataset.upf;UP.auto=true;if(!upStake()){document.querySelectorAll("[data-upf]").forEach(b=>b.setAttribute("aria-pressed",b===f));$("upTg").innerHTML=upTargetsHTML();toast("Сначала выбери скины или TasherCoins для ставки");return}upRandom();UP.res=null;drawUp();upFlash()}});
+async function upSpin(){if(!needLogin()||UP.busy)return;const s=upStake(),t=UP.t;if(!t||!s)return;if(t.p<=s*(UP.fix&&UP.fixK===t.k?1.05:1.2)){toast("Цель должна стоить хотя бы в 1,2 раза дороже ставки");return}if(UP.tk>ME.tk){toast("Не хватает TasherCoins");return}
   let ch=upChance(),win=Math.random()*100<ch,_srv=null;
   if(SRV){UP.busy=true;try{_srv=await api("/api/upgrade",{ids:UP.sel.slice(),tk:UP.tk,target:t.k});ch=_srv.chance;win=_srv.win}catch(e){UP.busy=false;toast(e.message);srvSync();return}UP.busy=false}
   if(_srv){if(_srv.item){INV.push(_srv.item);setTimeout(()=>myDrop(_srv.item,null,"апгрейд"),5600)}}else if(win){const[lo,hi]=wearRange(t.sk,t.i);const _g={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),w:t.w.n,s:t.sk[0],r:t.sk[5],wear:spWear(t.sk,t.i,t.sp),st:!!t.st,sv:!!t.sv,sp:t.sp,seed:Math.floor(Math.random()*1000),t:Date.now()};INV.push(_g);setTimeout(()=>myDrop(_g,null,"апгрейд"),5600)}
@@ -5228,7 +5282,7 @@ WH.mode="radar";
 const whSave=()=>{if(SRV)return;try{localStorage.setItem("wheel",JSON.stringify(WH))}catch(e){}};
 if(SRV){WH.streak=0;WH.prize=null;WH.again=0;WH.last="";if(SRV.wheel)setTimeout(()=>{srvWheelSet(SRV.wheel);if(curView==="wheel"&&!whBusy)drawWheel()})}
 const mskDay=(d=new Date())=>new Date(d.getTime()+3*3600e3).toISOString().slice(0,10);
-const WH_BONUS=6000; // бонус за 7 дней подряд, ТК
+const WH_BONUS=6000; // бонус за 7 дней подряд, TasherCoins
 let whBusy=false,STRIP=[];
 const pickR=()=>{let x=Math.random()*100,r=0;for(;r<3;r++){if(x<WR[r][2])break;x-=WR[r][2]}return r};
 const pickSeg=r=>{const o=WSEG.map((s,i)=>[s,i]).filter(([s])=>s[0]===r);return o[Math.floor(Math.random()*o.length)][1]};
@@ -5244,7 +5298,7 @@ function radarHTML(){const c=200,R=180,P=(a,d)=>[c+R*d*Math.sin(a*Math.PI/180),c
   RPOS.forEach((p,i)=>{const[x,y]=P(p.a,p.d),[r,t]=WSEG[i],col=WR[r][1];const ty=y<c?y-14:y+22;g+=`<g class="rb" data-b="${i}" style="--c:${col}"><circle class="rb-h" cx="${x}" cy="${y}" r="14"/><circle class="rb-d" cx="${x}" cy="${y}" r="${4.5+r}"/><text x="${x}" y="${ty}" text-anchor="middle">${t}</text></g>`});
   return`<svg class="rd" viewBox="0 0 400 400" aria-hidden="true"><defs><radialGradient id="rbg"><stop offset="0" stop-color="#2a1f0e"/><stop offset="1" stop-color="#0e0c0d"/></radialGradient><linearGradient id="rsw" x1="0" y1="0" x2="1" y2="0" gradientTransform="rotate(-25)"><stop offset="0" stop-color="#d4f58a" stop-opacity="0"/><stop offset="1" stop-color="#d4f58a" stop-opacity=".5"/></linearGradient></defs>${g}<circle cx="${c}" cy="${c}" r="${R}" fill="none" stroke="#b5e853" stroke-width="3"/><circle cx="${c}" cy="${c}" r="5" fill="#d4f58a"/></svg>`}
 function whLeft(){const now=new Date(),m=new Date(now.getTime()+3*3600e3),l=86400e3-(m.getUTCHours()*3600e3+m.getUTCMinutes()*6e4+m.getUTCSeconds()*1e3);return`${two(Math.floor(l/36e5))}:${two(Math.floor(l%36e5/6e4))}:${two(Math.floor(l%6e4/1e3))}`}
-function whStreak(){const st=Math.min(7,WH.streak);return`<div class="wf-card wf-streak"><div class="wf-row"><small>Серия входов</small><b>${st} / 7</b></div><div class="wf-days">${[1,2,3,4,5,6,7].map(d=>`<i class="${d<=st?"on":""} ${d===7?"gift":""}">${d===7?'<svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M12 9v12M3 13h18M12 9c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1"/></svg>':d}</i>`).join("")}</div><span class="wf-hint">${st>=7?`Бонус за 7 дней получен: +${fmt(WH_BONUS)} ТК`:`Ещё ${7-st} ${plural(7-st,"день","дня","дней")} до бонуса +${fmt(WH_BONUS)} ТК`}</span></div>`}
+function whStreak(){const st=Math.min(7,WH.streak);return`<div class="wf-card wf-streak"><div class="wf-row"><small>Серия входов</small><b>${st} / 7</b></div><div class="wf-days">${[1,2,3,4,5,6,7].map(d=>`<i class="${d<=st?"on":""} ${d===7?"gift":""}">${d===7?'<svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M12 9v12M3 13h18M12 9c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1"/></svg>':d}</i>`).join("")}</div><span class="wf-hint">${st>=7?`Бонус за 7 дней получен: +${fmt(WH_BONUS)} ${tcw(WH_BONUS)}`:`Ещё ${7-st} ${plural(7-st,"день","дня","дней")} до бонуса +${fmt(WH_BONUS)} ${tcw(WH_BONUS)}`}</span></div>`}
 function drawWheel(){if(whBusy)return;const can=WH.last!==mskDay(),st=Math.min(7,WH.streak),tier=logged&&ME.vip?ME.vip.tier:null,m=WH.mode;
   $("whBody").innerHTML=`<div class="page-head fx-head"><div><h1>Фортуна</h1><p>Один бесплатный приз каждый день. Запусти радар и посмотри, на чём остановится луч.</p></div></div>
   <div class="wf fx-${m}"><div class="fx-stage">${m==="strip"?stripHTML():radarHTML()}<div class="fx-cta"><button class="steam wf-go" id="whSpin" ${can?"":"disabled"}>${can?(m==="strip"?"Открыть":"Сканировать"):"Уже играл сегодня"}</button><span class="fx-left">${can?"Приз доступен сейчас":`Следующий через <b id="whLeft">${whLeft()}</b>`}</span>${tier&&tier!=="VIP"?`<span class="wf-perk">${tier}: при обычном призе ещё одна попытка</span>`:""}</div></div>
@@ -5279,9 +5333,9 @@ function mktWear(it){const w=invW(it);return w&&it.wear>0&&!["agent","item"].inc
 function mkCard(l){const it=l.it,n=mkName(it),mine=logged&&String(l.sid)===String(ME.id),d=l.v?Math.round((l.price/l.v-1)*100):0;
   return`<article class="iv mk-c" style="--rc:${RC[it.r]||"#888"}"><div class="iv-top">${mktWear(it)}${itBadge(it,"st-badge")}</div><span class="pic">${mkPic(it)}</span>
    <small class="iv-wn">${n.pre}${esc(n.w)}</small><b class="iv-sn">${esc(n.s)}</b>
-   <div class="mk-pr"><b>${fmt(l.price)} ТК</b>${d<=-5?`<span class="mk-cmp lo">${d}%</span>`:d>=5?`<span class="mk-cmp hi">+${d}%</span>`:""}</div><small class="mk-who">Сайт: ${fmt(l.v)} ТК · продаёт ${esc(l.seller)}</small>
+   <div class="mk-pr"><b>${fmt(l.price)} ${tcw(l.price)}</b>${d<=-5?`<span class="mk-cmp lo">${d}%</span>`:d>=5?`<span class="mk-cmp hi">+${d}%</span>`:""}</div><small class="mk-who">Сайт: ${fmt(l.v)} ${tcw(l.v)} · продаёт ${esc(l.seller)}</small>
    <div class="iv-acts">${mine?`<button type="button" data-mkcancel="${l.id}">Снять с продажи</button>`:`<button type="button" class="use" data-mkbuy="${l.id}" data-price="${l.price}">Купить</button>`}</div></article>`}
-function mkFeedRow(f){const it=f.it,n=mkName(it);return`<div class="mk-fi" style="--rc:${RC[it.r]||"#888"}"><span class="pic">${mkPic(it)}</span><div><b>${esc(n.w)}</b><span>${esc(n.s)}</span></div><em>${fmt(f.price)} ТК</em></div>`}
+function mkFeedRow(f){const it=f.it,n=mkName(it);return`<div class="mk-fi" style="--rc:${RC[it.r]||"#888"}"><span class="pic">${mkPic(it)}</span><div><b>${esc(n.w)}</b><span>${esc(n.s)}</span></div><em>${fmt(f.price)} ${tcw(f.price)}</em></div>`}
 async function mkLoad(more){if(!SRV){MK.loaded=1;return}MK.busy=1;
   const qs=new URLSearchParams({q:MK.q,cat:MK.cat,r:MK.r,sort:MK.sort,offset:more?MK.lots.length:0});
   try{const r=await fetch("/api/market?"+qs,{credentials:"same-origin"}).then(x=>x.json());if(!Array.isArray(r.lots))throw new Error(r.error||"Площадка не отвечает");
@@ -5292,13 +5346,13 @@ function mkOpen(){drawMarket();mkLoad(false);mkMy()}
 function drawMarket(){const box=$("mkBody");if(!box)return;const my=MK.my,openN=my?my.open.length:0;
   const tabs=[["buy","Купить"],["sell","Продать"],["my",`Мои лоты${openN?`<i>${openN}</i>`:""}`],["hist","История"]];
   let body="";
-  if(!SRV)body=`<div class="mk-empty">Площадка работает на сайте с игровым сервером: там можно выставлять свои скины и покупать чужие за ТК.</div>`;
+  if(!SRV)body=`<div class="mk-empty">Площадка работает на сайте с игровым сервером: там можно выставлять свои скины и покупать чужие за TasherCoins.</div>`;
   else if(MK.tab==="buy")body=mkBuyHTML();
   else if(!logged)body=`<div class="mk-empty">Войди через Steam, чтобы продавать скины и видеть свои лоты.<br><br><button class="steam" data-login>Войти через Steam</button></div>`;
   else if(MK.tab==="sell")body=mkSellHTML();
   else if(MK.tab==="my")body=mkMyHTML();
   else body=mkHistHTML();
-  box.innerHTML=`<div class="mk-top"><div class="mk-st"><small>Лотов на площадке</small><b>${fmt(MK.all)}</b></div><div class="mk-st"><small>Комиссия</small><b>5%</b></div><div class="mk-st"><small>Твой баланс</small><b>${logged?fmt(ME.tk)+" ТК":"—"}</b></div></div>
+  box.innerHTML=`<div class="mk-top"><div class="mk-st"><small>Лотов на площадке</small><b>${fmt(MK.all)}</b></div><div class="mk-st"><small>Комиссия</small><b>5%</b></div><div class="mk-st"><small>Твой баланс</small><b>${logged?fmt(ME.tk)+" "+tcw(ME.tk):"—"}</b></div></div>
    <div class="seg mk-tabs" role="group" aria-label="Раздел площадки">${tabs.map(([k,n])=>`<button type="button" data-mktab="${k}" aria-pressed="${MK.tab===k}">${n}</button>`).join("")}</div>${body}`;
   if(MK.tab==="sell")mkSum()}
 function mkBuyHTML(){const cats=Object.entries(MK_CAT).map(([k,n])=>`<option value="${k}"${MK.cat===k?" selected":""}>${n}</option>`).join(""),rs=RN.map((n,i)=>`<option value="${i}"${MK.r===String(i)?" selected":""}>${n}</option>`).join("");
@@ -5307,26 +5361,26 @@ function mkBuyHTML(){const cats=Object.entries(MK_CAT).map(([k,n])=>`<option val
    <select id="mkSort" aria-label="Сортировка">${[["new","Сначала новые"],["cheap","Сначала дешёвые"],["exp","Сначала дорогие"],["deal","Самые выгодные"]].map(([k,n])=>`<option value="${k}"${MK.sort===k?" selected":""}>${n}</option>`).join("")}</select></div>
    <div class="cs-inv" id="mkGrid">${grid}</div>${MK.lots.length<MK.total?`<div class="mk-more"><button class="ghost" type="button" data-mkmore>Показать ещё ${fmt(Math.min(48,MK.total-MK.lots.length))}</button></div>`:""}</div>
    <aside class="mk-side"><div class="mk-box"><small>Последние продажи</small><div class="mk-feed">${MK.feed.length?MK.feed.map(mkFeedRow).join(""):`<div class="mk-note">Продаж ещё не было</div>`}</div></div>
-   <div class="mk-box"><small>Как это работает</small><div class="mk-note">Продавец сам ставит цену. Покупка проходит сразу: скин переходит в твой инвентарь, ТК — продавцу за вычетом 5%. Цена «Сайт» — сколько сайт платит за скин в инвентаре.</div></div></aside></div>`}
+   <div class="mk-box"><small>Как это работает</small><div class="mk-note">Продавец сам ставит цену. Покупка проходит сразу: скин переходит в твой инвентарь, TasherCoins — продавцу за вычетом 5%. Цена «Сайт» — сколько сайт платит за скин в инвентаре.</div></div></aside></div>`}
 function mkSellHTML(){const list=INV.slice().sort((a,b)=>b.r-a.r||itDust(b)-itDust(a)),sel=list.find(x=>x.id===MK.sel)||null;
   if(MK.sel&&!sel)MK.sel=null;
-  const grid=list.length?list.map(it=>{const n=mkName(it);return`<article class="iv${MK.sel===it.id?" sel":""}" style="--rc:${RC[it.r]}" data-mkpick="${it.id}" tabindex="0" role="button" aria-pressed="${MK.sel===it.id}"><div class="iv-top">${mktWear(it)}${itBadge(it,"st-badge")}</div><span class="pic">${mkPic(it)}</span><small class="iv-wn">${n.pre}${esc(n.w)}</small><b class="iv-sn">${esc(n.s)}</b><span class="val">${fmt(itSell(it))} ТК${isOnIt(it)?" · надет":""}</span></article>`}).join(""):`<div class="mk-empty">Инвентарь пуст — открой кейс, чтобы получить скины.</div>`;
+  const grid=list.length?list.map(it=>{const n=mkName(it);return`<article class="iv${MK.sel===it.id?" sel":""}" style="--rc:${RC[it.r]}" data-mkpick="${it.id}" tabindex="0" role="button" aria-pressed="${MK.sel===it.id}"><div class="iv-top">${mktWear(it)}${itBadge(it,"st-badge")}</div><span class="pic">${mkPic(it)}</span><small class="iv-wn">${n.pre}${esc(n.w)}</small><b class="iv-sn">${esc(n.s)}</b><span class="val">${fmt(itSell(it))} ${tcw(itSell(it))}${isOnIt(it)?" · надет":""}</span></article>`}).join(""):`<div class="mk-empty">Инвентарь пуст — открой кейс, чтобы получить скины.</div>`;
   let side=`<div class="mk-box"><small>Выставить на продажу</small><div class="mk-note">Выбери скин слева, затем укажи цену.</div></div>`;
   if(sel){const v=itSell(sel),n=mkName(sel),p=MK.price!=null?MK.price:Math.round(v*1.1);MK.price=p;
     side=`<div class="mk-box mk-sel" style="--rc:${RC[sel.r]}"><small>Выставить на продажу</small><span class="pic">${mkPic(sel)}</span><h3>${n.pre}${esc(n.w)}<small>${esc(n.s)}</small></h3>
-     <label class="mk-pin"><span class="mk-note">Цена в ТК (до ${fmt(mkMax(v))})</span><input id="mkPrice" type="number" inputmode="numeric" min="1" max="${mkMax(v)}" step="1" value="${p}"></label>
+     <label class="mk-pin"><span class="mk-note">Цена в TasherCoins (до ${fmt(mkMax(v))})</span><input id="mkPrice" type="number" inputmode="numeric" min="1" max="${mkMax(v)}" step="1" value="${p}"></label>
      <div class="mk-q">${[[1,"Сайт"],[1.1,"+10%"],[1.25,"+25%"],[1.5,"+50%"]].map(([k,t])=>`<button type="button" data-mkq="${Math.max(1,Math.round(v*k))}">${t}</button>`).join("")}</div>
      <dl class="mk-sum" id="mkSum"></dl>${isOnIt(sel)?`<div class="mk-note">Скин сейчас надет — при выставлении он снимется с персонажа.</div>`:""}
-     <button class="steam mk-go" type="button" id="mkList">Выставить</button><div class="mk-note">Мгновенно и без комиссии скин можно продать сайту за ${fmt(v)} ТК в инвентаре.</div></div>`}
+     <button class="steam mk-go" type="button" id="mkList">Выставить</button><div class="mk-note">Мгновенно и без комиссии скин можно продать сайту за ${fmt(v)} ${tcw(v)} в инвентаре.</div></div>`}
   return`<div class="mk-wrap"><div class="cs-inv mk-pick" id="mkPick">${grid}</div><aside class="mk-side">${side}</aside></div>`}
 function mkSum(){const e=$("mkSum"),inp=$("mkPrice");if(!e||!inp)return;const p=Math.floor(+inp.value||0),fee=mkFee(p),sel=INV.find(x=>x.id===MK.sel),v=sel?itSell(sel):0,okP=p>=1&&p<=mkMax(v);
-  MK.price=p;e.innerHTML=`<dt>Цена для покупателя</dt><dd>${fmt(p)} ТК</dd><dt>Комиссия 5%</dt><dd>−${fmt(fee)} ТК</dd><dt>Ты получишь</dt><dd class="get">${fmt(Math.max(0,p-fee))} ТК</dd>`;
-  const b=$("mkList");if(b){b.disabled=!okP;b.textContent=okP?`Выставить за ${fmt(p)} ТК`:p<1?"Укажи цену":`Не больше ${fmt(mkMax(v))} ТК`}}
+  MK.price=p;e.innerHTML=`<dt>Цена для покупателя</dt><dd>${fmt(p)} ${tcw(p)}</dd><dt>Комиссия 5%</dt><dd>−${fmt(fee)} ${tcw(fee)}</dd><dt>Ты получишь</dt><dd class="get">${fmt(Math.max(0,p-fee))} ${tcw(Math.max(0,p-fee))}</dd>`;
+  const b=$("mkList");if(b){b.disabled=!okP;b.textContent=okP?`Выставить за ${fmt(p)} ${tcw(p)}`:p<1?"Укажи цену":`Не больше ${fmt(mkMax(v))} ${tcw(mkMax(v))}`}}
 function mkRow(it,right,btn){const n=mkName(it);return`<div class="mk-row" style="--rc:${RC[it.r]||"#888"}"><span class="pic">${mkPic(it)}</span><div><b>${n.pre}${esc(n.w)} | ${esc(n.s)}</b>${right[0]}</div>${right[1]}${btn||""}</div>`}
 function mkMyHTML(){const my=MK.my;if(!my)return`<div class="mk-empty">Загружаю…</div>`;
-  return my.open.length?`<div class="mk-note" style="margin-bottom:10px">Выставлено ${my.open.length} из ${my.max}. Пока скин на площадке, его нельзя надеть, поставить в джекпот или апгрейд.</div><div class="mk-rows">${my.open.map(l=>mkRow(l.it,[`<small>Выставлен ${new Date(l.t).toLocaleString("ru-RU",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})} · сайт даёт ${fmt(l.v)} ТК</small>`,`<span class="mk-v">${fmt(l.price)} ТК</span>`],`<button class="ghost" type="button" data-mkcancel="${l.id}">Снять</button>`)).join("")}</div>`:`<div class="mk-empty">Ты ничего не продаёшь. Выставь скин во вкладке «Продать».</div>`}
+  return my.open.length?`<div class="mk-note" style="margin-bottom:10px">Выставлено ${my.open.length} из ${my.max}. Пока скин на площадке, его нельзя надеть, поставить в джекпот или апгрейд.</div><div class="mk-rows">${my.open.map(l=>mkRow(l.it,[`<small>Выставлен ${new Date(l.t).toLocaleString("ru-RU",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})} · сайт даёт ${fmt(l.v)} ${tcw(l.v)}</small>`,`<span class="mk-v">${fmt(l.price)} ${tcw(l.price)}</span>`],`<button class="ghost" type="button" data-mkcancel="${l.id}">Снять</button>`)).join("")}</div>`:`<div class="mk-empty">Ты ничего не продаёшь. Выставь скин во вкладке «Продать».</div>`}
 function mkHistHTML(){const my=MK.my;if(!my)return`<div class="mk-empty">Загружаю…</div>`;
-  return my.hist.length?`<div class="mk-rows">${my.hist.map(h=>mkRow(h.it,[`<small>${h.kind==="sold"?`Продан за ${fmt(h.price)} ТК, комиссия ${fmt(h.fee)} ТК`:"Куплен"} · ${new Date(h.t).toLocaleString("ru-RU",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}</small>`,`<span class="mk-v ${h.got>0?"plus":"minus"}">${h.got>0?"+":"−"}${fmt(Math.abs(h.got))} ТК</span>`])).join("")}</div>`:`<div class="mk-empty">Сделок на площадке пока не было.</div>`}
+  return my.hist.length?`<div class="mk-rows">${my.hist.map(h=>mkRow(h.it,[`<small>${h.kind==="sold"?`Продан за ${fmt(h.price)} ${tcw(h.price)}, комиссия ${fmt(h.fee)} ${tcw(h.fee)}`:"Куплен"} · ${new Date(h.t).toLocaleString("ru-RU",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}</small>`,`<span class="mk-v ${h.got>0?"plus":"minus"}">${h.got>0?"+":"−"}${fmt(Math.abs(h.got))} ${tcw(Math.abs(h.got))}</span>`])).join("")}</div>`:`<div class="mk-empty">Сделок на площадке пока не было.</div>`}
 let mkT=null;
 document.addEventListener("input",e=>{if(e.target.id==="mkQ"){clearTimeout(mkT);mkT=setTimeout(()=>{MK.q=e.target.value.trim();mkLoad(false)},300)}if(e.target.id==="mkPrice")mkSum()});
 document.addEventListener("change",e=>{const id=e.target.id;if(id==="mkCat"||id==="mkR"||id==="mkSort"){MK[{mkCat:"cat",mkR:"r",mkSort:"sort"}[id]]=e.target.value;mkLoad(false)}});
@@ -5338,9 +5392,9 @@ document.addEventListener("click",async e=>{const t=e.target.closest("[data-mkta
   if(t.dataset.mkq){$("mkPrice").value=t.dataset.mkq;mkSum();return}
   if(t.disabled)return;
   if(t.id==="mkList"){if(!needLogin())return;const it=INV.find(x=>x.id===MK.sel);if(!it)return;t.disabled=true;
-    try{const r=await api("/api/market/list",{id:it.id,price:MK.price});INV=srvItems(r.items);srvLoadout(r.loadout);MK.my=r.my;MK.sel=null;MK.price=null;invSave();toast(`${it.w} | ${it.s}: выставлен за ${fmt(r.lot.price)} ТК${r.unequipped?". Снят с персонажа":""}`);MK.tab="my";drawMarket();mkLoad(false)}
+    try{const r=await api("/api/market/list",{id:it.id,price:MK.price});INV=srvItems(r.items);srvLoadout(r.loadout);MK.my=r.my;MK.sel=null;MK.price=null;invSave();toast(`${it.w} | ${it.s}: выставлен за ${fmt(r.lot.price)} ${tcw(r.lot.price)}${r.unequipped?". Снят с персонажа":""}`);MK.tab="my";drawMarket();mkLoad(false)}
     catch(err){toast(err.message);t.disabled=false}return}
-  if(t.dataset.mkbuy){if(!needLogin())return;const l=MK.lots.find(x=>String(x.id)===t.dataset.mkbuy);if(!l)return;if(ME.tk<l.price){toast(`Не хватает ${fmt(l.price-ME.tk)} ТК`);return}if(!armed(t,`Купить за ${fmt(l.price)}?`))return;t.disabled=true;
+  if(t.dataset.mkbuy){if(!needLogin())return;const l=MK.lots.find(x=>String(x.id)===t.dataset.mkbuy);if(!l)return;if(ME.tk<l.price){toast(`Не хватает ${fmt(l.price-ME.tk)} ${tcw(l.price-ME.tk)}`);return}if(!armed(t,`Купить за ${fmt(l.price)}?`))return;t.disabled=true;
     try{const r=await api("/api/market/buy",{id:l.id,price:l.price});ME.tk=r.tk;INV=srvItems(r.items);invSave();drawChip();MK.my=r.my;toast(`Куплено: ${l.it.w} | ${l.it.s}. Скин уже в инвентаре`);mkLoad(false)}
     catch(err){toast(err.message);mkLoad(false)}return}
   if(t.dataset.mkcancel){t.disabled=true;try{const r=await api("/api/market/cancel",{id:+t.dataset.mkcancel});INV=srvItems(r.items);invSave();MK.my=r.my;toast("Снято с продажи — скин вернулся в инвентарь");drawMarket();mkLoad(false)}catch(err){toast(err.message);t.disabled=false}}});
@@ -5348,13 +5402,13 @@ document.addEventListener("click",async e=>{const t=e.target.closest("[data-mkta
 // ===== Боевой пропуск =====
 var PS=null;
 const PS_IC={tk:'<circle cx="12" cy="12" r="8"/><path d="M9.5 9.5h5M12 9.5v6"/>',case:'<path d="M3 8h18v12H3z"/><path d="M3 8l2-4h14l2 4M10 12h4"/>',cos:'<path d="M14 4l6 6-9 9H5v-6z"/><path d="M12 6l6 6"/>',status:'<path d="M5 17 4 8l4.5 3.5L12 5l3.5 6.5L20 8l-1 9z"/><path d="M5 20h14"/>',boost:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>'};
-const PS_BK={tk2:["×2 ТК","ТК за игру"],xp2:["×2 опыт","Опыт пропуска"]};
-// активные бусты: «×2 ТК ещё 18 ч»
+const PS_BK={tk2:["×2 ТК","TasherCoins за игру"],xp2:["×2 опыт","Опыт пропуска"]};
+// активные бусты: «×2 TasherCoins ещё 18 ч»
 function psBoosts(me){const b=me&&me.boosts||{},L=Object.keys(PS_BK).filter(k=>b[k]>Date.now());return L.length?`<div class="pp-bst">${L.map(k=>{const h=Math.max(1,Math.ceil((b[k]-Date.now())/36e5));return`<span><svg viewBox="0 0 24 24">${PS_IC.boost}</svg><b>${PS_BK[k][0]}</b>ещё ${h>=48?Math.floor(h/24)+" "+plural(Math.floor(h/24),"день","дня","дней"):h+" ч"}</span>`}).join("")}</div>`:""}
 const PS_TC={VIP:"#b8c0cc",PREMIUM:"#5aa9ff",ELITE:"#3ddc97",LEGEND:"#a78bfa",TITAN:"#ff8a3d",KING:"#f5c451"};
 function psSet(p){if(p&&p.rewards)PS=p;psNav();if(curView==="pass")drawPass()}
 function psNav(){const e=$("psNav");if(!e)return;if(!PS&&SRV&&SRV.pass)PS=SRV.pass;const p=PS;if(!p||!p.season||!p.me){e.hidden=true;return}e.textContent=p.me.unclaimed?"+"+p.me.unclaimed:"ур. "+p.me.lv;e.hidden=false}
-function psRw(rw){if(rw.t==="tk")return{ic:"tk",c:"#f5c451",n:`${fmt(rw.v)} ТК`,k:"Тащер Коины"};
+function psRw(rw){if(rw.t==="tk")return{ic:"tk",c:"#f5c451",n:`${fmt(rw.v)} ${tcw(rw.v)}`,k:"TasherCoins"};
   if(rw.t==="case"){const c=CASES.find(x=>x.k===rw.k);return{ic:"case",c:c?c.c:"#b5e853",n:c?`«${c.n}»`:"Кейс",k:"Кейс",img:(typeof CASEIMG!=="undefined"&&CASEIMG[rw.k])||""}}
   if(rw.t==="cos"){const it=cosI(rw.id);return{ic:"cos",c:"#38d3ff",n:it?it.n:"Оформление",k:it?(CCAT[it.cat]||["Оформление"])[0]:"Оформление"}}
   if(rw.t==="status")return{ic:"status",c:PS_TC[rw.tier]||"#f5c451",n:`${rw.tier} на ${rw.d} ${plural(rw.d,"день","дня","дней")}`,k:"Статус"};
@@ -5365,7 +5419,7 @@ const PP_COIN='<svg class="pp-coin" viewBox="0 0 64 64" aria-hidden="true"><defs
 const PP_CROWN='<svg class="pp-crown" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 46 6 20l15 12 11-20 11 20 15-12-4 26z" fill="currentColor"/><rect x="10" y="49" width="44" height="6" rx="2" fill="currentColor" opacity=".8"/><circle cx="32" cy="12" r="3.5" fill="currentColor"/></svg>';
 function ppInfo(rw){
   if(rw.t==="case"){const c=CASES.find(x=>x.k===rw.k),pr=c?c.p:0;return{rc:PP_RAR(pr),n:c?c.n:"Кейс",k:"Кейс",art:CASEIMG[rw.k]?`<img src="${CASEIMG[rw.k]}" alt="" loading="lazy" decoding="async">`:`<svg viewBox="0 0 24 24" class="pp-ic">${PS_IC.case}</svg>`,val:pr}}
-  if(rw.t==="tk")return{rc:rw.v>=1000?"#5e98d9":"#b0c3d9",n:`${fmt(rw.v)} ТК`,k:"Тащер Коины",art:PP_COIN,val:rw.v};
+  if(rw.t==="tk")return{rc:rw.v>=1000?"#5e98d9":"#b0c3d9",n:`${fmt(rw.v)} ${tcw(rw.v)}`,k:"TasherCoins",art:PP_COIN,val:rw.v};
   if(rw.t==="status"){const c=PS_TC[rw.tier]||"#f5c451";return{rc:c,n:rw.tier,k:`Статус · ${rw.d} ${plural(rw.d,"день","дня","дней")}`,art:`<span class="pp-tier" style="color:${c}">${PP_CROWN}</span>`,val:0}}
   if(rw.t==="cos"){const it=cosI(rw.id);const kind=it?(CCAT[it.cat]||["Оформление"])[0]:"Оформление";
     return{rc:it&&it.ex?"#9fdcff":it&&["kill","frame","bg"].includes(it.cat)?"#d32ce6":"#8847ff",n:it?it.n:"Оформление",k:it&&it.ex?`Эксклюзив · ${kind}`:kind,art:it?`<span class="pp-cos">${cosSwatch(it)}</span>`:`<svg viewBox="0 0 24 24" class="pp-ic">${PS_IC.cos}</svg>`,val:0}}
@@ -5394,7 +5448,7 @@ function drawPass(scroll){const box=$("psBody");if(!box)return;if(!PS&&SRV&&SRV.
        <div class="pp-lvl">${ppHex(lv,pct)}<div class="pp-lvt"><b>${me?(max?"Максимальный уровень":`Уровень ${lv}`):"Войди, чтобы качать пропуск"}</b>${me?`<div class="pp-xp"><i style="--p:${pct}%"></i></div><span>${xpLine}<em>Сегодня за игру ${fmt(me.today)} / ${fmt(p.dayCap)}</em></span>${psBoosts(me)}`:`<button class="steam" type="button" data-login>Войти через Steam</button>`}</div></div></div></section>
    ${me&&me.prem?`<div class="pp-on"><span class="pp-tier" style="color:#f5c451">${PP_CROWN}</span><b>Премиум активен</b><span>Обе ветки открыты на всех ${p.levels} уровнях</span></div>`
      :`<section class="pp-offer"><div class="pp-oh"><span class="pp-tier">${PP_CROWN}</span><div><h2>Премиум-пропуск</h2><p>Премиум-награды всех ${p.levels} уровней</p></div></div>
-       <ul class="pp-facts"><li><b>${cases.length}</b><span>кейсов</span></li><li><b>${caseVal>=1e3?fmt(Math.round(caseVal/1e3))+" тыс.":fmt(caseVal)}</b><span>ТК в кейсах</span></li><li><b>${exN}</b><span>эксклюзивов</span></li><li><b>KING</b><span>на 50 уровне</span></li></ul>
+       <ul class="pp-facts"><li><b>${cases.length}</b><span>кейсов</span></li><li><b>${caseVal>=1e3?fmt(Math.round(caseVal/1e3))+" тыс.":fmt(caseVal)}</b><span>TasherCoins в кейсах</span></li><li><b>${exN}</b><span>эксклюзивов</span></li><li><b>KING</b><span>на 50 уровне</span></li></ul>
        <div class="pp-buy"><b>${fmt(p.price)} ₽</b>${me?`<button class="pp-btn" type="button" id="psBuy">Купить</button>`:`<button class="pp-btn" type="button" data-login>Войти через Steam</button>`}</div></section>`}
    <section class="pp-road"><div class="pp-rh"><h2>Награды</h2><div class="pp-rt">${me&&me.unclaimed?`<button class="pp-all" type="button" id="psAll">Забрать всё · ${me.unclaimed}</button>`:""}<button class="pp-nav" type="button" data-psnav="-1" aria-label="Назад по уровням">‹</button><button class="pp-nav" type="button" data-psnav="1" aria-label="Вперёд по уровням">›</button></div></div>
      <div class="pp-wrap"><div class="pp-side"><span>Бесплатно</span><span class="pr">${PP_CROWN}Премиум</span></div>
@@ -5464,22 +5518,22 @@ function drawQuests(){const q=qsData(),box=$("qBody");if(!box)return;
   const guest=SRV&&!logged,done=q.list.filter(x=>x.done).length,sum=q.list.reduce((s,x)=>s+x.reward,0)+q.bonusTk;
   const wk=q.week&&Array.isArray(q.week.list)?q.week:null,wsum=wk?wk.list.reduce((s,x)=>s+x.reward,0):0,wdone=wk?wk.list.filter(x=>x.done).length:0;
   const hv=x=>guest?0:x.have;
-  box.innerHTML=`<header class="qx-head"><div class="page-head"><h1>Задания</h1><p>Играй на сервере — прогресс считается сам, ТК приходят на счёт сразу после выполнения.${q.x>1?` <b class="qx-x2">Сегодня награды ×${q.x}</b>`:""}</p></div>
-    <div class="qx-pot"><div><small>Сегодня</small><b>${fmt(sum)} ТК</b></div>${wk?`<div><small>За неделю</small><b>${fmt(wsum)} ТК</b></div>`:""}</div></header>
+  box.innerHTML=`<header class="qx-head"><div class="page-head"><h1>Задания</h1><p>Играй на сервере — прогресс считается сам, TasherCoins приходят на счёт сразу после выполнения.${q.x>1?` <b class="qx-x2">Сегодня награды ×${q.x}</b>`:""}</p></div>
+    <div class="qx-pot"><div><small>Сегодня</small><b>${fmt(sum)} ${tcw(sum)}</b></div>${wk?`<div><small>За неделю</small><b>${fmt(wsum)} ${tcw(wsum)}</b></div>`:""}</div></header>
   ${guest?`<div class="qx-guest"><span>Войди, чтобы видеть свой прогресс и получать награды.</span><button class="steam" data-login>Войти через Steam</button></div>`:""}
   <section class="qx-sec"><div class="qx-sh"><h2>Задания дня</h2><span class="qx-tm">Новые через <b id="qLeft">${qsLeft()}</b></span></div>
     <div class="qx-day">${q.list.map(x=>{const col=QCOL[x.lv]||"#b5e853";return`<article class="qx-t${x.done?" done":""}" style="--qc:${col}">
-      <div class="qx-top"><span class="qx-lv">${esc(x.lvn||"")}</span><span class="qx-rw">+${fmt(x.reward)} ТК</span></div>
-      <div class="qx-mid">${qRing(hv(x),x.goal,col,x.done&&!guest)}<div><b class="qx-n">${esc(x.n)}</b><span class="qx-pg">${x.done&&!guest?"Выполнено, ТК начислены":`${fmt(hv(x))} из ${fmt(x.goal)}`}</span></div></div></article>`}).join("")}</div>
+      <div class="qx-top"><span class="qx-lv">${esc(x.lvn||"")}</span><span class="qx-rw">+${fmt(x.reward)} ${tcw(x.reward)}</span></div>
+      <div class="qx-mid">${qRing(hv(x),x.goal,col,x.done&&!guest)}<div><b class="qx-n">${esc(x.n)}</b><span class="qx-pg">${x.done&&!guest?"Выполнено, TasherCoins начислены":`${fmt(hv(x))} из ${fmt(x.goal)}`}</span></div></div></article>`}).join("")}</div>
     <div class="qx-bonus${q.bonus&&!guest?" done":""}"><div class="qx-dots">${q.list.map(x=>`<i class="${x.done&&!guest?"on":""}"></i>`).join("")}</div>
-      <span>${q.bonus&&!guest?"Все задания дня выполнены":"Выполни все три задания дня"}</span><b>+${fmt(q.bonusTk)} ТК</b></div></section>
+      <span>${q.bonus&&!guest?"Все задания дня выполнены":"Выполни все три задания дня"}</span><b>+${fmt(q.bonusTk)} ${tcw(q.bonusTk)}</b></div></section>
   ${wk?`<section class="qx-sec"><div class="qx-sh"><h2>Задания недели</h2><span class="qx-tm">Новые через <b id="qwLeft">${qWeekLeft(q)}</b></span></div>
     <p class="qx-wn">Пять ступеней, от простой к самой сложной. Выполнено ${guest?0:wdone} из ${wk.list.length}.</p>
     <ol class="qx-week">${wk.list.map((x,i)=>{const col=QWCOL[i]||"#b5e853",p=x.goal?Math.round(Math.min(1,hv(x)/x.goal)*100):0,dn=x.done&&!guest;
       return`<li class="qx-w${dn?" done":""}" style="--qc:${col};--p:${p}%"><span class="qx-st">${["I","II","III","IV","V"][i]||i+1}</span>
-        <div class="qx-wb"><b class="qx-n">${esc(x.n)}</b><div class="qx-bar"><i></i></div><span class="qx-pg">${dn?"Выполнено, ТК начислены":`${fmt(hv(x))} из ${fmt(x.goal)}`}</span></div>
-        <span class="qx-rw">+${fmt(x.reward)} ТК</span></li>`}).join("")}</ol></section>`:""}
-  <section class="qx-info"><div><h3>Бонусы прямо в игре</h3><ul><li><b>+${FUNI.fb} ТК</b> за первую кровь в раунде</li><li><b>+${FUNI.ace} ТК</b> за эйс — ${FUNI.aceK} убийств за раунд</li></ul></div>
+        <div class="qx-wb"><b class="qx-n">${esc(x.n)}</b><div class="qx-bar"><i></i></div><span class="qx-pg">${dn?"Выполнено, TasherCoins начислены":`${fmt(hv(x))} из ${fmt(x.goal)}`}</span></div>
+        <span class="qx-rw">+${fmt(x.reward)} ${tcw(x.reward)}</span></li>`}).join("")}</ol></section>`:""}
+  <section class="qx-info"><div><h3>Бонусы прямо в игре</h3><ul><li><b>+${FUNI.fb} TasherCoins</b> за первую кровь в раунде</li><li><b>+${FUNI.ace} TasherCoins</b> за эйс — ${FUNI.aceK} убийств за раунд</li></ul></div>
     <div><h3>Что засчитывается</h3><ul><li>Только игра на нашем сервере, разминка не в счёт.</li><li>Убийства своих и самоубийства не засчитываются.</li><li>В игре: <code>!quests</code> — задания, <code>!rank</code> — место, <code>!tk</code> — баланс, <code>!top</code> — топ-10.</li><li>Если ещё не заходил на сайт, награды копятся и придут при первом входе через Steam.</li></ul></div></section>`}
 setInterval(()=>{const e=$("qLeft");if(e)e.textContent=qsLeft();const e2=$("qwLeft");if(e2)e2.textContent=qWeekLeft(qsData());const q=qsData();if(SRV&&q&&q.ends&&Date.now()>q.ends+5e3&&!qsBusy){qsBusy=1;api("/api/quests").then(r=>qsSet(r.quests)).catch(()=>{}).finally(()=>{qsBusy=0})}},30e3);
 var qsBusy=0;setTimeout(()=>{try{qsNav()}catch(e){}});
@@ -5495,13 +5549,13 @@ function whApply(i,r){const p=WSEG[i][3];if(p.tk)ME.tk+=p.tk;if(p.rub)ME.balance
   const y=new Date(Date.now()-864e5);if(!WH.again){WH.streak=WH.last===mskDay(y)?WH.streak+1:1;if(WH.streak>7)WH.streak=1;if(WH.streak===7){ME.tk+=WH_BONUS;walletSave();WH.bonus=1}}
   WH.prize=i;const again=r===0&&ME.vip&&ME.vip.tier!=="VIP"&&!WH.again;WH.again=again?1:0;WH.last=again?"":mskDay();whSave();drawChip();return again}
 function finish(i,r,again){whBusy=false;drawChip();{const sc=document.querySelector(".wf-streak");if(sc)sc.outerHTML=whStreak()}
-  if(WH.bonus){WH.bonus=0;whSave();try{notify("prize","Бонус Фортуны",`7 дней подряд: +${fmt(WH_BONUS)} ТК`)}catch(e){}}try{const g=WSEG[i];notify("prize","Приз Фортуны",`Выпало: ${g[1]} ${g[2]}${g[3].tk?". ТК уже на балансе":g[3].rub?". Рубли зачислены на баланс":". Статус уже активен"}`)}catch(e){}
+  if(WH.bonus){WH.bonus=0;whSave();try{notify("prize","Бонус Фортуны",`7 дней подряд: +${fmt(WH_BONUS)} ${tcw(WH_BONUS)}`)}catch(e){}}try{const g=WSEG[i];notify("prize","Приз Фортуны",`Выпало: ${g[1]} ${g[2]}${g[3].tk?". TasherCoins уже на балансе":g[3].rub?". Рубли зачислены на баланс":". Статус уже активен"}`)}catch(e){}
   $("whRes").innerHTML=whPrize(i);$("whRes").classList.remove("pop");void $("whRes").offsetWidth;$("whRes").classList.add("pop");
   const b=$("whSpin");b.textContent=again?"Ещё попытка":"Уже играл сегодня";b.disabled=!again;const fl=document.querySelector(".fx-left");if(fl)fl.innerHTML=again?"Обычный приз: привилегия даёт ещё одну попытку":`Следующий через <b id="whLeft">${whLeft()}</b>`;
   toast(`Выпало: ${WSEG[i][1]} ${WSEG[i][2]}${again?". Привилегия даёт ещё одну попытку":""}`)}
 
 
-// ---------- админка: ТК ----------
+// ---------- админка: TasherCoins ----------
 let TKLOG=(lsGet("tkLog","arr")||[]).filter(l=>isObj(l)&&typeof l.n==="string"&&okNum(l.a)&&typeof l.d==="string"&&!isNaN(new Date(l.d))&&typeof(l.by||"")==="string"&&typeof(l.why||"")==="string");
 if(!TKLOG.length)TKLOG=[{n:"Kotleta",a:25000,why:"Компенсация: не выдался LEGEND",by:"Admin_Max",d:daysAgo(1).toISOString()},{n:"Bober",a:-5000,why:"Списание за багоюз",by:"Holodok",d:daysAgo(3).toISOString()},{n:"Lenka",a:10000,why:"Победа в турнире выходного дня",by:"Sanya",d:daysAgo(5).toISOString()}];
 const tkLogSave=()=>{try{localStorage.setItem("tkLog",JSON.stringify(TKLOG))}catch(e){}};
@@ -5510,8 +5564,8 @@ async function srvTkAdm(){try{const [u,l]=await Promise.all([api("/api/admin/use
   $("aTk").innerHTML=l.ledger.filter(x=>x.kind==="admin").map(x=>{let m={};try{m=JSON.parse(x.meta||"{}")}catch(e){}return`<div class="ai"><div><b>${esc(nm(x.user_id))} · <span style="color:${x.delta>0?"var(--live)":"var(--accent)"}">${x.delta>0?"+":"−"}${fmt(Math.abs(x.delta))} ${TKU(x.cur)}</span></b><small>${esc(m.reason||"Без причины")} · ${esc(m.byName||"")} · ${new Date(x.created_at).toLocaleString("ru-RU")}</small></div></div>`}).join("")||'<div class="note">Операций пока не было</div>'}catch(e){$("aTk").innerHTML=`<div class="note warn">${esc(e.message)}</div>`}}
 var SRVU=[];
 function drawTkAdm(){if(SRV){if(isStaff()&&curView==="admin")srvTkAdm();return}$("tkNicks").innerHTML=[...players,...guests].filter((p,i,a)=>a.indexOf(p)===i).map(p=>`<option value="${esc(p.n)}">`).join("");
-  $("aTk").innerHTML=TKLOG.map(l=>`<div class="ai"><div><b>${esc(l.n)} · <span style="color:${l.a>0?"var(--live)":"var(--accent)"}">${l.a>0?"+":"−"}${fmt(Math.abs(l.a))} ${l.cur==="rub"?"₽":"ТК"}</span></b><small>${esc(l.why||"Без причины")} · ${esc(l.by)} · ${new Date(l.d).toLocaleDateString("ru-RU")}</small></div></div>`).join("")||'<div class="note">Операций пока не было</div>'}
-const TKU=c=>c==="rub"?"₽":c==="xp"?"XP":"ТК";
+  $("aTk").innerHTML=TKLOG.map(l=>`<div class="ai"><div><b>${esc(l.n)} · <span style="color:${l.a>0?"var(--live)":"var(--accent)"}">${l.a>0?"+":"−"}${fmt(Math.abs(l.a))} ${l.cur==="rub"?"₽":"TasherCoins"}</span></b><small>${esc(l.why||"Без причины")} · ${esc(l.by)} · ${new Date(l.d).toLocaleDateString("ru-RU")}</small></div></div>`).join("")||'<div class="note">Операций пока не было</div>'}
+const TKU=c=>c==="rub"?"₽":c==="xp"?"XP":"TasherCoins";
 function tkQuickDraw(){const c=$("tkCur").value,L=c==="rub"?[50,100,500,1000]:c==="xp"?[2000,10000,20000,100000]:[1000,10000,50000,100000];$("tkQuick").innerHTML=`<span>Быстро:</span>`+L.map(v=>`<button type="button" data-q="${v}">${c==="xp"?`${v/2000} ${plural(v/2000,"уровень","уровня","уровней")}`:`${fmt(v)} ${TKU(c)}`}</button>`).join("");$("tkAmt").placeholder=c==="rub"?"100":c==="xp"?"2000":"500"}
 tkQuickDraw();$("tkCur").onchange=tkQuickDraw;
 $("tkQuick").onclick=e=>{const b=e.target.closest("[data-q]");if(b)$("tkAmt").value=b.dataset.q};
@@ -5525,9 +5579,9 @@ $("fTk").onsubmit=e=>{e.preventDefault();const n=$("tkNick").value.trim(),a=Math
   const p=P(n);
   if(!p){m.textContent="Игрок с таким ником не найден";m.className="fmsg err";return}
   if(!(a>0)){m.textContent="Укажи сумму больше нуля";m.className="fmsg err";return}
-  const d=a*op,rub=$("tkCur").value==="rub",U=rub?"₽":"ТК",why=$("tkWhy").value.trim();
+  const d=a*op,rub=$("tkCur").value==="rub",U=rub?"₽":"TasherCoins",why=$("tkWhy").value.trim();
   if(rub){if(p===ME){ME.balance=Math.max(0,ME.balance+d);walletSave();drawChip();try{notify(d>0?"top":"info",d>0?"Счёт пополнен":"Списание с баланса",`${d>0?"+":"−"}${fmt(a)} ₽ от администрации${why?": "+why:""}`)}catch(_){}}else p.rubAdj=(p.rubAdj||0)+d}
-  else{if(p===ME){ME.tk=Math.max(0,ME.tk+d);walletSave();drawChip();if(typeof drawSkins==="function")drawSkins();try{notify("prize",d>0?"Начислены ТК":"Списаны ТК",`${d>0?"+":"−"}${fmt(a)} ТК от администрации${why?": "+why:""}`)}catch(_){}}else p.tkAdj=(p.tkAdj||0)+d}
+  else{if(p===ME){ME.tk=Math.max(0,ME.tk+d);walletSave();drawChip();if(typeof drawSkins==="function")drawSkins();try{notify("prize",d>0?"Начислены TasherCoins":"Списаны TasherCoins",`${d>0?"+":"−"}${fmt(a)} ${tcw(a)} от администрации${why?": "+why:""}`)}catch(_){}}else p.tkAdj=(p.tkAdj||0)+d}
   TKLOG.unshift({n:p.n,a:d,cur:rub?"rub":"tk",why,by:logged?ME.n:"Админ",d:new Date().toISOString()});tkLogSave();
   m.textContent=`${d>0?"Начислено":"Списано"} ${fmt(a)} ${U} игроку ${p.n}`;m.className="fmsg ok";$("fTk").reset();tkQuickDraw();drawTkAdm();toast(m.textContent)};
 // ---------- поддержка и тикеты ----------
@@ -5754,18 +5808,56 @@ function rtHead(cols){return`<div class="rt-row rt-h">${cols.map(c=>`<span>${c}<
 {let st=0;addEventListener("scroll",()=>{const h=document.documentElement;if(!st)h.classList.add("scrolling");clearTimeout(st);st=setTimeout(()=>{h.classList.remove("scrolling");st=0},140)},{passive:true})}
 // перерисовываем, только если что-то поменялось: при обновлении раз в 30 секунд список не мигает и картинки не грузятся заново
 function setHTML(el,h){if(el.__h!==h){el.innerHTML=h;el.__h=h}}
-function drawStats(){const all=board(),q=$("q-stats").value.trim().toLowerCase();
+// вкладки рейтинга: месяц (с призами), за всё время и по TasherCoins — без призов, ничего не сбрасывается
+var RT_MODE="month",RTX=[],RT_ALL=null,RT_TK=null,RT_AT={all:0,tk:0};
+// игрок из ответа сервера: если он уже есть в рейтинге месяца — тот же объект (профиль, оформление), иначе новый
+function rtPlayer(x,i){const sid=String(x.sid||"");let p=sid&&(players.find(q=>q.sid===sid)||RTX.find(q=>q.sid===sid));
+  if(!p){p=statP(x,2000+i);if(SRV&&SRV.user&&sid===ME.steamid)p=ME;else RTX.push(p)}return p}
+function rtLoad(mode){if(!REAL_STATS||Date.now()-RT_AT[mode]<60e3)return;RT_AT[mode]=Date.now();
+  fetch(mode==="all"?"/api/stats?period=all":"/api/top/tk",{credentials:"same-origin"}).then(r=>r.json()).then(d=>{if(!Array.isArray(d.players))return;
+    if(mode==="all")RT_ALL=d.players.map((x,i)=>{const p=rtPlayer(x,i);p.allPts=x.pts|0;p.kills=x.k|0;p.deaths=x.d|0;p.hsN=x.hs|0;p.as=x.a|0;p.pt=x.pt|0;return p});
+    else RT_TK=d.players.map((x,i)=>{const p=rtPlayer(x,i);p.tkb=x.tk|0;if(x.av&&!p.av)p.av=x.av;if(x.on)p.online=true;return p});
+    if(curView==="stats"&&RT_MODE===mode)drawStats()}).catch(()=>{RT_AT[mode]=0})}
+function rtList(){
+  if(RT_MODE==="all"){if(REAL_STATS){rtLoad("all");return(RT_ALL||[]).filter(p=>p.allPts>0)}return board().slice().sort((a,b)=>b.pts-a.pts).map(p=>(p.allPts=p.pts,p))}
+  if(RT_MODE==="tk"){if(REAL_STATS){rtLoad("tk");return RT_TK||[]}return board().map(p=>(p.tkb=p.tkb||Math.round(p.pts*1.7+40),p)).sort((a,b)=>b.tkb-a.tkb)}
+  return board()}
+const rtVal=p=>RT_MODE==="all"?p.allPts|0:RT_MODE==="tk"?p.tkb|0:monthPts(p);
+const tkChip=(v,big)=>`<span class="rt-tkv${big?" big":""}">${svgI(PI.tk)}<b>${fmt(v)}</b></span>`;
+const RT_TXT={month:["Рейтинг месяца","Играй, набирай очки и забирай призы. Лучшие десять игроков получают медаль в профиль."],
+  all:["Рейтинг за всё время","Очки за всё время на сервере — копятся так же, как в рейтинге месяца, но не сбрасываются. Без призов."],
+  tk:["Рейтинг по TasherCoins","У кого больше всего TasherCoins на балансе. Без призов."]};
+$("rtMode").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b||b.dataset.m===RT_MODE)return;RT_MODE=b.dataset.m;
+  document.querySelectorAll("#rtMode [data-m]").forEach(x=>x.setAttribute("aria-selected",x===b));drawStats()});
+function drawStats(){const all=rtList(),q=$("q-stats").value.trim().toLowerCase(),mode=RT_MODE,month=mode==="month";
+  $("v-stats").classList.toggle("rt-nomonth",!month);$("rtTitle").textContent=RT_TXT[mode][0];$("rtLead").textContent=RT_TXT[mode][1];
+  $("rtList").classList.toggle("rt-all",mode==="all");$("rtList").classList.toggle("rt-tkl",mode==="tk");
   const pod=all.slice(0,3),col=["#d4f58a","#d5dde8","#e0915f"];
-  setHTML($("podM"),[1,0,2].filter(k=>pod[k]).map(k=>{const p=pod[k],cl=clanOf(p);return`<button class="pd p${k+1}" data-p="${esc(p.n)}" style="--mc:${col[k]}"><span class="pd-num">${k+1}</span><span class="pd-av" style="--ac:${p.c}">${cosAvInner(p.n)||ini(p.n)}<i>${k+1}</i></span><b class="pd-nm">${esc(p.n)}${kingBadge(p)}</b><small class="pd-cl">${cl?`[${esc(cl.t)}] ${esc(cl.n)}`:"без клана"}</small>${rtPts(monthPts(p),1)}<span class="pd-prize" data-tip="${RPRIZE(k).tip}">Приз: ${RPRIZE(k).t}</span>${(()=>{const bg=podBg(p);return bg?cosLayer(bg)+'<i class="pd-sh" aria-hidden="true"></i>':""})()}</button>`}).join(""));
+  setHTML($("podM"),[1,0,2].filter(k=>pod[k]).map(k=>{const p=pod[k],cl=clanOf(p);return`<button class="pd p${k+1}" data-p="${esc(p.n)}" style="--mc:${col[k]}"><span class="pd-num">${k+1}</span><span class="pd-av" style="--ac:${p.c}">${cosAvInner(p.n)||ini(p.n)}<i>${k+1}</i></span><b class="pd-nm">${esc(p.n)}${kingBadge(p)}</b><small class="pd-cl">${cl?`[${esc(cl.t)}] ${esc(cl.n)}`:"без клана"}</small>${mode==="tk"?tkChip(p.tkb|0,1):rtPts(rtVal(p),1)}${month?`<span class="pd-prize" data-tip="${RPRIZE(k).tip}">Приз: ${RPRIZE(k).t}</span>`:""}${(()=>{const bg=podBg(p);return bg?cosLayer(bg)+'<i class="pd-sh" aria-hidden="true"></i>':""})()}</button>`}).join(""));
   const rows=all.map((p,i)=>({p,i})).filter(({p})=>!q||p.n.toLowerCase().includes(q));
-  if(REAL_STATS&&!all.length){setHTML($("rtList"),`<div class="rt-empty">Рейтинг месяца пока пуст. Зайди на сервер — очки начисляются за убийства, хедшоты, помощь, бомбу и выигранные раунды, а за смерть отнимаются.</div>`);return}
+  if(!all.length){const loading=REAL_STATS&&!month&&!(mode==="all"?RT_ALL:RT_TK);
+    setHTML($("rtList"),`<div class="rt-empty">${loading?"Загружаем рейтинг…":month?"Рейтинг месяца пока пуст. Зайди на сервер — очки начисляются за убийства, хедшоты, помощь, бомбу и выигранные раунды, а за смерть отнимаются.":mode==="all"?"Пока никто не набрал очков. Зайди на сервер — очки копятся за каждую игру.":"Пока ни у кого нет TasherCoins. Они начисляются за игру на сервере."}</div>`);return}
+  const who=p=>{const bg=rowBg(p);return{bg,html:`<span class="rt-who"><i class="av${cosFrame(p.n)}${cosAvInner(p.n)?" hasav":""}" style="background:${p.c}">${cosAvInner(p.n)||ini(p.n)}</i><span class="nm"${cosNick(p.n)}>${esc(p.n)}</span>${cosBadge(p.n)}${kingBadge(p)}${clanTag(p)}</span>`}};
+  const row=(p,i,cells)=>{const w=who(p),bg=w.bg;return`<div class="rt-row ${i<3?"top t"+(i+1):""} ${logged&&p===ME?"me":""}${bg?" has-bg"+cosBgCls(bg):""}" data-p="${esc(p.n)}" tabindex="0" role="button"${bg&&cosBg(bg)?` style="${cosBg(bg)}"`:""}><span class="rt-pl">${i+1}</span>${w.html}${cells}${bg?cosLayer(bg)+'<i class="rt-sh" aria-hidden="true"></i>':""}</div>`};
+  const none=q?`<div class="rt-empty">Игрок «${esc(q)}» не найден</div>`:"";
+  if(mode==="all"){setHTML($("rtList"),rtHead(["Место","Игрок","Рейтинг","Убийств","Смертей","Помощи","Хедшотов","K/D",REAL_STATS?"В игре":"Часов"])+(rows.length?rows.map(({p,i})=>row(p,i,`<span>${rtPts(p.allPts|0)}</span>${rc("kill",fmt(p.kills|0))}${rc("skull",fmt(p.deaths|0))}${rc("as",fmt(p.real?p.as|0:stAs(p)))}${rc("hs",fmt(p.real?p.hsN|0:stHs(p)))}${rc("kd",(p.deaths?p.kills/p.deaths:p.kills).toFixed(2))}${rc("acc",p.real?ptStr(p.pt):fmt(p.hrs|0)+" ч")}`)).join(""):none));return}
+  if(mode==="tk"){setHTML($("rtList"),rtHead(["Место","Игрок","TasherCoins","Статус"])+(rows.length?rows.map(({p,i})=>{const st=statusOf(p);return row(p,i,`<span>${tkChip(p.tkb|0)}</span><span class="rt-c">${st?`<b style="color:${TCOL(st.t)}">${esc(st.t)}</b>`:`<span class="muted">—</span>`}</span>`)}).join(""):none));return}
   const mk=p=>p.real?p.mk:p.kills,md=p=>p.real?p.md:p.deaths;
   setHTML($("rtList"),rtHead(["Место","Игрок","Рейтинг","Убийств","Смертей","Помощи","Хедшотов","K/D",REAL_STATS?"В игре":"Точность","Приз"])+(rows.length?rows.map(({p,i})=>{const bg=rowBg(p);return`<div class="rt-row ${i<3?"top t"+(i+1):""} ${logged&&p===ME?"me":""}${bg?" has-bg"+cosBgCls(bg):""}" data-p="${esc(p.n)}" tabindex="0" role="button"${bg&&cosBg(bg)?` style="${cosBg(bg)}"`:""}><span class="rt-pl">${i+1}</span><span class="rt-who"><i class="av${cosFrame(p.n)}${cosAvInner(p.n)?" hasav":""}" style="background:${p.c}">${cosAvInner(p.n)||ini(p.n)}</i><span class="nm"${cosNick(p.n)}>${esc(p.n)}</span>${cosBadge(p.n)}${kingBadge(p)}${clanTag(p)}</span><span>${rtPts(monthPts(p))}</span>${rc("kill",fmt(mk(p)))}${rc("skull",fmt(md(p)))}${rc("as",fmt(p.real?p.ma:stAs(p)))}${rc("hs",fmt(p.real?p.mhs:stHs(p)))}${rc("kd",(p.real?(md(p)?mk(p)/md(p):mk(p)):p.kd).toFixed(2))}${rc("acc",p.real?ptStr(p.mpt):stAcc(p)+"%")}<span>${rPrizeChip(i)}</span>${bg?cosLayer(bg)+'<i class="rt-sh" aria-hidden="true"></i>':""}</div>`}).join(""):`<div class="rt-empty">Игрок «${esc(q)}» не найден</div>`))}
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches(".rt-row[data-p]"))openProfile(e.target.dataset.p)});
 $("q-stats").oninput=drawStats;
-function tickMonth(){const now=new Date(),msk=new Date(now.getTime()+3*3600e3);const end=Date.UTC(msk.getUTCFullYear(),msk.getUTCMonth()+1,1);const left=end-msk.getTime();
+// таймер до итогов месяца (по Москве): цифра, которая сменилась, «падает» сверху; за сутки до итогов таймер подсвечен
+const RTT_MON=["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
+function rttSet(id,v){const el=$(id);if(!el||el.textContent===v)return;el.textContent=v;el.classList.remove("rtt-in");void el.offsetWidth;el.classList.add("rtt-in")}
+function tickMonth(){const now=new Date(),msk=new Date(now.getTime()+3*3600e3);const st=Date.UTC(msk.getUTCFullYear(),msk.getUTCMonth(),1),end=Date.UTC(msk.getUTCFullYear(),msk.getUTCMonth()+1,1);const left=end-msk.getTime();
   const d=Math.floor(left/864e5),h=Math.floor(left%864e5/36e5),m=Math.floor(left%36e5/6e4),s=Math.floor(left%6e4/1e3);
-  $("tD").textContent=d;$("tH").textContent=String(h).padStart(2,"0");$("tM").textContent=String(m).padStart(2,"0");$("tS").textContent=String(s).padStart(2,"0");$("mName").textContent=`Итоги подведём 1-го числа в 00:00 МСК. 1 место — KING, 2–3 — TITAN, 4–10 — 500 ₽ на баланс сайта, весь топ-10 — медаль в профиль.`}
+  rttSet("tD",String(d));rttSet("tH",String(h).padStart(2,"0"));rttSet("tM",String(m).padStart(2,"0"));rttSet("tS",String(s).padStart(2,"0"));
+  $("tDl").textContent=plural(d,"день","дня","дней");
+  const e=new Date(end);$("rttWhen").textContent=`${e.getUTCDate()} ${RTT_MON[e.getUTCMonth()]} · 00:00 МСК`;
+  const pct=Math.min(100,Math.max(0,(msk.getTime()-st)/(end-st)*100));$("rttBar").style.width=pct.toFixed(2)+"%";
+  $("rttPct").textContent=d<1?"Последние часы — успей поднять место":`Прошло ${Math.floor(pct)}% месяца`;
+  $("rtTimer").classList.toggle("urgent",d<1);
+  $("mName").textContent=`Итоги подведём 1-го числа в 00:00 МСК. 1 место — KING, 2–3 — TITAN, 4–10 — 500 ₽ на баланс сайта, весь топ-10 — медаль в профиль.`}
 tickMonth();setInterval(tickMonth,1000);
 if(!SRV){const b=board().filter(p=>p!==ME);ME.m=monthPts(b[9])-137;if(myClan)myClan.month=monthPts(ME)}
 document.documentElement.style.setProperty("--god",`url(${TIERIMG.GOD})`);
@@ -5821,8 +5913,8 @@ function srvJpApply(v){if(!v)return;if(v.now)JPS.off=Date.now()-v.now;const C=t=
   // мой раунд разыгран (или ставка вернулась) — сообщаем и обновляем инвентарь
   if(JPS.mine){const h=(v.hist||[]).find(x=>x.id===JPS.mine);
     if(h){JPS.mine=null;srvSync();
-      if(h.me)try{notify("prize","Джекпот твой!",`Ты забрал банк ${fmt(h.v)} ТК: ${h.k} ${plural(h.k,"скин","скина","скинов")} с шансом ${(h.ch*100).toFixed(1)}%`)}catch(e){}
-      else try{notify("info","Джекпот разыгран",`Банк ${fmt(h.v)} ТК забрал ${h.n}. Твой шанс был ${(h.my/Math.max(1,h.v)*100).toFixed(1)}%`)}catch(e){}}
+      if(h.me)try{notify("prize","Джекпот твой!",`Ты забрал банк ${fmt(h.v)} ${tcw(h.v)}: ${h.k} ${plural(h.k,"скин","скина","скинов")} с шансом ${(h.ch*100).toFixed(1)}%`)}catch(e){}
+      else try{notify("info","Джекпот разыгран",`Банк ${fmt(h.v)} ${tcw(h.v)} забрал ${h.n}. Твой шанс был ${(h.my/Math.max(1,h.v)*100).toFixed(1)}%`)}catch(e){}}
     else if(!(R&&R.id===JPS.mine)){JPS.mine=null;srvSync()}}
   if(R&&R.id&&!R.done&&R.players.some(p=>p.me))JPS.mine=R.id}
 async function srvJpPoll(){if(JPS.busy)return;JPS.busy=true;try{const v=await (await fetch("/api/jackpot",{credentials:"same-origin"})).json();JPS.last=Date.now();srvJpApply(v);
@@ -5841,8 +5933,8 @@ function jpAddBot(R){const taken=new Set(R.players.map(p=>p.n));let n,g=0;do n=N
 function jpPick(R){const T=jpTot(R);let x=Math.random()*T,acc=0;for(let i=0;i<R.players.length;i++){const v=jpV(R.players[i]);if(x<acc+v||i===R.players.length-1){const f=Math.min(.94,Math.max(.06,(x-acc)/Math.max(1,v)));return[i,(acc+v*f)/T]}acc+=v}return[0,.5]}
 function jpFinish(R){if(R.done)return;R.done=1;const P=R.players[R.win],T=jpTot(R),ch=jpV(P)/T,all=R.players.flatMap(p=>p.items);
   const mm=jpMe(R);JP.h.unshift({n:P.n,c:P.c,me:!!P.me,v:T,ch,t:Date.now(),k:all.length,np:R.players.length,my:mm?jpV(mm):0,top:all.slice().sort((a,b)=>itDust(b)-itDust(a)).slice(0,4).map(it=>({w:it.w,s:it.s,r:it.r,wear:it.wear}))});JP.h=JP.h.slice(0,60);
-  if(P.me){const got=all.map(it=>Object.assign({},it,{id:jpId(),t:Date.now()}));INV.push(...got);invSave();try{drawInv()}catch(e){}try{notify("prize","Джекпот твой!",`Ты забрал банк ${fmt(T)} ТК: ${got.length} ${plural(got.length,"скин","скина","скинов")} с шансом ${(ch*100).toFixed(1)}%`)}catch(e){}}
-  else if(jpMe(R)){try{notify("info","Джекпот разыгран",`Банк ${fmt(T)} ТК забрал ${P.n}. Твой шанс был ${(jpV(jpMe(R))/T*100).toFixed(1)}%`)}catch(e){}}}
+  if(P.me){const got=all.map(it=>Object.assign({},it,{id:jpId(),t:Date.now()}));INV.push(...got);invSave();try{drawInv()}catch(e){}try{notify("prize","Джекпот твой!",`Ты забрал банк ${fmt(T)} ${tcw(T)}: ${got.length} ${plural(got.length,"скин","скина","скинов")} с шансом ${(ch*100).toFixed(1)}%`)}catch(e){}}
+  else if(jpMe(R)){try{notify("info","Джекпот разыгран",`Банк ${fmt(T)} ${tcw(T)} забрал ${P.n}. Твой шанс был ${(jpV(jpMe(R))/T*100).toFixed(1)}%`)}catch(e){}}}
 function jpPhase(R){const now=Date.now();if(!R)return"wait";if(R.spin&&now>=R.spin+JP_SPIN)return"show";if(R.spin&&now>=R.spin)return"spin";if(R.cd)return"count";return"wait"}
 function jpTick(){if(SRV){const view=curView==="jackpot",gap=view?1500:JPS.mine?8e3:0;if(gap&&Date.now()-JPS.last>=gap)srvJpPoll();else if(view)jpLive();return}
   let R=JP.r,ch=0;const now=Date.now(),view=curView==="jackpot";
@@ -5886,24 +5978,24 @@ function jpAnimate(){const g=$("jpRot"),R=JP.r;if(!g||!R||!R.spin)return;const F
   const a=g.animate([{transform:"rotate(0deg)"},{transform:`rotate(${F}deg)`}],o);a.currentTime=t;g.querySelectorAll(".jpw-avi").forEach(v=>{const b=v.animate([{transform:"rotate(0deg)"},{transform:`rotate(${-F}deg)`}],o);b.currentTime=t});a.onfinish=()=>jpLive()}
 function jpTiles(s){return`<span class="jpc-tl${s<=5?" hot":""}">${("0:"+String(s).padStart(2,"0")).split("").map(c=>c===":"?"<i>:</i>":`<b>${c}</b>`).join("")}</span>`}
 function jpCenter(R){const ph=jpPhase(R),T=jpTot(R),now=Date.now(),rn=`<small class="jpc-rn">◆ РАУНД ${fmt(R.rn||1)} ◆</small>`;
-  if(ph==="show"){const P=R.players[R.win];return`<div class="jpc win" style="--pc:${P.c}">${jpAv(P.n,P.c,"jpc-av")}<small>${P.me?"Ты победил!":"Победитель"}</small><b class="jpc-n">${esc(P.n)}</b><span>забирает <b>${fmt(T)} ТК</b></span><em>шанс ${(jpV(P)/T*100).toFixed(1)}%</em></div>`}
-  if(ph==="spin")return`<div class="jpc">${rn}<b>${fmt(T)}</b><span class="jpc-u">ТК В БАНКЕ</span><span class="jpc-st">Крутим…</span></div>`;
-  if(ph==="count"){const s=Math.max(0,Math.ceil((R.cd-now)/1000));return`<div class="jpc">${rn}<b>${fmt(T)}</b><span class="jpc-u">ТК В БАНКЕ</span>${jpTiles(s)}</div>`}
-  return`<div class="jpc">${rn}<b>${fmt(T)}</b><span class="jpc-u">ТК В БАНКЕ</span><span class="jpc-st">Ждём игроков</span></div>`}
-function jpPCard(R,p,i,v,T,side){const ph=jpPhase(R);return`<div class="jpa-p ${side}${p.me?" me":""}${ph==="show"&&R.win===i?" won":""}" style="--pc:${p.c}">${jpAv(p.n,p.c)}<div class="jpa-pn"><b><span${cosNick(p.n)}>${esc(p.n)}</span>${cosBadge(p.n)}${p.me?" <small>ты</small>":""}</b><span>${fmt(v)} ТК · <em>${T?(v/T*100).toFixed(1):0}%</em></span><div class="jpa-sk">${p.items.slice().sort((a,b)=>itDust(b)-itDust(a)).slice(0,4).map(it=>{const w=invW(it),sk=invSk(it);return w&&sk?`<span style="--rc:${RC[it.r]}" title="${esc(w.n+" | "+sk[0])} · ${fmt(itDust(it))} ТК">${art(w,sk,it.wear)}</span>`:""}).join("")}${p.items.length>4?`<i>+${p.items.length-4}</i>`:""}</div></div></div>`}
+  if(ph==="show"){const P=R.players[R.win];return`<div class="jpc win" style="--pc:${P.c}">${jpAv(P.n,P.c,"jpc-av")}<small>${P.me?"Ты победил!":"Победитель"}</small><b class="jpc-n">${esc(P.n)}</b><span>забирает <b>${fmt(T)} ${tcw(T)}</b></span><em>шанс ${(jpV(P)/T*100).toFixed(1)}%</em></div>`}
+  if(ph==="spin")return`<div class="jpc">${rn}<b>${fmt(T)}</b><span class="jpc-u">TasherCoins В БАНКЕ</span><span class="jpc-st">Крутим…</span></div>`;
+  if(ph==="count"){const s=Math.max(0,Math.ceil((R.cd-now)/1000));return`<div class="jpc">${rn}<b>${fmt(T)}</b><span class="jpc-u">TasherCoins В БАНКЕ</span>${jpTiles(s)}</div>`}
+  return`<div class="jpc">${rn}<b>${fmt(T)}</b><span class="jpc-u">TasherCoins В БАНКЕ</span><span class="jpc-st">Ждём игроков</span></div>`}
+function jpPCard(R,p,i,v,T,side){const ph=jpPhase(R);return`<div class="jpa-p ${side}${p.me?" me":""}${ph==="show"&&R.win===i?" won":""}" style="--pc:${p.c}">${jpAv(p.n,p.c)}<div class="jpa-pn"><b><span${cosNick(p.n)}>${esc(p.n)}</span>${cosBadge(p.n)}${p.me?" <small>ты</small>":""}</b><span>${fmt(v)} ${tcw(v)} · <em>${T?(v/T*100).toFixed(1):0}%</em></span><div class="jpa-sk">${p.items.slice().sort((a,b)=>itDust(b)-itDust(a)).slice(0,4).map(it=>{const w=invW(it),sk=invSk(it);return w&&sk?`<span style="--rc:${RC[it.r]}" title="${esc(w.n+" | "+sk[0])} · ${fmt(itDust(it))} ${tcw(itDust(it))}">${art(w,sk,it.wear)}</span>`:""}).join("")}${p.items.length>4?`<i>+${p.items.length-4}</i>`:""}</div></div></div>`}
 function jpCols(R){const T=jpTot(R),l=R.players.map((p,i)=>({p,i,v:jpV(p)})).sort((a,b)=>b.v-a.v),L=[],Rt=[];l.forEach((x,k)=>(k%2?Rt:L).push(x));
   const fill=(a,side)=>a.map(x=>jpPCard(R,x.p,x.i,x.v,T,side)).join("")+Array.from({length:Math.max(0,3-a.length)},()=>`<div class="jpa-p empty ${side}"><i class="jpa-e"></i><span>Свободно</span></div>`).join("");
   return[fill(L,"l"),fill(Rt,"r")]}
 function jpBet(R){const ph=jpPhase(R),open=(ph==="wait"||ph==="count"&&R.cd-Date.now()>3e3),me=jpMe(R),myN=me?me.items.length:0,left=JP_MAXI-myN,full=!me&&R.players.length>=JP_MAXP;
   const free=INV.filter(it=>!isOnIt(it)&&!it.fx&&invW(it)&&invSk(it)&&invW(it).c!=="agent").sort((a,b)=>itDust(b)-itDust(a));jpSel=jpSel.filter(id=>free.some(it=>it.id===id)).slice(0,left);
   const sv=jpSel.reduce((s,id)=>s+itDust(INV.find(x=>x.id===id)),0),T=jpTot(R),mv=me?jpV(me):0,ch=sv||mv?((mv+sv)/(T+sv)*100):0;
-  return`<div class="jp-bh"><b>Твоя ставка</b><span>${me?`в банке ${fmt(mv)} ТК · `:""}до ${JP_MAXI} скинов</span></div>
-   ${free.length?`<div class="jp-inv">${free.map(it=>{const w=invW(it),sk=invSk(it),on=jpSel.includes(it.id);return`<button class="up-it${!on&&jpSel.length>=left?" dis":""}" type="button" data-jpi="${it.id}" aria-pressed="${on}" style="--rc:${RC[it.r]}">${itBadge(it,"up-stt")}<span class="pic">${art(w,sk,it.wear)}</span><b>${w.n}</b><span class="nm">${sk[0]==="Vanilla"?"Обычный":sk[0]}</span><span class="pr">${fmt(itDust(it))} ТК</span></button>`}).join("")}</div>`:`<div class="jp-empty">${logged?"В инвентаре нет скинов для ставки. Открой кейс!":"Войди через Steam, чтобы делать ставки."}</div>`}
-   <div class="jp-sum"><div><small>Выбрано</small><b>${jpSel.length} · ${fmt(sv)} ТК</b></div><div><small>Твой шанс</small><b class="ch">${ch.toFixed(1)}%</b></div></div>
-   <button class="steam jp-go" id="jpGo" type="button" ${open&&jpSel.length&&!full?"":"disabled"}>${!open?(ph==="count"?"Ставки закрыты":"Идёт розыгрыш"):full?"Мест нет, жди следующий раунд":left<=0?"Лимит скинов":jpSel.length?`Поставить ${fmt(sv)} ТК`:"Выбери скины"}</button>
+  return`<div class="jp-bh"><b>Твоя ставка</b><span>${me?`в банке ${fmt(mv)} ${tcw(mv)} · `:""}до ${JP_MAXI} скинов</span></div>
+   ${free.length?`<div class="jp-inv">${free.map(it=>{const w=invW(it),sk=invSk(it),on=jpSel.includes(it.id);return`<button class="up-it${!on&&jpSel.length>=left?" dis":""}" type="button" data-jpi="${it.id}" aria-pressed="${on}" style="--rc:${RC[it.r]}">${itBadge(it,"up-stt")}<span class="pic">${art(w,sk,it.wear)}</span><b>${w.n}</b><span class="nm">${sk[0]==="Vanilla"?"Обычный":sk[0]}</span><span class="pr">${fmt(itDust(it))} ${tcw(itDust(it))}</span></button>`}).join("")}</div>`:`<div class="jp-empty">${logged?"В инвентаре нет скинов для ставки. Открой кейс!":"Войди через Steam, чтобы делать ставки."}</div>`}
+   <div class="jp-sum"><div><small>Выбрано</small><b>${jpSel.length} · ${fmt(sv)} ${tcw(sv)}</b></div><div><small>Твой шанс</small><b class="ch">${ch.toFixed(1)}%</b></div></div>
+   <button class="steam jp-go" id="jpGo" type="button" ${open&&jpSel.length&&!full?"":"disabled"}>${!open?(ph==="count"?"Ставки закрыты":"Идёт розыгрыш"):full?"Мест нет, жди следующий раунд":left<=0?"Лимит скинов":jpSel.length?`Поставить ${fmt(sv)} ${tcw(sv)}`:"Выбери скины"}</button>
    <small class="jp-note">Шанс равен доле твоих скинов в банке. Победитель забирает все скины.${SRV?" Если за 10 минут никто не присоединится, ставка вернётся в инвентарь.":""}</small>`}
 function jpHist(){if(!JP.h.length)return`<div class="jp-empty">Здесь появятся победители</div>`;
-  return JP.h.slice(0,8).map(h=>`<div class="jp-h${h.me?" me":""}" style="--pc:${h.c}">${jpAv(h.n,h.c)}<div><b>${esc(h.n)}</b><span>${mkAgo2(h.t)}</span></div><div class="jp-hv"><b>${fmt(h.v)} ТК</b><span>шанс ${(h.ch*100).toFixed(1)}%</span></div></div>`).join("")}
+  return JP.h.slice(0,8).map(h=>`<div class="jp-h${h.me?" me":""}" style="--pc:${h.c}">${jpAv(h.n,h.c)}<div><b>${esc(h.n)}</b><span>${mkAgo2(h.t)}</span></div><div class="jp-hv"><b>${fmt(h.v)} ${tcw(h.v)}</b><span>шанс ${(h.ch*100).toFixed(1)}%</span></div></div>`).join("")}
 function drawJp(){const box=$("jpBox");if(!box)return;if(!JP.r)JP.r=jpNew();const R=JP.r,[cl,cr]=jpCols(R);
   box.innerHTML=`<div class="jpa"><div class="jpa-top"><span class="jpa-cnt">Участники <b>${R.players.length}/${JP_MAXP}</b></span><button class="jp-hbtn" type="button" id="jpHBtn"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l3 2"/></svg>История побед</button></div>
    <div class="jpa-row"><div class="jpa-col l">${cl}</div><div class="jpa-mid"><div class="jpw" id="jpWheel">${jpWheel(R)}<div class="jpc-wrap" id="jpCenter">${jpCenter(R)}</div></div></div><div class="jpa-col r">${cr}</div></div></div>
@@ -5918,10 +6010,10 @@ document.addEventListener("click",e=>{if(!e.target.closest("#jpBox"))return;let 
     const items=jpSel.map(id=>INV.find(x=>x.id===id)).filter(Boolean);if(!items.length)return;items.forEach(it=>{if(isOnIt(it))equip(it,false)});const ids=new Set(items.map(x=>x.id));INV=INV.filter(x=>!ids.has(x.id));invSave();
     let me=jpMe(R);if(!me){me={n:logged?ME.n:"Ты",c:"#b5e853",me:1,items:[],t:Date.now()};R.players.push(me)}me.items.push(...items);jpSel=[];
     if(!R.cd&&R.players.length>=2)R.cd=Date.now()+JP_COUNT;if(R.players.length<2)R.nb=Math.min(R.nb,Date.now()+2500);jpSave();drawJp();try{drawInv()}catch(e){}
-    toast(`Ставка принята: ${items.length} ${plural(items.length,"скин","скина","скинов")} на ${fmt(items.reduce((s,it)=>s+itDust(it),0))} ТК`)}});
+    toast(`Ставка принята: ${items.length} ${plural(items.length,"скин","скина","скинов")} на ${fmt(items.reduce((s,it)=>s+itDust(it),0))} ${tcw(items.reduce((s,it)=>s+itDust(it),0))}`)}});
 async function srvJpBet(btn){if(!jpSel.length||btn.disabled)return;btn.disabled=true;const ids=[...jpSel];
   try{const r=await api("/api/jackpot/bet",{ids});jpSel=[];INV=srvItems(r.items);invSave();try{drawInv()}catch(e){}srvJpApply(r.view);drawJp();srvSync();
-    toast(`Ставка принята: ${r.n} ${plural(r.n,"скин","скина","скинов")} на ${fmt(r.sum)} ТК`)}
+    toast(`Ставка принята: ${r.n} ${plural(r.n,"скин","скина","скинов")} на ${fmt(r.sum)} ${tcw(r.sum)}`)}
   catch(e){toast(e.message);btn.disabled=false;srvJpPoll()}}
 // раунд, оставшийся с прошлого визита
 if(!SRV)try{const R=JP.r;if(R&&!R.done&&jpMe(R)&&R.cd&&Date.now()>=R.cd+JP_SPIN){if(R.win==null){R.spin=R.cd;[R.win,R.pt]=jpPick(R)}jpFinish(R);jpSave()}}catch(e){}
@@ -5930,11 +6022,11 @@ let jpHF="all";
 function jpHModal(){let m=$("jpHM");if(!m){m=document.createElement("div");m.className="modal";m.id="jpHM";m.innerHTML=`<div class="sheet jp-hs" role="dialog" aria-modal="true" aria-label="История побед"></div>`;document.body.appendChild(m);m.onclick=e=>{if(e.target===m||e.target.closest("[data-jphx]"))m.hidden=true;const f=e.target.closest("[data-jphf]");if(f){jpHF=f.dataset.jphf;jpHDraw()}}}jpHDraw();m.hidden=false}
 function jpHDraw(){const m=$("jpHM");if(!m)return;const L=JP.h.filter(h=>jpHF==="all"||jpHF==="me"&&h.me||jpHF==="part"&&h.my),won=JP.h.filter(h=>h.me),best=JP.h.reduce((a,h)=>h.v>(a?a.v:0)?h:a,null),pr=JP.h.filter(h=>h.my).reduce((s,h)=>s+(h.me?h.v-h.my:-h.my),0);
   m.querySelector(".jp-hs").innerHTML=`<div class="jph-top"><b>История побед</b><button class="jph-x" type="button" data-jphx aria-label="Закрыть">✕</button></div>
-  <div class="jph-st"><div><small>Раундов</small><b>${JP.h.length}</b></div><div><small>Твоих побед</small><b class="acc">${won.length}</b></div><div><small>Крупнейший банк</small><b>${best?fmt(best.v)+" ТК":"—"}</b></div><div><small>Твой итог</small><b class="${pr>=0?"pl":"mn"}">${pr>=0?"+":"−"}${fmt(Math.abs(pr))} ТК</b></div></div>
+  <div class="jph-st"><div><small>Раундов</small><b>${JP.h.length}</b></div><div><small>Твоих побед</small><b class="acc">${won.length}</b></div><div><small>Крупнейший банк</small><b>${best?fmt(best.v)+" "+tcw(best.v):"—"}</b></div><div><small>Твой итог</small><b class="${pr>=0?"pl":"mn"}">${pr>=0?"+":"−"}${fmt(Math.abs(pr))} ${tcw(Math.abs(pr))}</b></div></div>
   <div class="seg jph-f" role="group">${[["all","Все"],["part","Где я участвовал"],["me","Мои победы"]].map(([k,t])=>`<button type="button" data-jphf="${k}" aria-pressed="${jpHF===k}">${t}</button>`).join("")}</div>
   <div class="jph-l">${L.length?L.map(h=>`<div class="jph-r${h.me?" me":""}" style="--pc:${h.c}">${jpAv(h.n,h.c)}<div class="jph-n"><b>${esc(h.n)}${h.me?' <small>ты</small>':""}</b><span>${mkAgo2(h.t)}${h.np?` · ${h.np} ${plural(h.np,"игрок","игрока","игроков")}`:""} · ${h.k} ${plural(h.k,"скин","скина","скинов")}</span></div>
    <div class="jph-sk">${(h.top||[]).map(it=>{const w=invW(it),sk=invSk(it);return w&&sk?`<span style="--rc:${RC[it.r]}">${art(w,sk,it.wear)}</span>`:""}).join("")}</div>
-   <div class="jph-v"><b>${fmt(h.v)} ТК</b><span>шанс ${(h.ch*100).toFixed(1)}%</span>${h.my&&!h.me?`<em class="mn">твоя ставка −${fmt(h.my)}</em>`:h.me?`<em class="pl">+${fmt(h.v-h.my)}</em>`:""}</div></div>`).join(""):`<div class="jp-empty">${jpHF==="me"?"Побед пока нет — всё впереди!":jpHF==="part"?"Ты ещё не участвовал в розыгрышах":"Раундов пока не было"}</div>`}</div>`}
+   <div class="jph-v"><b>${fmt(h.v)} ${tcw(h.v)}</b><span>шанс ${(h.ch*100).toFixed(1)}%</span>${h.my&&!h.me?`<em class="mn">твоя ставка −${fmt(h.my)}</em>`:h.me?`<em class="pl">+${fmt(h.v-h.my)}</em>`:""}</div></div>`).join(""):`<div class="jp-empty">${jpHF==="me"?"Побед пока нет — всё впереди!":jpHF==="part"?"Ты ещё не участвовал в розыгрышах":"Раундов пока не было"}</div>`}</div>`}
 document.addEventListener("click",e=>{if(e.target.closest("#jpHBtn"))jpHModal()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){const m=$("jpHM");if(m)m.hidden=true}});
 
@@ -6247,9 +6339,9 @@ function applySet(){document.documentElement.classList.toggle("no-anim",!SET.ani
 let newsSeen=0;try{newsSeen=+localStorage.getItem("newsSeen")||0}catch(e){}
 function drawChip(){
   const chev='<svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>';
-  const chip=logged?`<button class="me-chip" id="meBtn" aria-haspopup="menu" aria-expanded="false"><i class="av${cosFrame(ME.n)}${cosAvInner(ME.n)?" hasav":""}" style="background:${ME.c}">${cosAvInner(ME.n)||ini(ME.n)}</i><span class="nm">${esc(ME.n)}<small>${ME.vip?ME.vip.tier:"Игрок"} · <span class="bal">${fmt(ME.tk)} ТК</span></small></span>${chev}</button>`
+  const chip=logged?`<button class="me-chip" id="meBtn" aria-haspopup="menu" aria-expanded="false"><i class="av${cosFrame(ME.n)}${cosAvInner(ME.n)?" hasav":""}" style="background:${ME.c}">${cosAvInner(ME.n)||ini(ME.n)}</i><span class="nm">${esc(ME.n)}<small>${ME.vip?ME.vip.tier:"Игрок"} · <span class="bal">${fmt(ME.tk)} ${tcw(ME.tk)}</span></small></span>${chev}</button>`
     :`<button class="me-chip guest" id="meBtn" aria-haspopup="menu" aria-expanded="false"><i class="av">?</i><span class="nm">Гость<small>Войди через Steam</small></span>${chev}</button>`;
-  const items=(logged?`<div class="bal-row"><span>Баланс</span><b>${fmt(ME.balance)} ₽</b></div><div class="bal-row"><span>Тащер Коины</span><b class="tkc">${fmt(ME.tk)} ТК</b></div><a href="#me">${ico("u")}Мой профиль</a><a href="#quests">${ico("task")}Задания<span class="nv-qn" id="qNav" hidden></span></a>`:`<button class="login" data-login>${ico("steam")}Войти через Steam</button><div class="sep"></div>`)
+  const items=(logged?`<div class="bal-row"><span>Баланс</span><b>${fmt(ME.balance)} ₽</b></div><div class="bal-row"><span>TasherCoins</span><b class="tkc">${fmt(ME.tk)} ${tcw(ME.tk)}</b></div><a href="#me">${ico("u")}Мой профиль</a><a href="#quests">${ico("task")}Задания<span class="nv-qn" id="qNav" hidden></span></a>`:`<button class="login" data-login>${ico("steam")}Войти через Steam</button><div class="sep"></div>`)
     +`<a href="#ach">${ico("ach")}Достижения</a><a href="#settings" data-pfset>${ico("set")}Настройки</a>`
     +(logged?`<div class="sep"></div><button class="out" id="umOut">${ico("out")}Выйти</button>`:"");
   $("steamSlot").innerHTML=chip+`<div class="umenu" id="umenu" role="menu" hidden>${items}</div>`;
@@ -6336,7 +6428,7 @@ addEventListener("hashchange",()=>{let h="";try{h=location.hash.slice(1)}catch(e
 // ===== серверный режим: то, что ещё не перенесено на сервер =====
 if(SRV){try{srvPurchasesSet(SRV.purchases);SRV_EARN=SRV.earn||null;if(SRV.quests)QS=SRV.quests;if(SRV.pass)PS=SRV.pass;psNav()}catch(e){}
   if(SRV.clans)try{srvClansApply(SRV.clans)}catch(e){console.error(e)}
-  // ТК за игру приходят на счёт сами: раз в минуту сверяем баланс, пока вкладка открыта
+  // TasherCoins за игру приходят на счёт сами: раз в минуту сверяем баланс, пока вкладка открыта
   setInterval(()=>{if(logged&&!document.hidden)srvSync()},60e3);
   // в админке на сервере: сервер, баны, статусы, баланс (правила пока редактируются в коде сайта)
   document.querySelector('#admTabs [data-t="srv"]').addEventListener("click",()=>{if(curView==="admin")srvAdmServer()});

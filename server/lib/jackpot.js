@@ -1,4 +1,6 @@
 "use strict";
+// TasherCoin — ровно один коин, TasherCoins — несколько
+const tcw = n => Math.abs(+n) === 1 ? "TasherCoin" : "TasherCoins";
 // Джекпот: общий раунд на скины из инвентаря. Шанс игрока = доля стоимости его скинов в банке, победитель забирает все скины.
 // Как только в раунде двое — 35 секунд на ставки, затем 8 секунд вращения и 5 секунд показа победителя.
 // Скины в ставке заблокированы (state='jp'). Если за 10 минут второй игрок не пришёл — ставка возвращается.
@@ -78,7 +80,7 @@ function makeJackpot({ db, tx, takeItems, itemValue, isAgent, pubItem, onLock = 
         db.prepare("UPDATE jp_rounds SET state='done' WHERE id=?").run(R.id);
         winner = db.prepare("SELECT * FROM users WHERE id=?").get(R.win_user);
       });
-      log.log(`[jackpot] раунд ${R.id}: банк ${R.total} ТК забрал ${winner && winner.name}`);
+      log.log(`[jackpot] раунд ${R.id}: банк ${R.total} ${tcw(R.total)} забрал ${winner && winner.name}`);
       try { onWin(winner, R); } catch (e) {}
       return "done";
     }

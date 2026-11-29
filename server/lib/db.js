@@ -125,7 +125,7 @@ function open(file) {
        PRIMARY KEY(user_id, item_id)
      );
      ALTER TABLE users ADD COLUMN cos_eq TEXT NOT NULL DEFAULT '{}';`,
-    // 6: ТК за игру, Фортуна, джекпот, кланы, свой тег в чате
+    // 6: TasherCoins за игру, Фортуна, джекпот, кланы, свой тег в чате
     `CREATE TABLE earn_day(sid TEXT NOT NULL, day TEXT NOT NULL, base INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(sid, day));
      CREATE TABLE earn_pending(sid TEXT PRIMARY KEY, tk REAL NOT NULL DEFAULT 0, updated_at INTEGER NOT NULL);
      CREATE TABLE wheel(
@@ -215,9 +215,9 @@ function open(file) {
      );`,
     // 13: игровые бонусы (первая кровь, эйс, награда за голову, особые раунды) — суточный лимит
     `CREATE TABLE fun_day(sid TEXT NOT NULL, day TEXT NOT NULL, tk INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(sid, day));`,
-    // 14: достижения — за какие уже выплачены ТК (один раз на игрока и достижение)
+    // 14: достижения — за какие уже выплачены TasherCoins (один раз на игрока и достижение)
     `CREATE TABLE ach_paid(sid TEXT NOT NULL, name TEXT NOT NULL, tk INTEGER NOT NULL, created_at INTEGER NOT NULL, PRIMARY KEY(sid, name));`,
-    // 15: бусты из боевого пропуска (tk2 — ×2 ТК за игру, xp2 — ×2 опыт пропуска) до момента until
+    // 15: бусты из боевого пропуска (tk2 — ×2 TasherCoins за игру, xp2 — ×2 опыт пропуска) до момента until
     `CREATE TABLE boost(sid TEXT NOT NULL, kind TEXT NOT NULL, until INTEGER NOT NULL, PRIMARY KEY(sid, kind));`,
     // 16: кейсы из боевого пропуска — не открываются сразу, а копятся и открываются бесплатно во вкладке «Кейсы»
     `CREATE TABLE case_free(user_id INTEGER NOT NULL, k TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY(user_id, k));`,

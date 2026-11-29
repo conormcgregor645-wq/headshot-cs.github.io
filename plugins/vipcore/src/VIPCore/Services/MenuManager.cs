@@ -93,7 +93,7 @@ public class MenuManager
     private static readonly (string Name, string Cmd, string Desc, string Icon)[] GameItems =
     [
         ("Мой рейтинг", "css_rank", "Очки и место за месяц", "#"), ("Топ-10", "css_top", "Лучшие игроки месяца", "10"),
-        ("Баланс ТК", "css_tk", "Тащер Коины за игру", "ТК"), ("Задания дня", "css_quests", "Награды за игру сегодня", "!"),
+        ("Баланс", "css_tk", "TasherCoins за игру", "ТК"), ("Задания дня", "css_quests", "Награды за игру сегодня", "!"),
         ("Пропуск", "css_pass", "Уровень и награды пропуска", "★"), ("Скины", "css_ws", "Скины выбираются на сайте", "AK")
     ];
     // описания для карточек интерфейса с мышью: бонусы привилегии и настройки эффектов
@@ -202,7 +202,7 @@ public class MenuManager
             }
         }
 
-        // 3. Игра: рейтинг, ТК, задания, пропуск — ответ приходит в чат
+        // 3. Игра: рейтинг, TasherCoins, задания, пропуск — ответ приходит в чат
         tab("Игра");
         foreach (var (name, cmd, desc, icon) in GameItems)
             Meta(menu.AddMenuOption(name, (c, _) => { if (!c.IsValid) return; VIPCore.Menus.TasherHud.Close(c); c.ExecuteClientCommandFromServer(cmd); }),
