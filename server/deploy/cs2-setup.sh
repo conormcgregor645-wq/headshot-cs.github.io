@@ -136,6 +136,28 @@ grep -q '^mp_friendlyfire' "$F" && sed -i 's/^mp_friendlyfire.*/mp_friendlyfire 
 # без автокика за тимкиллы и без бана на перезаход после кика (по умолчанию 15 минут)
 grep -q '^mp_autokick' "$F" && sed -i 's/^mp_autokick.*/mp_autokick 0/' "$F" || echo 'mp_autokick 0' >>"$F"
 grep -q '^sv_kick_ban_duration' "$F" && sed -i 's/^sv_kick_ban_duration.*/sv_kick_ban_duration 0/' "$F" || echo 'sv_kick_ban_duration 0' >>"$F"
+# режим — обычный (casual: точек появления хватает на 32 места) с правилами соревновательного;
+# наши настройки выше подключаются из gamemode_competitive_server.cfg (то же делает deploy/casual.sh)
+cat >"$CSGO/cfg/gamemode_casual_server.cfg" <<'C'
+// TASHER-CASUAL-BEGIN (casual.sh) — обычный режим, правила соревновательного
+mp_free_armor 0
+mp_defuser_allocation 0
+mp_startmoney 800
+mp_maxmoney 16000
+mp_roundtime 1.92
+mp_roundtime_defuse 1.92
+mp_roundtime_hostage 1.92
+mp_buytime 20
+mp_buy_anywhere 0
+mp_forcecamera 1
+mp_solid_teammates 1
+ammo_grenade_limit_total 4
+mp_teammates_are_enemies 0
+sv_alltalk 0
+sv_deadtalk 1
+exec gamemode_competitive_server.cfg
+// TASHER-CASUAL-END
+C
 
 cat >"$H/update.sh" <<'SH'
 #!/bin/sh
@@ -159,7 +181,7 @@ EnvironmentFile=/etc/tasher/cs2.env
 WorkingDirectory=/home/cs2/server/game
 ExecStartPre=/home/cs2/update.sh
 # запуск через cs2.sh от Valve: он подставляет пути к библиотекам, без них Metamod не находит игру
-ExecStart=/home/cs2/server/game/cs2.sh -dedicated -console -usercon -port 27015 -maxplayers 32 +game_type 0 +game_mode 1 +map de_dust2 +sv_setsteamaccount ${GSLT}
+ExecStart=/home/cs2/server/game/cs2.sh -dedicated -console -usercon -port 27015 -maxplayers 32 +game_type 0 +game_mode 0 +map de_dust2 +sv_setsteamaccount ${GSLT}
 Restart=always
 RestartSec=10
 TimeoutStartSec=1800
