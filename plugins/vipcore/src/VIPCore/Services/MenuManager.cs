@@ -162,6 +162,12 @@ public class MenuManager
                 };
                 try { feature.OnFeatureDisplay(args); feature.OnFeatureDisplayEvent?.Invoke(args); }
                 catch (Exception e) { _plugin.Logger.LogError("Exception in OnFeatureDisplay of '{feature}': {e}", feature.Name, e); }
+                // модули вроде «Деньги +2000$» заменяют подпись своей — состояние [ВКЛ]/[ВЫКЛ] дописываем, чтобы меню знало, включено ли
+                if (feature.Type is FeatureType.Toggle && state is not FeatureState.NoAccess)
+                {
+                    var st = MenuStateText(player, state, false);
+                    if (!args.Display.TrimEnd().EndsWith(st + "]", StringComparison.OrdinalIgnoreCase)) args.Display = $"{args.Display} [{st}]".Trim();
+                }
                 var name = _plugin.Translate(player, feature.Name);
                 var vipNow = vip;
                 var opt = menu.AddMenuOption(string.IsNullOrEmpty(args.Display) ? name : $"{name} {args.Display}",
