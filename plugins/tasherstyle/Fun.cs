@@ -52,8 +52,7 @@ public partial class TasherStyle
     private string _specialKind = "", _lastSpecial = "";
     private string? _forcedSpecial;
     private string _forcedBy = "";
-    private int _roundNo;
-    private readonly Dictionary<ulong, int> _kingRoundAt = new(); // SteamID → номер раунда, в который KING последний раз заказал особый
+    private readonly Dictionary<ulong, int> _kingRoundAt = new(); // SteamID → номер раунда (счётчик _roundNo из Balance.cs), когда можно было заказать
     private DateTime _specialAt;
     private int _sinceSpecial, _specialGap = 2;
     private bool _acqHooked;
@@ -127,7 +126,7 @@ public partial class TasherStyle
         RegisterListener<Listeners.OnMapStart>(_ =>
         {
             _glows.Clear(); // сущности прошлой карты уже удалены
-            RestoreSpecial(); _forcedSpecial = null; _resetNext.Clear(); _sinceSpecial = 0; _specialGap = NextGap(); _rulesProxy = null;
+            RestoreSpecial(); _forcedSpecial = null; _forcedBy = ""; _kingRoundAt.Clear(); _resetNext.Clear(); _sinceSpecial = 0; _specialGap = NextGap(); _rulesProxy = null;
         });
         AddCommand("css_special", "Следующий раунд — особый: css_special <режим|random|off>", CmdSpecial);
         // запрет закупки и подбора чужого оружия на время особого раунда
@@ -223,7 +222,6 @@ public partial class TasherStyle
             var slots = _resetNext.ToArray(); _resetNext.Clear();
             AddTimer(0.2f, () => { if (_special is { Free: false }) return; foreach (var s in slots) { var p = Utilities.GetPlayerFromSlot(s); if (p != null) ResetLoadout(p); } }, TimerFlags.STOP_ON_MAPCHANGE);
         }
-        _roundNo++;
         // раунд, заказанный KING (или админом), запускается и когда случайные особые раунды выключены (FunEnabled)
         string? kind = null;
         if (_forcedSpecial != null) { kind = _forcedSpecial; _forcedSpecial = null; _forcedBy = ""; }
