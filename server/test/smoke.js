@@ -17,9 +17,15 @@ fs.writeFileSync(path.join(dir, "wp.cnf"), "[client]\n");
 fs.writeFileSync(PAINTS, JSON.stringify(Object.fromEntries(require("../data/wdata.json").flatMap(w => w.skins.map((sk, i) => [(require("../lib/wp").defOf(w.n)) + "|" + sk[0], [1000 + i]])))));
 // поддельный journalctl: отдаёт строки журнала CS2 в формате JSON и «ждёт новых», как journalctl -f
 const JFAKE = path.join(dir, "journalctl"), JLINES = path.join(dir, "j.jsonl");
-const jl = [["L 11/18/2026 - 23:52:29: \"-NaiFF1337<2><[U:1:1618774009]><>\" entered the game", "cs2.sh"],
-  ["L 11/18/2026 - 23:53:20: \"-NaiFF1337<2><[U:1:1618774009]><TERRORIST>\" [1 2 3] killed \"Aspirant<1><BOT><CT>\" [4 5 6] with \"glock\" (headshot)", "cs2.sh"],
-  ["L 11/18/2026 - 23:53:20: Team \"TERRORIST\" triggered \"SFUI_Notice_Terrorists_Win\" (CT \"0\") (T \"1\")", "cs2.sh"],
+// время строк журнала — «только что» (а не фиксированная дата): иначе с началом нового месяца рейтинг месяца пуст,
+// а за прошлый месяц срабатывают итоги и выдаются призы — тесты падали каждый новый месяц
+const lat = d => { const p = n => String(n).padStart(2, "0"); return `L ${p(d.getMonth() + 1)}/${p(d.getDate())}/${d.getFullYear()} - ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}: `; };
+const mskMonth = t => new Date(t + 3 * 3600e3).toISOString().slice(0, 7), TN = Date.now();
+// минуту назад — если это ещё тот же месяц по Москве; в первую минуту месяца — все строки «сейчас»
+const J0 = mskMonth(TN - 60e3) === mskMonth(TN) ? TN - 60e3 : TN - 1000, DJ = J0 === TN - 1000 ? 0 : 51e3;
+const jl = [[lat(new Date(J0)) + "\"-NaiFF1337<2><[U:1:1618774009]><>\" entered the game", "cs2.sh"],
+  [lat(new Date(J0 + DJ)) + "\"-NaiFF1337<2><[U:1:1618774009]><TERRORIST>\" [1 2 3] killed \"Aspirant<1><BOT><CT>\" [4 5 6] with \"glock\" (headshot)", "cs2.sh"],
+  [lat(new Date(J0 + DJ)) + "Team \"TERRORIST\" triggered \"SFUI_Notice_Terrorists_Win\" (CT \"0\") (T \"1\")", "cs2.sh"],
   ["Stopped cs2.service - TASHER CS2 server.", "systemd"]].map(([m, id], i) => JSON.stringify({ __CURSOR: "c" + i, __REALTIME_TIMESTAMP: String((Date.now() - 1000 + i) * 1000), MESSAGE: m, SYSLOG_IDENTIFIER: id })).join("\n") + "\n";
 fs.writeFileSync(JLINES, jl); fs.writeFileSync(JFAKE, `#!/bin/sh\nexec tail -n +1 -f "${JLINES}"\n`); fs.chmodSync(JFAKE, 0o755);
 // дописать строку в «журнал» (как будто она только что появилась в консоли сервера)
