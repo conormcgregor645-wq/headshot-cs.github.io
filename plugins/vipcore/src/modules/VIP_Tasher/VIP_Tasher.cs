@@ -4,7 +4,9 @@
 //   Bhop         — распрыжка: зажми пробел, прыжки сами (KING)
 //   Web          — паутинка: после конца раунда зажми E — тянет туда, куда смотрел (LEGEND, TITAN и KING)
 //   CustomRounds — особые раунды по заказу (KING): карточка в меню, сам раунд запускает TASHER Style (KingRounds.cs)
-// Каждая способность — переключатель в меню привилегии (!menu → Привилегия).
+//   Speed        — скорость бега, множитель (TITAN и KING: 1.15)
+//   Respawn      — возрождение после смерти, раз за раунд (KING: 1): карточка в меню или !respawn
+// Способности работают всегда; в меню привилегии они — памятка, карточки только у CustomRounds и Respawn.
 using System.Drawing;
 using CounterStrikeSharp.API;
 using CounterStrikeSharp.API.Core;
@@ -36,6 +38,8 @@ public class VipTasher : BasePlugin
             _features.Add(new Bhop(this, _api));
             _features.Add(new Web(this, _api));
             _features.Add(new CustomRounds(this, _api));
+            _features.Add(new Speed(this, _api));
+            _features.Add(new Respawn(this, _api));
         };
     }
 
@@ -258,5 +262,87 @@ public class CustomRounds : VipFeature<bool>
         if (req == null) { p.PrintToChat($" {ChatColors.Green}[TASHER]{ChatColors.Default} Особые раунды сейчас недоступны"); return; }
         var err = req(p, key);
         if (err.Length > 0) p.PrintToChat($" {ChatColors.Green}[TASHER]{ChatColors.Default} {err}");
+    }
+}
+
+// ---------- скорость бега ----------
+// Множитель держим в m_flVelocityModifier. После попадания игра сама снижает его (замедление от урона) и возвращает к 1 —
+// мы поднимаем до своего значения только когда замедление прошло, чтобы не отменять его.
+public class Speed : VipFeature<float>
+{
+    private readonly Dictionary<int, float> _k = new();
+    private int _tick;
+
+    public Speed(VipTasher plugin, IVipCoreApi api) : base("Speed", api)
+    {
+        plugin.RegisterListener<Listeners.OnTick>(OnTick);
+        plugin.RegisterListener<Listeners.OnMapStart>(_ => _k.Clear());
+    }
+
+    public override void OnPlayerSpawn(CCSPlayerController player, bool vip)
+    {
+        if (!player.IsValid) return;
+        float k = 0;
+        try { if (vip && !player.IsBot && PlayerHasFeature(player)) k = GetValue(player); } catch { }
+        if (k > 1.001f && k <= 2f) _k[player.Slot] = k; else _k.Remove(player.Slot);
+    }
+
+    public override void OnPlayerRemoved(CCSPlayerController player, string group) => _k.Remove(player.Slot);
+    public override void OnPlayerDisconnect(CCSPlayerController player, bool vip) => _k.Remove(player.Slot);
+
+    private void OnTick()
+    {
+        if (_k.Count == 0 || ++_tick % 2 != 0) return;
+        foreach (var (slot, k) in _k)
+        {
+            var p = Utilities.GetPlayerFromSlot(slot);
+            if (VipTasher.AlivePawn(p) is not { } pawn) continue;
+            var m = pawn.VelocityModifier;
+            if (m < 0.999f || m >= k - 0.001f) continue;
+            pawn.VelocityModifier = k;
+            Utilities.SetStateChanged(pawn, "CCSPlayerPawn", "m_flVelocityModifier");
+        }
+    }
+}
+
+// ---------- возрождение: раз за раунд (значение — сколько раз) ----------
+public class Respawn : VipFeature<int>
+{
+    private readonly Dictionary<ulong, int> _used = new();
+    private bool _live;
+
+    public Respawn(VipTasher plugin, IVipCoreApi api) : base("Respawn", api, FeatureType.Selectable)
+    {
+        plugin.RegisterEventHandler<EventRoundStart>((_, _) => { _used.Clear(); _live = true; return HookResult.Continue; });
+        plugin.RegisterEventHandler<EventRoundEnd>((_, _) => { _live = false; return HookResult.Continue; });
+        plugin.RegisterListener<Listeners.OnMapStart>(_ => { _used.Clear(); _live = false; });
+        plugin.AddCommand("css_respawn", "Возрождение KING: раз за раунд после смерти", (p, _) =>
+        {
+            if (p is not { IsValid: true }) return;
+            if (!PlayerHasFeature(p)) { Say(p, $"Возрождение есть только у {ChatColors.Gold}KING"); return; }
+            Try(p);
+        });
+    }
+
+    public override void OnSelectItem(CCSPlayerController player, VipFeature feature) => Try(player);
+
+    private static void Say(CCSPlayerController p, string text) =>
+        p.PrintToChat($" {ChatColors.Green}[TASHER]{ChatColors.Default} {text}");
+
+    private void Try(CCSPlayerController p)
+    {
+        if (p.PawnIsAlive) { Say(p, "Возрождение — после смерти: погибнешь, открой меню"); return; }
+        if (p.Team is not (CsTeam.Terrorist or CsTeam.CounterTerrorist)) { Say(p, "Сначала зайди за команду"); return; }
+        if (!_live) { Say(p, "Раунд уже закончился — возродишься в следующем"); return; }
+        var rules = Utilities.FindAllEntitiesByDesignerName<CCSGameRulesProxy>("cs_gamerules").FirstOrDefault()?.GameRules;
+        if (rules is { WarmupPeriod: true }) { Say(p, "В разминке и так возрождаешься сам"); return; }
+        int max;
+        try { max = GetValue(p); } catch { max = 0; }
+        if (max <= 0) return;
+        _used.TryGetValue(p.SteamID, out var n);
+        if (n >= max) { Say(p, "В этом раунде возрождение уже использовано"); return; }
+        _used[p.SteamID] = n + 1;
+        p.Respawn();
+        Server.PrintToChatAll($" {ChatColors.Green}[TASHER]{ChatColors.Default} {ChatColors.Gold}KING{ChatColors.Default} {p.PlayerName} вернулся в бой");
     }
 }

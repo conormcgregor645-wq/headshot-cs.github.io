@@ -11,8 +11,6 @@ REPO="${VIP_REPO:-partiusfabaa/cs2-VIPCore}"
 # ядро и модуль цветного дыма с правками TASHER (меню на WASD, исправленный дым) — собираются на GitHub из plugins/vipcore
 TASHER_ZIP="${VIP_TASHER_ZIP:-https://github.com/conormcgregor645-wq/headshot-cs.github.io/releases/download/vipcore-tasher/VIPCore-tasher.zip}"
 MODS="VIP_Health VIP_Armor VIP_Money VIP_Grenades VIP_DefuseKit VIP_Healthshot VIP_RegenHealth VIP_Vampirism"
-# скорость (TITAN, KING) и возрождение (KING): ставим, если они есть в архиве модулей этой версии ядра
-OPT_MODS="VIP_Speed VIP_Respawn"
 # теги в чате и цвет дыма теперь делает TASHER Style (с учётом клана и купленного на сайте), модули VIP_Tag и VIP_SmokeColor не ставим
 STYLE_ZIP="${TASHER_STYLE_ZIP:-https://github.com/conormcgregor645-wq/headshot-cs.github.io/releases/download/tasherstyle/TasherStyle.zip}"
 # общая библиотека меню CS2MenuManager (форк mrc4tt) — без неё WeaponPaints не регистрирует свои команды (в том числе
@@ -95,11 +93,10 @@ mkdir -p "$PLG" "$CSS/shared" "$CFGD/Modules"
 cp -r "$CA/plugins/VIPCore" "$PLG/"
 cp -r "$CA/shared/VipCoreApi" "$CSS/shared/"
 for m in $MODS; do cp -r "$TMP/m/$m" "$PLG/"; done
-for m in $OPT_MODS; do if [ -f "$TMP/m/$m/$m.dll" ]; then cp -r "$TMP/m/$m" "$PLG/"; MODS="$MODS $m"; else echo "ВНИМАНИЕ: в архиве модулей нет $m — эта способность работать не будет"; fi; done
 # правки TASHER поверх: ядро с меню на WASD, исправленный цветной дым, настройки меню
 rm -rf "$PLG/VIPCore"
 cp -r "$TA/plugins/VIPCore" "$PLG/"
-# способности TASHER (без урона от падения, антифлеш, распрыжка, паутинка, особые раунды KING)
+# способности TASHER (без урона от падения, антифлеш, распрыжка, паутинка, особые раунды, скорость, возрождение)
 [ -d "$TA/plugins/VIP_Tasher" ] && cp -r "$TA/plugins/VIP_Tasher" "$PLG/"
 cp -r "$SA" "$PLG/TasherStyle"
 # данные, которые плагин хранит в своей папке (botmid.json — «боты против людей» и точки мида из test-bots.sh), переносим из копии
