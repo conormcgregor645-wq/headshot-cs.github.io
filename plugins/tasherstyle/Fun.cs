@@ -52,7 +52,7 @@ public partial class TasherStyle
     private string _specialKind = "", _lastSpecial = "";
     private string? _forcedSpecial;
     private string _forcedBy = "";
-    private readonly Dictionary<ulong, int> _kingRoundAt = new(); // SteamID → номер раунда (счётчик _roundNo из Balance.cs), когда можно было заказать
+    private readonly Dictionary<ulong, int> _kingRoundAt = new(); // SteamID → с какого раунда (счётчик _roundNo из Balance.cs) KING снова может заказать особый раунд
     private DateTime _specialAt;
     private int _sinceSpecial, _specialGap = 2;
     private bool _acqHooked;

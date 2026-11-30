@@ -20,7 +20,6 @@ public partial class TasherStyle
 
     // режимы, которые может заказать KING (порядок — как в меню)
     private static readonly string[] KingModes = { "wh", "scout", "invisall", "invis", "knife", "deagle", "awp", "hs", "bhop", "vampire", "ammo", "onehp", "nades", "zeus" };
-    private const int KingEvery = 2;
 
     private void RegisterSpecialCaps()
     {
@@ -40,9 +39,10 @@ public partial class TasherStyle
         if (Rules() is { WarmupPeriod: true }) return "Во время разминки особые раунды не заказываются";
         if (_forcedSpecial != null && SpecialModes.TryGetValue(_forcedSpecial, out var q))
             return _forcedBy.Length > 0 ? $"Следующий раунд уже заказан: {q.Name} ({_forcedBy})" : $"Следующий раунд уже особый: {q.Name}";
-        if (_kingRoundAt.TryGetValue(p.SteamID, out var at) && _roundNo - at < KingEvery)
+        // заказал в раунде N → особый раунд N+1, следующий заказ можно с раунда N+2 (особый — N+3): раз в 2 раунда
+        if (_kingRoundAt.TryGetValue(p.SteamID, out var next) && _roundNo < next)
         {
-            var left = KingEvery - (_roundNo - at);
+            var left = next - _roundNo;
             return left == 1 ? "Следующий заказ — через 1 раунд" : $"Следующий заказ — через {left} раунда";
         }
         return "";
@@ -55,8 +55,7 @@ public partial class TasherStyle
         if (Array.IndexOf(KingModes, key) < 0 || !SpecialModes.TryGetValue(key, out var m) || !ModeReady(m)) return "Такого режима нет";
         _forcedSpecial = key;
         _forcedBy = p.PlayerName;
-        // раунд заказа считаем следующим: заказал в раунде N — играется N+1, следующий заказ с N+2
-        _kingRoundAt[p.SteamID] = _roundNo + 1;
+        _kingRoundAt[p.SteamID] = _roundNo + 2;
         Server.PrintToChatAll($"{Prefix}{ChatColors.Gold}KING {p.PlayerName}{ChatColors.Default} заказал особый раунд: {ChatColors.Gold}{m.Name}{ChatColors.Default} — начнётся со следующего раунда");
         return "";
     }
