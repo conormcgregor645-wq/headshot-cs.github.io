@@ -19,7 +19,7 @@ public partial class TasherStyle
     public static readonly PluginCapability<Func<CCSPlayerController, string, string>> SpecialRequestCap = new("tasher:special_request");
 
     // режимы, которые может заказать KING (порядок — как в меню)
-    private static readonly string[] KingModes = { "wh", "scout", "invisall", "invis", "knife", "deagle", "awp", "hs", "bhop", "vampire", "ammo", "onehp", "nades", "zeus" };
+    private static readonly string[] KingModes = { "wh", "scout", "invisall", "knife", "deagle", "awp", "hs", "bhop", "vampire", "ammo", "onehp", "nades", "zeus" };
 
     private void RegisterSpecialCaps()
     {

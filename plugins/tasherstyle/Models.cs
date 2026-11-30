@@ -64,10 +64,18 @@ public partial class TasherStyle
             AddTimer(d, () => { if (p.IsValid && p.PawnIsAlive && p.PlayerPawn.Value is { IsValid: true } pw && pw == pawn) StripGloves(pw); }, TimerFlags.STOP_ON_MAPCHANGE);
     }
 
+    // Модели, собранные на скелете агента CS2 (у нас — модели привилегий: Бэтмен, Флэш, Человек-паук), несут деталь
+    // «default_gloves» — стандартные перчатки агента. Когда перчатки WeaponPaints сняты, игра её показывает. Прячем её
+    // (у моделей без этой детали команда ничего не делает).
+    private static void HideDefaultGloves(CCSPlayerPawn pawn)
+    {
+        try { pawn.AcceptInput("SetBodygroup", pawn, pawn, "default_gloves,1"); } catch { }
+    }
+
     private static void StripGloves(CCSPlayerPawn pawn)
     {
         var g = pawn.EconGloves;
-        if (g.ItemDefinitionIndex == 0 && !g.Initialized) return;
+        if (g.ItemDefinitionIndex == 0 && !g.Initialized) { HideDefaultGloves(pawn); return; }
         g.NetworkedDynamicAttributes.Attributes.RemoveAll();
         g.AttributeList.Attributes.RemoveAll();
         g.ItemDefinitionIndex = 0;
@@ -77,5 +85,6 @@ public partial class TasherStyle
         g.Initialized = false;
         unchecked { pawn.EconGlovesChanged++; }
         Utilities.SetStateChanged(pawn, "CCSPlayerPawn", "m_nEconGlovesChanged");
+        HideDefaultGloves(pawn);
     }
 }

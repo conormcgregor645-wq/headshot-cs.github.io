@@ -128,7 +128,7 @@ def nades(fl=1, smoke=0, he=0, fire=0):
     if fire: ct["weapon_incgrenade"] = 1; t["weapon_molotov"] = 1
     return {"CT": ct, "T": t}
 # HP: максимум 120 у KING, у остальных меньше. Способности модуля VIP_Tasher (plugins/vipcore/src/modules/VIP_Tasher):
-# NoFallDamage — все; AntiFlash (флешки союзников не слепят) — ELITE и выше; Web (паутинка после раунда) — LEGEND и KING;
+# NoFallDamage — все; AntiFlash (флешки союзников не слепят) — ELITE и выше; Web (паутинка после раунда) — LEGEND, TITAN и KING;
 # Bhop (распрыжка) и CustomRounds (особые раунды по заказу) — KING.
 groups = {
   "VIP":     {"Health": 103, "Armor": 100, "Money": "++300",  "Grenades": nades(1), "NoFallDamage": True},
@@ -138,7 +138,7 @@ groups = {
   "LEGEND":  {"Health": 113, "Armor": 100, "Money": "++1000", "Grenades": nades(1, 1, 1, 1), "DefuseKit": True, "Healthshot": 1,
               "NoFallDamage": True, "AntiFlash": True, "Web": True},
   "TITAN":   {"Health": 116, "Armor": 100, "Money": "++1500", "Grenades": nades(1, 1, 1, 1), "DefuseKit": True, "Healthshot": 2,
-              "HealthRegen": {"Health": 5, "Delay": 5, "Interval": 2}, "Vampirism": 10, "NoFallDamage": True, "AntiFlash": True},
+              "HealthRegen": {"Health": 5, "Delay": 5, "Interval": 2}, "Vampirism": 10, "NoFallDamage": True, "AntiFlash": True, "Web": True},
   "KING":    {"Health": 120, "Armor": 100, "Money": "++2000", "Grenades": nades(1, 1, 1, 1), "DefuseKit": True, "Healthshot": 2,
               "HealthRegen": {"Health": 5, "Delay": 5, "Interval": 2}, "Vampirism": 15, "NoFallDamage": True, "AntiFlash": True,
               "Web": True, "Bhop": True, "CustomRounds": True},

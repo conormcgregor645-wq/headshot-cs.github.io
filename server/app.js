@@ -732,7 +732,7 @@ function styleRows() {
     if (!nick && !smoke && !kill && !snd && !trail && !tracer && !mvp && !model && !wmodel && !tag) continue;
     const r = row(u.steamid);
     if (nick) r.nick = nick.id; if (smoke) r.smokeHex = smoke.v; if (tag) r.tag = tag;
-    if (kill) r.killFx = kill.v; if (snd) r.killSnd = snd.id.slice(3); if (trail) r.trailHex = trail.v; if (tracer) r.tracerHex = tracer.v; if (mvp) r.mvpSnd = mvp.id.slice(3); if (model && !model.vip) r.model = model.v; if (wmodel) r.wmodel = wmodel;
+    if (kill) r.killFx = kill.v; if (snd) r.killSnd = snd.id.slice(3); if (trail) r.trailHex = trail.v; if (tracer) r.tracerHex = tracer.v; if (mvp) r.mvpSnd = mvp.id.slice(3); if (model && (!model.vip || tierOk(u.steamid, model.vip))) r.model = model.v; if (wmodel) r.wmodel = wmodel;
   }
   // модель привилегии: у LEGEND, TITAN и KING своя модель, если игрок не надел другую из магазина
   const vipModel = {}; for (const x of COSM.values()) if (x.cat === "model" && x.vip) vipModel[x.vip] = x.v;

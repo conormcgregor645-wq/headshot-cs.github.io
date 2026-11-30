@@ -35,7 +35,6 @@ public partial class TasherStyle
         ["zeus"] = new("Только Zeus", "у всех Zeus и нож", new[] { "weapon_taser" }, new ushort[] { 31 }, false),
         ["onehp"] = new("1 HP: пистолеты", "у всех P250 и 1 HP — любое попадание смертельно", new[] { "weapon_p250" }, new ushort[] { 36 }, false, 1),
         ["nades"] = new("Война гранат", "у всех бесконечные HE-гранаты и броня", new[] { "weapon_hegrenade" }, new ushort[] { 44 }, true),
-        ["invis"] = new("Невидимки", "все почти невидимы, у всех только нож — слушай шаги", Array.Empty<string>(), Array.Empty<ushort>(), false),
         ["invisall"] = new("Невидимки с оружием", "игроков не видно, видно только их оружие; закупка обычная", Array.Empty<string>(), Array.Empty<ushort>(), false, Free: true),
         ["wh"] = new("Все с ВХ", "все видят всех сквозь стены, оружие обычное", Array.Empty<string>(), Array.Empty<ushort>(), false, Free: true),
         ["hs"] = new("Только в голову", "урон проходит только в голову, оружие обычное", Array.Empty<string>(), Array.Empty<ushort>(), false, Free: true, NeedCvar: "mp_damage_headshot_only"),
@@ -290,7 +289,6 @@ public partial class TasherStyle
             pawn.ArmorValue = 0; Utilities.SetStateChanged(pawn, "CCSPlayerPawn", "m_ArmorValue");
         }
         if (!force) return;
-        if (_specialKind == "invis") SetAlpha(pawn, 25);
         if (_specialKind == "invisall") SetAlpha(pawn, 0);
         if (_specialKind == "wh") AddGlow(p);
     }
@@ -369,7 +367,7 @@ public partial class TasherStyle
         foreach (var (k, v) in _cvarOrig) Server.ExecuteCommand($"{k} {v}");
         _cvarOrig.Clear();
         foreach (var s in _glows.Keys.ToArray()) RemoveGlow(s);
-        if (_specialKind is "invis" or "invisall")
+        if (_specialKind == "invisall")
             foreach (var p in Utilities.GetPlayers())
                 if (p is { IsValid: true } && p.PlayerPawn.Value is { IsValid: true } pawn) SetAlpha(pawn, 255);
         _special = null; _specialKind = "";

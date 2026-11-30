@@ -469,7 +469,7 @@ const bal = u => db.prepare("SELECT tk, rub FROM users WHERE id=?").get(u.id);
   ok(F.marker("TASHERFUN special_win wh ct", T2 + 5e3) === null, "повтор в том же раунде не платит");
   ok(F.marker("TASHERFUN special_win rm_rf ct", T2 + 60e3) === null && F.marker("TASHERFUN special_win knife x", T2 + 90e3) === null && F.marker("xTASHERFUN special_win knife ct", T2 + 120e3) === null, "чужие строки не принимаются");
   ok(F.marker("TASHERFUN special_win awp t", T2 + 200e3, true) === null, "в разминке не платит");
-  ok(["invis", "hs", "bhop", "vampire", "ammo"].every(k => FM.MODES[k]) && Object.keys(FM.MODES).length === 13, "все 13 режимов известны сайту");
+  ok(["invisall", "hs", "bhop", "vampire", "ammo"].every(k => FM.MODES[k]) && Object.keys(FM.MODES).length === 13, "все 13 режимов известны сайту");
   // «Счастливый час» ×2 и дневной лимит
   mult = 2; rs(); b0 = tk0(); kill(me, en);
   ok(tk0() === b0 + 40, "первая кровь в «Счастливый час» ×2", tk0() - b0);
