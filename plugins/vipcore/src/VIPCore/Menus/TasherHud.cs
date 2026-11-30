@@ -3,6 +3,7 @@
 // игроки скачивают его вместе с сервером (MultiAddonManager). Здесь — одна сущность custom_hud_layout на карту:
 // плагин пишет каждому игроку свои тексты ({s:...} на панели tm_dialog) и классы кнопок, включает ему курсор,
 // а клики приходят событием OnCustomHudClicked с id кнопки (tm_tab0…4, tm_c0…11, tm_close).
+// Панель «Мои скины» (вкладка «Игра» → «Скины»): инвентарь с сайта (TasherSite), кнопки tm_k0…7, tm_s0…9(p|t|c), tm_prev/next, tm_back.
 // Включается deploy/menu-addon.sh (файл tasher_menu.txt = 2), пока аддона нет — работает панель перед глазами (1).
 using System.Text;
 using System.Text.RegularExpressions;
@@ -18,13 +19,31 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
 {
     public const string LayoutPath = "panorama/layout/custom_game/tasher_menu.xml";
     private const string Dialog = "tm_dialog";
-    private const int TabSlots = 5, CardSlots = 12, IdleClose = 120;
+    private const int TabSlots = 5, CardSlots = 12, IdleClose = 120, SkinSlots = 10;
+    // иконки карточек (SVG в аддоне): Meta.Icon — одно из этих имён, на карточку ставится класс ic-<имя>
+    private static readonly string[] IconKeys =
+        ["cash", "regen", "vamp", "plus", "crown", "cart", "tracer", "gren", "dmg", "model", "boom", "note", "rank", "trophy", "coin", "target", "star", "gun"];
+    // категории панели скинов: подпись и категория предмета на сайте (null — все)
+    private static readonly (string Label, string? Cat)[] SkinCats =
+        [("Все", null), ("Ножи", "knife"), ("Перчатки", "gloves"), ("Винтовки", "rifle"), ("Снайперские", "sniper"), ("Пистолеты", "pistol"), ("ПП", "smg"), ("Тяжёлое", "heavy")];
 
     /// <summary>Что показать на карточке пункта, кроме названия и состояния.</summary>
     public sealed record Meta(string Desc = "", string Icon = "", string Badge = "", string Action = "", string Foot = "");
 
+    private sealed class SkinView
+    {
+        public List<TasherSite.Skin>? Items;
+        public string Error = "";
+        public bool Loading = true, Busy;
+        public int Cat, Page, Gen;
+        public readonly int[] W = Enumerable.Repeat(-1, SkinSlots).ToArray(), K = Enumerable.Repeat(-1, SkinSlots).ToArray(), R = Enumerable.Repeat(-1, SkinSlots).ToArray();
+        public List<TasherSite.Skin> Shown => Items == null ? new() : SkinCats[Cat].Cat is { } c ? Items.Where(x => x.Cat == c).ToList() : Items;
+        public int Pages => Math.Max(1, (Shown.Count + SkinSlots - 1) / SkinSlots);
+    }
+
     private sealed class State
     {
+        public SkinView? Skins;
         public required TasherHud Menu;
         public int Tab;
         public DateTime Touched = DateTime.UtcNow;
@@ -116,6 +135,7 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
             // то же меню открылось заново (после выбора пункта): вкладка остаётся, тексты обновляются
             if (st.Menu.Signature != Signature) st.Tab = FirstTab();
             st.Menu = this;
+            st.Skins = null;
             st.Tab = Math.Clamp(st.Tab, 0, TabCount - 1);
             st.Touched = DateTime.UtcNow;
             Render(ent, player, st);
@@ -165,6 +185,8 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
 
     private static void Render(CCSCustomHudLayout ent, CCSPlayerController p, State st)
     {
+        SetClass(ent, p, st, Dialog, "TmSkins", st.Skins != null);
+        if (st.Skins != null) { RenderSkins(ent, p, st, st.Skins); return; }
         var m = st.Menu;
         SetVar(ent, p, st, "kicker", m.Kicker);
         SetVar(ent, p, st, "title", m._tabs.Count > 0 ? m._tabs[Math.Clamp(st.Tab, 0, m._tabs.Count - 1)] : Clean(m.Title));
@@ -184,6 +206,9 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
         }
 
         var items = m.ItemsOf(st.Tab);
+        // сетка по центру: ширина — по числу колонок (до трёх)
+        SetClass(ent, p, st, "tm_grid", "TmCols1", items.Count == 1);
+        SetClass(ent, p, st, "tm_grid", "TmCols2", items.Count == 2);
         for (var i = 0; i < CardSlots; i++)
         {
             var id = $"tm_c{i}";
@@ -197,16 +222,136 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
             var buy = !locked && state is "КУПИТЬ";
             SetVar(ent, p, st, $"c{i}n", name);
             SetVar(ent, p, st, $"c{i}d", meta.Desc);
-            SetVar(ent, p, st, $"c{i}i", meta.Icon);
-            SetVar(ent, p, st, $"c{i}b", meta.Badge);
-            SetVar(ent, p, st, $"c{i}a", locked ? "Недоступно" : on ? "Выключить" : off ? "Включить" : buy ? "Купить на сайте" : meta.Action.Length > 0 ? meta.Action : "Открыть");
-            SetVar(ent, p, st, $"c{i}s", locked ? (meta.Foot.Length > 0 ? meta.Foot : "Нет доступа") : on ? "Включено" : off ? "Выключено" : buy ? "Не куплено" : meta.Foot);
+            SetVar(ent, p, st, $"c{i}a", locked ? (meta.Foot.Length > 0 ? meta.Foot : "Недоступно") : on ? "Выключить" : off ? "Включить" : buy ? "Купить на сайте" : meta.Action.Length > 0 ? meta.Action : "Открыть");
+            foreach (var k in IconKeys) SetClass(ent, p, st, id, "ic-" + k, k == meta.Icon);
             SetClass(ent, p, st, id, "TmHidden", false);
             SetClass(ent, p, st, id, "TmOn", on);
             SetClass(ent, p, st, id, "TmOff", off);
             SetClass(ent, p, st, id, "TmBuy", buy);
             SetClass(ent, p, st, id, "TmLocked", locked);
         }
+    }
+
+    // ---------- панель «Мои скины» ----------
+    /// <summary>Открыть панель скинов в уже открытом меню (вкладка «Игра» → «Скины»).</summary>
+    public static bool OpenSkins(CCSPlayerController p)
+    {
+        if (p is not { IsValid: true } || !Opened.TryGetValue(p.Slot, out var st) || _ent is not { IsValid: true } ent) return false;
+        if (!TasherSite.Enabled) return false;
+        st.Skins = new SkinView();
+        st.Status = "";
+        st.Touched = DateTime.UtcNow;
+        Render(ent, p, st);
+        LoadSkins(p, st.Skins, "");
+        return true;
+    }
+
+    private static void LoadSkins(CCSPlayerController p, SkinView v, string doneStatus)
+    {
+        var slot = p.Slot; var sid = p.SteamID; var gen = ++v.Gen;
+        _ = Task.Run(async () =>
+        {
+            var (items, err) = await TasherSite.Inventory(sid);
+            Server.NextFrame(() =>
+            {
+                if (!Opened.TryGetValue(slot, out var st) || !ReferenceEquals(st.Skins, v) || v.Gen != gen) return;
+                v.Loading = false; v.Busy = false; v.Error = err;
+                if (items != null) v.Items = items;
+                v.Page = Math.Clamp(v.Page, 0, v.Pages - 1);
+                st.Status = err.Length > 0 && v.Items != null ? err : doneStatus;
+                var pl = Utilities.GetPlayerFromSlot(slot);
+                if (pl is { IsValid: true } && _ent is { IsValid: true } ent) Render(ent, pl, st);
+            });
+        });
+    }
+
+    // включить ровно один класс из семейства (w12, k3, r5…): старый выключаем
+    private static void Swap(CCSCustomHudLayout ent, CCSPlayerController p, State st, string panel, string prefix, int[] cur, int i, int val)
+    {
+        if (cur[i] == val) return;
+        if (cur[i] >= 0) SetClass(ent, p, st, panel, prefix + cur[i], false);
+        if (val >= 0) SetClass(ent, p, st, panel, prefix + val, true);
+        cur[i] = val;
+    }
+
+    private static void RenderSkins(CCSCustomHudLayout ent, CCSPlayerController p, State st, SkinView v)
+    {
+        SetVar(ent, p, st, "kicker", "TASHER · Меню · Игра");
+        SetVar(ent, p, st, "title", "Мои скины");
+        SetVar(ent, p, st, "sidek", "В инвентаре");
+        SetVar(ent, p, st, "sidev", v.Items == null ? "…" : v.Items.Count.ToString());
+        for (var k = 0; k < SkinCats.Length; k++)
+        {
+            SetVar(ent, p, st, $"k{k}", SkinCats[k].Label);
+            SetClass(ent, p, st, $"tm_k{k}", "TmActive", k == v.Cat);
+        }
+
+        var shown = v.Shown;
+        var empty = v.Loading ? "Загружаю инвентарь…"
+            : v.Items == null ? v.Error
+            : v.Items.Count == 0 ? "Инвентарь пуст. Скины выпадают из кейсов на tashercs.ru"
+            : shown.Count == 0 ? "В этой категории пока ничего нет" : "";
+        SetVar(ent, p, st, "skempty", empty);
+        SetClass(ent, p, st, Dialog, "TmEmpty", empty.Length > 0);
+        SetVar(ent, p, st, "status", st.Status.Length > 0 ? st.Status : v.Items is { Count: > 0 } ? "Нажми на скин, чтобы надеть или снять" : "");
+        SetVar(ent, p, st, "page", $"{v.Page + 1} / {v.Pages}");
+        SetClass(ent, p, st, "tm_prev", "TmOff", v.Page <= 0);
+        SetClass(ent, p, st, "tm_next", "TmOff", v.Page >= v.Pages - 1);
+
+        for (var i = 0; i < SkinSlots; i++)
+        {
+            var id = $"tm_s{i}";
+            var n = v.Page * SkinSlots + i;
+            if (empty.Length > 0 || n >= shown.Count) { SetClass(ent, p, st, id, "TmHidden", true); continue; }
+            var sk = shown[n];
+            SetVar(ent, p, st, $"s{i}w", sk.Weapon);
+            SetVar(ent, p, st, $"s{i}n", (sk.StatTrak ? "ST™ " : "") + sk.Name);
+            SetClass(ent, p, st, id, "TmHidden", false);
+            SetClass(ent, p, st, id, "TmOn", sk.OnT || sk.OnCt);
+            Swap(ent, p, st, id, "r", v.R, i, Math.Clamp(sk.Rarity, 0, 6));
+            Swap(ent, p, st, id, "w", v.W, i, sk.Img is { Length: 2 } ? sk.Img[0] : -1);
+            Swap(ent, p, st, id, "k", v.K, i, sk.Img is { Length: 2 } ? sk.Img[1] : -1);
+            SetClass(ent, p, st, $"tm_s{i}t", "TmOn", sk.OnT);
+            SetClass(ent, p, st, $"tm_s{i}t", "TmNo", !sk.T);
+            SetClass(ent, p, st, $"tm_s{i}c", "TmOn", sk.OnCt);
+            SetClass(ent, p, st, $"tm_s{i}c", "TmNo", !sk.Ct);
+        }
+    }
+
+    // клик по скину: надет — снять со всех сторон, не надет — надеть за все стороны, где оружие есть; T / CT — только эта сторона
+    private static void SkinClick(CCSCustomHudLayout ent, CCSPlayerController p, State st, SkinView v, int slot, string what)
+    {
+        if (v.Loading || v.Busy || v.Items == null) return;
+        var n = v.Page * SkinSlots + slot; var shown = v.Shown;
+        if (n < 0 || n >= shown.Count) return;
+        var sk = shown[n];
+        var ops = new List<(string Team, bool On)>();
+        if (what == "t") { if (!sk.T) { st.Status = "Это оружие есть только у спецназа"; Render(ent, p, st); return; } ops.Add(("t", !sk.OnT)); }
+        else if (what == "c") { if (!sk.Ct) { st.Status = "Это оружие есть только у террористов"; Render(ent, p, st); return; } ops.Add(("ct", !sk.OnCt)); }
+        else
+        {
+            var on = !(sk.OnT || sk.OnCt);
+            if (sk.T && sk.OnT != on) ops.Add(("t", on));
+            if (sk.Ct && sk.OnCt != on) ops.Add(("ct", on));
+        }
+        if (ops.Count == 0) return;
+        var putOn = ops.Any(o => o.On);
+        v.Busy = true;
+        st.Status = putOn ? "Надеваю…" : "Снимаю…";
+        Render(ent, p, st);
+        var sid = p.SteamID; var pslot = p.Slot; var itemId = sk.Id; var title = $"{sk.Weapon} | {sk.Name}";
+        _ = Task.Run(async () =>
+        {
+            var err = "";
+            foreach (var (team, on) in ops) { err = await TasherSite.Equip(sid, itemId, team, on); if (err.Length > 0) break; }
+            Server.NextFrame(() =>
+            {
+                if (!Opened.TryGetValue(pslot, out var s2) || !ReferenceEquals(s2.Skins, v)) return;
+                var pl = Utilities.GetPlayerFromSlot(pslot);
+                if (pl is not { IsValid: true }) return;
+                LoadSkins(pl, v, err.Length > 0 ? err : putOn ? $"Надето: {title}" : $"Снято: {title}");
+            });
+        });
     }
 
     // ---------- клики ----------
@@ -218,6 +363,20 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
         var m = st.Menu;
 
         if (buttonId == "tm_close") { Close(player); return; }
+        if (st.Skins is { } v)
+        {
+            if (buttonId == "tm_back") { st.Skins = null; st.Status = ""; Render(ent, player, st); return; }
+            if (buttonId.StartsWith("tm_k") && int.TryParse(buttonId[4..], out var k) && k >= 0 && k < SkinCats.Length)
+            {
+                if (k != v.Cat) { v.Cat = k; v.Page = 0; st.Status = ""; Render(ent, player, st); }
+                return;
+            }
+            if (buttonId == "tm_prev" && v.Page > 0) { v.Page--; Render(ent, player, st); return; }
+            if (buttonId == "tm_next" && v.Page < v.Pages - 1) { v.Page++; Render(ent, player, st); return; }
+            if (buttonId.StartsWith("tm_s") && buttonId.Length >= 6 && int.TryParse(buttonId[4..^1], out var si))
+                SkinClick(ent, player, st, v, si, buttonId[^1..]);
+            return;
+        }
         if (buttonId.StartsWith("tm_tab") && int.TryParse(buttonId[6..], out var t))
         {
             if (t < m._tabs.Count && t != st.Tab) { st.Tab = t; st.Status = ""; Render(ent, player, st); }
