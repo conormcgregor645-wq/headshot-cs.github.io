@@ -18,8 +18,8 @@ namespace TasherStyle;
 
 public partial class TasherStyle
 {
-    // биты в tasher_prefs.off: 1 — трассеры, 2 — след гранат, 4 — эффект убийства, 8 — звук убийства, 16 — звук MVP, 32 — урон у прицела, 64 — своя модель, 128 — своё оружие
-    private const int OffTracer = 1, OffTrail = 2, OffKillFx = 4, OffKillSnd = 8, OffMvp = 16, OffDamage = 32, OffModel = 64, OffWModel = 128;
+    // биты в tasher_prefs.off: 1 — трассеры, 2 — след гранат, 4 — эффект убийства, 8 — звук убийства, 16 — звук MVP, 32 — урон у прицела, 64 — своя модель, 128 — своё оружие, 256 — трейл за игроком
+    private const int OffTracer = 1, OffTrail = 2, OffKillFx = 4, OffKillSnd = 8, OffMvp = 16, OffDamage = 32, OffModel = 64, OffWModel = 128, OffPTrail = 256;
     private readonly ConcurrentDictionary<ulong, int> _prefs = new();
     // белый по умолчанию — у всех, без покупки
     private const string DefaultWhite = "255 255 255";
@@ -34,6 +34,7 @@ public partial class TasherStyle
         new(OffModel, "Своя модель", "своей модели игрока", s => s is { Model.Length: > 0 }),
         new(OffKillFx, "Эффект убийства", "эффекты убийства", s => s is { KillFx.Length: > 0 }),
         new(OffKillSnd, "Звук убийства", "звуки убийства", s => s is { KillSnd.Length: > 0 }),
+        new(OffPTrail, "Трейл за игроком", "трейла за игроком", s => s is { PTrail.Length: > 0 }),
     };
 
     private bool PrefOn(ulong sid, int bit) => !(_prefs.TryGetValue(sid, out var f) && (f & bit) != 0);

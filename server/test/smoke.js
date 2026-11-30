@@ -221,6 +221,22 @@ const call = async (cookie, p, body, h = {}) => { const r = await fetch(B + p, b
     r = await gget("/api/game/models?sid=76561190000000009"); ok(r.s === 200 && Array.isArray(r.j.list), "модели игрока для меню", r.j);
     r = await call("", "/api/game/model", { sid: "76561190000000009", id: "md_nope" }, { "x-game-key": "gk-test" }); ok(r.s === 400, "чужую/несуществующую модель не надеть из игры", r);
     r = await call("", "/api/game/model", { sid: "76561190000000009", id: null }, { "x-game-key": "gk-test" }); ok(r.s === 200 && r.j.eq === null, "снять модель из игры", r);
+    r = await gget("/api/game/wallet?sid=76561190000000009"); ok(r.s === 200 && r.j.account === true && typeof r.j.tk === "number" && "pass" in r.j && "stkDisc" in r.j, "баланс и пропуск для меню в игре", r.j);
+    r = await gget("/api/game/wallet?sid=76561190000000077"); ok(r.s === 200 && r.j.account === false, "баланс для игрока без аккаунта: без ошибки", r.j);
+    // наклейки за TasherCoins: новая наклейка списывает цену, повторное сохранение тех же — бесплатно, снять — бесплатно
+    {
+      const pr = (await call(C, "/api/stickers/prices")).j, nm = Object.keys(pr.prices)[0], price = pr.prices[nm];
+      ok(price >= 5 && typeof pr.disc === "number", "цены наклеек отдаются", [nm, price, pr.disc]);
+      const me0 = (await call(C, "/api/me")).j, it = me0.items.find(x => !x.sv);
+      if (it) {
+        const tk0 = me0.user.tk;
+        r = await call(C, "/api/items/stickers", { id: it.id, stk: [{ n: nm, wear: 0 }, null, null, null, null] });
+        ok(r.s === 200 && r.j.cost === Math.ceil(price * (100 - pr.disc) / 100) && r.j.tk === tk0 - r.j.cost, "наклейка списывает TasherCoins (со скидкой привилегии)", r.j);
+        r = await call(C, "/api/items/stickers", { id: it.id, stk: [{ n: nm, wear: 0.5 }, null, null, null, null] }); ok(r.s === 200 && r.j.cost === 0, "та же наклейка с другой потёртостью — бесплатно", r.j);
+        r = await call(C, "/api/items/stickers", { id: it.id, stk: [null, null, null, null, null] }); ok(r.s === 200 && r.j.cost === 0, "снять наклейки — бесплатно", r.j);
+        r = await call(C, "/api/items/stickers", { id: it.id, stk: [{ n: "Нет такой наклейки", wear: 0 }, null, null, null, null] }); ok(r.s === 400, "несуществующая наклейка не принимается", r);
+      }
+    }
   }
   // статистика из журнала игрового сервера
   {

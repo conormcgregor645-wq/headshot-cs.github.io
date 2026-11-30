@@ -24,6 +24,7 @@ public static class TasherSite
         [JsonPropertyName("ct")] public bool Ct { get; set; }
         [JsonPropertyName("et")] public bool OnT { get; set; }
         [JsonPropertyName("ect")] public bool OnCt { get; set; }
+        [JsonPropertyName("key")] public string Key { get; set; } = ""; // для моделей — ключ портрета (mdl-<ключ>)
     }
 
     public sealed class TopRow
@@ -66,10 +67,39 @@ public static class TasherSite
     {
         [JsonPropertyName("id")] public string Id { get; set; } = "";
         [JsonPropertyName("n")] public string Name { get; set; } = "";
+        [JsonPropertyName("v")] public string Key { get; set; } = "";
         [JsonPropertyName("vip")] public string Vip { get; set; } = "";
         [JsonPropertyName("until")] public long Until { get; set; }
         [JsonPropertyName("on")] public bool On { get; set; }
     }
+    public sealed class PassInfo
+    {
+        [JsonPropertyName("n")] public string Name { get; set; } = "";
+        [JsonPropertyName("to")] public long To { get; set; }
+        [JsonPropertyName("max")] public int Max { get; set; }
+        [JsonPropertyName("need")] public int Need { get; set; }
+        [JsonPropertyName("cap")] public int Cap { get; set; }
+        [JsonPropertyName("lv")] public int Level { get; set; }
+        [JsonPropertyName("into")] public int Into { get; set; }
+        [JsonPropertyName("prem")] public bool Premium { get; set; }
+        [JsonPropertyName("today")] public int Today { get; set; }
+        [JsonPropertyName("un")] public int Unclaimed { get; set; }
+    }
+    public sealed class WalletReply
+    {
+        [JsonPropertyName("account")] public bool Account { get; set; }
+        [JsonPropertyName("tk")] public long Tk { get; set; }
+        [JsonPropertyName("rub")] public long Rub { get; set; }
+        [JsonPropertyName("pending")] public long Pending { get; set; }
+        [JsonPropertyName("today")] public long Today { get; set; }
+        [JsonPropertyName("cap")] public long Cap { get; set; }
+        [JsonPropertyName("mult")] public double Mult { get; set; }
+        [JsonPropertyName("tier")] public string Tier { get; set; } = "";
+        [JsonPropertyName("stkDisc")] public int StkDisc { get; set; }
+        [JsonPropertyName("pass")] public PassInfo? Pass { get; set; }
+        [JsonPropertyName("now")] public long Now { get; set; }
+    }
+
     private sealed class ModelsReply
     {
         [JsonPropertyName("list")] public List<Model>? List { get; set; }
@@ -142,6 +172,9 @@ public static class TasherSite
 
     public static Task<(TopReply? Value, string Error)> Top(ulong steamId, bool allTime) =>
         GetJson<TopReply>($"/api/game/top?sid={steamId}{(allTime ? "&period=all" : "")}", false);
+
+    public static Task<(WalletReply? Value, string Error)> Wallet(ulong steamId) =>
+        GetJson<WalletReply>($"/api/game/wallet?sid={steamId}", false);
 
     public static Task<(QuestReply? Value, string Error)> Quests(ulong steamId) =>
         GetJson<QuestReply>($"/api/game/quests?sid={steamId}", false);

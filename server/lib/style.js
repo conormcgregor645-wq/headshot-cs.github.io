@@ -12,6 +12,8 @@ const CLAN_COL = { "#b5e853": "lime", "#ff8a3d": "orange", "#f5c451": "gold", "#
 const hexRgb = h => { const m = /^#([0-9a-f]{6})$/i.exec(h || ""); if (!m) return ""; const n = parseInt(m[1], 16); return `${n >> 16},${(n >> 8) & 255},${n & 255}`; };
 // цвет для плагина: #rrggbb -> "r,g,b"; легендарные переливающиеся передаются как есть ("anim:rainbow", дым — "random")
 const ANIM = new Set(["rainbow", "neon", "flame", "aurora", "gold"]);
+// цвет трейла за игроком у привилегий без покупки
+const TIER_TRAIL = { LEGEND: "#a78bfa", TITAN: "#ff6b2c", KING: "anim:gold" };
 const fxColor = h => { const a = /^anim:([a-z]+)$/.exec(h || ""); return a && ANIM.has(a[1]) ? h : h === "random" ? "random" : hexRgb(h); };
 // свой тег: буквы, цифры, пробел и простые знаки; фигурные скобки нельзя (это цвета чата)
 const cleanTag = s => String(s || "").replace(/[^0-9A-Za-zА-Яа-яЁё _\-.!?*#]/g, "").replace(/\s+/g, " ").trim().slice(0, 12);
@@ -37,17 +39,19 @@ function compose(r) {
   const killFx = KILL_FX.has(r.killFx) ? r.killFx : "", killSnd = KILL_SND.has(r.killSnd) ? r.killSnd : "";
   return { chat: parts.join(" "), name, score: score.slice(0, 16), smoke, killFx, killSnd, trail: fxColor(r.trailHex), tracer: fxColor(r.tracerHex), mvpSnd: "", // звук MVP убран 25.11.2026
     model: /^[a-z0-9_]{1,16}$/.test(r.model || "") ? r.model : "", // своя модель игрока — ключ из конфига плагина (Models)
-    wmodel: /^[a-z0-9_]{1,16}(,[a-z0-9_]{1,16}){0,3}$/.test(r.wmodel || "") ? r.wmodel : "" }; // свои модели оружия — ключи из WeaponModels через запятую (нож, пистолет, основное)
+    wmodel: /^[a-z0-9_]{1,16}(,[a-z0-9_]{1,16}){0,3}$/.test(r.wmodel || "") ? r.wmodel : "", // свои модели оружия — ключи из WeaponModels через запятую (нож, пистолет, основное)
+    // трейл за игроком: купленный, иначе у LEGEND, TITAN и KING — цвета привилегии
+    ptrail: r.ptrailHex ? fxColor(r.ptrailHex) : TIER_TRAIL[r.tier] ? fxColor(TIER_TRAIL[r.tier]) : "" };
 }
 const q = s => "'" + String(s).replace(/[\\']/g, "") + "'";
-// fx — сколько колонок эффектов есть в таблице (их добавляет плагин): 0 — нет, 4 — kill_fx..tracer (1.1), 5 — ещё mvp_snd (1.3), 6 — ещё model, 7 — ещё wmodel; true = 4
+// fx — сколько колонок эффектов есть в таблице (их добавляет плагин): 0 — нет, 4 — kill_fx..tracer (1.1), 5 — ещё mvp_snd (1.3), 6 — ещё model, 7 — ещё wmodel, 8 — ещё ptrail; true = 4
 function sqlFor(rows, fx = 0) {
   const n = fx === true ? 4 : Number(fx) || 0;
   const ok = rows.filter(r => /^\d{17}$/.test(r.sid) && BigInt(r.sid) > STEAM64);
   const out = ["START TRANSACTION;", "DELETE FROM tasher_style;"];
-  const cols = n >= 4 ? ",kill_fx,kill_snd,trail,tracer" + (n >= 5 ? ",mvp_snd" : "") + (n >= 6 ? ",model" : "") + (n >= 7 ? ",wmodel" : "") : "";
+  const cols = n >= 4 ? ",kill_fx,kill_snd,trail,tracer" + (n >= 5 ? ",mvp_snd" : "") + (n >= 6 ? ",model" : "") + (n >= 7 ? ",wmodel" : "") + (n >= 8 ? ",ptrail" : "") : "";
   if (ok.length) out.push(`INSERT INTO tasher_style (steamid,chat_tag,name_color,score_tag,smoke${cols}) VALUES ` +
-    ok.map(r => { const c = compose(r); return `(${r.sid},${q(c.chat)},${q(c.name)},${q(c.score)},${q(c.smoke)}${n >= 4 ? `,${q(c.killFx)},${q(c.killSnd)},${q(c.trail)},${q(c.tracer)}` : ""}${n >= 5 ? `,${q(c.mvpSnd)}` : ""}${n >= 6 ? `,${q(c.model)}` : ""}${n >= 7 ? `,${q(c.wmodel)}` : ""})`; }).join(",") + ";");
+    ok.map(r => { const c = compose(r); return `(${r.sid},${q(c.chat)},${q(c.name)},${q(c.score)},${q(c.smoke)}${n >= 4 ? `,${q(c.killFx)},${q(c.killSnd)},${q(c.trail)},${q(c.tracer)}` : ""}${n >= 5 ? `,${q(c.mvpSnd)}` : ""}${n >= 6 ? `,${q(c.model)}` : ""}${n >= 7 ? `,${q(c.wmodel)}` : ""}${n >= 8 ? `,${q(c.ptrail)}` : ""})`; }).join(",") + ";");
   out.push("COMMIT;");
   return out.join("\n");
 }
@@ -61,7 +65,7 @@ function makeStyleSync({ cnf, bin = "mysql", db = "weaponpaints", collect, reloa
     if (input == null) p.stdin.end(); else p.stdin.end(input);
   });
   async function once() {
-    const [has, cols] = (await run(["-e", "SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='tasher_style'; SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='tasher_style' AND COLUMN_NAME IN ('kill_fx','kill_snd','trail','tracer','mvp_snd','model','wmodel')"])).trim().split(/\s+/);
+    const [has, cols] = (await run(["-e", "SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='tasher_style'; SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='tasher_style' AND COLUMN_NAME IN ('kill_fx','kill_snd','trail','tracer','mvp_snd','model','wmodel','ptrail')"])).trim().split(/\s+/);
     if (has !== "1") { if (!warned) { warned = true; log.log("[style] таблицы tasher_style ещё нет — плагин TASHER Style не установлен"); } return { skipped: true }; }
     warned = false;
     const sql = sqlFor(collect(), Number(cols) || 0);

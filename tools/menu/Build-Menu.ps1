@@ -27,7 +27,7 @@ $GAME = "$CS2Path\game\csgo_addons\$Addon"
 Write-Host "`nTASHER: меню сервера -> аддон '$Addon'`n" -ForegroundColor Cyan
 
 if (-not (Test-Path $RC)) { Say $false "нет resourcecompiler.exe: $RC — поставь CS2 Workshop Tools (в Steam: CS2 -> Свойства -> DLC) или укажи -CS2Path"; exit 1 }
-foreach ($f in @("tasher_menu.xml", "tasher_menu.css", "tasher_skins.css")) {
+foreach ($f in @("tasher_menu.xml", "tasher_menu.css", "tasher_skins.css", "tasher_models.css")) {
     if (-not (Test-Path "$here\$f")) { Say $false "нет $f рядом со скриптом"; exit 1 }
 }
 
@@ -38,6 +38,58 @@ New-Item -ItemType Directory -Force -Path $cl, $cs, $ci, $gl, $gs, $gi | Out-Nul
 [IO.File]::WriteAllText("$cl\tasher_menu.vxml", [IO.File]::ReadAllText("$here\tasher_menu.xml"), $utf8)
 [IO.File]::WriteAllText("$cs\tasher_menu.vcss", [IO.File]::ReadAllText("$here\tasher_menu.css"), $utf8)
 [IO.File]::WriteAllText("$cs\tasher_skins.vcss", [IO.File]::ReadAllText("$here\tasher_skins.css"), $utf8)
+[IO.File]::WriteAllText("$cs\tasher_models.vcss", [IO.File]::ReadAllText("$here\tasher_models.css"), $utf8)
+# портреты моделей (PNG): игра читает растровую картинку через обёртку <имя>_png.vtex
+$cm = "$ci\models"; $gm = "$gi\models"; New-Item -ItemType Directory -Force -Path $cm, $gm | Out-Null
+$pics = @(Get-ChildItem "$here\models\*.png" -ErrorAction SilentlyContinue)
+$vtex = @'
+<!-- dmx encoding keyvalues2_noids 1 format vtex 1 -->
+"CDmeVtex"
+{
+	"m_inputTextureArray" "element_array"
+	[
+		"CDmeInputTexture"
+		{
+			"m_name" "string" "InputTexture0"
+			"m_fileName" "string" "panorama/images/custom_game/tasher_menu/models/__FILE__"
+			"m_colorSpace" "string" "srgb"
+			"m_typeString" "string" "2D"
+			"m_imageProcessorArray" "element_array"
+			[
+			]
+		}
+	]
+	"m_outputTypeString" "string" "2D"
+	"m_outputFormat" "string" "RGBA8888"
+	"m_nOutputMinDimension" "int" "0"
+	"m_nOutputMaxDimension" "int" "0"
+	"m_textureOutputChannelArray" "element_array"
+	[
+		"CDmeTextureOutputChannel"
+		{
+			"m_inputTextureArray" "string_array"
+			[
+				"InputTexture0"
+			]
+			"m_srcChannels" "string" "rgba"
+			"m_dstChannels" "string" "rgba"
+			"m_mipAlgorithm" "CDmeImageProcessor"
+			{
+				"m_algorithm" "string" ""
+				"m_stringArg" "string" ""
+				"m_vFloat4Arg" "vector4" "0 0 0 0"
+			}
+			"m_outputColorSpace" "string" "srgb"
+		}
+	]
+	"m_vClamp" "vector3" "0 0 0"
+	"m_bNoLod" "bool" "0"
+}
+'@
+foreach ($p in $pics) {
+    Copy-Item $p.FullName "$cm\$($p.Name)" -Force
+    [IO.File]::WriteAllText("$cm\$($p.BaseName)_png.vtex", ($vtex -replace '__FILE__', $p.Name) -replace "`r?`n", "`r`n", $utf8)
+}
 # иконки (SVG): копируем как есть, компилируются в .vsvg_c
 $icons = Get-ChildItem "$here\icons\*.svg"
 foreach ($i in $icons) { Copy-Item $i.FullName "$ci\$($i.Name)" -Force }
@@ -57,12 +109,13 @@ $info = @'
 Say $true "исходники в $CONTENT"
 
 # 2. компиляция
-$inputs = @("-i", "$cs\tasher_menu.vcss", "-i", "$cs\tasher_skins.vcss", "-i", "$cl\tasher_menu.vxml")
+$inputs = @("-i", "$cs\tasher_menu.vcss", "-i", "$cs\tasher_skins.vcss", "-i", "$cs\tasher_models.vcss", "-i", "$cl\tasher_menu.vxml")
+foreach ($p in $pics) { $inputs += @("-i", "$cm\$($p.BaseName)_png.vtex") }
 foreach ($i in $icons) { $inputs += @("-i", "$ci\$($i.Name)") }
 & $RC -game "$CS2Path\game\csgo" @inputs -f -nop4 -v
 if ($LASTEXITCODE -ne 0) { Say $false "resourcecompiler завершился с ошибкой $LASTEXITCODE — пришли вывод выше"; exit 1 }
 $ok = $true
-$outs = @("$gl\tasher_menu.vxml_c", "$gs\tasher_menu.vcss_c", "$gs\tasher_skins.vcss_c") + ($icons | ForEach-Object { "$gi\$($_.BaseName).vsvg_c" })
+$outs = @("$gl\tasher_menu.vxml_c", "$gs\tasher_menu.vcss_c", "$gs\tasher_skins.vcss_c", "$gs\tasher_models.vcss_c") + ($icons | ForEach-Object { "$gi\$($_.BaseName).vsvg_c" }) + ($pics | ForEach-Object { "$gm\$($_.BaseName)_png.vtex_c" })
 foreach ($o in $outs) {
     if (Test-Path $o) { Say $true "скомпилировано: $o" } else { Say $false "нет файла: $o"; $ok = $false }
 }
@@ -71,6 +124,6 @@ Copy-Item "$CONTENT\addoninfo.txt" "$GAME\addoninfo.txt" -Force
 
 Write-Host "`nГотово. Дальше:" -ForegroundColor Cyan
 Write-Host "  1. Открой CS2 Workshop Tools -> Workshop Manager (кнопка в окне выбора аддона)."
-Write-Host "  2. Первый раз: New -> папка '$Addon' -> в списке содержимого должны быть [vxml_c], [vcss_c] и [vsvg_c] -> название 'TASHER меню', видимость Public -> Submit."
+Write-Host "  2. Первый раз: New -> папка '$Addon' -> в списке содержимого должны быть [vxml_c], [vcss_c], [vsvg_c] и [vtex_c] -> название 'TASHER меню', видимость Public -> Submit."
 Write-Host "     Потом при изменениях: выбери аддон -> Update."
 Write-Host "  3. Пришли ID аддона (цифры из ссылки steamcommunity.com/sharedfiles/filedetails/?id=...)."

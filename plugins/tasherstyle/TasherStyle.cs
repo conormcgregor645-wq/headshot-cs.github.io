@@ -133,7 +133,7 @@ public class PlayerModelCfg
     [JsonPropertyName("T")] public string T { get; set; } = "";
 }
 
-public record PlayerStyle(string ChatTag, string NameColor, string ScoreTag, string Smoke, string KillFx, string KillSnd, string Trail, string Tracer, string MvpSnd = "", string Model = "", string WModel = "");
+public record PlayerStyle(string ChatTag, string NameColor, string ScoreTag, string Smoke, string KillFx, string KillSnd, string Trail, string Tracer, string MvpSnd = "", string Model = "", string WModel = "", string PTrail = "");
 
 public partial class TasherStyle : BasePlugin, IPluginConfig<StyleConfig>
 {
@@ -168,6 +168,7 @@ public partial class TasherStyle : BasePlugin, IPluginConfig<StyleConfig>
         RegisterSettingsCaps();
         RegisterSpecialCaps();
         LoadEffects();
+        LoadPlayerTrails();
         LoadInfo();
         LoadPunish();
         LoadFun();
@@ -205,7 +206,8 @@ public partial class TasherStyle : BasePlugin, IPluginConfig<StyleConfig>
                     tracer VARCHAR(16) NOT NULL DEFAULT '',
                     mvp_snd VARCHAR(16) NOT NULL DEFAULT '',
                     model VARCHAR(16) NOT NULL DEFAULT '',
-                    wmodel VARCHAR(80) NOT NULL DEFAULT ''
+                    wmodel VARCHAR(80) NOT NULL DEFAULT '',
+                    ptrail VARCHAR(16) NOT NULL DEFAULT ''
                 ) DEFAULT CHARSET=utf8mb4";
                 await cmd.ExecuteNonQueryAsync();
                 // таблица от прошлой версии плагина — добавляем колонки эффектов
@@ -266,12 +268,12 @@ public partial class TasherStyle : BasePlugin, IPluginConfig<StyleConfig>
                         {
                             var fx = _fxColumns;
                             cmd.CommandText = fx
-                                ? "SELECT steamid, chat_tag, name_color, score_tag, smoke, kill_fx, kill_snd, trail, tracer, mvp_snd, model, wmodel FROM tasher_style"
+                                ? "SELECT steamid, chat_tag, name_color, score_tag, smoke, kill_fx, kill_snd, trail, tracer, mvp_snd, model, wmodel, ptrail FROM tasher_style"
                                 : "SELECT steamid, chat_tag, name_color, score_tag, smoke FROM tasher_style";
                             await using var r = await cmd.ExecuteReaderAsync();
                             while (await r.ReadAsync())
                                 map[r.GetUInt64(0)] = new PlayerStyle(r.GetString(1), r.GetString(2), r.GetString(3), r.GetString(4),
-                                    fx ? r.GetString(5) : "", fx ? r.GetString(6) : "", fx ? r.GetString(7) : "", fx ? r.GetString(8) : "", fx ? r.GetString(9) : "", fx ? r.GetString(10) : "", fx ? r.GetString(11) : "");
+                                    fx ? r.GetString(5) : "", fx ? r.GetString(6) : "", fx ? r.GetString(7) : "", fx ? r.GetString(8) : "", fx ? r.GetString(9) : "", fx ? r.GetString(10) : "", fx ? r.GetString(11) : "", fx ? r.GetString(12) : "");
                         }
                         _styles = map;
                         Server.NextFrame(() =>
