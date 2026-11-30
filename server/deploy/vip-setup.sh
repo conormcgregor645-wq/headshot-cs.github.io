@@ -211,6 +211,15 @@ if [ -f /etc/tasher.env ] && [ ! -f /etc/tasher/.start_tk_3000 ]; then
   if grep -q '^START_TK=' /etc/tasher.env; then sed -i 's|^START_TK=.*|START_TK=3000|' /etc/tasher.env; else echo "START_TK=3000" >>/etc/tasher.env; fi
   mkdir -p /etc/tasher; touch /etc/tasher/.start_tk_3000; echo "стартовый бонус новым игрокам: 3000 ТК"
 fi
+# меню сервера в игре: панель «Мои скины» берёт инвентарь с сайта по ключу (один ключ у сайта и у плагина)
+if [ -f /etc/tasher.env ]; then
+  GK=$(grep '^GAME_API_KEY=' /etc/tasher.env | cut -d= -f2- || true)
+  if [ -z "$GK" ]; then GK=$(head -c 32 /dev/urandom | base64 | tr -dc 'A-Za-z0-9' | head -c 40); echo "GAME_API_KEY=$GK" >>/etc/tasher.env; fi
+  SPORT=$(grep '^PORT=' /etc/tasher.env | cut -d= -f2- || true)
+  mkdir -p "$CFGD"; printf 'url=http://127.0.0.1:%s\nkey=%s\n' "${SPORT:-8080}" "$GK" >"$CFGD/tasher_site.txt"
+  chown cs2:cs2 "$CFGD/tasher_site.txt"; chmod 640 "$CFGD/tasher_site.txt"
+  echo "панель «Мои скины» в меню связана с сайтом"
+fi
 # свежая версия команды tasher-update
 [ -f /opt/tasher/server/deploy/update.sh ] && install -m 755 /opt/tasher/server/deploy/update.sh /usr/local/bin/tasher-update
 [ -f /opt/tasher/server/deploy/self-check.sh ] && install -m 755 /opt/tasher/server/deploy/self-check.sh /usr/local/bin/tasher-check

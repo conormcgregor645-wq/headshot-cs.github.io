@@ -33,7 +33,7 @@ const rconSrv = require("node:net").createServer(c => { let buf = Buffer.alloc(0
   const STATUS = "  id     time ping loss      state   rate adr name\n    1      BOT    0    0     active      0 'Aspirant'\n    2    00:05:01   30    0     active 786432 1.2.3.4:27005 '-NaiFF1337'\n    3    00:01:00   40    0     active 786432 5.6.7.8:27005 'Victim'\n";
   if (type === 3) c.write(pk(body === "rpass" ? id : -1, 2, "")); else { RCMDS.push(body); c.write(pk(id, 0, body === "status" ? STATUS : "ok\n")); } } }); }).listen(RPORT, "127.0.0.1");
 let log = "";
-function start(owners) { const p = spawn(process.execPath, [path.join(__dirname, "..", "app.js")], { env: { ...process.env, PORT, SITE_URL: B, DB_PATH: path.join(dir, "t.db"), STATIC_DIR: dir, DEV_LOGIN: "1", START_TK: "50000", OWNER_STEAMIDS: owners, WP_MYSQL_CNF: path.join(dir, "wp.cnf"), WP_PAINTS: PAINTS, MYSQL_BIN: FAKE, GAME_LOG_UNIT: "cs2.service", JOURNALCTL_BIN: JFAKE, GAME_SERVERS: `T|1.2.3.4:27015|127.0.0.1:${RPORT}`, GAME_RCON_PASS: "rpass" }, stdio: ["ignore", "pipe", "pipe"] }); p.stdout.on("data", d => log += d); p.stderr.on("data", d => log += d); return p; }
+function start(owners) { const p = spawn(process.execPath, [path.join(__dirname, "..", "app.js")], { env: { ...process.env, PORT, SITE_URL: B, DB_PATH: path.join(dir, "t.db"), STATIC_DIR: dir, DEV_LOGIN: "1", START_TK: "50000", OWNER_STEAMIDS: owners, WP_MYSQL_CNF: path.join(dir, "wp.cnf"), WP_PAINTS: PAINTS, MYSQL_BIN: FAKE, GAME_LOG_UNIT: "cs2.service", JOURNALCTL_BIN: JFAKE, GAME_SERVERS: `T|1.2.3.4:27015|127.0.0.1:${RPORT}`, GAME_RCON_PASS: "rpass", GAME_API_KEY: "gk-test" }, stdio: ["ignore", "pipe", "pipe"] }); p.stdout.on("data", d => log += d); p.stderr.on("data", d => log += d); return p; }
 async function up() { for (let i = 0; i < 50; i++) { try { await fetch(B + "/api/health"); return; } catch (e) { await new Promise(r => setTimeout(r, 100)); } } }
 let srv = start("76561190000000001");
 let fails = 0; const ok = (c, name, extra) => { if (!c) fails++; console.log((c ? "  ok  " : "FAIL  ") + name + (c ? "" : " " + JSON.stringify(extra))); };
@@ -192,6 +192,21 @@ const call = async (cookie, p, body, h = {}) => { const r = await fetch(B + p, b
     r = await call(C, "/api/equip", { id: "nope", team: "ct", on: true }); ok(r.s === 404, "чужой или несуществующий предмет не надевается", r);
     r = await call(C, "/api/equip", { id: me.items[0].id, team: "x", on: true }); ok(r.s === 400, "неверная сторона", r);
     const other = (await call(A, "/api/me")).j; if (other.items && other.items.length) { r = await call(C, "/api/equip", { id: other.items[0].id, team: "ct", on: true }); ok(r.s === 404, "чужой предмет не надеть", r); }
+    // меню сервера в игре: инвентарь и надевание по ключу плагина
+    const ginv = async (sid, key) => { const x = await fetch(`${B}/api/game/inv?sid=${sid}`, { headers: key ? { "x-game-key": key } : {} }); return { s: x.status, j: await x.json().catch(() => null) }; };
+    r = await ginv("76561190000000009"); ok(r.s === 403, "инвентарь для игры без ключа не отдаётся", r);
+    r = await ginv("76561190000000009", "wrong"); ok(r.s === 403, "инвентарь для игры с чужим ключом не отдаётся", r);
+    r = await ginv("76561190000000009", "gk-test"); const gi = r.j && r.j.items || [];
+    ok(r.s === 200 && gi.length > 0 && gi.every(x => x.id && x.w && "et" in x && "ect" in x && ["knife", "gloves", "rifle", "sniper", "pistol", "smg", "heavy"].includes(x.cat)), "инвентарь для игры: скины без агентов, с категориями и надетым", r.j);
+    ok(gi.some(x => Array.isArray(x.img) && x.img.length === 2), "у скинов есть картинка из файлов игры (номера классов)", gi.slice(0, 3));
+    r = await ginv("76561190000000077", "gk-test"); ok(r.s === 404, "игрок без аккаунта на сайте — понятная ошибка", r);
+    const pick = gi.find(x => x.t && !x.et);
+    if (pick) {
+      r = await call("", "/api/game/equip", { sid: "76561190000000009", id: pick.id, team: "t", on: true }, { "x-game-key": "gk-test" });
+      ok(r.s === 200 && r.j.et === true, "скин надет из меню в игре", r);
+      r = (await call(C, "/api/me")).j; ok(r.loadout.some(l => l.id === pick.id && l.team === "t"), "надетое в игре видно на сайте", r.loadout);
+      r = await call("", "/api/game/equip", { sid: "76561190000000009", id: pick.id, team: "t", on: false }, { "x-game-key": "nope" }); ok(r.s === 403, "надеть из игры без ключа нельзя", r);
+    }
   }
   // статистика из журнала игрового сервера
   {

@@ -57,6 +57,8 @@ const CFG = {
   // игровые серверы для списка на сайте: "Название|адрес для игроков|адрес для опроса;..."
   gameServers: A2S.parse(ENV.GAME_SERVERS),
   gameRcon: ENV.GAME_RCON_PASS || "",
+  // ключ для меню сервера в игре (панель «Мои скины»): тот же ключ лежит у плагина в tasher_site.txt
+  gameApiKey: ENV.GAME_API_KEY || "",
   // статистика: служба игрового сервера, консоль которой читаем из системного журнала (пусто — выключено)
   gameLogUnit: ENV.GAME_LOG_UNIT || "",
   journalBin: ENV.JOURNALCTL_BIN || "journalctl",
@@ -243,12 +245,11 @@ get("/api/me", ctx => {
   return { tiers: CTL.tiersOf(ctx.user.steamid), user: pubUser(ctx.user), items: userItems(ctx.user.id), loadout: userLoadout(ctx.user.id), cos: userCos(ctx.user), purchases: userPurchases(ctx.user.id), freeCases: freeCases(ctx.user.id), wheel: WHEEL.state(ctx.user), earn: EARN.today(ctx.user.steamid), quests: QUESTS.state(ctx.user.steamid), achPaid: (ACH.check(ctx.user.steamid), ACH.paid(ctx.user.steamid)), achProg: ACH.progress(ctx.user.steamid), pass: PASS.state(ctx.user.steamid) };
 });
 
-// надеть / снять предмет за сторону (ct или t)
-post("/api/equip", ctx => {
-  const u = needUser(ctx); rateLimit("eq:" + u.id, 30, 10e3);
-  const id = typeof ctx.body.id === "string" && ctx.body.id.length <= 40 ? ctx.body.id : bad("Неверный предмет");
-  const team = ["ct", "t"].includes(ctx.body.team) ? ctx.body.team : bad("Сторона: ct или t");
-  const on = ctx.body.on !== false;
+// надеть / снять предмет за сторону (ct или t) — с сайта и из меню в игре
+function equipItem(u, body) {
+  const id = typeof body.id === "string" && body.id.length <= 40 ? body.id : bad("Неверный предмет");
+  const team = ["ct", "t"].includes(body.team) ? body.team : bad("Сторона: ct или t");
+  const on = body.on !== false;
   const out = tx(db, () => {
     const it = db.prepare("SELECT * FROM items WHERE id=? AND user_id=? AND state='inv'").get(id, u.id);
     if (!it) bad("Предмет не найден", 404);
@@ -259,6 +260,47 @@ post("/api/equip", ctx => {
   });
   syncGame(u);
   return out;
+}
+post("/api/equip", ctx => { const u = needUser(ctx); rateLimit("eq:" + u.id, 30, 10e3); return equipItem(u, ctx.body); });
+
+// ---------- меню сервера в игре: панель «Мои скины» (плагин VIPCore ходит сюда по ключу GAME_API_KEY) ----------
+// картинка скина в меню — пара классов из файлов игры (tools/menu/gen-skins.js): "defindex|раскраска" -> [оружие, раскраска, редкость]
+let HUDIMG = {};
+try { HUDIMG = JSON.parse(fs.readFileSync(path.join(__dirname, "data", "hudimg.json"), "utf8")); } catch (e) { HUDIMG = {}; }
+const GAME_CATS = ["knife", "gloves", "rifle", "sniper", "pistol", "smg", "heavy"];
+function needGame(ctx) {
+  const key = CFG.gameApiKey, got = String(ctx.req.headers["x-game-key"] || "");
+  if (!key) bad("Связь с игрой выключена", 503);
+  const a = Buffer.from(sha(got)), b = Buffer.from(sha(key));
+  if (!crypto.timingSafeEqual(a, b)) bad("Нет доступа", 403);
+}
+function gameUser(sid) {
+  if (!/^\d{17}$/.test(sid)) bad("Неверный SteamID");
+  return db.prepare("SELECT * FROM users WHERE steamid=?").get(sid) || bad("Игрок не заходил на сайт", 404);
+}
+function hudImg(it) {
+  const def = WP.defOf(it.w); if (!def) return null;
+  const paint = WP.paintOf(def, it.s, it.seed);
+  // раскраски нет в таблице (новый скин) — хотя бы картинка самого оружия
+  return HUDIMG[def + "|" + (paint || 0)] || HUDIMG[def + "|0"] || null;
+}
+get("/api/game/inv", ctx => {
+  needGame(ctx);
+  const u = gameUser(String(ctx.query.get("sid") || ""));
+  const eq = new Map(); for (const l of userLoadout(u.id)) { const e = eq.get(l.id) || {}; e[l.team] = true; eq.set(l.id, e); }
+  const items = db.prepare("SELECT * FROM items WHERE user_id=? AND state='inv'").all(u.id)
+    .filter(r => GAME_CATS.includes(W_CAT.get(r.w) || ""))
+    .map(r => { const img = hudImg(r), e = eq.get(r.id) || {}, teams = teamsOf(r.w);
+      return { id: r.id, w: r.w, s: r.s, st: !!r.st, cat: W_CAT.get(r.w), img: img ? [img[0], img[1]] : null, r: img ? img[2] : 0, t: teams.includes("t"), ct: teams.includes("ct"), et: !!e.t, ect: !!e.ct }; })
+    .sort((a, b) => (b.et || b.ect) - (a.et || a.ect) || GAME_CATS.indexOf(a.cat) - GAME_CATS.indexOf(b.cat) || b.r - a.r || a.w.localeCompare(b.w));
+  return { items };
+});
+post("/api/game/equip", ctx => {
+  needGame(ctx);
+  const u = gameUser(String(ctx.body.sid || "")); rateLimit("geq:" + u.id, 30, 10e3);
+  const r = equipItem(u, ctx.body);
+  const e = { t: false, ct: false }; for (const l of r.loadout) if (l.id === ctx.body.id) e[l.team] = true;
+  return { ok: true, et: e.t, ect: e.ct };
 });
 
 // кейсы из пропуска, которые можно открыть бесплатно: { k: сколько }

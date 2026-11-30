@@ -1,13 +1,19 @@
 <root>
-	<!-- TASHER: меню сервера (!menu / !vip). Тексты и классы пишет плагин VIPCore (Menus/TasherHud.cs):
-	     переменные {s:...} на панели tm_dialog, классы TmHidden / TmActive / TmOn / TmOff / TmLocked / TmBuy — на кнопках.
+	<!-- TASHER: меню сервера (!menu / !vip) в стиле сайта. Тексты и классы пишет плагин VIPCore (Menus/TasherHud.cs):
+	     переменные {s:...} на панели tm_dialog, классы TmHidden / TmActive / TmOn / TmOff / TmLocked / TmBuy / TmSkins,
+	     иконки карточек — класс ic-<имя>, картинка скина — пара классов w<N> k<N> (tasher_skins.css).
 	     Скриптов в custom_hud_layout нет — клики приходят на сервер по id кнопки. Собирается tools/menu/Build-Menu.ps1. -->
 	<styles>
 		<include src="s2r://panorama/styles/custom_game/tasher_menu.vcss_c" />
+		<include src="s2r://panorama/styles/custom_game/tasher_skins.vcss_c" />
 	</styles>
 	<Panel class="tm-root" hittest="false">
 		<Panel id="tm_dialog" class="tm-dialog TmHidden" hittest="true">
 			<Panel class="tm-head" hittest="false">
+				<Button id="tm_back" class="tm-back">
+					<Panel class="tm-back-ic" hittest="false" />
+					<Label hittest="false" text="Назад" />
+				</Button>
 				<Panel class="tm-head-l" hittest="false">
 					<Label class="tm-kicker" hittest="false" text="{s:kicker}" />
 					<Label class="tm-title" hittest="false" text="{s:title}" />
@@ -20,197 +26,407 @@
 					<Label hittest="false" text="X" />
 				</Button>
 			</Panel>
-			<Panel class="tm-tabs" hittest="true">
-				<Button id="tm_tab0" class="tm-tab">
-					<Label hittest="false" text="{s:tab0}" />
-				</Button>
-				<Button id="tm_tab1" class="tm-tab">
-					<Label hittest="false" text="{s:tab1}" />
-				</Button>
-				<Button id="tm_tab2" class="tm-tab">
-					<Label hittest="false" text="{s:tab2}" />
-				</Button>
-				<Button id="tm_tab3" class="tm-tab">
-					<Label hittest="false" text="{s:tab3}" />
-				</Button>
-				<Button id="tm_tab4" class="tm-tab">
-					<Label hittest="false" text="{s:tab4}" />
-				</Button>
+			<Panel class="tm-main" hittest="true">
+				<Panel class="tm-tabs" hittest="true">
+					<Button id="tm_tab0" class="tm-tab">
+						<Label hittest="false" text="{s:tab0}" />
+					</Button>
+					<Button id="tm_tab1" class="tm-tab">
+						<Label hittest="false" text="{s:tab1}" />
+					</Button>
+					<Button id="tm_tab2" class="tm-tab">
+						<Label hittest="false" text="{s:tab2}" />
+					</Button>
+					<Button id="tm_tab3" class="tm-tab">
+						<Label hittest="false" text="{s:tab3}" />
+					</Button>
+					<Button id="tm_tab4" class="tm-tab">
+						<Label hittest="false" text="{s:tab4}" />
+					</Button>
+				</Panel>
+				<Label class="tm-section" hittest="false" text="{s:section}" />
+				<Panel id="tm_grid" class="tm-grid" hittest="true">
+					<Button id="tm_c0" class="tm-card">
+						<Panel class="tm-card-top" hittest="false">
+							<Panel class="tm-ic" hittest="false" />
+							<Panel class="tm-cb" hittest="false">
+								<Panel class="tm-cb-ic" hittest="false" />
+							</Panel>
+						</Panel>
+						<Label class="tm-card-name" hittest="false" text="{s:c0n}" />
+						<Label class="tm-card-desc" hittest="false" text="{s:c0d}" />
+						<Panel class="tm-card-act" hittest="false">
+							<Label hittest="false" text="{s:c0a}" />
+						</Panel>
+					</Button>
+					<Button id="tm_c1" class="tm-card">
+						<Panel class="tm-card-top" hittest="false">
+							<Panel class="tm-ic" hittest="false" />
+							<Panel class="tm-cb" hittest="false">
+								<Panel class="tm-cb-ic" hittest="false" />
+							</Panel>
+						</Panel>
+						<Label class="tm-card-name" hittest="false" text="{s:c1n}" />
+						<Label class="tm-card-desc" hittest="false" text="{s:c1d}" />
+						<Panel class="tm-card-act" hittest="false">
+							<Label hittest="false" text="{s:c1a}" />
+						</Panel>
+					</Button>
+					<Button id="tm_c2" class="tm-card">
+						<Panel class="tm-card-top" hittest="false">
+							<Panel class="tm-ic" hittest="false" />
+							<Panel class="tm-cb" hittest="false">
+								<Panel class="tm-cb-ic" hittest="false" />
+							</Panel>
+						</Panel>
+						<Label class="tm-card-name" hittest="false" text="{s:c2n}" />
+						<Label class="tm-card-desc" hittest="false" text="{s:c2d}" />
+						<Panel class="tm-card-act" hittest="false">
+							<Label hittest="false" text="{s:c2a}" />
+						</Panel>
+					</Button>
+					<Button id="tm_c3" class="tm-card">
+						<Panel class="tm-card-top" hittest="false">
+							<Panel class="tm-ic" hittest="false" />
+							<Panel class="tm-cb" hittest="false">
+								<Panel class="tm-cb-ic" hittest="false" />
+							</Panel>
+						</Panel>
+						<Label class="tm-card-name" hittest="false" text="{s:c3n}" />
+						<Label class="tm-card-desc" hittest="false" text="{s:c3d}" />
+						<Panel class="tm-card-act" hittest="false">
+							<Label hittest="false" text="{s:c3a}" />
+						</Panel>
+					</Button>
+					<Button id="tm_c4" class="tm-card">
+						<Panel class="tm-card-top" hittest="false">
+							<Panel class="tm-ic" hittest="false" />
+							<Panel class="tm-cb" hittest="false">
+								<Panel class="tm-cb-ic" hittest="false" />
+							</Panel>
+						</Panel>
+						<Label class="tm-card-name" hittest="false" text="{s:c4n}" />
+						<Label class="tm-card-desc" hittest="false" text="{s:c4d}" />
+						<Panel class="tm-card-act" hittest="false">
+							<Label hittest="false" text="{s:c4a}" />
+						</Panel>
+					</Button>
+					<Button id="tm_c5" class="tm-card">
+						<Panel class="tm-card-top" hittest="false">
+							<Panel class="tm-ic" hittest="false" />
+							<Panel class="tm-cb" hittest="false">
+								<Panel class="tm-cb-ic" hittest="false" />
+							</Panel>
+						</Panel>
+						<Label class="tm-card-name" hittest="false" text="{s:c5n}" />
+						<Label class="tm-card-desc" hittest="false" text="{s:c5d}" />
+						<Panel class="tm-card-act" hittest="false">
+							<Label hittest="false" text="{s:c5a}" />
+						</Panel>
+					</Button>
+					<Button id="tm_c6" class="tm-card">
+						<Panel class="tm-card-top" hittest="false">
+							<Panel class="tm-ic" hittest="false" />
+							<Panel class="tm-cb" hittest="false">
+								<Panel class="tm-cb-ic" hittest="false" />
+							</Panel>
+						</Panel>
+						<Label class="tm-card-name" hittest="false" text="{s:c6n}" />
+						<Label class="tm-card-desc" hittest="false" text="{s:c6d}" />
+						<Panel class="tm-card-act" hittest="false">
+							<Label hittest="false" text="{s:c6a}" />
+						</Panel>
+					</Button>
+					<Button id="tm_c7" class="tm-card">
+						<Panel class="tm-card-top" hittest="false">
+							<Panel class="tm-ic" hittest="false" />
+							<Panel class="tm-cb" hittest="false">
+								<Panel class="tm-cb-ic" hittest="false" />
+							</Panel>
+						</Panel>
+						<Label class="tm-card-name" hittest="false" text="{s:c7n}" />
+						<Label class="tm-card-desc" hittest="false" text="{s:c7d}" />
+						<Panel class="tm-card-act" hittest="false">
+							<Label hittest="false" text="{s:c7a}" />
+						</Panel>
+					</Button>
+					<Button id="tm_c8" class="tm-card">
+						<Panel class="tm-card-top" hittest="false">
+							<Panel class="tm-ic" hittest="false" />
+							<Panel class="tm-cb" hittest="false">
+								<Panel class="tm-cb-ic" hittest="false" />
+							</Panel>
+						</Panel>
+						<Label class="tm-card-name" hittest="false" text="{s:c8n}" />
+						<Label class="tm-card-desc" hittest="false" text="{s:c8d}" />
+						<Panel class="tm-card-act" hittest="false">
+							<Label hittest="false" text="{s:c8a}" />
+						</Panel>
+					</Button>
+					<Button id="tm_c9" class="tm-card">
+						<Panel class="tm-card-top" hittest="false">
+							<Panel class="tm-ic" hittest="false" />
+							<Panel class="tm-cb" hittest="false">
+								<Panel class="tm-cb-ic" hittest="false" />
+							</Panel>
+						</Panel>
+						<Label class="tm-card-name" hittest="false" text="{s:c9n}" />
+						<Label class="tm-card-desc" hittest="false" text="{s:c9d}" />
+						<Panel class="tm-card-act" hittest="false">
+							<Label hittest="false" text="{s:c9a}" />
+						</Panel>
+					</Button>
+					<Button id="tm_c10" class="tm-card">
+						<Panel class="tm-card-top" hittest="false">
+							<Panel class="tm-ic" hittest="false" />
+							<Panel class="tm-cb" hittest="false">
+								<Panel class="tm-cb-ic" hittest="false" />
+							</Panel>
+						</Panel>
+						<Label class="tm-card-name" hittest="false" text="{s:c10n}" />
+						<Label class="tm-card-desc" hittest="false" text="{s:c10d}" />
+						<Panel class="tm-card-act" hittest="false">
+							<Label hittest="false" text="{s:c10a}" />
+						</Panel>
+					</Button>
+					<Button id="tm_c11" class="tm-card">
+						<Panel class="tm-card-top" hittest="false">
+							<Panel class="tm-ic" hittest="false" />
+							<Panel class="tm-cb" hittest="false">
+								<Panel class="tm-cb-ic" hittest="false" />
+							</Panel>
+						</Panel>
+						<Label class="tm-card-name" hittest="false" text="{s:c11n}" />
+						<Label class="tm-card-desc" hittest="false" text="{s:c11d}" />
+						<Panel class="tm-card-act" hittest="false">
+							<Label hittest="false" text="{s:c11a}" />
+						</Panel>
+					</Button>
+				</Panel>
 			</Panel>
-			<Label class="tm-section" hittest="false" text="{s:section}" />
-			<Panel class="tm-grid" hittest="true">
-				<Button id="tm_c0" class="tm-card">
-					<Panel class="tm-card-top" hittest="false">
-						<Label class="tm-card-icon" hittest="false" text="{s:c0i}" />
-						<Label class="tm-card-badge" hittest="false" text="{s:c0b}" />
+			<Panel class="tm-skins" hittest="true">
+				<Panel class="tm-tabs tm-cats" hittest="true">
+					<Button id="tm_k0" class="tm-tab">
+						<Label hittest="false" text="{s:k0}" />
+					</Button>
+					<Button id="tm_k1" class="tm-tab">
+						<Label hittest="false" text="{s:k1}" />
+					</Button>
+					<Button id="tm_k2" class="tm-tab">
+						<Label hittest="false" text="{s:k2}" />
+					</Button>
+					<Button id="tm_k3" class="tm-tab">
+						<Label hittest="false" text="{s:k3}" />
+					</Button>
+					<Button id="tm_k4" class="tm-tab">
+						<Label hittest="false" text="{s:k4}" />
+					</Button>
+					<Button id="tm_k5" class="tm-tab">
+						<Label hittest="false" text="{s:k5}" />
+					</Button>
+					<Button id="tm_k6" class="tm-tab">
+						<Label hittest="false" text="{s:k6}" />
+					</Button>
+					<Button id="tm_k7" class="tm-tab">
+						<Label hittest="false" text="{s:k7}" />
+					</Button>
+				</Panel>
+				<Label class="tm-sk-empty" hittest="false" text="{s:skempty}" />
+				<Panel class="tm-sk-grid" hittest="true">
+					<Panel id="tm_s0" class="tm-sk" hittest="true">
+						<Button id="tm_s0p" class="tm-sk-pic">
+							<Panel class="tm-sk-img" hittest="false" />
+							<Panel class="tm-cb" hittest="false">
+								<Panel class="tm-cb-ic" hittest="false" />
+							</Panel>
+						</Button>
+						<Label class="tm-sk-w" hittest="false" text="{s:s0w}" />
+						<Label class="tm-sk-n" hittest="false" text="{s:s0n}" />
+						<Panel class="tm-sk-side" hittest="true">
+							<Button id="tm_s0t" class="tm-side">
+								<Label hittest="false" text="T" />
+							</Button>
+							<Button id="tm_s0c" class="tm-side">
+								<Label hittest="false" text="CT" />
+							</Button>
+						</Panel>
 					</Panel>
-					<Label class="tm-card-name" hittest="false" text="{s:c0n}" />
-					<Label class="tm-card-desc" hittest="false" text="{s:c0d}" />
-					<Panel class="tm-card-act" hittest="false">
-						<Label hittest="false" text="{s:c0a}" />
+					<Panel id="tm_s1" class="tm-sk" hittest="true">
+						<Button id="tm_s1p" class="tm-sk-pic">
+							<Panel class="tm-sk-img" hittest="false" />
+							<Panel class="tm-cb" hittest="false">
+								<Panel class="tm-cb-ic" hittest="false" />
+							</Panel>
+						</Button>
+						<Label class="tm-sk-w" hittest="false" text="{s:s1w}" />
+						<Label class="tm-sk-n" hittest="false" text="{s:s1n}" />
+						<Panel class="tm-sk-side" hittest="true">
+							<Button id="tm_s1t" class="tm-side">
+								<Label hittest="false" text="T" />
+							</Button>
+							<Button id="tm_s1c" class="tm-side">
+								<Label hittest="false" text="CT" />
+							</Button>
+						</Panel>
 					</Panel>
-					<Panel class="tm-card-foot" hittest="false">
-						<Label class="tm-card-state" hittest="false" text="{s:c0s}" />
+					<Panel id="tm_s2" class="tm-sk" hittest="true">
+						<Button id="tm_s2p" class="tm-sk-pic">
+							<Panel class="tm-sk-img" hittest="false" />
+							<Panel class="tm-cb" hittest="false">
+								<Panel class="tm-cb-ic" hittest="false" />
+							</Panel>
+						</Button>
+						<Label class="tm-sk-w" hittest="false" text="{s:s2w}" />
+						<Label class="tm-sk-n" hittest="false" text="{s:s2n}" />
+						<Panel class="tm-sk-side" hittest="true">
+							<Button id="tm_s2t" class="tm-side">
+								<Label hittest="false" text="T" />
+							</Button>
+							<Button id="tm_s2c" class="tm-side">
+								<Label hittest="false" text="CT" />
+							</Button>
+						</Panel>
 					</Panel>
-				</Button>
-				<Button id="tm_c1" class="tm-card">
-					<Panel class="tm-card-top" hittest="false">
-						<Label class="tm-card-icon" hittest="false" text="{s:c1i}" />
-						<Label class="tm-card-badge" hittest="false" text="{s:c1b}" />
+					<Panel id="tm_s3" class="tm-sk" hittest="true">
+						<Button id="tm_s3p" class="tm-sk-pic">
+							<Panel class="tm-sk-img" hittest="false" />
+							<Panel class="tm-cb" hittest="false">
+								<Panel class="tm-cb-ic" hittest="false" />
+							</Panel>
+						</Button>
+						<Label class="tm-sk-w" hittest="false" text="{s:s3w}" />
+						<Label class="tm-sk-n" hittest="false" text="{s:s3n}" />
+						<Panel class="tm-sk-side" hittest="true">
+							<Button id="tm_s3t" class="tm-side">
+								<Label hittest="false" text="T" />
+							</Button>
+							<Button id="tm_s3c" class="tm-side">
+								<Label hittest="false" text="CT" />
+							</Button>
+						</Panel>
 					</Panel>
-					<Label class="tm-card-name" hittest="false" text="{s:c1n}" />
-					<Label class="tm-card-desc" hittest="false" text="{s:c1d}" />
-					<Panel class="tm-card-act" hittest="false">
-						<Label hittest="false" text="{s:c1a}" />
+					<Panel id="tm_s4" class="tm-sk" hittest="true">
+						<Button id="tm_s4p" class="tm-sk-pic">
+							<Panel class="tm-sk-img" hittest="false" />
+							<Panel class="tm-cb" hittest="false">
+								<Panel class="tm-cb-ic" hittest="false" />
+							</Panel>
+						</Button>
+						<Label class="tm-sk-w" hittest="false" text="{s:s4w}" />
+						<Label class="tm-sk-n" hittest="false" text="{s:s4n}" />
+						<Panel class="tm-sk-side" hittest="true">
+							<Button id="tm_s4t" class="tm-side">
+								<Label hittest="false" text="T" />
+							</Button>
+							<Button id="tm_s4c" class="tm-side">
+								<Label hittest="false" text="CT" />
+							</Button>
+						</Panel>
 					</Panel>
-					<Panel class="tm-card-foot" hittest="false">
-						<Label class="tm-card-state" hittest="false" text="{s:c1s}" />
+					<Panel id="tm_s5" class="tm-sk" hittest="true">
+						<Button id="tm_s5p" class="tm-sk-pic">
+							<Panel class="tm-sk-img" hittest="false" />
+							<Panel class="tm-cb" hittest="false">
+								<Panel class="tm-cb-ic" hittest="false" />
+							</Panel>
+						</Button>
+						<Label class="tm-sk-w" hittest="false" text="{s:s5w}" />
+						<Label class="tm-sk-n" hittest="false" text="{s:s5n}" />
+						<Panel class="tm-sk-side" hittest="true">
+							<Button id="tm_s5t" class="tm-side">
+								<Label hittest="false" text="T" />
+							</Button>
+							<Button id="tm_s5c" class="tm-side">
+								<Label hittest="false" text="CT" />
+							</Button>
+						</Panel>
 					</Panel>
-				</Button>
-				<Button id="tm_c2" class="tm-card">
-					<Panel class="tm-card-top" hittest="false">
-						<Label class="tm-card-icon" hittest="false" text="{s:c2i}" />
-						<Label class="tm-card-badge" hittest="false" text="{s:c2b}" />
+					<Panel id="tm_s6" class="tm-sk" hittest="true">
+						<Button id="tm_s6p" class="tm-sk-pic">
+							<Panel class="tm-sk-img" hittest="false" />
+							<Panel class="tm-cb" hittest="false">
+								<Panel class="tm-cb-ic" hittest="false" />
+							</Panel>
+						</Button>
+						<Label class="tm-sk-w" hittest="false" text="{s:s6w}" />
+						<Label class="tm-sk-n" hittest="false" text="{s:s6n}" />
+						<Panel class="tm-sk-side" hittest="true">
+							<Button id="tm_s6t" class="tm-side">
+								<Label hittest="false" text="T" />
+							</Button>
+							<Button id="tm_s6c" class="tm-side">
+								<Label hittest="false" text="CT" />
+							</Button>
+						</Panel>
 					</Panel>
-					<Label class="tm-card-name" hittest="false" text="{s:c2n}" />
-					<Label class="tm-card-desc" hittest="false" text="{s:c2d}" />
-					<Panel class="tm-card-act" hittest="false">
-						<Label hittest="false" text="{s:c2a}" />
+					<Panel id="tm_s7" class="tm-sk" hittest="true">
+						<Button id="tm_s7p" class="tm-sk-pic">
+							<Panel class="tm-sk-img" hittest="false" />
+							<Panel class="tm-cb" hittest="false">
+								<Panel class="tm-cb-ic" hittest="false" />
+							</Panel>
+						</Button>
+						<Label class="tm-sk-w" hittest="false" text="{s:s7w}" />
+						<Label class="tm-sk-n" hittest="false" text="{s:s7n}" />
+						<Panel class="tm-sk-side" hittest="true">
+							<Button id="tm_s7t" class="tm-side">
+								<Label hittest="false" text="T" />
+							</Button>
+							<Button id="tm_s7c" class="tm-side">
+								<Label hittest="false" text="CT" />
+							</Button>
+						</Panel>
 					</Panel>
-					<Panel class="tm-card-foot" hittest="false">
-						<Label class="tm-card-state" hittest="false" text="{s:c2s}" />
+					<Panel id="tm_s8" class="tm-sk" hittest="true">
+						<Button id="tm_s8p" class="tm-sk-pic">
+							<Panel class="tm-sk-img" hittest="false" />
+							<Panel class="tm-cb" hittest="false">
+								<Panel class="tm-cb-ic" hittest="false" />
+							</Panel>
+						</Button>
+						<Label class="tm-sk-w" hittest="false" text="{s:s8w}" />
+						<Label class="tm-sk-n" hittest="false" text="{s:s8n}" />
+						<Panel class="tm-sk-side" hittest="true">
+							<Button id="tm_s8t" class="tm-side">
+								<Label hittest="false" text="T" />
+							</Button>
+							<Button id="tm_s8c" class="tm-side">
+								<Label hittest="false" text="CT" />
+							</Button>
+						</Panel>
 					</Panel>
-				</Button>
-				<Button id="tm_c3" class="tm-card">
-					<Panel class="tm-card-top" hittest="false">
-						<Label class="tm-card-icon" hittest="false" text="{s:c3i}" />
-						<Label class="tm-card-badge" hittest="false" text="{s:c3b}" />
+					<Panel id="tm_s9" class="tm-sk" hittest="true">
+						<Button id="tm_s9p" class="tm-sk-pic">
+							<Panel class="tm-sk-img" hittest="false" />
+							<Panel class="tm-cb" hittest="false">
+								<Panel class="tm-cb-ic" hittest="false" />
+							</Panel>
+						</Button>
+						<Label class="tm-sk-w" hittest="false" text="{s:s9w}" />
+						<Label class="tm-sk-n" hittest="false" text="{s:s9n}" />
+						<Panel class="tm-sk-side" hittest="true">
+							<Button id="tm_s9t" class="tm-side">
+								<Label hittest="false" text="T" />
+							</Button>
+							<Button id="tm_s9c" class="tm-side">
+								<Label hittest="false" text="CT" />
+							</Button>
+						</Panel>
 					</Panel>
-					<Label class="tm-card-name" hittest="false" text="{s:c3n}" />
-					<Label class="tm-card-desc" hittest="false" text="{s:c3d}" />
-					<Panel class="tm-card-act" hittest="false">
-						<Label hittest="false" text="{s:c3a}" />
-					</Panel>
-					<Panel class="tm-card-foot" hittest="false">
-						<Label class="tm-card-state" hittest="false" text="{s:c3s}" />
-					</Panel>
-				</Button>
-				<Button id="tm_c4" class="tm-card">
-					<Panel class="tm-card-top" hittest="false">
-						<Label class="tm-card-icon" hittest="false" text="{s:c4i}" />
-						<Label class="tm-card-badge" hittest="false" text="{s:c4b}" />
-					</Panel>
-					<Label class="tm-card-name" hittest="false" text="{s:c4n}" />
-					<Label class="tm-card-desc" hittest="false" text="{s:c4d}" />
-					<Panel class="tm-card-act" hittest="false">
-						<Label hittest="false" text="{s:c4a}" />
-					</Panel>
-					<Panel class="tm-card-foot" hittest="false">
-						<Label class="tm-card-state" hittest="false" text="{s:c4s}" />
-					</Panel>
-				</Button>
-				<Button id="tm_c5" class="tm-card">
-					<Panel class="tm-card-top" hittest="false">
-						<Label class="tm-card-icon" hittest="false" text="{s:c5i}" />
-						<Label class="tm-card-badge" hittest="false" text="{s:c5b}" />
-					</Panel>
-					<Label class="tm-card-name" hittest="false" text="{s:c5n}" />
-					<Label class="tm-card-desc" hittest="false" text="{s:c5d}" />
-					<Panel class="tm-card-act" hittest="false">
-						<Label hittest="false" text="{s:c5a}" />
-					</Panel>
-					<Panel class="tm-card-foot" hittest="false">
-						<Label class="tm-card-state" hittest="false" text="{s:c5s}" />
-					</Panel>
-				</Button>
-				<Button id="tm_c6" class="tm-card">
-					<Panel class="tm-card-top" hittest="false">
-						<Label class="tm-card-icon" hittest="false" text="{s:c6i}" />
-						<Label class="tm-card-badge" hittest="false" text="{s:c6b}" />
-					</Panel>
-					<Label class="tm-card-name" hittest="false" text="{s:c6n}" />
-					<Label class="tm-card-desc" hittest="false" text="{s:c6d}" />
-					<Panel class="tm-card-act" hittest="false">
-						<Label hittest="false" text="{s:c6a}" />
-					</Panel>
-					<Panel class="tm-card-foot" hittest="false">
-						<Label class="tm-card-state" hittest="false" text="{s:c6s}" />
-					</Panel>
-				</Button>
-				<Button id="tm_c7" class="tm-card">
-					<Panel class="tm-card-top" hittest="false">
-						<Label class="tm-card-icon" hittest="false" text="{s:c7i}" />
-						<Label class="tm-card-badge" hittest="false" text="{s:c7b}" />
-					</Panel>
-					<Label class="tm-card-name" hittest="false" text="{s:c7n}" />
-					<Label class="tm-card-desc" hittest="false" text="{s:c7d}" />
-					<Panel class="tm-card-act" hittest="false">
-						<Label hittest="false" text="{s:c7a}" />
-					</Panel>
-					<Panel class="tm-card-foot" hittest="false">
-						<Label class="tm-card-state" hittest="false" text="{s:c7s}" />
-					</Panel>
-				</Button>
-				<Button id="tm_c8" class="tm-card">
-					<Panel class="tm-card-top" hittest="false">
-						<Label class="tm-card-icon" hittest="false" text="{s:c8i}" />
-						<Label class="tm-card-badge" hittest="false" text="{s:c8b}" />
-					</Panel>
-					<Label class="tm-card-name" hittest="false" text="{s:c8n}" />
-					<Label class="tm-card-desc" hittest="false" text="{s:c8d}" />
-					<Panel class="tm-card-act" hittest="false">
-						<Label hittest="false" text="{s:c8a}" />
-					</Panel>
-					<Panel class="tm-card-foot" hittest="false">
-						<Label class="tm-card-state" hittest="false" text="{s:c8s}" />
-					</Panel>
-				</Button>
-				<Button id="tm_c9" class="tm-card">
-					<Panel class="tm-card-top" hittest="false">
-						<Label class="tm-card-icon" hittest="false" text="{s:c9i}" />
-						<Label class="tm-card-badge" hittest="false" text="{s:c9b}" />
-					</Panel>
-					<Label class="tm-card-name" hittest="false" text="{s:c9n}" />
-					<Label class="tm-card-desc" hittest="false" text="{s:c9d}" />
-					<Panel class="tm-card-act" hittest="false">
-						<Label hittest="false" text="{s:c9a}" />
-					</Panel>
-					<Panel class="tm-card-foot" hittest="false">
-						<Label class="tm-card-state" hittest="false" text="{s:c9s}" />
-					</Panel>
-				</Button>
-				<Button id="tm_c10" class="tm-card">
-					<Panel class="tm-card-top" hittest="false">
-						<Label class="tm-card-icon" hittest="false" text="{s:c10i}" />
-						<Label class="tm-card-badge" hittest="false" text="{s:c10b}" />
-					</Panel>
-					<Label class="tm-card-name" hittest="false" text="{s:c10n}" />
-					<Label class="tm-card-desc" hittest="false" text="{s:c10d}" />
-					<Panel class="tm-card-act" hittest="false">
-						<Label hittest="false" text="{s:c10a}" />
-					</Panel>
-					<Panel class="tm-card-foot" hittest="false">
-						<Label class="tm-card-state" hittest="false" text="{s:c10s}" />
-					</Panel>
-				</Button>
-				<Button id="tm_c11" class="tm-card">
-					<Panel class="tm-card-top" hittest="false">
-						<Label class="tm-card-icon" hittest="false" text="{s:c11i}" />
-						<Label class="tm-card-badge" hittest="false" text="{s:c11b}" />
-					</Panel>
-					<Label class="tm-card-name" hittest="false" text="{s:c11n}" />
-					<Label class="tm-card-desc" hittest="false" text="{s:c11d}" />
-					<Panel class="tm-card-act" hittest="false">
-						<Label hittest="false" text="{s:c11a}" />
-					</Panel>
-					<Panel class="tm-card-foot" hittest="false">
-						<Label class="tm-card-state" hittest="false" text="{s:c11s}" />
-					</Panel>
-				</Button>
+				</Panel>
 			</Panel>
-			<Panel class="tm-foot" hittest="false">
+			<Panel class="tm-foot" hittest="true">
 				<Label class="tm-status" hittest="false" text="{s:status}" />
 				<Label class="tm-hint" hittest="false" text="{s:hint}" />
+				<Panel class="tm-pager" hittest="true">
+					<Button id="tm_prev" class="tm-pg">
+						<Panel class="tm-pg-ic tm-pg-prev" hittest="false" />
+					</Button>
+					<Label class="tm-pg-n" hittest="false" text="{s:page}" />
+					<Button id="tm_next" class="tm-pg">
+						<Panel class="tm-pg-ic tm-pg-next" hittest="false" />
+					</Button>
+				</Panel>
 			</Panel>
 		</Panel>
 	</Panel>
