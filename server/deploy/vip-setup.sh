@@ -96,6 +96,8 @@ for m in $MODS; do cp -r "$TMP/m/$m" "$PLG/"; done
 # правки TASHER поверх: ядро с меню на WASD, исправленный цветной дым, настройки меню
 rm -rf "$PLG/VIPCore"
 cp -r "$TA/plugins/VIPCore" "$PLG/"
+# способности TASHER (без урона от падения, антифлеш, распрыжка, паутинка, особые раунды KING)
+[ -d "$TA/plugins/VIP_Tasher" ] && cp -r "$TA/plugins/VIP_Tasher" "$PLG/"
 cp -r "$SA" "$PLG/TasherStyle"
 # данные, которые плагин хранит в своей папке (botmid.json — «боты против людей» и точки мида из test-bots.sh), переносим из копии
 for f in botmid.json; do
@@ -125,15 +127,21 @@ def nades(fl=1, smoke=0, he=0, fire=0):
     if he: ct["weapon_hegrenade"] = t["weapon_hegrenade"] = 1
     if fire: ct["weapon_incgrenade"] = 1; t["weapon_molotov"] = 1
     return {"CT": ct, "T": t}
+# HP: максимум 120 у KING, у остальных меньше. Способности модуля VIP_Tasher (plugins/vipcore/src/modules/VIP_Tasher):
+# NoFallDamage — все; AntiFlash (флешки союзников не слепят) — ELITE и выше; Web (паутинка после раунда) — LEGEND и KING;
+# Bhop (распрыжка) и CustomRounds (особые раунды по заказу) — KING.
 groups = {
-  "VIP":     {"Health": 105, "Armor": 100, "Money": "++300",  "Grenades": nades(1)},
-  "PREMIUM": {"Health": 110, "Armor": 100, "Money": "++500",  "Grenades": nades(1, 1), "DefuseKit": True},
-  "ELITE":   {"Health": 115, "Armor": 100, "Money": "++800",  "Grenades": nades(1, 1, 1, 1), "DefuseKit": True, "Healthshot": 1},
-  "LEGEND":  {"Health": 120, "Armor": 100, "Money": "++1000", "Grenades": nades(1, 1, 1, 1), "DefuseKit": True, "Healthshot": 1},
-  "TITAN":   {"Health": 125, "Armor": 100, "Money": "++1500", "Grenades": nades(1, 1, 1, 1), "DefuseKit": True, "Healthshot": 2,
-              "HealthRegen": {"Health": 5, "Delay": 5, "Interval": 2}, "Vampirism": 10},
-  "KING":    {"Health": 130, "Armor": 100, "Money": "++2000", "Grenades": nades(1, 1, 1, 1), "DefuseKit": True, "Healthshot": 2,
-              "HealthRegen": {"Health": 5, "Delay": 5, "Interval": 2}, "Vampirism": 15},
+  "VIP":     {"Health": 103, "Armor": 100, "Money": "++300",  "Grenades": nades(1), "NoFallDamage": True},
+  "PREMIUM": {"Health": 106, "Armor": 100, "Money": "++500",  "Grenades": nades(1, 1), "DefuseKit": True, "NoFallDamage": True},
+  "ELITE":   {"Health": 110, "Armor": 100, "Money": "++800",  "Grenades": nades(1, 1, 1, 1), "DefuseKit": True, "Healthshot": 1,
+              "NoFallDamage": True, "AntiFlash": True},
+  "LEGEND":  {"Health": 113, "Armor": 100, "Money": "++1000", "Grenades": nades(1, 1, 1, 1), "DefuseKit": True, "Healthshot": 1,
+              "NoFallDamage": True, "AntiFlash": True, "Web": True},
+  "TITAN":   {"Health": 116, "Armor": 100, "Money": "++1500", "Grenades": nades(1, 1, 1, 1), "DefuseKit": True, "Healthshot": 2,
+              "HealthRegen": {"Health": 5, "Delay": 5, "Interval": 2}, "Vampirism": 10, "NoFallDamage": True, "AntiFlash": True},
+  "KING":    {"Health": 120, "Armor": 100, "Money": "++2000", "Grenades": nades(1, 1, 1, 1), "DefuseKit": True, "Healthshot": 2,
+              "HealthRegen": {"Health": 5, "Delay": 5, "Interval": 2}, "Vampirism": 15, "NoFallDamage": True, "AntiFlash": True,
+              "Web": True, "Bhop": True, "CustomRounds": True},
 }
 json.dump(core, open(os.path.join(d, "vip_core.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 sd = os.path.join(os.path.dirname(d), "TasherStyle"); os.makedirs(sd, exist_ok=True)

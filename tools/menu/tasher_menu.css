@@ -490,6 +490,10 @@
 .ic-target .tm-ic { background-image: url( "s2r://panorama/images/custom_game/tasher_menu/target.vsvg" ); }
 .ic-star .tm-ic { background-image: url( "s2r://panorama/images/custom_game/tasher_menu/star.vsvg" ); }
 .ic-gun .tm-ic { background-image: url( "s2r://panorama/images/custom_game/tasher_menu/gun.vsvg" ); }
+.ic-fall .tm-ic { background-image: url( "s2r://panorama/images/custom_game/tasher_menu/fall.vsvg" ); }
+.ic-flash .tm-ic { background-image: url( "s2r://panorama/images/custom_game/tasher_menu/flash.vsvg" ); }
+.ic-bhop .tm-ic { background-image: url( "s2r://panorama/images/custom_game/tasher_menu/bhop.vsvg" ); }
+.ic-web .tm-ic { background-image: url( "s2r://panorama/images/custom_game/tasher_menu/web.vsvg" ); }
 
 /* ---------- панель «Мои скины» ---------- */
 .tm-sk-empty
@@ -755,12 +759,15 @@
 
 /* ---------- модели: та же сетка, что у скинов, без категорий, картинок и T / CT ---------- */
 .TmModels .tm-cats,
-.TmModels .tm-sk-side
+.TmModels .tm-sk-side,
+.TmSpecial .tm-cats,
+.TmSpecial .tm-sk-side
 {
 	visibility: collapse;
 }
 
-.TmModels .tm-sk-pic
+.TmModels .tm-sk-pic,
+.TmSpecial .tm-sk-pic
 {
 	height: 96px;
 }
@@ -1125,3 +1132,20 @@
 .pr90 .tm-q-fill { width: 90%; }
 .pr95 .tm-q-fill { width: 95%; }
 .pr100 .tm-q-fill { width: 100%; }
+
+/* особый раунд (KING): та же сетка, иконка — звезда, описание режима в две строки */
+.TmSpecial .tm-sk-img
+{
+	width: 56px;
+	height: 56px;
+	background-image: url( "s2r://panorama/images/custom_game/tasher_menu/star.vsvg" );
+	background-size: 100% 100%;
+	wash-color: #b5e853;
+}
+
+.TmSpecial .tm-sk-w
+{
+	height: 36px;
+	font-size: 13px;
+	color: #9aa196;
+}

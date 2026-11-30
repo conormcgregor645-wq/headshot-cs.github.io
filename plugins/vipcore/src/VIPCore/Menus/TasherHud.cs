@@ -9,6 +9,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using CounterStrikeSharp.API;
 using CounterStrikeSharp.API.Core;
+using CounterStrikeSharp.API.Core.Capabilities;
 using CounterStrikeSharp.API.Modules.Extensions;
 using CounterStrikeSharp.API.Modules.Menu;
 using CounterStrikeSharp.API.Modules.Utils;
@@ -22,7 +23,7 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
     private const int TabSlots = 5, CardSlots = 12, IdleClose = 120, SkinSlots = 10;
     // иконки карточек (SVG в аддоне): Meta.Icon — одно из этих имён, на карточку ставится класс ic-<имя>
     private static readonly string[] IconKeys =
-        ["cash", "regen", "vamp", "plus", "crown", "cart", "tracer", "gren", "dmg", "model", "boom", "note", "rank", "trophy", "coin", "target", "star", "gun"];
+        ["cash", "regen", "vamp", "plus", "crown", "cart", "tracer", "gren", "dmg", "model", "boom", "note", "rank", "trophy", "coin", "target", "star", "gun", "fall", "flash", "bhop", "web"];
     // категории панели скинов: подпись и категория предмета на сайте (null — все)
     private static readonly (string Label, string? Cat)[] SkinCats =
         [("Все", null), ("Ножи", "knife"), ("Перчатки", "gloves"), ("Винтовки", "rifle"), ("Снайперские", "sniper"), ("Пистолеты", "pistol"), ("ПП", "smg"), ("Тяжёлое", "heavy")];
@@ -33,13 +34,13 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
     // панель скинов или моделей (Models = true: те же карточки, без категорий, картинок и T / CT)
     private sealed class SkinView
     {
-        public bool Models;
+        public bool Models, Special; // Special — режимы особого раунда для KING (те же карточки)
         public long Now;
         public List<TasherSite.Skin>? Items;
         public string Error = "";
         public bool Loading = true, Busy;
         public int Cat, Page, Gen;
-        public List<TasherSite.Skin> Shown => Items == null ? new() : !Models && SkinCats[Cat].Cat is { } c ? Items.Where(x => x.Cat == c).ToList() : Items;
+        public List<TasherSite.Skin> Shown => Items == null ? new() : !Models && !Special && SkinCats[Cat].Cat is { } c ? Items.Where(x => x.Cat == c).ToList() : Items;
         public int Pages => Math.Max(1, (Shown.Count + SkinSlots - 1) / SkinSlots);
     }
 
@@ -221,6 +222,7 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
         SetClass(ent, p, st, Dialog, "TmSub", st.InSub);
         SetClass(ent, p, st, Dialog, "TmSkins", st.Skins != null);
         SetClass(ent, p, st, Dialog, "TmModels", st.Skins is { Models: true });
+        SetClass(ent, p, st, Dialog, "TmSpecial", st.Skins is { Special: true });
         SetClass(ent, p, st, Dialog, "TmTop", st.Top != null);
         SetClass(ent, p, st, Dialog, "TmQuests", st.Quests != null);
         if (st.Skins != null) { RenderSkins(ent, p, st, st.Skins); return; }
@@ -287,15 +289,34 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
         switch (kind)
         {
             case "skins": case "models": st.Skins = new SkinView { Models = kind == "models" }; break;
+            case "special": st.Skins = new SkinView { Special = true }; break;
             case "top": st.Top = new TopView(); break;
             case "quests": st.Quests = new QuestView(); break;
             default: return false;
         }
         Render(ent, p, st);
-        if (st.Skins != null) LoadSkins(p, st.Skins, "");
+        if (st.Skins is { Special: true } sp) LoadSpecial(p, st, sp);
+        else if (st.Skins != null) LoadSkins(p, st.Skins, "");
         else if (st.Top != null) LoadTop(p, st.Top);
         else if (st.Quests != null) LoadQuests(p, st.Quests);
         return true;
+    }
+
+    // ---------- особый раунд (KING): режимы и правила — в TASHER Style (KingRounds.cs) ----------
+    private static readonly PluginCapability<Func<(string Key, string Name, string Hint)[]>> SpecialModesCap = new("tasher:special_modes");
+    private static readonly PluginCapability<Func<CCSPlayerController, string>> SpecialStatusCap = new("tasher:special_status");
+    private static readonly PluginCapability<Func<CCSPlayerController, string, string>> SpecialRequestCap = new("tasher:special_request");
+    private static T? Cap<T>(PluginCapability<T> c) where T : class { try { return c.Get(); } catch { return null; } }
+
+    private static void LoadSpecial(CCSPlayerController p, State st, SkinView v)
+    {
+        var modes = Cap(SpecialModesCap)?.Invoke();
+        v.Loading = false;
+        v.Error = modes == null ? "Особые раунды сейчас недоступны" : "";
+        v.Items = modes?.Select(m => new TasherSite.Skin { Id = m.Key, Name = m.Name, Weapon = m.Hint, Cat = "special", T = true, Rarity = 5 }).ToList();
+        var why = Cap(SpecialStatusCap)?.Invoke(p) ?? "";
+        st.Status = why.Length > 0 ? why : "Выбери режим — он начнётся со следующего раунда";
+        if (_ent is { IsValid: true } ent) Render(ent, p, st);
     }
 
     // ответ сайта применяем на следующем кадре и только если игрок всё ещё смотрит эту же панель
@@ -471,8 +492,8 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
     private static void RenderSkins(CCSCustomHudLayout ent, CCSPlayerController p, State st, SkinView v)
     {
         SetVar(ent, p, st, "kicker", "TASHER · Меню · Игра");
-        SetVar(ent, p, st, "title", v.Models ? "Мои модели" : "Мои скины");
-        SetVar(ent, p, st, "sidek", v.Models ? "Доступно" : "В инвентаре");
+        SetVar(ent, p, st, "title", v.Special ? "Особый раунд" : v.Models ? "Мои модели" : "Мои скины");
+        SetVar(ent, p, st, "sidek", v.Special ? "Режимов" : v.Models ? "Доступно" : "В инвентаре");
         SetVar(ent, p, st, "sidev", v.Items == null ? "…" : v.Items.Count.ToString());
         for (var k = 0; k < SkinCats.Length; k++)
         {
@@ -483,7 +504,7 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
         var shown = v.Shown;
         var empty = v.Loading ? "Загружаю инвентарь…"
             : v.Items == null ? v.Error
-            : v.Items.Count == 0 ? (v.Models ? "Моделей пока нет. Купи модель на tashercs.ru в магазине" : "Инвентарь пуст. Скины выпадают из кейсов на tashercs.ru")
+            : v.Items.Count == 0 ? v.Special ? "Особые раунды сейчас недоступны" : (v.Models ? "Моделей пока нет. Купи модель на tashercs.ru в магазине" : "Инвентарь пуст. Скины выпадают из кейсов на tashercs.ru")
             : shown.Count == 0 ? "В этой категории пока ничего нет" : "";
         SetVar(ent, p, st, "skempty", empty);
         SetClass(ent, p, st, Dialog, "TmEmpty", empty.Length > 0);
@@ -519,6 +540,16 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
         var n = v.Page * SkinSlots + slot; var shown = v.Shown;
         if (n < 0 || n >= shown.Count) return;
         var sk = shown[n];
+        if (v.Special)
+        {
+            var req = Cap(SpecialRequestCap);
+            var err = req == null ? "Особые раунды сейчас недоступны" : req(p, sk.Id);
+            foreach (var x in v.Items) x.OnT = false;
+            if (err.Length == 0) sk.OnT = true;
+            st.Status = err.Length > 0 ? err : $"Заказано: «{sk.Name}» — начнётся со следующего раунда";
+            Render(ent, p, st);
+            return;
+        }
         if (v.Models)
         {
             var wear = !sk.OnT;

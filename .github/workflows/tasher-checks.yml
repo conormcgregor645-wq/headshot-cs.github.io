@@ -40,3 +40,5 @@ jobs:
         run: dotnet publish plugins/tasherstyle/TasherStyle.csproj -c Release -o /tmp/tasherstyle-build
       - name: Build VIPCore
         run: dotnet publish plugins/vipcore/src/VIPCore/VIPCore.csproj -c Release -p:Version=2.0.3 -o /tmp/vipcore-build
+      - name: Build VIP_Tasher (способности привилегий)
+        run: dotnet publish plugins/vipcore/src/modules/VIP_Tasher/VIP_Tasher.csproj -c Release -p:Version=2.0.3 -o /tmp/viptasher-build

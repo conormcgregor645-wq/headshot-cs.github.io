@@ -1,0 +1,63 @@
+// Особые раунды по заказу KING: в меню (!menu → Привилегия → «Особый раунд») KING выбирает режим, и следующий раунд
+// становится особым. Сам режим запускает движок особых раундов (Fun.cs) — так же, как css_special у админа.
+// Правила: раз в 2 раунда на каждого KING, не в разминку, и только если следующий раунд ещё никто не заказал.
+// VIPCore спрашивает отсюда через capability (типы только из .NET и CounterStrikeSharp):
+//   tasher:special_modes   — список режимов (ключ, название, описание)
+//   tasher:special_status  — можно ли сейчас заказать ("" — можно, иначе причина)
+//   tasher:special_request — заказать режим ("" — заказан, иначе причина)
+using CounterStrikeSharp.API;
+using CounterStrikeSharp.API.Core;
+using CounterStrikeSharp.API.Core.Capabilities;
+using CounterStrikeSharp.API.Modules.Utils;
+
+namespace TasherStyle;
+
+public partial class TasherStyle
+{
+    public static readonly PluginCapability<Func<(string Key, string Name, string Hint)[]>> SpecialModesCap = new("tasher:special_modes");
+    public static readonly PluginCapability<Func<CCSPlayerController, string>> SpecialStatusCap = new("tasher:special_status");
+    public static readonly PluginCapability<Func<CCSPlayerController, string, string>> SpecialRequestCap = new("tasher:special_request");
+
+    // режимы, которые может заказать KING (порядок — как в меню)
+    private static readonly string[] KingModes = { "wh", "scout", "invisall", "invis", "knife", "deagle", "awp", "hs", "bhop", "vampire", "ammo", "onehp", "nades", "zeus" };
+    private const int KingEvery = 2;
+
+    private void RegisterSpecialCaps()
+    {
+        Func<(string Key, string Name, string Hint)[]> modes = () => KingModes
+            .Where(k => SpecialModes.TryGetValue(k, out var m) && ModeReady(m))
+            .Select(k => (k, SpecialModes[k].Name, SpecialModes[k].Hint)).ToArray();
+        Func<CCSPlayerController, string> status = KingStatus;
+        Func<CCSPlayerController, string, string> request = KingRequest;
+        Capabilities.RegisterPluginCapability(SpecialModesCap, () => modes);
+        Capabilities.RegisterPluginCapability(SpecialStatusCap, () => status);
+        Capabilities.RegisterPluginCapability(SpecialRequestCap, () => request);
+    }
+
+    private string KingStatus(CCSPlayerController p)
+    {
+        if (p is not { IsValid: true }) return "Игрок не найден";
+        if (Rules() is { WarmupPeriod: true }) return "Во время разминки особые раунды не заказываются";
+        if (_forcedSpecial != null && SpecialModes.TryGetValue(_forcedSpecial, out var q))
+            return _forcedBy.Length > 0 ? $"Следующий раунд уже заказан: {q.Name} ({_forcedBy})" : $"Следующий раунд уже особый: {q.Name}";
+        if (_kingRoundAt.TryGetValue(p.SteamID, out var at) && _roundNo - at < KingEvery)
+        {
+            var left = KingEvery - (_roundNo - at);
+            return left == 1 ? "Следующий заказ — через 1 раунд" : $"Следующий заказ — через {left} раунда";
+        }
+        return "";
+    }
+
+    private string KingRequest(CCSPlayerController p, string key)
+    {
+        var why = KingStatus(p);
+        if (why.Length > 0) return why;
+        if (Array.IndexOf(KingModes, key) < 0 || !SpecialModes.TryGetValue(key, out var m) || !ModeReady(m)) return "Такого режима нет";
+        _forcedSpecial = key;
+        _forcedBy = p.PlayerName;
+        // раунд заказа считаем следующим: заказал в раунде N — играется N+1, следующий заказ с N+2
+        _kingRoundAt[p.SteamID] = _roundNo + 1;
+        Server.PrintToChatAll($"{Prefix}{ChatColors.Gold}KING {p.PlayerName}{ChatColors.Default} заказал особый раунд: {ChatColors.Gold}{m.Name}{ChatColors.Default} — начнётся со следующего раунда");
+        return "";
+    }
+}
