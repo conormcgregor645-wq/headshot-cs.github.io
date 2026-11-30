@@ -219,8 +219,8 @@ public class MenuManager
         tab("Игра");
         // В интерфейсе с мышью топ, задания, скины и модели открываются панелями прямо в меню («Моё место» — внутри топа);
         // в остальных видах меню — команда, ответ приходит в чат.
-        var items = hud != null && VIPCore.Menus.TasherSite.Enabled ? HudGameItems : GameItems;
-        foreach (var (name, cmd, desc, icon) in items)
+        var gameItems = hud != null && VIPCore.Menus.TasherSite.Enabled ? HudGameItems : GameItems;
+        foreach (var (name, cmd, desc, icon) in gameItems)
         {
             var panel = hud != null ? PanelOf(cmd) : null;
             Meta(menu.AddMenuOption(name, (c, _) =>
