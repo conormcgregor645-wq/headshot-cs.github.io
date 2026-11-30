@@ -73,7 +73,7 @@ public class StyleConfig : BasePluginConfig
     [JsonPropertyName("SpecialEveryMin")] public int SpecialEveryMin { get; set; } = 2;
     [JsonPropertyName("SpecialEveryMax")] public int SpecialEveryMax { get; set; } = 3;
     [JsonPropertyName("SpecialMinHumans")] public int SpecialMinHumans { get; set; } = 1;
-    [JsonPropertyName("SpecialModes")] public List<string> SpecialModes { get; set; } = new() { "knife", "deagle", "awp", "scout", "zeus", "onehp", "nades", "invis", "wh", "hs", "bhop", "vampire", "ammo" };
+    [JsonPropertyName("SpecialModes")] public List<string> SpecialModes { get; set; } = new() { "knife", "deagle", "awp", "scout", "zeus", "onehp", "nades", "invisall", "wh", "hs", "bhop", "vampire", "ammo" };
     // Длинная карта: до стольких побед одной из команд, без смены сторон; потом счёт обнуляется (0 — обычный матч)
     [JsonPropertyName("WinScore")] public int WinScore { get; set; } = 100;
     // общий голосовой чат: обе команды слышат друг друга, живые не слышат мёртвых

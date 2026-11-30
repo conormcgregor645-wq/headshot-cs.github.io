@@ -351,10 +351,10 @@ const call = async (cookie, p, body, h = {}) => { const r = await fetch(B + p, b
     jadd(lnow() + '"Funny<7><[U:1:222]><>" entered the game'); jadd(lnow() + '"Funny<7><[U:1:222]>" switched from team <Unassigned> to <CT>');
     jadd(lnow() + 'World triggered "Round_Start"');
     for (let i = 0; i < 6; i++) jadd(lnow() + `${F} [1 2 3] killed ${bot(i)} [4 5 6] with "ak47"`);
-    jadd("TASHERFUN special_win invis ct");
+    jadd("TASHERFUN special_win invisall ct");
     await new Promise(z => setTimeout(z, 1500));
     const says = RCMDS.filter(c => /^say /.test(c));
-    ok(says.length === 1 && /^say \[TASHER\] Особый раунд «Невидимки» выиграл спецназ: \+50 TasherCoins каждому игроку команды$/.test(says[0]), "в чат игры — только итог особого раунда (эйс и серии молча)", RCMDS);
+    ok(says.length === 1 && /^say \[TASHER\] Особый раунд «Невидимки с оружием» выиграл спецназ: \+50 TasherCoins каждому игроку команды$/.test(says[0]), "в чат игры — только итог особого раунда (эйс и серии молча)", RCMDS);
     const fu = (await call("", "/api/fun")).j;
     ok(fu.modes.wh === "Все с ВХ" && Object.keys(fu.modes).length === 13 && fu.ace.tk === 100 && !fu.bounties && !fu.bounty, "/api/fun: правила бонусов, награды за голову нет", fu);
   }
