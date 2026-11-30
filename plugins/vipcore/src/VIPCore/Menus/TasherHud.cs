@@ -23,7 +23,8 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
     private const int TabSlots = 5, CardSlots = 12, IdleClose = 120, SkinSlots = 10;
     // иконки карточек (SVG в аддоне): Meta.Icon — одно из этих имён, на карточку ставится класс ic-<имя>
     private static readonly string[] IconKeys =
-        ["cash", "regen", "vamp", "plus", "crown", "cart", "tracer", "gren", "dmg", "model", "boom", "note", "rank", "trophy", "coin", "target", "star", "gun", "fall", "flash", "bhop", "web"];
+        ["cash", "regen", "vamp", "plus", "crown", "cart", "tracer", "gren", "dmg", "model", "boom", "note", "rank", "trophy", "coin", "target", "star", "gun", "fall", "flash", "bhop", "web",
+         "shield", "syringe", "speed", "trail", "tag", "respawn", "kit", "heart"];
     // категории панели скинов: подпись и категория предмета на сайте (null — все)
     private static readonly (string Label, string? Cat)[] SkinCats =
         [("Все", null), ("Ножи", "knife"), ("Перчатки", "gloves"), ("Винтовки", "rifle"), ("Снайперские", "sniper"), ("Пистолеты", "pistol"), ("ПП", "smg"), ("Тяжёлое", "heavy")];
@@ -66,16 +67,28 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
     private sealed class Fam
     {
         public readonly int[] SkW = Enumerable.Repeat(-1, SkinSlots).ToArray(), SkK = Enumerable.Repeat(-1, SkinSlots).ToArray(), SkR = Enumerable.Repeat(-1, SkinSlots).ToArray();
-        public readonly int[] PrQ = [-1, -1, -1], PrW = [-1, -1, -1];
+        public readonly int[] PrQ = [-1, -1, -1], PrW = [-1, -1, -1], PrS = [-1];
+        // строковые семейства: иконка карточки / строки памятки (ic-…), портрет модели (mdl-…)
+        public readonly string[] CdIc = new string[CardSlots], PkIc = new string[PerkSlots], SkMdl = new string[SkinSlots], StIc = new string[1];
     }
     private static readonly Dictionary<int, Fam> Fams = new();
 
+    // баланс TasherCoins или боевой пропуск (Pass = true)
+    private sealed class StatView
+    {
+        public bool Pass, Loading = true;
+        public int Gen;
+        public string Error = "";
+        public TasherSite.WalletReply? Data;
+    }
+
     private sealed class State
     {
+        public StatView? Stat;
         public SkinView? Skins;
         public TopView? Top;
         public QuestView? Quests;
-        public bool InSub => Skins != null || Top != null || Quests != null;
+        public bool InSub => Skins != null || Top != null || Quests != null || Stat != null;
         public Fam F = new();
         public required TasherHud Menu;
         public int Tab;
@@ -88,7 +101,11 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
 
     private static readonly Dictionary<int, State> Opened = new();
     private static BasePlugin? _hookedBy;
-    private static CCSCustomHudLayout? _ent;
+    // Своё меню у каждого игрока (видно только ему — CheckTransmit), запись — общая для этой сущности (не ...ForPlayer).
+    // Почему: игра привязывает такую панель к тому игроку, за кем следит клиент; мёртвый или наблюдающий игрок видит
+    // чужое состояние, и общее меню с записями «для игрока» у него не появлялось (так же сделано в github.com/shmitzas/CustomHUD).
+    private static readonly Dictionary<int, CCSCustomHudLayout> Ents = new();
+    private static CCSCustomHudLayout? EntOf(int slot) => Ents.TryGetValue(slot, out var e) && e.IsValid ? e : null;
 
     private readonly List<string> _tabs = new();
     private readonly List<int> _optionTab = new();
@@ -118,6 +135,17 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
 
     public void Describe(ChatMenuOption option, Meta meta) => _meta[option] = meta;
 
+    // памятка вкладки: строки «что входит» без кнопок (вкладка «Привилегия»)
+    private readonly Dictionary<int, List<(string Text, string Icon)>> _perks = new();
+    public string PerksTitle { get; set; } = "Что входит в привилегию";
+    public void Perk(string text, string icon)
+    {
+        var t = Math.Max(0, _tabs.Count - 1);
+        if (!_perks.TryGetValue(t, out var l)) _perks[t] = l = new();
+        l.Add((text, icon));
+    }
+    private const int PerkSlots = 18;
+
     private int TabCount => Math.Max(1, _tabs.Count);
     private List<int> ItemsOf(int tab)
     {
@@ -128,26 +156,45 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
     private string Signature => string.Join(",", _tabs);
     private int FirstTab()
     {
-        if (StartTab > 0 && StartTab < TabCount && ItemsOf(StartTab).Count > 0) return StartTab;
-        for (var t = 0; t < TabCount; t++) if (ItemsOf(t).Count > 0) return t;
+        bool Has(int t) => ItemsOf(t).Count > 0 || _perks.ContainsKey(t);
+        if (StartTab > 0 && StartTab < TabCount && Has(StartTab)) return StartTab;
+        for (var t = 0; t < TabCount; t++) if (Has(t)) return t;
         return 0;
     }
 
     public static bool IsOpen(CCSPlayerController p) => Opened.ContainsKey(p.Slot);
 
     // ---------- сущность ----------
-    private static CCSCustomHudLayout? Entity()
+    private static CCSCustomHudLayout? Entity(int slot)
     {
-        if (_ent is { IsValid: true }) return _ent;
-        Opened.Clear();
+        if (EntOf(slot) is { } have) return have;
+        Opened.Remove(slot);
+        Fams.Remove(slot); // новая сущность — классов на ней ещё нет
         var e = Utilities.CreateEntityByName<CCSCustomHudLayout>("custom_hud_layout");
         if (e is null) return null;
         e.StrLayout = LayoutPath;
         e.DispatchSpawn();
-        // у кого нет своей записи, видит общее состояние — оно должно быть «спрятано»
         e.SetHasClass(Dialog, "TmHidden", true);
-        _ent = e;
+        Ents[slot] = e;
         return e;
+    }
+
+    // чужие меню не отправляем: каждый получает только свою сущность
+    private static void OnCheckTransmit(CCheckTransmitInfoList infoList)
+    {
+        if (Ents.Count == 0) return;
+        foreach (var (info, player) in infoList)
+        {
+            if (player == null) continue;
+            foreach (var (slot, e) in Ents)
+                if (slot != player.Slot && e.IsValid) info.TransmitEntities.Remove(e);
+        }
+    }
+
+    private static void DropEntity(int slot)
+    {
+        Opened.Remove(slot); Fams.Remove(slot);
+        if (Ents.Remove(slot, out var e)) { try { if (e.IsValid) e.Remove(); } catch { } }
     }
 
     public void Open(CCSPlayerController player)
@@ -157,10 +204,12 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
         {
             plugin.RegisterListener<Listeners.OnCustomHudClicked>(OnClicked);
             plugin.RegisterListener<Listeners.OnTick>(Tick);
-            plugin.RegisterListener<Listeners.OnMapStart>(_ => { _ent = null; Opened.Clear(); });
+            plugin.RegisterListener<Listeners.OnMapStart>(_ => { Ents.Clear(); Opened.Clear(); Fams.Clear(); });
+            plugin.RegisterListener<Listeners.CheckTransmit>(OnCheckTransmit);
+            plugin.RegisterListener<Listeners.OnClientDisconnect>(DropEntity);
             _hookedBy = plugin; Opened.Clear();
         }
-        var ent = Entity();
+        var ent = Entity(player.Slot);
         if (ent is null) { player.PrintToChat($" {ChatColors.Gold}[TASHER]{ChatColors.Default} Меню сейчас недоступно."); return; }
 
         if (Opened.TryGetValue(player.Slot, out var st))
@@ -168,7 +217,7 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
             // то же меню открылось заново (после выбора пункта): вкладка остаётся, тексты обновляются
             if (st.Menu.Signature != Signature) st.Tab = FirstTab();
             st.Menu = this;
-            st.Skins = null; st.Top = null; st.Quests = null;
+            st.Skins = null; st.Top = null; st.Quests = null; st.Stat = null;
             st.Tab = Math.Clamp(st.Tab, 0, TabCount - 1);
             st.Touched = DateTime.UtcNow;
             Render(ent, player, st);
@@ -192,11 +241,11 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
     public static void Close(CCSPlayerController? p)
     {
         if (p is not { IsValid: true } || !Opened.Remove(p.Slot, out var st)) return;
-        if (_ent is not { IsValid: true } ent) return;
+        if (EntOf(p.Slot) is not { } ent) return;
         try
         {
             ent.SetInputCaptureEnabled(p, false);
-            ent.SetHasClassForPlayer(p, Dialog, "TmHidden", true);
+            ent.SetHasClass(Dialog, "TmHidden", true);
         }
         catch { }
     }
@@ -206,7 +255,7 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
     {
         if (st.Vars.TryGetValue(name, out var old) && old == value) return;
         st.Vars[name] = value;
-        ent.SetDialogVariableStringForPlayer(p, Dialog, name, value);
+        ent.SetDialogVariableString(Dialog, name, value);
     }
 
     private static void SetClass(CCSCustomHudLayout ent, CCSPlayerController p, State st, string panel, string cls, bool on)
@@ -214,7 +263,7 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
         var key = panel + "." + cls;
         if (st.Classes.TryGetValue(key, out var old) && old == on) return;
         st.Classes[key] = on;
-        ent.SetHasClassForPlayer(p, panel, cls, on);
+        ent.SetHasClass(panel, cls, on);
     }
 
     private static void Render(CCSCustomHudLayout ent, CCSPlayerController p, State st)
@@ -225,9 +274,11 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
         SetClass(ent, p, st, Dialog, "TmSpecial", st.Skins is { Special: true });
         SetClass(ent, p, st, Dialog, "TmTop", st.Top != null);
         SetClass(ent, p, st, Dialog, "TmQuests", st.Quests != null);
+        SetClass(ent, p, st, Dialog, "TmStat", st.Stat != null);
         if (st.Skins != null) { RenderSkins(ent, p, st, st.Skins); return; }
         if (st.Top != null) { RenderTop(ent, p, st, st.Top); return; }
         if (st.Quests != null) { RenderQuests(ent, p, st, st.Quests); return; }
+        if (st.Stat != null) { RenderStat(ent, p, st, st.Stat); return; }
         SetClass(ent, p, st, Dialog, "TmEmpty", false);
         var m = st.Menu;
         SetVar(ent, p, st, "kicker", m.Kicker);
@@ -247,6 +298,17 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
             SetClass(ent, p, st, $"tm_tab{t}", "TmActive", t == st.Tab);
         }
 
+        var perks = m._perks.GetValueOrDefault(st.Tab) ?? new();
+        SetVar(ent, p, st, "pktitle", m.PerksTitle);
+        for (var i = 0; i < PerkSlots; i++)
+        {
+            var id = $"tm_pk{i}";
+            if (i >= perks.Count) { SetClass(ent, p, st, id, "TmHidden", true); continue; }
+            SetVar(ent, p, st, $"pk{i}", perks[i].Text);
+            SwapS(ent, p, st, id, "ic-", st.F.PkIc, i, perks[i].Icon);
+            SetClass(ent, p, st, id, "TmHidden", false);
+        }
+        SetClass(ent, p, st, Dialog, "TmNoPerks", perks.Count == 0);
         var items = m.ItemsOf(st.Tab);
         // сетка по центру: ширина — по числу колонок (до трёх)
         SetClass(ent, p, st, "tm_grid", "TmCols1", items.Count == 1);
@@ -265,7 +327,7 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
             SetVar(ent, p, st, $"c{i}n", name);
             SetVar(ent, p, st, $"c{i}d", meta.Desc);
             SetVar(ent, p, st, $"c{i}a", locked ? (meta.Foot.Length > 0 ? meta.Foot : "Недоступно") : on ? "Выключить" : off ? "Включить" : buy ? "Купить на сайте" : meta.Action.Length > 0 ? meta.Action : "Открыть");
-            foreach (var k in IconKeys) SetClass(ent, p, st, id, "ic-" + k, k == meta.Icon);
+            SwapS(ent, p, st, id, "ic-", st.F.CdIc, i, meta.Icon);
             SetClass(ent, p, st, id, "TmHidden", false);
             SetClass(ent, p, st, id, "TmOn", on);
             SetClass(ent, p, st, id, "TmOff", off);
@@ -281,9 +343,9 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
     /// <summary>Открыть панель внутри меню: skins, models, top, quests. false — меню не открыто или нет связи с сайтом.</summary>
     public static bool OpenPanel(CCSPlayerController p, string kind)
     {
-        if (p is not { IsValid: true } || !Opened.TryGetValue(p.Slot, out var st) || _ent is not { IsValid: true } ent) return false;
+        if (p is not { IsValid: true } || !Opened.TryGetValue(p.Slot, out var st) || EntOf(p.Slot) is not { } ent) return false;
         if (!TasherSite.Enabled) return false;
-        st.Skins = null; st.Top = null; st.Quests = null;
+        st.Skins = null; st.Top = null; st.Quests = null; st.Stat = null;
         st.Status = "";
         st.Touched = DateTime.UtcNow;
         switch (kind)
@@ -292,6 +354,7 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
             case "special": st.Skins = new SkinView { Special = true }; break;
             case "top": st.Top = new TopView(); break;
             case "quests": st.Quests = new QuestView(); break;
+            case "wallet": case "pass": st.Stat = new StatView { Pass = kind == "pass" }; break;
             default: return false;
         }
         Render(ent, p, st);
@@ -299,6 +362,7 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
         else if (st.Skins != null) LoadSkins(p, st.Skins, "");
         else if (st.Top != null) LoadTop(p, st.Top);
         else if (st.Quests != null) LoadQuests(p, st.Quests);
+        else if (st.Stat != null) LoadStat(p, st.Stat);
         return true;
     }
 
@@ -316,7 +380,7 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
         v.Items = modes?.Select(m => new TasherSite.Skin { Id = m.Key, Name = m.Name, Weapon = m.Hint, Cat = "special", T = true, Rarity = 5 }).ToList();
         var why = Cap(SpecialStatusCap)?.Invoke(p) ?? "";
         st.Status = why.Length > 0 ? why : "Выбери режим — он начнётся со следующего раунда";
-        if (_ent is { IsValid: true } ent) Render(ent, p, st);
+        if (EntOf(p.Slot) is { } ent) Render(ent, p, st);
     }
 
     // ответ сайта применяем на следующем кадре и только если игрок всё ещё смотрит эту же панель
@@ -327,7 +391,7 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
             if (!Opened.TryGetValue(slot, out var st) || !same(st)) return;
             apply(st);
             var pl = Utilities.GetPlayerFromSlot(slot);
-            if (pl is { IsValid: true } && _ent is { IsValid: true } ent) Render(ent, pl, st);
+            if (pl is { IsValid: true } && EntOf(slot) is { } ent) Render(ent, pl, st);
         });
     }
 
@@ -350,6 +414,73 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
             var (r, err) = await TasherSite.Quests(sid);
             Apply(slot, st => ReferenceEquals(st.Quests, v) && v.Gen == gen, _ => { v.Loading = false; v.Error = err; if (r != null) v.Data = r; });
         });
+    }
+
+    private static void LoadStat(CCSPlayerController p, StatView v)
+    {
+        var slot = p.Slot; var sid = p.SteamID; var gen = ++v.Gen;
+        _ = Task.Run(async () =>
+        {
+            var (r, err) = await TasherSite.Wallet(sid);
+            Apply(slot, st => ReferenceEquals(st.Stat, v) && v.Gen == gen, _ => { v.Loading = false; v.Error = err; if (r != null) v.Data = r; });
+        });
+    }
+
+    private static void StatRow(CCSCustomHudLayout ent, CCSPlayerController p, State st, int i, string k, string val)
+    {
+        SetVar(ent, p, st, $"sr{i}k", k); SetVar(ent, p, st, $"sr{i}v", val);
+        SetClass(ent, p, st, $"tm_sr{i}", "TmHidden", k.Length == 0);
+    }
+
+    private static void RenderStat(CCSCustomHudLayout ent, CCSPlayerController p, State st, StatView v)
+    {
+        var d = v.Data;
+        SetVar(ent, p, st, "kicker", "TASHER · Меню · Игра");
+        SetVar(ent, p, st, "title", v.Pass ? "Боевой пропуск" : "Мой баланс");
+        SetVar(ent, p, st, "sidek", v.Pass ? "Уровень" : "Привилегия");
+        var ps = d?.Pass;
+        SetVar(ent, p, st, "sidev", d == null ? "…" : v.Pass ? (ps != null ? $"{ps.Level} / {ps.Max}" : "—") : (d.Tier.Length > 0 ? d.Tier : "нет"));
+        var empty = d == null ? (v.Loading ? "Загружаю…" : v.Error) : v.Pass && ps == null ? "Сейчас сезон боевого пропуска не идёт" : "";
+        SetVar(ent, p, st, "skempty", empty);
+        SetClass(ent, p, st, Dialog, "TmEmpty", empty.Length > 0);
+        SetClass(ent, p, st, "tm_stic", "TmHidden", false);
+        SwapS(ent, p, st, "tm_stic", "ic-", st.F.StIc, 0, v.Pass ? "star" : "coin");
+        var rows = new List<(string K, string V)>();
+        if (d != null && empty.Length == 0)
+        {
+            if (!v.Pass)
+            {
+                var all = d.Tk + d.Pending;
+                SetVar(ent, p, st, "stk", "TasherCoins");
+                SetVar(ent, p, st, "stbig", $"{Num(all)} ТК");
+                SetVar(ent, p, st, "stsub", d.Account ? "Тратить можно на tashercs.ru: кейсы, наклейки, апгрейд" : "Войди на tashercs.ru через Steam — TasherCoins за игру ждут тебя там");
+                var pr = d.Cap > 0 ? Pr((int)Math.Min(d.Today, d.Cap), (int)d.Cap) : 0;
+                Swap(ent, p, st, "tm_stbar", "pr", st.F.PrS, 0, pr);
+                SetClass(ent, p, st, "tm_stbar", "TmHidden", d.Cap <= 0);
+                SetVar(ent, p, st, "stbarl", $"За игру сегодня: {Num(d.Today)} из {Num(d.Cap)} ТК");
+                rows.Add(("На сайте", d.Account ? $"{Num(d.Tk)} ТК" : "нет аккаунта"));
+                if (d.Pending > 0) rows.Add(("Ждут зачисления", $"{Num(d.Pending)} ТК"));
+                rows.Add(("Множитель за игру", d.Mult == 1 ? "×1" : $"×{d.Mult.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)}"));
+                if (d.Account) rows.Add(("Баланс в рублях", $"{Num(d.Rub)} ₽"));
+                if (d.StkDisc > 0) rows.Add(("Скидка на наклейки", $"{d.StkDisc}%"));
+            }
+            else if (ps != null)
+            {
+                SetVar(ent, p, st, "stk", ps.Name);
+                SetVar(ent, p, st, "stbig", ps.Level >= ps.Max ? "Максимум!" : $"Уровень {ps.Level}");
+                SetVar(ent, p, st, "stsub", ps.Premium ? "Премиум-пропуск: открыты обе линии наград" : "Бесплатный пропуск · премиум — на tashercs.ru");
+                var full = ps.Level >= ps.Max;
+                Swap(ent, p, st, "tm_stbar", "pr", st.F.PrS, 0, full ? 100 : Pr(ps.Into, ps.Need));
+                SetClass(ent, p, st, "tm_stbar", "TmHidden", false);
+                SetVar(ent, p, st, "stbarl", full ? "Все уровни пройдены" : $"До уровня {ps.Level + 1}: {Num(ps.Into)} из {Num(ps.Need)} опыта");
+                rows.Add(("Опыт сегодня", $"{Num(ps.Today)} из {Num(ps.Cap)}"));
+                rows.Add(("Наград ждут на сайте", ps.Unclaimed > 0 ? $"{ps.Unclaimed} — забери на tashercs.ru" : "нет"));
+                rows.Add(("До конца сезона", Left(ps.To - d.Now)));
+                rows.Add(("Опыт даётся за", "убийства, победы и задания"));
+            }
+        }
+        for (var i = 0; i < 6; i++) StatRow(ent, p, st, i, i < rows.Count ? rows[i].K : "", i < rows.Count ? rows[i].V : "");
+        SetVar(ent, p, st, "status", st.Status);
     }
 
     private static readonly System.Globalization.CultureInfo Ru = new("ru-RU");
@@ -462,7 +593,7 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
                 err = e;
                 items = ms?.Select(m => new TasherSite.Skin
                 {
-                    Id = m.Id, Name = m.Name, Cat = "model", T = true, OnT = m.On, Rarity = m.Vip.Length > 0 ? 6 : 4,
+                    Id = m.Id, Name = m.Name, Key = m.Key, Cat = "model", T = true, OnT = m.On, Rarity = m.Vip.Length > 0 ? 6 : 4,
                     Weapon = m.Until > 0 ? $"Ещё {Math.Max(1, (int)Math.Ceiling((m.Until - now) / 86400000.0))} дн." : m.Vip.Length > 0 ? $"Привилегия {m.Vip}" : "Навсегда"
                 }).ToList();
             }
@@ -475,9 +606,18 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
                 v.Page = Math.Clamp(v.Page, 0, v.Pages - 1);
                 st.Status = err.Length > 0 && v.Items != null ? err : doneStatus;
                 var pl = Utilities.GetPlayerFromSlot(slot);
-                if (pl is { IsValid: true } && _ent is { IsValid: true } ent) Render(ent, pl, st);
+                if (pl is { IsValid: true } && EntOf(slot) is { } ent) Render(ent, pl, st);
             });
         });
+    }
+
+    // то же для строковых классов (ic-trophy, mdl-zerorem); пустая строка — без класса
+    private static void SwapS(CCSCustomHudLayout ent, CCSPlayerController p, State st, string panel, string prefix, string?[] cur, int i, string val)
+    {
+        if ((cur[i] ?? "") == val) return;
+        if (!string.IsNullOrEmpty(cur[i])) SetClass(ent, p, st, panel, prefix + cur[i], false);
+        if (val.Length > 0) SetClass(ent, p, st, panel, prefix + val, true);
+        cur[i] = val;
     }
 
     // включить ровно один класс из семейства (w12, k3, r5…): старый выключаем
@@ -524,6 +664,7 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
             SetClass(ent, p, st, id, "TmHidden", false);
             SetClass(ent, p, st, id, "TmOn", sk.OnT || sk.OnCt);
             Swap(ent, p, st, id, "r", st.F.SkR, i, Math.Clamp(sk.Rarity, 0, 6));
+            SwapS(ent, p, st, id, "mdl-", st.F.SkMdl, i, v.Models && System.Text.RegularExpressions.Regex.IsMatch(sk.Key, "^[a-z0-9_]{1,16}$") ? sk.Key : "");
             Swap(ent, p, st, id, "w", st.F.SkW, i, sk.Img is { Length: 2 } ? sk.Img[0] : -1);
             Swap(ent, p, st, id, "k", st.F.SkK, i, sk.Img is { Length: 2 } ? sk.Img[1] : -1);
             SetClass(ent, p, st, $"tm_s{i}t", "TmOn", sk.OnT);
@@ -603,12 +744,12 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
     private static void OnClicked(CCSPlayerController player, CCSCustomHudLayout layout, string buttonId)
     {
         if (player is not { IsValid: true } || !Opened.TryGetValue(player.Slot, out var st)) return;
-        if (_ent is not { IsValid: true } ent || layout.Handle != ent.Handle) return;
+        if (EntOf(player.Slot) is not { } ent || layout.Handle != ent.Handle) return;
         st.Touched = DateTime.UtcNow;
         var m = st.Menu;
 
         if (buttonId == "tm_close") { Close(player); return; }
-        if (st.InSub && buttonId == "tm_back") { st.Skins = null; st.Top = null; st.Quests = null; st.Status = ""; Render(ent, player, st); return; }
+        if (st.InSub && buttonId == "tm_back") { st.Skins = null; st.Top = null; st.Quests = null; st.Stat = null; st.Status = ""; Render(ent, player, st); return; }
         if (st.Top is { } tv)
         {
             if (buttonId is "tm_tp0" or "tm_tp1" && (buttonId == "tm_tp1") != tv.All)
@@ -618,7 +759,7 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
             }
             return;
         }
-        if (st.Quests != null) return;
+        if (st.Quests != null || st.Stat != null) return;
         if (st.Skins is { } v)
         {
             if (buttonId.StartsWith("tm_k") && int.TryParse(buttonId[4..], out var k) && k >= 0 && k < SkinCats.Length)

@@ -1333,6 +1333,7 @@ button.pf-role{cursor:pointer}button.pf-role:hover{border-color:color-mix(in srg
 .wcard:hover .stk-btn,.wcard:focus-within .stk-btn{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
 .wcard .stk-btn:hover{background:var(--accent);border-color:var(--accent)}
 @media (hover:none){.wcard .stk-btn{opacity:1;pointer-events:auto;transform:none;left:auto;right:8px;top:8px;padding:5px 9px;font-size:11px}}
+.stk-price{margin:8px 0 0;font-size:13px;color:var(--muted)}.stk-price b{color:var(--text);font-variant-numeric:tabular-nums}.stk-disc{color:var(--accent);font-weight:700;margin-left:6px}.stk-hint{display:block;margin-top:2px;font-size:12px}
 .stk-sheet{width:min(860px,100%);max-height:min(92vh,900px);display:flex;flex-direction:column;gap:12px;overflow-y:auto}
 .stk-sheet>*{flex-shrink:0}
 .stk-stage{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;background:radial-gradient(80% 90% at 50% 40%,color-mix(in srgb,var(--accent) 10%,var(--panel-2)),var(--panel-2));border-radius:14px;padding:12px}
@@ -3553,7 +3554,7 @@ select option{background-color:var(--panel);color:var(--fg)}
       <div class="shop-tabs" role="tablist"><button type="button" role="tab" data-shopt="tiers" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>Привилегии</button><button type="button" role="tab" data-shopt="models" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="6" r="3"/><path d="M7 21v-6l-2-4 4-2h6l4 2-2 4v6M10 21v-5h4v5"/></svg>Модели</button><button type="button" role="tab" data-shopt="style" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.9 1.2-1.8-.4-.9.2-2.2 1.5-2.2H17a4 4 0 0 0 4-4c0-5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1.3"/><circle cx="10" cy="7" r="1.3"/><circle cx="15" cy="7.5" r="1.3"/></svg>Стиль<em>NEW</em></button></div>
       <section class="shop-pane" data-pane="tiers">
         <div class="ladder6" id="tiers6"></div>
-        <p class="note">Бонусы выдаются в игре автоматически при каждом возрождении, с первого раунда. Только деньги начисляются со второго раунда каждой половины. Меню в игре: <b>!menu</b> или <b>!vip</b> — <b>A</b>/<b>D</b> вкладки, <b>W</b>/<b>S</b> выбор, <b>E</b> включить или выключить, <b>R</b> закрыть.</p>
+        <p class="note">Бонусы работают сами, с первого раунда: здоровье, броня и гранаты — при каждом возрождении. Только деньги начисляются со второго раунда каждой половины. Меню в игре: <b>!menu</b> или <b>!vip</b> — выбор мышью, <b>R</b> закрыть. Там же — что входит в привилегию, модели, скины и особые раунды KING.</p>
       </section>
       <section class="shop-pane" data-pane="models" hidden><div id="mdlBox"></div></section>
       <section class="shop-pane" data-pane="style" hidden><div id="cosBox"></div></section>
@@ -4043,6 +4044,7 @@ select option{background-color:var(--panel);color:var(--fg)}
     <div class="stk-info" id="stkInfo"></div>
     <div class="stk-tools"><input type="search" id="stkQ" placeholder="Поиск по названию"><div class="seg" id="stkType" role="group" aria-label="Категория"></div><div class="seg" id="stkVar" role="group" aria-label="Тип наклейки"></div></div>
     <div class="stk-list" id="stkList"></div>
+    <p class="stk-price" id="stkPrice"></p>
     <div class="row"><button type="button" id="stkClear">Снять все</button><button type="button" class="primary" id="stkSave">Сохранить</button></div>
   </div>
 </div>
@@ -5246,7 +5248,13 @@ $("dropsTr").addEventListener("click",e=>{const a=e.target.closest("[data-cprev]
 
 // окно наклеек
 let stw=null,sts=null,ssel=0,sVar=-1,sTy=-1,sLim=120,stkIt=null;
-function openStkItem(it){if(it.sv){toast("На сувенирном предмете наклейки турнира — их нельзя менять");return}if(!STKREADY){toast("Загружаем наклейки…");return stkNeed(()=>openStkItem(it))}stkIt=it;stw=invW(it);const s=SKST.sets[stw.n];const src=it.stk||(isOnIt(it)&&s&&s.stk)||null;sts=src?src.map(x=>x?{...x}:null):[null,null,null,null,null];ssel=Math.max(0,sts.findIndex(x=>!x));$("stkQ").value="";drawStk();$("stkModal").hidden=false}
+// цены наклеек (TasherCoins) и скидка привилегии — с сервера; без сервера — по типу наклейки
+var STKPR={p:null,disc:0,discs:{VIP:5,PREMIUM:8,ELITE:11,LEGEND:14,TITAN:17,KING:20}};const STK_DEFP=[15,60,120,250,40,60,80];
+function stkPrLoad(){if(STKPR.p||stkPrLoad.p||!SRV)return;stkPrLoad.p=1;api("/api/stickers/prices").then(r=>{STKPR.p=r.prices||{};STKPR.disc=r.disc||0;if(r.discs)STKPR.discs=r.discs;if(!$("stkModal").hidden)drawStk()}).catch(()=>{stkPrLoad.p=0})}
+function stkPr(i){const k=STK[i];if(!k)return 0;const v=STKPR.p&&STKPR.p[k.n];return v||STK_DEFP[k.v]||STK_DEFP[0]}
+function stkDiscNow(){return SRV?STKPR.disc:(logged&&ME.vip?STKPR.discs[ME.vip.tier]||0:0)}
+function stkCost(){if(!stkIt)return{full:0,cost:0,n:0};const old=stkIt.stk||[];const add=sts.filter((x,k)=>x&&!(old[k]&&STK[old[k].i]&&STK[old[k].i].n===STK[x.i].n));const full=add.reduce((a,x)=>a+stkPr(x.i),0);return{full,cost:Math.ceil(full*(100-stkDiscNow())/100),n:add.length}}
+function openStkItem(it){if(it.sv){toast("На сувенирном предмете наклейки турнира — их нельзя менять");return}if(!STKREADY){toast("Загружаем наклейки…");return stkNeed(()=>openStkItem(it))}stkIt=it;stkPrLoad();stw=invW(it);const s=SKST.sets[stw.n];const src=it.stk||(isOnIt(it)&&s&&s.stk)||null;sts=src?src.map(x=>x?{...x}:null):[null,null,null,null,null];ssel=Math.max(0,sts.findIndex(x=>!x));$("stkQ").value="";drawStk();$("stkModal").hidden=false}
 function openStk(i){if(!STKREADY)return stkNeed(()=>openStk(i));stkIt=null;stw=W[i];const s=SKST.sets[stw.n];sts=s&&s.stk?s.stk.map(x=>x?{...x}:null):[null,null,null,null,null];ssel=Math.max(0,sts.findIndex(x=>!x));if(ssel<0)ssel=0;
   $("stkQ").value="";drawStk();$("stkModal").hidden=false}
 function drawStk(){const s=stkIt?{wear:stkIt.wear}:SKST.sets[stw.n];const skin=stkIt?invSk(stkIt):(s&&s.name?stw.skins.find(x=>x[0]===s.name):null);
@@ -5256,11 +5264,13 @@ function drawStk(){const s=stkIt?{wear:stkIt.wear}:SKST.sets[stw.n];const skin=s
   const cur=sts[ssel];
   $("stkInfo").innerHTML=cur?`<div class="si-l">${stkSvg(cur.i,cur.wear)}<div><b>Слот ${ssel+1} · ${esc(STK[cur.i].n)}</b><small style="color:${STK_VAR[STK[cur.i].v][1]}">${STK_VAR[STK[cur.i].v][0]}</small></div></div><label class="si-w">Потёртость <span>${Math.round(cur.wear*100)}%</span><input type="range" id="stkWear" min="0" max="1" step="0.05" value="${cur.wear}"></label><button type="button" id="stkDel">Снять</button>`
     :`<div class="si-l"><div><b>Слот ${ssel+1}</b><small>Выбери наклейку в списке ниже</small></div></div>`;
+  {const c=stkCost(),d=stkDiscNow(),sb=$("stkSave");sb.textContent=c.cost?`Наклеить за ${fmt(c.cost)} ТК`:"Сохранить";sb.title=c.cost?`${c.n} ${plural(c.n,"новая наклейка","новые наклейки","новых наклеек")}${d?`, скидка привилегии ${d}% (без неё ${fmt(c.full)} ТК)`:""}`:"";
+    const pn=$("stkPrice");if(pn)pn.innerHTML=stkIt?(c.cost?`Новые наклейки: <b>${fmt(c.cost)} ТК</b>${d?` <span class="stk-disc">−${d}% за привилегию</span>`:""}`:`Наклейки, которые уже стоят, не оплачиваются снова. Снять — бесплатно.`)+(d?"":` <span class="stk-hint">Привилегия даёт скидку на наклейки до 20%</span>`):""}
   const q=$("stkQ").value.trim().toLowerCase();
   $("stkType").innerHTML=[["Все",-1],["Команды",1],["Автографы",2],["Турниры",3],["Прочие",0]].map(([n,k])=>`<button type="button" data-t="${k}" aria-pressed="${k===sTy}">${n}</button>`).join("");
   $("stkVar").innerHTML=[["Любые",-1],...STK_VAR.map((v,k)=>[v[3],k])].map(([n,k])=>`<button type="button" data-v="${k}" aria-pressed="${k===sVar}">${n}</button>`).join("");
   const sl=STK.filter(k=>(sVar<0||k.v===sVar)&&(sTy<0||k.t===sTy)&&(!q||k.n.toLowerCase().includes(q)));
-  $("stkList").innerHTML=sl.slice(0,sLim).map(k=>`<button type="button" class="stk-o" data-si="${k.i}" style="--rc:${STK_VAR[k.v][1]}">${stkSvg(k.i)}<b>${esc(k.n)}</b><small>${STK_VAR[k.v][0]}</small></button>`).join("")+(sl.length>sLim?`<button type="button" class="ghost stk-more" data-smore>Показать ещё · всего ${fmt(sl.length)}</button>`:"")||'<div class="note">Ничего не найдено</div>';
+  $("stkList").innerHTML=sl.slice(0,sLim).map(k=>`<button type="button" class="stk-o" data-si="${k.i}" style="--rc:${STK_VAR[k.v][1]}">${stkSvg(k.i)}<b>${esc(k.n)}</b><small>${STK_VAR[k.v][0]}${stkIt?` · ${fmt(stkPr(k.i))} ТК`:""}</small></button>`).join("")+(sl.length>sLim?`<button type="button" class="ghost stk-more" data-smore>Показать ещё · всего ${fmt(sl.length)}</button>`:"")||'<div class="note">Ничего не найдено</div>';
   const wr=$("stkWear");if(wr)wr.oninput=e=>{sts[ssel].wear=+e.target.value;$("stkPrev").innerHTML=art(stw,skin,s?s.wear:0,sts,ssel);e.target.previousElementSibling.textContent=Math.round(sts[ssel].wear*100)+"%";$("stkSlots").children[ssel].innerHTML=stkSvg(sts[ssel].i,sts[ssel].wear)};
   const dl=$("stkDel");if(dl)dl.onclick=()=>{sts[ssel]=null;drawStk()}}
 $("stkSlots").onclick=e=>{const b=e.target.closest("[data-slot]");if(!b)return;ssel=+b.dataset.slot;drawStk()};
@@ -5298,8 +5308,10 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-cup]");if(
 $("stkClose").onclick=closeStk;$("stkModal").onclick=e=>{if(e.target.id==="stkModal")closeStk()};
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeStk()});
 $("stkClear").onclick=()=>{sts=[null,null,null,null,null];ssel=0;drawStk()};
-$("stkSave").onclick=()=>{if(!needLogin())return;if(stkIt){const it=stkIt;it.stk=sts.some(Boolean)?sts:null;invSave();
-    if(SRV)api("/api/items/stickers",{id:it.id,stk:sts.map(x=>x?{n:STK[x.i].n,wear:x.wear}:null)}).catch(e=>toast("Наклейки не сохранились: "+e.message));if(isOnIt(it)){[SKST.sets,SKST.setsT].forEach(m=>{const x=m&&m[it.w];if(x&&x.inv===it.id)x.stk=it.stk});syncActive()}closeStk();drawInv();const n=sts.filter(Boolean).length;toast(n?`${it.w} | ${it.s}: ${n} ${plural(n,"наклейка","наклейки","наклеек")}`:`${it.w}: наклейки сняты`);return}const s=SKST.sets[stw.n]||(SKST.sets[stw.n]={name:null,wear:.01,seed:0,tag:"",st:false});s.stk=sts.some(Boolean)?sts:null;if(!s.name&&!s.stk)delete SKST.sets[stw.n];syncActive();closeStk();drawSkGrid();drawCols();const n=sts.filter(Boolean).length;toast(n?`${stw.n}: ${n} ${plural(n,"наклейка","наклейки","наклеек")}, применится после возрождения`:`${stw.n}: наклейки сняты`)};
+$("stkSave").onclick=async()=>{if(!needLogin())return;if(stkIt){const it=stkIt,c=stkCost();
+    if(SRV){const sb=$("stkSave");sb.disabled=true;let r;try{r=await api("/api/items/stickers",{id:it.id,stk:sts.map(x=>x?{n:STK[x.i].n,wear:x.wear}:null)})}catch(e){sb.disabled=false;toast("Наклейки не сохранились: "+e.message);return}sb.disabled=false;if(typeof r.tk==="number"){ME.tk=r.tk;walletSave()}}
+    else if(c.cost){if(ME.tk<c.cost){toast(`Не хватает ${fmt(c.cost-ME.tk)} ТК`);return}ME.tk-=c.cost;walletSave()}
+    it.stk=sts.some(Boolean)?sts:null;invSave();if(c.cost)toast(`Наклейки: −${fmt(c.cost)} ТК`);if(isOnIt(it)){[SKST.sets,SKST.setsT].forEach(m=>{const x=m&&m[it.w];if(x&&x.inv===it.id)x.stk=it.stk});syncActive()}closeStk();drawInv();const n=sts.filter(Boolean).length;toast(n?`${it.w} | ${it.s}: ${n} ${plural(n,"наклейка","наклейки","наклеек")}`:`${it.w}: наклейки сняты`);return}const s=SKST.sets[stw.n]||(SKST.sets[stw.n]={name:null,wear:.01,seed:0,tag:"",st:false});s.stk=sts.some(Boolean)?sts:null;if(!s.name&&!s.stk)delete SKST.sets[stw.n];syncActive();closeStk();drawSkGrid();drawCols();const n=sts.filter(Boolean).length;toast(n?`${stw.n}: ${n} ${plural(n,"наклейка","наклейки","наклеек")}, применится после возрождения`:`${stw.n}: наклейки сняты`)};
 
 // ---------- меню: бургер, «Ещё», соцсети ----------
 $("burger").onclick=()=>{const r=document.querySelector(".rail");const o=r.classList.toggle("open");$("burger").setAttribute("aria-expanded",o)};
@@ -5715,12 +5727,12 @@ function drawOwnLink(){const al=document.querySelector('.adm-link[data-v="admin"
 // ---------- магазин ----------
 const TIERIMG={"VIP": "img/tier/vip.jpg?v=5ca8e71a", "PREMIUM": "img/tier/premium.jpg?v=b8e9f686", "LEGEND": "img/tier/legend.jpg?v=d0c906e8", "ELITE": "img/tier/elite.jpg?v=44d49415", "TITAN": "img/tier/titan.jpg?v=84792a58", "GOD": "img/tier/god.jpg?v=1feb8c72"};
 const T6=[
- {k:"VIP",n:"VIP",c:"#b8c0cc",p:99,f:["103 HP, броня и шлем","+$300 каждый раунд","Флешка при возрождении","Без урона от падения","Тег [VIP] в чате и в таблице счёта"]},
- {k:"PREMIUM",n:"PREMIUM",c:"#5aa9ff",p:199,f:["106 HP, броня и шлем","+$500 каждый раунд","Флешка и дым","Набор сапёра за CT","Без урона от падения","Тег [PREMIUM]"]},
- {k:"ELITE",n:"ELITE",c:"#3ddc97",p:349,hot:1,f:["110 HP, броня и шлем","+$800 каждый раунд","Все 4 гранаты","Шприц-аптечка","Флешки союзников не слепят","Без урона от падения","Тег [ELITE]"]},
- {k:"LEGEND",n:"LEGEND",c:"#a78bfa",p:549,f:["113 HP, броня и шлем","+$1 000 каждый раунд","Бесплатный набор оружия","Все 4 гранаты и шприц","Паутинка после раунда","Флешки союзников не слепят","Без урона от падения","Тег [LEGEND]","Модель персонажа: Флэш"]},
- {k:"TITAN",n:"TITAN",c:"#ff6b2c",p:699,f:["116 HP, броня и шлем","+$1 500 каждый раунд","Регенерация здоровья","Вампиризм: 10% урона в HP","2 шприца-аптечки","Паутинка после раунда","Флешки союзников не слепят","Без урона от падения","Модель персонажа: Человек-паук"]},
- {k:"GOD",n:"KING",c:"#ffcf40",p:999,god:1,f:["120 HP, броня и шлем","+$2 000 каждый раунд","Особые раунды по заказу (раз в 2 раунда)","Распрыжка","Паутинка после раунда","Вампиризм: 15% урона в HP","Флешки союзников не слепят","Без урона от падения","Цветной дым","Отметка KING рядом с ником","Модель персонажа: Бэтмен"]}
+ {k:"VIP",n:"VIP",c:"#b8c0cc",p:99,f:["103 HP, броня и шлем","+$300 каждый раунд","Флешка при возрождении","Флешки союзников не слепят","Скидка 5% на наклейки","Тег [VIP] в чате и в таблице счёта"]},
+ {k:"PREMIUM",n:"PREMIUM",c:"#5aa9ff",p:199,f:["106 HP, броня и шлем","+$500 каждый раунд","Флешка и дым","Набор сапёра за CT","Без урона от падения","Флешки союзников не слепят","Скидка 8% на наклейки","Тег [PREMIUM]"]},
+ {k:"ELITE",n:"ELITE",c:"#3ddc97",p:349,hot:1,f:["110 HP, броня и шлем","+$800 каждый раунд","Все 4 гранаты","Шприц-аптечка","Без урона от падения","Флешки союзников не слепят","Скидка 11% на наклейки","Тег [ELITE]"]},
+ {k:"LEGEND",n:"LEGEND",c:"#a78bfa",p:549,f:["113 HP, броня и шлем","+$1 000 каждый раунд","Все 4 гранаты и шприц","Паутинка после раунда","Трейл за игроком цвета привилегии","Без урона от падения","Флешки союзников не слепят","Скидка 14% на наклейки","Модель Флэш — в «Моих вещах»","Тег [LEGEND]"]},
+ {k:"TITAN",n:"TITAN",c:"#ff6b2c",p:699,f:["116 HP, броня и шлем","+$1 500 каждый раунд","Скорость бега ×1.15","Регенерация здоровья","Вампиризм: 10% урона в HP","2 шприца-аптечки","Паутинка после раунда","Трейл за игроком цвета привилегии","Без урона от падения","Флешки союзников не слепят","Скидка 17% на наклейки","Модель Человек-паук — в «Моих вещах»"]},
+ {k:"GOD",n:"KING",c:"#ffcf40",p:999,god:1,f:["120 HP, броня и шлем","+$2 000 каждый раунд","Особые раунды по заказу (раз в 2 раунда)","Возрождение: 1 раз за раунд","Распрыжка","Скорость бега ×1.15","Регенерация здоровья","Вампиризм: 15% урона в HP","Паутинка после раунда","Трейл за игроком — золотой перелив","Цветной дым","Без урона от падения","Флешки союзников не слепят","Скидка 20% на наклейки","Отметка KING рядом с ником","Модель Бэтмен — в «Моих вещах»"]}
 ];
 const PER=[[30,"30 дней",0],[90,"90 дней",.1],[180,"180 дней",.2]];
 let per=0;
@@ -5728,20 +5740,29 @@ const priceOf=(base,i=per)=>Math.round(base*PER[i][0]/30*(1-PER[i][2])/10)*10-1;
 const fullOf=(base,i=per)=>Math.round(base*PER[i][0]/30/10)*10-1;
 // строки сравнения: [название, значения по 6 статусам]
 const CMP=[["Бой (с первого раунда)"],
- ["Здоровье при возрождении",["105","110","115","120","125","130"]],
+ ["Здоровье при возрождении",["103","106","110","113","116","120"]],
  ["Броня и шлем при возрождении",[1,1,1,1,1,1]],
- ["Гранаты при возрождении",["флешка","флешка, дым","все 4","все 4","все 4","все 4 + 2-я флешка"]],
+ ["Гранаты при возрождении",["флешка","флешка, дым","все 4","все 4","все 4","все 4"]],
  ["Набор сапёра за CT",[0,1,1,1,1,1]],
  ["Шприц-аптечка при возрождении",[0,0,"1","1","2","2"]],
- ["Бесплатный набор оружия при возрождении",[0,0,0,1,1,1]],
  ["Регенерация здоровья вне боя",[0,0,0,0,1,1]],
  ["Вампиризм: урон превращается в HP",[0,0,0,0,"10%","15%"]],
+ ["Скорость бега",[0,0,0,0,"×1.15","×1.15"]],
+ ["Флешки союзников не слепят",[1,1,1,1,1,1]],
+ ["Без урона от падения",[0,1,1,1,1,1]],
+ ["Возрождение после смерти: 1 раз за раунд, через !menu",[0,0,0,0,0,1]],
+ ["Способности"],
+ ["Паутинка после конца раунда: зажми E и лети",[0,0,0,1,1,1]],
+ ["Распрыжка: зажми пробел",[0,0,0,0,0,1]],
+ ["Особые раунды по заказу: ВХ, скауты в невесомости, невидимки и другие (раз в 2 раунда)",[0,0,0,0,0,1]],
  ["Экономика"],
  ["Деньги в начале раунда (кроме пистолетных)",["+$300","+$500","+$800","+$1 000","+$1 500","+$2 000"]],
+ ["Скидка на наклейки на сайте",["5%","8%","11%","14%","17%","20%"]],
  ["Внешний вид"],
  ["Тег в чате и в таблице счёта",["[VIP]","[PREMIUM]","[ELITE]","[LEGEND]","[TITAN]","[KING]"]],
+ ["Трейл за игроком",[0,0,0,"фиолетовый","оранжевый","золотой перелив"]],
  ["Цветной дым",[0,0,0,0,0,1]],
- ["Своя модель персонажа в игре",[0,0,0,"Флэш","Человек-паук","Бэтмен"]],
+ ["Модель персонажа — надевается в «Моих вещах» или в !menu",[0,0,0,"Флэш","Человек-паук","Бэтмен"]],
  ["Сайт"],
  ["Отметка KING рядом с ником в рейтинге и на сайте",[0,0,0,0,0,1]]];
 // эксклюзивная модель привилегии: плашка на карточке
@@ -5753,7 +5774,7 @@ let tmI=0,tmPer=0;
 function tierPerks(i){const out=[];let cur=null;CMP.forEach(r=>{if(r.length===1){cur={h:r[0].replace(/ \(.*\)/,""),l:[]};out.push(cur);return}const v=r[1][i];if(v===0||["обычный","x1","$800"].includes(v))return;cur.l.push(v===1?r[0]:`${r[0]}: <b>${v}</b>`)});return out.filter(g=>g.l.length)}
 function drawTm(){const t=T6[tmI];$("tierModal").style.setProperty("--tc",t.c);$("tmT").textContent=t.n;
   $("tmPer").innerHTML=PER.map((p,k)=>`<button data-p="${k}" aria-pressed="${k===tmPer}">${p[1]}${p[2]?`<small>−${p[2]*100}%</small>`:""}</button>`).join("");
-  const g=tierPerks(tmI);$("tmList").innerHTML=`<h5>Возможности привилегии ${t.n}:</h5>`+g.map((x,k)=>`${k?`<h5>${x.h}:</h5>`:""}<ul>${x.l.map(l=>`<li>${l}</li>`).join("")}</ul>`).join("")+`<h5>Важно:</h5><ul><li>Меню в игре: !menu или !vip (A/D вкладки, W/S, E, R)</li></ul>`;
+  const g=tierPerks(tmI);$("tmList").innerHTML=`<h5>Возможности привилегии ${t.n}:</h5>`+g.map((x,k)=>`${k?`<h5>${x.h}:</h5>`:""}<ul>${x.l.map(l=>`<li>${l}</li>`).join("")}</ul>`).join("")+`<h5>Важно:</h5><ul><li>Меню в игре: !menu или !vip — выбор мышью, R закрывает</li></ul>`;
   $("tmPrice").textContent=fmt(priceOf(t.p,tmPer))+" ₽";$("tmOld").textContent=tmPer?fmt(fullOf(t.p,tmPer))+" ₽":"";$("tmFor").textContent="/ "+PER[tmPer][1]}
 function openTier(i){tmI=i;tmPer=0;drawTm();$("tierModal").hidden=false;$("tmList").scrollTop=0;$("tmBuy").focus()}
 $("tmPer").onclick=e=>{const b=e.target.closest("button");if(!b)return;tmPer=+b.dataset.p;drawTm()};
@@ -6080,7 +6101,7 @@ var COS={own:{},eq:{},tag:""};{const o=lsGet("cos1","obj");if(o){if(isObj(o.own)
   Object.keys(COS.eq).forEach(k=>{if(typeof COS.eq[k]!=="string")delete COS.eq[k]});delete COS.eq.ava;if(COS.eq.bg&&!/^bg_i_/.test(COS.eq.bg))delete COS.eq.bg}
 const cosSave=()=>{if(SRV)return;try{localStorage.setItem("cos1",JSON.stringify(COS))}catch(e){}};
 // на сервере купленное и надетое хранится в аккаунте; эффекты в игре включает плагин TASHER Style
-const COS_SRV=["frame","bg","rbg","rrow","nick","smoke","tag","kill","snd","trail","tracer","model"];
+const COS_SRV=["frame","bg","rbg","rrow","nick","smoke","tag","kill","snd","trail","ptrail","tracer","model"];
 function srvCosSet(c){if(!SRV||!c)return;COS.img=c.img&&typeof c.img==="object"?c.img:{};COS.own=Object.fromEntries((Array.isArray(c.own)?c.own:[]).map(id=>[String(id),1]));COS.until=c.until&&typeof c.until==="object"?c.until:{};COS.eq={};COS.tag=typeof c.tag==="string"?c.tag:"";
   if(c.eq&&typeof c.eq==="object")COS_SRV.forEach(k=>{if(typeof c.eq[k]==="string")COS.eq[k]=c.eq[k]})}
 if(SRV){COS={own:{},eq:{},tag:""};srvCosSet(SRV.cos)}
@@ -6113,14 +6134,14 @@ var CI=[
  // комплекты для рейтинга: фон на подиуме и полоска в строке — 25.11.2026
  {id:"rbg_custom",cat:"rbg",n:"Свой фон",p:349,v:"img:custom"},{id:"rr_custom",cat:"rrow",n:"Своя полоска",p:249,v:"img:custom"},{id:"rbg_phoenix",cat:"rbg",n:"Феникс",p:249,v:"img:rbg_phoenix"},{id:"rbg_ice",cat:"rbg",n:"Ледяной дракон",p:249,v:"img:rbg_ice"},{id:"rbg_lion",cat:"rbg",n:"Золотой лев",p:249,v:"img:rbg_lion"},{id:"rbg_neon",cat:"rbg",n:"Неоновый город",p:199,v:"img:rbg_neon"},{id:"rbg_samurai",cat:"rbg",n:"Самурай",p:199,v:"img:rbg_samurai"},{id:"rbg_space",cat:"rbg",n:"Космос",p:199,v:"img:rbg_space"},{id:"rr_phoenix",cat:"rrow",n:"Феникс",p:179,v:"img:rr_phoenix"},{id:"rr_ice",cat:"rrow",n:"Ледяной дракон",p:179,v:"img:rr_ice"},{id:"rr_lion",cat:"rrow",n:"Золотой лев",p:179,v:"img:rr_lion"},{id:"rr_neon",cat:"rrow",n:"Неоновый город",p:149,v:"img:rr_neon"},{id:"rr_samurai",cat:"rrow",n:"Самурай",p:149,v:"img:rr_samurai"},{id:"rr_space",cat:"rrow",n:"Космос",p:149,v:"img:rr_space"},{id:"md_spiderman",cat:"model",n:"Человек-паук",p:0,v:"spiderman",vip:"TITAN"},{id:"md_flash",cat:"model",n:"Флэш",p:0,v:"theflash",vip:"LEGEND"},{id:"md_rem",cat:"model",n:"Рем",p:499,v:"zerorem"},{id:"md_santa",cat:"model",n:"Санта",p:399,v:"santa"},{id:"md_batman",cat:"model",n:"Бэтмен",p:0,v:"batman",vip:"KING"},{id:"md_gandrayda",cat:"model",n:"Гандрейда",p:249,v:"gandrayda"},{id:"md_omon1",cat:"model",n:"ОМОН",p:249,v:"omon1"},{id:"md_omon2",cat:"model",n:"ОМОН (штурм)",p:399,v:"omon2"},{id:"md_xxxtentacion",cat:"model",n:"XXXTentacion",p:299,v:"xxxtentacion"},{id:"md_nagiev",cat:"model",n:"Нагиев",p:499,v:"nagiev"},{id:"md_vercetti",cat:"model",n:"Томми Версетти",p:399,v:"vercetti"},{id:"md_ishowspeed",cat:"model",n:"IShowSpeed",p:499,v:"ishowspeed"},{id:"md_bluetiger",cat:"model",n:"Синий тигр",p:249,v:"bluetiger"},{id:"md_arthurshelby",cat:"model",n:"Артур Шелби",p:299,v:"arthurshelby"},{id:"md_thomasshelby",cat:"model",n:"Томас Шелби",p:399,v:"thomasshelby"},{id:"md_mikuxmas",cat:"model",n:"Мику (новогодняя)",p:399,v:"mikuxmas"},{id:"md_wriothesley",cat:"model",n:"Ризли",p:299,v:"wriothesley"},{id:"md_chevreuse",cat:"model",n:"Шеврёз",p:299,v:"chevreuse"},{id:"md_logoking",cat:"model",n:"Logo King",p:299,v:"logoking"},
  // новые цвета и легендарные (переливаются по кругу) — 25.11.2026
- {id: "tr_5", cat: "trail", n: "Бирюзовый", p: 69, v: "#2de2c4"},{id: "tr_6", cat: "trail", n: "Фиолетовый", p: 69, v: "#a78bfa"},{id: "tr_8", cat: "trail", n: "Красный", p: 69, v: "#eb4b4b"},{id: "tr_9", cat: "trail", n: "Небесный", p: 69, v: "#6ea8ff"},{id: "tr_rainbow", cat: "trail", n: "Радуга", p: 299, v: "anim:rainbow", anim: 1},{id: "tr_neon", cat: "trail", n: "Неон", p: 249, v: "anim:neon", anim: 1},{id: "tr_flame", cat: "trail", n: "Пламя", p: 249, v: "anim:flame", anim: 1},{id: "tr_aurora", cat: "trail", n: "Сияние", p: 249, v: "anim:aurora", anim: 1},{id: "tr_gold", cat: "trail", n: "Золотой перелив", p: 199, v: "anim:gold", anim: 1},{id: "tc_6", cat: "tracer", n: "Оранжевый", p: 119, v: "#ff8a3d"},{id: "tc_7", cat: "tracer", n: "Фиолетовый", p: 119, v: "#a78bfa"},{id: "tc_8", cat: "tracer", n: "Бирюзовый", p: 119, v: "#2de2c4"},{id: "tc_9", cat: "tracer", n: "Небесный", p: 119, v: "#6ea8ff"},{id: "tc_rainbow", cat: "tracer", n: "Радуга", p: 349, v: "anim:rainbow", anim: 1},{id: "tc_neon", cat: "tracer", n: "Неон", p: 299, v: "anim:neon", anim: 1},{id: "tc_flame", cat: "tracer", n: "Пламя", p: 299, v: "anim:flame", anim: 1},{id: "tc_aurora", cat: "tracer", n: "Сияние", p: 299, v: "anim:aurora", anim: 1},{id: "tc_gold", cat: "tracer", n: "Золотой перелив", p: 249, v: "anim:gold", anim: 1},{id: "sm_6", cat: "smoke", n: "Оранжевый", p: 89, v: "#ff8a3d"},{id: "sm_7", cat: "smoke", n: "Бирюзовый", p: 89, v: "#2de2c4"},{id: "sm_8", cat: "smoke", n: "Небесный", p: 89, v: "#6ea8ff"},{id: "sm_rainbow", cat: "smoke", n: "Радуга", p: 249, v: "random", anim: 1},
+ {id: "tr_5", cat: "trail", n: "Бирюзовый", p: 69, v: "#2de2c4"},{id: "tr_6", cat: "trail", n: "Фиолетовый", p: 69, v: "#a78bfa"},{id: "tr_8", cat: "trail", n: "Красный", p: 69, v: "#eb4b4b"},{id: "tr_9", cat: "trail", n: "Небесный", p: 69, v: "#6ea8ff"},{id: "tr_rainbow", cat: "trail", n: "Радуга", p: 299, v: "anim:rainbow", anim: 1},{id: "tr_neon", cat: "trail", n: "Неон", p: 249, v: "anim:neon", anim: 1},{id: "tr_flame", cat: "trail", n: "Пламя", p: 249, v: "anim:flame", anim: 1},{id: "tr_aurora", cat: "trail", n: "Сияние", p: 249, v: "anim:aurora", anim: 1},{id: "tr_gold", cat: "trail", n: "Золотой перелив", p: 199, v: "anim:gold", anim: 1},{id: "pt_lime", cat: "ptrail", n: "Лайм", p: 149, v: "#b5e853"},{id: "pt_cyan", cat: "ptrail", n: "Голубой", p: 149, v: "#38d3ff"},{id: "pt_pink", cat: "ptrail", n: "Розовый", p: 149, v: "#ff6b8b"},{id: "pt_red", cat: "ptrail", n: "Красный", p: 149, v: "#eb4b4b"},{id: "pt_violet", cat: "ptrail", n: "Фиолетовый", p: 149, v: "#a78bfa"},{id: "pt_rainbow", cat: "ptrail", n: "Радуга", p: 399, v: "anim:rainbow", anim: 1},{id: "pt_neon", cat: "ptrail", n: "Неон", p: 349, v: "anim:neon", anim: 1},{id: "pt_flame", cat: "ptrail", n: "Пламя", p: 349, v: "anim:flame", anim: 1},{id: "pt_aurora", cat: "ptrail", n: "Сияние", p: 349, v: "anim:aurora", anim: 1},{id: "tc_6", cat: "tracer", n: "Оранжевый", p: 119, v: "#ff8a3d"},{id: "tc_7", cat: "tracer", n: "Фиолетовый", p: 119, v: "#a78bfa"},{id: "tc_8", cat: "tracer", n: "Бирюзовый", p: 119, v: "#2de2c4"},{id: "tc_9", cat: "tracer", n: "Небесный", p: 119, v: "#6ea8ff"},{id: "tc_rainbow", cat: "tracer", n: "Радуга", p: 349, v: "anim:rainbow", anim: 1},{id: "tc_neon", cat: "tracer", n: "Неон", p: 299, v: "anim:neon", anim: 1},{id: "tc_flame", cat: "tracer", n: "Пламя", p: 299, v: "anim:flame", anim: 1},{id: "tc_aurora", cat: "tracer", n: "Сияние", p: 299, v: "anim:aurora", anim: 1},{id: "tc_gold", cat: "tracer", n: "Золотой перелив", p: 249, v: "anim:gold", anim: 1},{id: "sm_6", cat: "smoke", n: "Оранжевый", p: 89, v: "#ff8a3d"},{id: "sm_7", cat: "smoke", n: "Бирюзовый", p: 89, v: "#2de2c4"},{id: "sm_8", cat: "smoke", n: "Небесный", p: 89, v: "#6ea8ff"},{id: "sm_rainbow", cat: "smoke", n: "Радуга", p: 249, v: "random", anim: 1},
  {id:"fr_wops",cat:"frame",n:"Winter Ops",p:549,v:"wops",anim:1,ex:"Winter Ops",lv:46,tr:"p"},{id:"bg_i_wops",cat:"bg",n:"Winter Ops",p:249,v:"img:wops",art:1,ex:"Winter Ops",lv:37,tr:"p"},
  {id:"nk_wops",cat:"nick",n:"Иней",p:249,v:"linear-gradient(90deg,#e8f7ff,#9fdcff,#5ef0c8)",grad:1,ex:"Winter Ops",lv:22,tr:"p"},{id:"kl_storm",cat:"kill",n:"Снежная буря",p:299,v:"storm",ex:"Winter Ops",lv:32,tr:"p"},
  {id:"sm_wops",cat:"smoke",n:"Полярный",p:129,v:"#5ef0c8",ex:"Winter Ops",lv:33,tr:"p"},{id:"tr_wops",cat:"trail",n:"Северное сияние",p:99,v:"#7dffb0",ex:"Winter Ops",lv:18,tr:"p"},{id:"tc_wops",cat:"tracer",n:"Иней",p:149,v:"#9fdcff",ex:"Winter Ops",lv:38,tr:"p"}];
 if(typeof drawTiers==="function")drawTiers();
 const CCAT={frame:["Рамки аватара","Обводка аватарки в профиле, рейтинге и джекпоте"],bg:["Фоны профиля","Фон твоего профиля — на всю страницу профиля"],rbg:["Фон в рейтинге","Картинка за твоей карточкой на подиуме, когда ты в топ-3 рейтинга месяца"],rrow:["Полоска в рейтинге","Картинка в твоей строке таблицы рейтинга — видна всем, кто смотрит рейтинг"],
- nick:["Цвет ника","Ник в чате сервера, рейтинге и на сайте"],tag:["Тег в чате","До 6 символов перед ником: [TAG] Ник"],kill:["Эффект убийства",""],snd:["Звук убийства","Слышишь только ты"],smoke:["Цвет дыма","Твои дымовые гранаты"],trail:["Трейл гранат","Белый след есть у всех бесплатно, здесь — цветной. Выключить: !menu в игре"],tracer:["Трассеры пуль","Белые трассеры есть у всех бесплатно, здесь — цветные. Выключить: !menu в игре"],model:["Модели игроков","Твой персонаж в игре вместо стандартного агента — видят все. Выключить: !menu в игре"],wknife:["Ножи","Твой нож в руках вместо стандартного — видят все, и ты от первого лица. Выключить: !menu в игре"],wpistol:["Пистолеты","Модель появляется, когда берёшь этот пистолет"],wgun:["Винтовки и ПП","Модель появляется, когда покупаешь или поднимаешь это оружие"]};
-const CTABS={prof:["nick","frame","bg"],rate:["rbg","rrow"],game:["tag","kill","snd","tracer","smoke","trail"],models:["model"]};
+ nick:["Цвет ника","Ник в чате сервера, рейтинге и на сайте"],tag:["Тег в чате","До 6 символов перед ником: [TAG] Ник"],kill:["Эффект убийства",""],snd:["Звук убийства","Слышишь только ты"],smoke:["Цвет дыма","Твои дымовые гранаты"],ptrail:["Трейл за игроком","Цветной след за тобой в игре — видят все. У LEGEND, TITAN и KING трейл цвета привилегии уже есть. Выключить: !menu в игре"],trail:["Трейл гранат","Белый след есть у всех бесплатно, здесь — цветной. Выключить: !menu в игре"],tracer:["Трассеры пуль","Белые трассеры есть у всех бесплатно, здесь — цветные. Выключить: !menu в игре"],model:["Модели игроков","Твой персонаж в игре вместо стандартного агента — видят все. Выключить: !menu в игре"],wknife:["Ножи","Твой нож в руках вместо стандартного — видят все, и ты от первого лица. Выключить: !menu в игре"],wpistol:["Пистолеты","Модель появляется, когда берёшь этот пистолет"],wgun:["Винтовки и ПП","Модель появляется, когда покупаешь или поднимаешь это оружие"]};
+const CTABS={prof:["nick","frame","bg"],rate:["rbg","rrow"],game:["tag","kill","snd","ptrail","tracer","smoke","trail"],models:["model"]};
 function cosI(id){return CI?CI.find(x=>x.id===id):null}function cosEq(cat){if(!CI||!COS)return null;const id=COS.eq[cat];return id?cosI(id):null}
 function isMe(n){try{return n===ME.n}catch(e){return false}}
 // аватар Steam: свой — из входа на сайт, чужой — из рейтинга / клана (сервер отдаёт только ссылки Steam)
@@ -6159,7 +6180,7 @@ function cosSwatch(it){const c=it.cat;
   // легендарные: бегущий градиент из цветов эффекта (как переливается в игре)
   const fp=String(it.v).startsWith("anim:")?FXPAL[it.v.slice(5)]:null,fs=fp?`--tc:${fp[0]};--tg:linear-gradient(90deg,${[...fp,fp[0]].join(",")})`:`--tc:${it.v}`;
   const fc=fp?" fx"+(it.v==="anim:rainbow"?" fx-rb":""):"";
-  if(c==="trail")return`<span class="co-sw"><i class="co-trl${fc}" style="${fs}"></i></span>`;
+  if(c==="trail"||c==="ptrail")return`<span class="co-sw"><i class="co-trl${fc}" style="${fs}"></i></span>`;
   if(c==="tracer")return`<span class="co-sw"><i class="co-trc${fc}" style="${fs}"></i></span>`;return""}
 var FXPAL={rainbow:["#ff4d4d","#ffb84d","#f5f54d","#5dff6b","#4dc3ff","#b06bff"],neon:["#ff2bd6","#2bf0ff"],flame:["#ffd23f","#ff7a1a","#ff2b2b"],aurora:["#7dffb0","#38d3ff","#a78bfa"],gold:["#f5c451","#fff1b8"]};
 // эксклюзив сезона: не продаётся, только награда пропуска — на карточке вместо цены пишем, где взять
@@ -6179,7 +6200,7 @@ function cosClamp(){document.querySelectorAll("#cosBox .co-grid[data-ccat]").for
   // в каждой категории сначала 5 предметов, дальше кнопка «+ Ещё N»
   const show=5;if(its.length<=show){its.forEach(x=>x.hidden=false);mb.hidden=true;return}its.forEach((x,i)=>x.hidden=i>=show);mb.classList.remove("open");mb.querySelector("i").textContent="+";mb.querySelector("span").textContent=`Ещё ${its.length-show}`})}
 var cosRT;window.addEventListener("resize",()=>{clearTimeout(cosRT);cosRT=setTimeout(()=>{if($("cosBox")&&$("cosBox").offsetParent)cosClamp()},120)});
-function pfMine(){const cats=["frame","bg","rbg","rrow","nick","model","kill","snd","tracer","smoke","trail"];
+function pfMine(){const cats=["frame","bg","rbg","rrow","nick","model","kill","snd","ptrail","tracer","smoke","trail"];
   const groups=cats.map(c=>[c,CI.filter(x=>x.cat===c&&COS.own[x.id])]).filter(([c,l])=>l.length);
   const tag=COS.tag?`<section class="co-sec"><div class="co-sh"><b>Тег в чате</b></div><div class="co-tagcur"><small>Сейчас</small><b><span class="co-tg">[${esc(COS.tag)}]</span> ${esc(ME.n)}</b><button type="button" class="ghost co-b" data-tagt>${COS.eq.tag?"Снять":"Надеть"}</button></div></section>`:"";
   return`<div class="pf-hr"><h2>Мои вещи</h2><a class="ghost" href="#style">В магазин</a></div>`+(groups.length||tag?`<div class="pf-cos">${groups.map(([c,l])=>`<section class="co-sec"><div class="co-sh"><b>${CCAT[c][0]}</b><span>${l.length} ${plural(l.length,"предмет","предмета","предметов")}</span></div><div class="co-grid${c==="bg"?" wide":""}">${l.map(cosItem).join("")}</div></section>`).join("")}${tag}</div>`:`<div class="pf-empty">Ты ещё ничего не купил в «Стиле». Рамки, фоны, значки и цвет ника появятся здесь, и их можно будет надевать прямо из профиля.</div><a class="steam pf-cta" href="#style">Открыть «Стиль»</a>`)}

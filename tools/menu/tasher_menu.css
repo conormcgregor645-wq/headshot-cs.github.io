@@ -1149,3 +1149,214 @@
 	font-size: 13px;
 	color: #9aa196;
 }
+
+/* ---------- памятка привилегии: что входит (без переключателей) ---------- */
+.tm-pk-title
+{
+	margin-top: 4px;
+}
+
+.tm-pk-title.TmHidden,
+.tm-perks.TmHidden
+{
+	visibility: collapse;
+}
+
+.tm-perks
+{
+	width: 1110px;
+	horizontal-align: center;
+	flow-children: right-wrap;
+}
+
+.tm-pk
+{
+	width: 358px;
+	height: 44px;
+	margin: 0px 6px 8px 6px;
+	padding: 0px 14px;
+	flow-children: right;
+	background-color: #1a1c18;
+	border: 1px solid #ffffff0f;
+	border-radius: 10px;
+}
+
+.tm-pk.TmHidden
+{
+	visibility: collapse;
+}
+
+.tm-pk .tm-ic
+{
+	width: 22px;
+	height: 22px;
+	vertical-align: center;
+	margin-right: 12px;
+}
+
+.tm-pk-t
+{
+	width: fill-parent-flow(1.0);
+	vertical-align: center;
+	font-size: 16px;
+	font-weight: bold;
+	color: #e8ebe4;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* ---------- баланс и пропуск ---------- */
+.tm-stat
+{
+	visibility: collapse;
+	width: 760px;
+	horizontal-align: center;
+	flow-children: down;
+	margin-bottom: 8px;
+}
+
+.TmStat .tm-stat
+{
+	visibility: visible;
+}
+
+.tm-st-hero
+{
+	width: 100%;
+	flow-children: right;
+	padding: 22px 24px;
+	background-color: gradient( linear, 0% 0%, 0% 100%, from( #b5e8531a ), to( #1a1c18 ) );
+	border: 1px solid #b5e85359;
+	border-radius: 16px;
+	margin-bottom: 14px;
+}
+
+.tm-st-ic
+{
+	width: 72px;
+	height: 72px;
+	vertical-align: center;
+	margin-right: 22px;
+	border-radius: 16px;
+	background-color: #b5e8531f;
+}
+
+.tm-st-ic .tm-ic
+{
+	width: 40px;
+	height: 40px;
+	horizontal-align: center;
+	vertical-align: center;
+}
+
+.tm-st-hl
+{
+	width: fill-parent-flow(1.0);
+	flow-children: down;
+	vertical-align: center;
+}
+
+.tm-st-k
+{
+	font-size: 14px;
+	font-weight: bold;
+	letter-spacing: 2px;
+	text-transform: uppercase;
+	color: #8d9486;
+}
+
+.tm-st-big
+{
+	font-family: 'Stratum2 Black Italic', Stratum2;
+	font-size: 46px;
+	color: #b5e853;
+}
+
+.tm-st-sub
+{
+	font-size: 15px;
+	color: #c3c9bd;
+}
+
+.tm-st-barw
+{
+	width: 100%;
+	flow-children: down;
+	margin-bottom: 14px;
+}
+
+.tm-st-barw.TmHidden
+{
+	visibility: collapse;
+}
+
+.tm-st-bar
+{
+	height: 10px;
+	margin-top: 0px;
+	border-radius: 5px;
+}
+
+.tm-st-barl
+{
+	margin-top: 6px;
+	font-size: 14px;
+	color: #9aa196;
+}
+
+.tm-sr
+{
+	width: 100%;
+	height: 42px;
+	flow-children: right;
+	margin-bottom: 4px;
+	padding: 0px 16px;
+	background-color: #1a1c18;
+	border-radius: 10px;
+}
+
+.tm-sr.TmHidden
+{
+	visibility: collapse;
+}
+
+.tm-sr Label
+{
+	vertical-align: center;
+}
+
+.tm-sr-k
+{
+	width: fill-parent-flow(1.0);
+	font-size: 16px;
+	color: #9aa196;
+}
+
+.tm-sr-v
+{
+	font-size: 17px;
+	font-weight: bold;
+	color: #ffffff;
+}
+
+/* иконки, добавленные для памятки и панелей */
+.ic-shield .tm-ic { background-image: url( "s2r://panorama/images/custom_game/tasher_menu/shield.vsvg" ); }
+.ic-syringe .tm-ic { background-image: url( "s2r://panorama/images/custom_game/tasher_menu/syringe.vsvg" ); }
+.ic-speed .tm-ic { background-image: url( "s2r://panorama/images/custom_game/tasher_menu/speed.vsvg" ); }
+.ic-trail .tm-ic { background-image: url( "s2r://panorama/images/custom_game/tasher_menu/trail.vsvg" ); }
+.ic-tag .tm-ic { background-image: url( "s2r://panorama/images/custom_game/tasher_menu/tag.vsvg" ); }
+.ic-respawn .tm-ic { background-image: url( "s2r://panorama/images/custom_game/tasher_menu/respawn.vsvg" ); }
+.ic-kit .tm-ic { background-image: url( "s2r://panorama/images/custom_game/tasher_menu/kit.vsvg" ); }
+.ic-heart .tm-ic { background-image: url( "s2r://panorama/images/custom_game/tasher_menu/heart.vsvg" ); }
+
+/* вкладка без памятки — заголовок памятки не нужен */
+.TmNoPerks .tm-pk-title,
+.TmNoPerks .tm-perks
+{
+	visibility: collapse;
+}
+
+.TmEmpty .tm-stat
+{
+	visibility: collapse;
+}

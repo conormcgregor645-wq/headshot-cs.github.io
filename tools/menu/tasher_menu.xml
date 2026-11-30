@@ -2,11 +2,13 @@
 	<!-- TASHER: меню сервера (!menu / !vip) в стиле сайта. Тексты и классы пишет плагин VIPCore (Menus/TasherHud.cs):
 	     переменные {s:...} на панели tm_dialog, классы TmHidden / TmActive / TmOn / TmOff / TmLocked / TmBuy / TmSkins,
 	     иконки карточек — класс ic-<имя>, картинка скина — пара классов w<N> k<N> (tasher_skins.css).
-	     Панели внутри меню: TmSkins (скины и модели — TmModels), TmTop (топ-10), TmQuests (задания); у всех — TmSub.
+	     Панели внутри меню: TmSkins (скины и модели — TmModels), TmTop (топ-10), TmQuests (задания), TmStat (баланс, пропуск); у всех — TmSub.
+	     Во вкладке «Привилегия» под карточками — памятка tm_pk0…17 (что входит в привилегию).
 	     Скриптов в custom_hud_layout нет — клики приходят на сервер по id кнопки. Собирается tools/menu/Build-Menu.ps1. -->
 	<styles>
 		<include src="s2r://panorama/styles/custom_game/tasher_menu.vcss_c" />
 		<include src="s2r://panorama/styles/custom_game/tasher_skins.vcss_c" />
+		<include src="s2r://panorama/styles/custom_game/tasher_models.vcss_c" />
 	</styles>
 	<Panel class="tm-root" hittest="false">
 		<Panel id="tm_dialog" class="tm-dialog TmHidden" hittest="true">
@@ -203,6 +205,81 @@
 							<Label hittest="false" text="{s:c11a}" />
 						</Panel>
 					</Button>
+				</Panel>
+				<Label class="tm-section tm-pk-title" hittest="false" text="{s:pktitle}" />
+				<Panel class="tm-perks" hittest="false">
+					<Panel id="tm_pk0" class="tm-pk" hittest="false">
+						<Panel class="tm-ic" hittest="false" />
+						<Label class="tm-pk-t" hittest="false" text="{s:pk0}" />
+					</Panel>
+					<Panel id="tm_pk1" class="tm-pk" hittest="false">
+						<Panel class="tm-ic" hittest="false" />
+						<Label class="tm-pk-t" hittest="false" text="{s:pk1}" />
+					</Panel>
+					<Panel id="tm_pk2" class="tm-pk" hittest="false">
+						<Panel class="tm-ic" hittest="false" />
+						<Label class="tm-pk-t" hittest="false" text="{s:pk2}" />
+					</Panel>
+					<Panel id="tm_pk3" class="tm-pk" hittest="false">
+						<Panel class="tm-ic" hittest="false" />
+						<Label class="tm-pk-t" hittest="false" text="{s:pk3}" />
+					</Panel>
+					<Panel id="tm_pk4" class="tm-pk" hittest="false">
+						<Panel class="tm-ic" hittest="false" />
+						<Label class="tm-pk-t" hittest="false" text="{s:pk4}" />
+					</Panel>
+					<Panel id="tm_pk5" class="tm-pk" hittest="false">
+						<Panel class="tm-ic" hittest="false" />
+						<Label class="tm-pk-t" hittest="false" text="{s:pk5}" />
+					</Panel>
+					<Panel id="tm_pk6" class="tm-pk" hittest="false">
+						<Panel class="tm-ic" hittest="false" />
+						<Label class="tm-pk-t" hittest="false" text="{s:pk6}" />
+					</Panel>
+					<Panel id="tm_pk7" class="tm-pk" hittest="false">
+						<Panel class="tm-ic" hittest="false" />
+						<Label class="tm-pk-t" hittest="false" text="{s:pk7}" />
+					</Panel>
+					<Panel id="tm_pk8" class="tm-pk" hittest="false">
+						<Panel class="tm-ic" hittest="false" />
+						<Label class="tm-pk-t" hittest="false" text="{s:pk8}" />
+					</Panel>
+					<Panel id="tm_pk9" class="tm-pk" hittest="false">
+						<Panel class="tm-ic" hittest="false" />
+						<Label class="tm-pk-t" hittest="false" text="{s:pk9}" />
+					</Panel>
+					<Panel id="tm_pk10" class="tm-pk" hittest="false">
+						<Panel class="tm-ic" hittest="false" />
+						<Label class="tm-pk-t" hittest="false" text="{s:pk10}" />
+					</Panel>
+					<Panel id="tm_pk11" class="tm-pk" hittest="false">
+						<Panel class="tm-ic" hittest="false" />
+						<Label class="tm-pk-t" hittest="false" text="{s:pk11}" />
+					</Panel>
+					<Panel id="tm_pk12" class="tm-pk" hittest="false">
+						<Panel class="tm-ic" hittest="false" />
+						<Label class="tm-pk-t" hittest="false" text="{s:pk12}" />
+					</Panel>
+					<Panel id="tm_pk13" class="tm-pk" hittest="false">
+						<Panel class="tm-ic" hittest="false" />
+						<Label class="tm-pk-t" hittest="false" text="{s:pk13}" />
+					</Panel>
+					<Panel id="tm_pk14" class="tm-pk" hittest="false">
+						<Panel class="tm-ic" hittest="false" />
+						<Label class="tm-pk-t" hittest="false" text="{s:pk14}" />
+					</Panel>
+					<Panel id="tm_pk15" class="tm-pk" hittest="false">
+						<Panel class="tm-ic" hittest="false" />
+						<Label class="tm-pk-t" hittest="false" text="{s:pk15}" />
+					</Panel>
+					<Panel id="tm_pk16" class="tm-pk" hittest="false">
+						<Panel class="tm-ic" hittest="false" />
+						<Label class="tm-pk-t" hittest="false" text="{s:pk16}" />
+					</Panel>
+					<Panel id="tm_pk17" class="tm-pk" hittest="false">
+						<Panel class="tm-ic" hittest="false" />
+						<Label class="tm-pk-t" hittest="false" text="{s:pk17}" />
+					</Panel>
 				</Panel>
 			</Panel>
 			<Panel class="tm-skins" hittest="true">
@@ -611,6 +688,48 @@
 					</Panel>
 					<Label class="tm-w-h" hittest="false" text="{s:w2h}" />
 					<Label class="tm-w-r" hittest="false" text="{s:w2r}" />
+				</Panel>
+			</Panel>
+			<Panel class="tm-stat" hittest="false">
+				<Panel class="tm-st-hero" hittest="false">
+					<Panel id="tm_stic" class="tm-st-ic" hittest="false">
+						<Panel class="tm-ic" hittest="false" />
+					</Panel>
+					<Panel class="tm-st-hl" hittest="false">
+						<Label class="tm-st-k" hittest="false" text="{s:stk}" />
+						<Label class="tm-st-big" hittest="false" text="{s:stbig}" />
+						<Label class="tm-st-sub" hittest="false" text="{s:stsub}" />
+					</Panel>
+				</Panel>
+				<Panel id="tm_stbar" class="tm-st-barw" hittest="false">
+					<Panel class="tm-q-bar tm-st-bar" hittest="false">
+						<Panel class="tm-q-fill" hittest="false" />
+					</Panel>
+					<Label class="tm-st-barl" hittest="false" text="{s:stbarl}" />
+				</Panel>
+				<Panel id="tm_sr0" class="tm-sr" hittest="false">
+					<Label class="tm-sr-k" hittest="false" text="{s:sr0k}" />
+					<Label class="tm-sr-v" hittest="false" text="{s:sr0v}" />
+				</Panel>
+				<Panel id="tm_sr1" class="tm-sr" hittest="false">
+					<Label class="tm-sr-k" hittest="false" text="{s:sr1k}" />
+					<Label class="tm-sr-v" hittest="false" text="{s:sr1v}" />
+				</Panel>
+				<Panel id="tm_sr2" class="tm-sr" hittest="false">
+					<Label class="tm-sr-k" hittest="false" text="{s:sr2k}" />
+					<Label class="tm-sr-v" hittest="false" text="{s:sr2v}" />
+				</Panel>
+				<Panel id="tm_sr3" class="tm-sr" hittest="false">
+					<Label class="tm-sr-k" hittest="false" text="{s:sr3k}" />
+					<Label class="tm-sr-v" hittest="false" text="{s:sr3v}" />
+				</Panel>
+				<Panel id="tm_sr4" class="tm-sr" hittest="false">
+					<Label class="tm-sr-k" hittest="false" text="{s:sr4k}" />
+					<Label class="tm-sr-v" hittest="false" text="{s:sr4v}" />
+				</Panel>
+				<Panel id="tm_sr5" class="tm-sr" hittest="false">
+					<Label class="tm-sr-k" hittest="false" text="{s:sr5k}" />
+					<Label class="tm-sr-v" hittest="false" text="{s:sr5v}" />
 				</Panel>
 			</Panel>
 			<Label class="tm-sk-empty" hittest="false" text="{s:skempty}" />

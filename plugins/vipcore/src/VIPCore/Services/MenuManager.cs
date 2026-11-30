@@ -67,6 +67,51 @@ public class MenuManager
     private static readonly string[] TasherOrder =
         ["Health", "Armor", "DefuseKit", "Grenades", "Healthshot", "Zeus", "CustomRounds", "Money", "HealthRegen", "Vampirism", "Bhop", "Web", "AntiFlash", "NoFallDamage"];
 
+    // во вкладке «Привилегия» кнопки только у действий; всё остальное — строки памятки
+    private static readonly HashSet<string> ActionFeatures = ["CustomRounds", "Respawn"];
+
+    // строки памятки «что входит в привилегию»: текст и иконка
+    private IEnumerable<(string Text, string Icon)> PerksOf(CCSPlayerController player, VipPlayer vip, IEnumerable<VipFeature> features)
+    {
+        foreach (var f in features)
+        {
+            string text, icon;
+            try
+            {
+                switch (f.Name)
+                {
+                    case "Health": text = $"{_api.GetFeatureValue<int>(player, f.Name)} HP при возрождении"; icon = "heart"; break;
+                    case "Armor": text = "Броня и шлем"; icon = "shield"; break;
+                    case "DefuseKit": text = "Набор сапёра за CT"; icon = "kit"; break;
+                    case "Grenades": text = "Гранаты при возрождении"; icon = "gren"; break;
+                    case "Healthshot": { var n = _api.GetFeatureValue<int>(player, f.Name); text = n > 1 ? $"Шприц-аптечка ×{n}" : "Шприц-аптечка"; icon = "syringe"; break; }
+                    case "Speed": { var k = _api.GetFeatureValue<float>(player, f.Name); text = $"Скорость ×{k.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)}"; icon = "speed"; break; }
+                    case "Money": text = Money(_api.GetFeatureValue<string>(player, f.Name)); icon = "cash"; break;
+                    case "Vampirism": text = $"Вампиризм: {_api.GetFeatureValue<int>(player, f.Name)}% урона в HP"; icon = "vamp"; break;
+                    case "HealthRegen": text = "Регенерация здоровья"; icon = "regen"; break;
+                    case "Bhop": text = "Распрыжка: зажми пробел"; icon = "bhop"; break;
+                    case "Web": text = "Паутинка после раунда (E)"; icon = "web"; break;
+                    case "AntiFlash": text = "Флешки союзников не слепят"; icon = "flash"; break;
+                    case "NoFallDamage": text = "Без урона от падения"; icon = "fall"; break;
+                    default: if (f.Type is FeatureType.Hide) continue; text = _plugin.Translate(player, f.Name); icon = "plus"; break;
+                }
+            }
+            catch { text = _plugin.Translate(player, f.Name); icon = "plus"; }
+            yield return (text, icon);
+        }
+        // то, что даёт сайт: трейл за игроком (LEGEND и выше) и скидка на наклейки
+        var g = vip.Group?.ToUpperInvariant() ?? "";
+        if (g is "LEGEND" or "TITAN" or "KING") yield return ("Трейл за игроком цвета привилегии", "trail");
+        var disc = g switch { "VIP" => 5, "PREMIUM" => 8, "ELITE" => 11, "LEGEND" => 14, "TITAN" => 17, "KING" => 20, _ => 0 };
+        if (disc > 0) yield return ($"Скидка на наклейки {disc}%", "tag");
+    }
+
+    private static string Money(string? v)
+    {
+        var digits = new string((v ?? "").Where(char.IsDigit).ToArray());
+        return digits.Length > 0 ? $"+${int.Parse(digits):N0} в начале раунда".Replace(",", " ") : "Деньги в начале раунда";
+    }
+
     private static readonly HashSet<string> EquipmentFeatures =
         ["Health", "Armor", "DefuseKit", "Grenades", "Healthshot", "Zeus"];
 
@@ -103,9 +148,9 @@ public class MenuManager
     [
         ("Топ-10 игроков", "css_top", "Лучшие игроки и твоё место", "trophy"), ("Задания дня", "css_quests", "Прогресс и награды за сегодня и неделю", "target"),
         ("Скины", "css_ws", "Надень скины из своего инвентаря", "gun"), ("Модели", "", "Смени модель персонажа", "model"),
-        ("Мой баланс", "css_tk", "Сколько у тебя TasherCoins", "coin"), ("Боевой пропуск", "css_pass", "Твой уровень и награды пропуска", "star")
+        ("Мой баланс", "css_tk", "TasherCoins, заработок за сегодня и скидки", "coin"), ("Боевой пропуск", "css_pass", "Твой уровень, опыт и награды пропуска", "star")
     ];
-    private static string? PanelOf(string cmd) => cmd switch { "css_top" => "top", "css_quests" => "quests", "css_ws" => "skins", "" => "models", _ => null };
+    private static string? PanelOf(string cmd) => cmd switch { "css_top" => "top", "css_quests" => "quests", "css_ws" => "skins", "" => "models", "css_tk" => "wallet", "css_pass" => "pass", _ => null };
 
     // описания и иконки для карточек интерфейса с мышью: бонусы привилегии и настройки эффектов
     private static readonly Dictionary<string, (string, string)> FeatureInfo = new()
@@ -163,43 +208,36 @@ public class MenuManager
         tab("Привилегия");
         if (vip != null)
         {
-            var features = _featureManager.GetFeatures()
-                .Where(f => f.Type is not FeatureType.Hide && vip.HasFeature(f.Name) && !EquipmentFeatures.Contains(f.Name))
+            // Вкладка — памятка: всё, что входит в привилегию, работает всегда и не переключается.
+            // Кнопки только у действий: «Особый раунд» и «Возрождение» (KING).
+            var all = _featureManager.GetFeatures()
+                .Where(f => vip.HasFeature(f.Name))
                 .OrderBy(f => SortKey(f.Name)).ThenBy(f => f.Name).ToList();
-            foreach (var feature in features)
+            var vipNow = vip;
+            foreach (var feature in all.Where(f => ActionFeatures.Contains(f.Name)))
             {
                 var state = vip.FeatureStates.GetValueOrDefault(feature.Name, FeatureState.NoAccess);
-                var args = new FeatureDisplayArgs
-                {
-                    Controller = player, Feature = feature, State = state,
-                    Display = feature.Type is FeatureType.Toggle ? $"[{MenuStateText(player, state, false)}]" : string.Empty
-                };
-                try { feature.OnFeatureDisplay(args); feature.OnFeatureDisplayEvent?.Invoke(args); }
-                catch (Exception e) { _plugin.Logger.LogError("Exception in OnFeatureDisplay of '{feature}': {e}", feature.Name, e); }
-                // модули вроде «Деньги +2000$» заменяют подпись своей — состояние [ВКЛ]/[ВЫКЛ] дописываем, чтобы меню знало, включено ли
-                if (feature.Type is FeatureType.Toggle && state is not FeatureState.NoAccess)
-                {
-                    var st = MenuStateText(player, state, false);
-                    if (!args.Display.TrimEnd().EndsWith(st + "]", StringComparison.OrdinalIgnoreCase)) args.Display = $"{args.Display} [{st}]".Trim();
-                }
                 var name = _plugin.Translate(player, feature.Name);
-                var vipNow = vip;
-                ChatMenuOption opt;
-                if (feature.Name == "CustomRounds" && hud != null)
+                if (feature.Name == "CustomRounds")
                 {
-                    // особый раунд: в интерфейсе с мышью — панель режимов прямо в меню
                     var why = TryCap(SpecialStatusCap)?.Invoke(player) ?? "Особые раунды сейчас недоступны";
-                    opt = menu.AddMenuOption(name, (c, _) => { if (c.IsValid && !VIPCore.Menus.TasherHud.OpenPanel(c, "special")) OnFeatureSelected(c, vipNow, feature); },
+                    var o = menu.AddMenuOption(name, (c, _) => { if (c.IsValid && (hud == null || !VIPCore.Menus.TasherHud.OpenPanel(c, "special"))) OnFeatureSelected(c, vipNow, feature); },
                         state is FeatureState.NoAccess);
-                    Meta(opt, why.Length > 0 ? why : "Выбери режим следующего раунда · раз в 2 раунда", "star", why.Length > 0 ? "Посмотреть" : "Выбрать режим");
-                    continue;
+                    Meta(o, why.Length > 0 ? why : "Выбери режим следующего раунда · раз в 2 раунда", "star", why.Length > 0 ? "Посмотреть" : "Выбрать режим");
                 }
-                opt = menu.AddMenuOption(string.IsNullOrEmpty(args.Display) ? name : $"{name} {args.Display}",
-                    (controller, _) => OnFeatureSelected(controller, vipNow, feature), state is FeatureState.NoAccess);
-                var (fd, fi) = FeatureInfo.GetValueOrDefault(feature.Name, ("Бонус привилегии", "plus"));
-                Meta(opt, fd, fi);
+                else if (feature.Name == "Respawn")
+                {
+                    var dead = !player.PawnIsAlive && player.Team is CsTeam.Terrorist or CsTeam.CounterTerrorist;
+                    var o = menu.AddMenuOption("Возрождение", (c, _) => { if (!c.IsValid) return; VIPCore.Menus.TasherHud.Close(c); OnFeatureSelected(c, vipNow, feature); },
+                        state is FeatureState.NoAccess);
+                    Meta(o, dead ? "Ты погиб — вернись в бой прямо сейчас" : "Раз за раунд: погиб — открой меню и возродись", "respawn", dead ? "Возродиться" : "Доступно после смерти");
+                }
             }
-            if (features.Count == 0) Meta(menu.AddMenuOption("Бонусы выдаются сами", (_, _) => { }, true), "HP, броня и гранаты — при каждом возрождении", "plus", foot: "Работает");
+            foreach (var (text, icon) in PerksOf(player, vip, all.Where(f => !ActionFeatures.Contains(f.Name))))
+            {
+                if (hud != null) hud.Perk(text, icon);
+                else menu.AddMenuOption("✓ " + text, (_, _) => { }, true);
+            }
         }
         else
         {

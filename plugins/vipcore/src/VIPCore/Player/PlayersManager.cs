@@ -351,10 +351,8 @@ public class PlayersManager
             return;
         }
 
-        var state = _cookies.TryGet<int>(player.SteamId.SteamId64, feature.Name, out var cookie)
-            ? (FeatureState)cookie
-            : feature.State;
-
-        player.FeatureStates[feature.Name] = state is FeatureState.NoAccess ? FeatureState.Enabled : state;
+        // TASHER: всё, что входит в привилегию, работает всегда — в меню это памятка, а не переключатели
+        // (раньше выключенное когда-то сохранялось в cookie и могло так и остаться выключенным)
+        player.FeatureStates[feature.Name] = FeatureState.Enabled;
     }
 }

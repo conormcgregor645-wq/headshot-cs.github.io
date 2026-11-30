@@ -11,6 +11,8 @@ REPO="${VIP_REPO:-partiusfabaa/cs2-VIPCore}"
 # ядро и модуль цветного дыма с правками TASHER (меню на WASD, исправленный дым) — собираются на GitHub из plugins/vipcore
 TASHER_ZIP="${VIP_TASHER_ZIP:-https://github.com/conormcgregor645-wq/headshot-cs.github.io/releases/download/vipcore-tasher/VIPCore-tasher.zip}"
 MODS="VIP_Health VIP_Armor VIP_Money VIP_Grenades VIP_DefuseKit VIP_Healthshot VIP_RegenHealth VIP_Vampirism"
+# скорость (TITAN, KING) и возрождение (KING): ставим, если они есть в архиве модулей этой версии ядра
+OPT_MODS="VIP_Speed VIP_Respawn"
 # теги в чате и цвет дыма теперь делает TASHER Style (с учётом клана и купленного на сайте), модули VIP_Tag и VIP_SmokeColor не ставим
 STYLE_ZIP="${TASHER_STYLE_ZIP:-https://github.com/conormcgregor645-wq/headshot-cs.github.io/releases/download/tasherstyle/TasherStyle.zip}"
 # общая библиотека меню CS2MenuManager (форк mrc4tt) — без неё WeaponPaints не регистрирует свои команды (в том числе
@@ -93,6 +95,7 @@ mkdir -p "$PLG" "$CSS/shared" "$CFGD/Modules"
 cp -r "$CA/plugins/VIPCore" "$PLG/"
 cp -r "$CA/shared/VipCoreApi" "$CSS/shared/"
 for m in $MODS; do cp -r "$TMP/m/$m" "$PLG/"; done
+for m in $OPT_MODS; do if [ -f "$TMP/m/$m/$m.dll" ]; then cp -r "$TMP/m/$m" "$PLG/"; MODS="$MODS $m"; else echo "ВНИМАНИЕ: в архиве модулей нет $m — эта способность работать не будет"; fi; done
 # правки TASHER поверх: ядро с меню на WASD, исправленный цветной дым, настройки меню
 rm -rf "$PLG/VIPCore"
 cp -r "$TA/plugins/VIPCore" "$PLG/"
@@ -127,21 +130,21 @@ def nades(fl=1, smoke=0, he=0, fire=0):
     if he: ct["weapon_hegrenade"] = t["weapon_hegrenade"] = 1
     if fire: ct["weapon_incgrenade"] = 1; t["weapon_molotov"] = 1
     return {"CT": ct, "T": t}
-# HP: максимум 120 у KING, у остальных меньше. Способности модуля VIP_Tasher (plugins/vipcore/src/modules/VIP_Tasher):
-# NoFallDamage — все; AntiFlash (флешки союзников не слепят) — ELITE и выше; Web (паутинка после раунда) — LEGEND, TITAN и KING;
-# Bhop (распрыжка) и CustomRounds (особые раунды по заказу) — KING.
+# HP: максимум 120 у KING. Способности: AntiFlash (флешки союзников не слепят) — все; NoFallDamage — с PREMIUM;
+# Web (паутинка после раунда) — LEGEND, TITAN, KING; Speed 1.15 — TITAN и KING; Bhop, CustomRounds (особые раунды) и Respawn (1 возрождение за раунд) — KING.
+# Трейл за игроком (LEGEND+) и скидку на наклейки (до 20%) даёт сайт, здесь их нет.
 groups = {
-  "VIP":     {"Health": 103, "Armor": 100, "Money": "++300",  "Grenades": nades(1), "NoFallDamage": True},
-  "PREMIUM": {"Health": 106, "Armor": 100, "Money": "++500",  "Grenades": nades(1, 1), "DefuseKit": True, "NoFallDamage": True},
+  "VIP":     {"Health": 103, "Armor": 100, "Money": "++300",  "Grenades": nades(1), "AntiFlash": True},
+  "PREMIUM": {"Health": 106, "Armor": 100, "Money": "++500",  "Grenades": nades(1, 1), "DefuseKit": True, "AntiFlash": True, "NoFallDamage": True},
   "ELITE":   {"Health": 110, "Armor": 100, "Money": "++800",  "Grenades": nades(1, 1, 1, 1), "DefuseKit": True, "Healthshot": 1,
-              "NoFallDamage": True, "AntiFlash": True},
+              "AntiFlash": True, "NoFallDamage": True},
   "LEGEND":  {"Health": 113, "Armor": 100, "Money": "++1000", "Grenades": nades(1, 1, 1, 1), "DefuseKit": True, "Healthshot": 1,
-              "NoFallDamage": True, "AntiFlash": True, "Web": True},
+              "AntiFlash": True, "NoFallDamage": True, "Web": True},
   "TITAN":   {"Health": 116, "Armor": 100, "Money": "++1500", "Grenades": nades(1, 1, 1, 1), "DefuseKit": True, "Healthshot": 2,
-              "HealthRegen": {"Health": 5, "Delay": 5, "Interval": 2}, "Vampirism": 10, "NoFallDamage": True, "AntiFlash": True, "Web": True},
+              "HealthRegen": {"Health": 5, "Delay": 5, "Interval": 2}, "Vampirism": 10, "AntiFlash": True, "NoFallDamage": True, "Web": True, "Speed": 1.15},
   "KING":    {"Health": 120, "Armor": 100, "Money": "++2000", "Grenades": nades(1, 1, 1, 1), "DefuseKit": True, "Healthshot": 2,
-              "HealthRegen": {"Health": 5, "Delay": 5, "Interval": 2}, "Vampirism": 15, "NoFallDamage": True, "AntiFlash": True,
-              "Web": True, "Bhop": True, "CustomRounds": True},
+              "HealthRegen": {"Health": 5, "Delay": 5, "Interval": 2}, "Vampirism": 15, "AntiFlash": True, "NoFallDamage": True,
+              "Web": True, "Speed": 1.15, "Bhop": True, "CustomRounds": True, "Respawn": 1},
 }
 json.dump(core, open(os.path.join(d, "vip_core.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 sd = os.path.join(os.path.dirname(d), "TasherStyle"); os.makedirs(sd, exist_ok=True)
