@@ -207,6 +207,14 @@ const call = async (cookie, p, body, h = {}) => { const r = await fetch(B + p, b
       r = (await call(C, "/api/me")).j; ok(r.loadout.some(l => l.id === pick.id && l.team === "t"), "надетое в игре видно на сайте", r.loadout);
       r = await call("", "/api/game/equip", { sid: "76561190000000009", id: pick.id, team: "t", on: false }, { "x-game-key": "nope" }); ok(r.s === 403, "надеть из игры без ключа нельзя", r);
     }
+    const gget = async (u, key = "gk-test") => { const x = await fetch(B + u, { headers: { "x-game-key": key } }); return { s: x.status, j: await x.json().catch(() => null) }; };
+    r = await gget("/api/game/top?sid=76561190000000009"); ok(r.s === 200 && Array.isArray(r.j.list) && r.j.list.length <= 10 && "me" in r.j, "топ-10 для меню в игре", r.j);
+    r = await gget("/api/game/top?sid=1&period=all"); ok(r.s === 200 && r.j.period === "all", "топ за всё время для меню", r.j && r.j.period);
+    r = await gget("/api/game/top?sid=76561190000000009", "nope"); ok(r.s === 403, "топ для игры без ключа не отдаётся", r);
+    r = await gget("/api/game/quests?sid=76561190000000009"); ok(r.s === 200 && r.j.list.length === 3 && r.j.list.every(q => q.n && q.g > 0 && "h" in q && "r" in q) && r.j.week.list.length > 0, "задания дня и недели для меню", r.j);
+    r = await gget("/api/game/models?sid=76561190000000009"); ok(r.s === 200 && Array.isArray(r.j.list), "модели игрока для меню", r.j);
+    r = await call("", "/api/game/model", { sid: "76561190000000009", id: "md_nope" }, { "x-game-key": "gk-test" }); ok(r.s === 400, "чужую/несуществующую модель не надеть из игры", r);
+    r = await call("", "/api/game/model", { sid: "76561190000000009", id: null }, { "x-game-key": "gk-test" }); ok(r.s === 200 && r.j.eq === null, "снять модель из игры", r);
   }
   // статистика из журнала игрового сервера
   {

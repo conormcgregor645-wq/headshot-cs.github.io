@@ -2,6 +2,7 @@
 	<!-- TASHER: меню сервера (!menu / !vip) в стиле сайта. Тексты и классы пишет плагин VIPCore (Menus/TasherHud.cs):
 	     переменные {s:...} на панели tm_dialog, классы TmHidden / TmActive / TmOn / TmOff / TmLocked / TmBuy / TmSkins,
 	     иконки карточек — класс ic-<имя>, картинка скина — пара классов w<N> k<N> (tasher_skins.css).
+	     Панели внутри меню: TmSkins (скины и модели — TmModels), TmTop (топ-10), TmQuests (задания); у всех — TmSub.
 	     Скриптов в custom_hud_layout нет — клики приходят на сервер по id кнопки. Собирается tools/menu/Build-Menu.ps1. -->
 	<styles>
 		<include src="s2r://panorama/styles/custom_game/tasher_menu.vcss_c" />
@@ -231,7 +232,6 @@
 						<Label hittest="false" text="{s:k7}" />
 					</Button>
 				</Panel>
-				<Label class="tm-sk-empty" hittest="false" text="{s:skempty}" />
 				<Panel class="tm-sk-grid" hittest="true">
 					<Panel id="tm_s0" class="tm-sk" hittest="true">
 						<Button id="tm_s0p" class="tm-sk-pic">
@@ -415,6 +415,205 @@
 					</Panel>
 				</Panel>
 			</Panel>
+			<Panel class="tm-top" hittest="true">
+				<Panel class="tm-tabs tm-cats" hittest="true">
+					<Button id="tm_tp0" class="tm-tab">
+						<Label hittest="false" text="Этот месяц" />
+					</Button>
+					<Button id="tm_tp1" class="tm-tab">
+						<Label hittest="false" text="Всё время" />
+					</Button>
+				</Panel>
+				<Panel class="tm-tr tm-tr-head" hittest="false">
+					<Label class="tm-tr-p" hittest="false" text="#" />
+					<Label class="tm-tr-n" hittest="false" text="Игрок" />
+					<Label class="tm-tr-k" hittest="false" text="Убийства" />
+					<Label class="tm-tr-kd" hittest="false" text="K/D" />
+					<Label class="tm-tr-s" hittest="false" text="Очки" />
+				</Panel>
+				<Panel id="tm_r0" class="tm-tr" hittest="false">
+					<Panel class="tm-tr-pb" hittest="false">
+						<Label hittest="false" text="{s:r0p}" />
+					</Panel>
+					<Label class="tm-tr-n" hittest="false" text="{s:r0n}" />
+					<Label class="tm-tr-k" hittest="false" text="{s:r0k}" />
+					<Label class="tm-tr-kd" hittest="false" text="{s:r0kd}" />
+					<Label class="tm-tr-s" hittest="false" text="{s:r0s}" />
+				</Panel>
+				<Panel id="tm_r1" class="tm-tr" hittest="false">
+					<Panel class="tm-tr-pb" hittest="false">
+						<Label hittest="false" text="{s:r1p}" />
+					</Panel>
+					<Label class="tm-tr-n" hittest="false" text="{s:r1n}" />
+					<Label class="tm-tr-k" hittest="false" text="{s:r1k}" />
+					<Label class="tm-tr-kd" hittest="false" text="{s:r1kd}" />
+					<Label class="tm-tr-s" hittest="false" text="{s:r1s}" />
+				</Panel>
+				<Panel id="tm_r2" class="tm-tr" hittest="false">
+					<Panel class="tm-tr-pb" hittest="false">
+						<Label hittest="false" text="{s:r2p}" />
+					</Panel>
+					<Label class="tm-tr-n" hittest="false" text="{s:r2n}" />
+					<Label class="tm-tr-k" hittest="false" text="{s:r2k}" />
+					<Label class="tm-tr-kd" hittest="false" text="{s:r2kd}" />
+					<Label class="tm-tr-s" hittest="false" text="{s:r2s}" />
+				</Panel>
+				<Panel id="tm_r3" class="tm-tr" hittest="false">
+					<Panel class="tm-tr-pb" hittest="false">
+						<Label hittest="false" text="{s:r3p}" />
+					</Panel>
+					<Label class="tm-tr-n" hittest="false" text="{s:r3n}" />
+					<Label class="tm-tr-k" hittest="false" text="{s:r3k}" />
+					<Label class="tm-tr-kd" hittest="false" text="{s:r3kd}" />
+					<Label class="tm-tr-s" hittest="false" text="{s:r3s}" />
+				</Panel>
+				<Panel id="tm_r4" class="tm-tr" hittest="false">
+					<Panel class="tm-tr-pb" hittest="false">
+						<Label hittest="false" text="{s:r4p}" />
+					</Panel>
+					<Label class="tm-tr-n" hittest="false" text="{s:r4n}" />
+					<Label class="tm-tr-k" hittest="false" text="{s:r4k}" />
+					<Label class="tm-tr-kd" hittest="false" text="{s:r4kd}" />
+					<Label class="tm-tr-s" hittest="false" text="{s:r4s}" />
+				</Panel>
+				<Panel id="tm_r5" class="tm-tr" hittest="false">
+					<Panel class="tm-tr-pb" hittest="false">
+						<Label hittest="false" text="{s:r5p}" />
+					</Panel>
+					<Label class="tm-tr-n" hittest="false" text="{s:r5n}" />
+					<Label class="tm-tr-k" hittest="false" text="{s:r5k}" />
+					<Label class="tm-tr-kd" hittest="false" text="{s:r5kd}" />
+					<Label class="tm-tr-s" hittest="false" text="{s:r5s}" />
+				</Panel>
+				<Panel id="tm_r6" class="tm-tr" hittest="false">
+					<Panel class="tm-tr-pb" hittest="false">
+						<Label hittest="false" text="{s:r6p}" />
+					</Panel>
+					<Label class="tm-tr-n" hittest="false" text="{s:r6n}" />
+					<Label class="tm-tr-k" hittest="false" text="{s:r6k}" />
+					<Label class="tm-tr-kd" hittest="false" text="{s:r6kd}" />
+					<Label class="tm-tr-s" hittest="false" text="{s:r6s}" />
+				</Panel>
+				<Panel id="tm_r7" class="tm-tr" hittest="false">
+					<Panel class="tm-tr-pb" hittest="false">
+						<Label hittest="false" text="{s:r7p}" />
+					</Panel>
+					<Label class="tm-tr-n" hittest="false" text="{s:r7n}" />
+					<Label class="tm-tr-k" hittest="false" text="{s:r7k}" />
+					<Label class="tm-tr-kd" hittest="false" text="{s:r7kd}" />
+					<Label class="tm-tr-s" hittest="false" text="{s:r7s}" />
+				</Panel>
+				<Panel id="tm_r8" class="tm-tr" hittest="false">
+					<Panel class="tm-tr-pb" hittest="false">
+						<Label hittest="false" text="{s:r8p}" />
+					</Panel>
+					<Label class="tm-tr-n" hittest="false" text="{s:r8n}" />
+					<Label class="tm-tr-k" hittest="false" text="{s:r8k}" />
+					<Label class="tm-tr-kd" hittest="false" text="{s:r8kd}" />
+					<Label class="tm-tr-s" hittest="false" text="{s:r8s}" />
+				</Panel>
+				<Panel id="tm_r9" class="tm-tr" hittest="false">
+					<Panel class="tm-tr-pb" hittest="false">
+						<Label hittest="false" text="{s:r9p}" />
+					</Panel>
+					<Label class="tm-tr-n" hittest="false" text="{s:r9n}" />
+					<Label class="tm-tr-k" hittest="false" text="{s:r9k}" />
+					<Label class="tm-tr-kd" hittest="false" text="{s:r9kd}" />
+					<Label class="tm-tr-s" hittest="false" text="{s:r9s}" />
+				</Panel>
+				<Panel id="tm_rme" class="tm-tr" hittest="false">
+					<Panel class="tm-tr-pb" hittest="false">
+						<Label hittest="false" text="{s:rmp}" />
+					</Panel>
+					<Label class="tm-tr-n" hittest="false" text="{s:rmn}" />
+					<Label class="tm-tr-k" hittest="false" text="{s:rmk}" />
+					<Label class="tm-tr-kd" hittest="false" text="{s:rmkd}" />
+					<Label class="tm-tr-s" hittest="false" text="{s:rms}" />
+				</Panel>
+			</Panel>
+			<Panel class="tm-quests" hittest="true">
+				<Label class="tm-section" hittest="false" text="Задания дня" />
+				<Panel class="tm-q-grid" hittest="false">
+					<Panel id="tm_q0" class="tm-q" hittest="false">
+						<Panel class="tm-card-top" hittest="false">
+							<Label class="tm-q-l" hittest="false" text="{s:q0l}" />
+							<Panel class="tm-cb" hittest="false">
+								<Panel class="tm-cb-ic" hittest="false" />
+							</Panel>
+						</Panel>
+						<Label class="tm-q-n" hittest="false" text="{s:q0n}" />
+						<Panel class="tm-q-bar" hittest="false">
+							<Panel class="tm-q-fill" hittest="false" />
+						</Panel>
+						<Panel class="tm-q-foot" hittest="false">
+							<Label class="tm-q-h" hittest="false" text="{s:q0h}" />
+							<Label class="tm-q-r" hittest="false" text="{s:q0r}" />
+						</Panel>
+					</Panel>
+					<Panel id="tm_q1" class="tm-q" hittest="false">
+						<Panel class="tm-card-top" hittest="false">
+							<Label class="tm-q-l" hittest="false" text="{s:q1l}" />
+							<Panel class="tm-cb" hittest="false">
+								<Panel class="tm-cb-ic" hittest="false" />
+							</Panel>
+						</Panel>
+						<Label class="tm-q-n" hittest="false" text="{s:q1n}" />
+						<Panel class="tm-q-bar" hittest="false">
+							<Panel class="tm-q-fill" hittest="false" />
+						</Panel>
+						<Panel class="tm-q-foot" hittest="false">
+							<Label class="tm-q-h" hittest="false" text="{s:q1h}" />
+							<Label class="tm-q-r" hittest="false" text="{s:q1r}" />
+						</Panel>
+					</Panel>
+					<Panel id="tm_q2" class="tm-q" hittest="false">
+						<Panel class="tm-card-top" hittest="false">
+							<Label class="tm-q-l" hittest="false" text="{s:q2l}" />
+							<Panel class="tm-cb" hittest="false">
+								<Panel class="tm-cb-ic" hittest="false" />
+							</Panel>
+						</Panel>
+						<Label class="tm-q-n" hittest="false" text="{s:q2n}" />
+						<Panel class="tm-q-bar" hittest="false">
+							<Panel class="tm-q-fill" hittest="false" />
+						</Panel>
+						<Panel class="tm-q-foot" hittest="false">
+							<Label class="tm-q-h" hittest="false" text="{s:q2h}" />
+							<Label class="tm-q-r" hittest="false" text="{s:q2r}" />
+						</Panel>
+					</Panel>
+				</Panel>
+				<Label class="tm-q-bonus" hittest="false" text="{s:qbonus}" />
+				<Label class="tm-section tm-q-wk" hittest="false" text="{s:qweek}" />
+				<Panel id="tm_w0" class="tm-w" hittest="false">
+					<Label class="tm-w-l" hittest="false" text="{s:w0l}" />
+					<Label class="tm-w-n" hittest="false" text="{s:w0n}" />
+					<Panel class="tm-q-bar tm-w-bar" hittest="false">
+						<Panel class="tm-q-fill" hittest="false" />
+					</Panel>
+					<Label class="tm-w-h" hittest="false" text="{s:w0h}" />
+					<Label class="tm-w-r" hittest="false" text="{s:w0r}" />
+				</Panel>
+				<Panel id="tm_w1" class="tm-w" hittest="false">
+					<Label class="tm-w-l" hittest="false" text="{s:w1l}" />
+					<Label class="tm-w-n" hittest="false" text="{s:w1n}" />
+					<Panel class="tm-q-bar tm-w-bar" hittest="false">
+						<Panel class="tm-q-fill" hittest="false" />
+					</Panel>
+					<Label class="tm-w-h" hittest="false" text="{s:w1h}" />
+					<Label class="tm-w-r" hittest="false" text="{s:w1r}" />
+				</Panel>
+				<Panel id="tm_w2" class="tm-w" hittest="false">
+					<Label class="tm-w-l" hittest="false" text="{s:w2l}" />
+					<Label class="tm-w-n" hittest="false" text="{s:w2n}" />
+					<Panel class="tm-q-bar tm-w-bar" hittest="false">
+						<Panel class="tm-q-fill" hittest="false" />
+					</Panel>
+					<Label class="tm-w-h" hittest="false" text="{s:w2h}" />
+					<Label class="tm-w-r" hittest="false" text="{s:w2r}" />
+				</Panel>
+			</Panel>
+			<Label class="tm-sk-empty" hittest="false" text="{s:skempty}" />
 			<Panel class="tm-foot" hittest="true">
 				<Label class="tm-status" hittest="false" text="{s:status}" />
 				<Label class="tm-hint" hittest="false" text="{s:hint}" />

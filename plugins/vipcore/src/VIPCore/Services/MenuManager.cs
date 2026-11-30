@@ -96,6 +96,15 @@ public class MenuManager
         ("Мой баланс", "css_tk", "Сколько у тебя TasherCoins", "coin"), ("Задания дня", "css_quests", "Что сделать сегодня за награду", "target"),
         ("Боевой пропуск", "css_pass", "Твой уровень и награды пропуска", "star"), ("Скины", "css_ws", "Надень скины из своего инвентаря", "gun")
     ];
+    // вкладка «Игра» в интерфейсе с мышью: шесть карточек (ровно две строки по три), у четырёх — своя панель в меню
+    private static readonly (string Name, string Cmd, string Desc, string Icon)[] HudGameItems =
+    [
+        ("Топ-10 игроков", "css_top", "Лучшие игроки и твоё место", "trophy"), ("Задания дня", "css_quests", "Прогресс и награды за сегодня и неделю", "target"),
+        ("Скины", "css_ws", "Надень скины из своего инвентаря", "gun"), ("Модели", "", "Смени модель персонажа", "model"),
+        ("Мой баланс", "css_tk", "Сколько у тебя TasherCoins", "coin"), ("Боевой пропуск", "css_pass", "Твой уровень и награды пропуска", "star")
+    ];
+    private static string? PanelOf(string cmd) => cmd switch { "css_top" => "top", "css_quests" => "quests", "css_ws" => "skins", "" => "models", _ => null };
+
     // описания и иконки для карточек интерфейса с мышью: бонусы привилегии и настройки эффектов
     private static readonly Dictionary<string, (string, string)> FeatureInfo = new()
     {
@@ -134,7 +143,7 @@ public class MenuManager
                 hud = new VIPCore.Menus.TasherHud(title, _plugin) { StartTab = startTab, SideKey = "Привилегия", SideValue = vip != null ? title : "нет" };
                 hud.Notes["Привилегия"] = vip != null ? "Бонусы привилегии · включаются и выключаются здесь" : "Привилегия даёт бонусы в каждом раунде";
                 hud.Notes["Настройки"] = "Эффекты, которые видишь только ты · некупленные — на сайте";
-                hud.Notes["Игра"] = "Статистика придёт в чат · скины открываются здесь";
+                hud.Notes["Игра"] = "Топ, задания, скины и модели открываются прямо здесь";
                 menu = hud; tab = hud.Tab; break;
             case 1: { var pm = new VIPCore.Menus.TasherPanel(title, _plugin) { StartTab = startTab }; menu = pm; tab = pm.Tab; break; }
             default: { var tm = new VIPCore.Menus.TasherMenu(title, _plugin) { StartTab = startTab }; menu = tm; tab = tm.Tab; break; }
@@ -208,16 +217,19 @@ public class MenuManager
 
         // 3. Игра: рейтинг, TasherCoins, задания, пропуск — ответ приходит в чат
         tab("Игра");
-        foreach (var (name, cmd, desc, icon) in GameItems)
+        // В интерфейсе с мышью топ, задания, скины и модели открываются панелями прямо в меню («Моё место» — внутри топа);
+        // в остальных видах меню — команда, ответ приходит в чат.
+        var items = hud != null && VIPCore.Menus.TasherSite.Enabled ? HudGameItems : GameItems;
+        foreach (var (name, cmd, desc, icon) in items)
         {
-            // «Скины» в интерфейсе с мышью открывают панель инвентаря прямо в меню; в остальных видах — команда в чат
-            var skins = cmd == "css_ws";
+            var panel = hud != null ? PanelOf(cmd) : null;
             Meta(menu.AddMenuOption(name, (c, _) =>
             {
                 if (!c.IsValid) return;
-                if (skins && hud != null && VIPCore.Menus.TasherHud.OpenSkins(c)) return;
-                VIPCore.Menus.TasherHud.Close(c); c.ExecuteClientCommandFromServer(cmd);
-            }), desc, icon, skins && hud != null ? "Открыть" : "Показать");
+                if (panel != null && VIPCore.Menus.TasherHud.OpenPanel(c, panel)) return;
+                VIPCore.Menus.TasherHud.Close(c);
+                if (cmd.Length > 0) c.ExecuteClientCommandFromServer(cmd);
+            }), desc, icon, panel != null ? "Открыть" : "Показать");
         }
 
         menu.Open(player);
