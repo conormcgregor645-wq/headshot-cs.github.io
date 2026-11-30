@@ -166,6 +166,7 @@ public partial class TasherStyle : BasePlugin, IPluginConfig<StyleConfig>
         AddCommandListener("say_team", (p, i) => HandleChat(p, i, true), HookMode.Pre);
         RegisterListener<Listeners.OnEntitySpawned>(OnEntitySpawned);
         RegisterSettingsCaps();
+        RegisterSpecialCaps();
         LoadEffects();
         LoadInfo();
         LoadPunish();

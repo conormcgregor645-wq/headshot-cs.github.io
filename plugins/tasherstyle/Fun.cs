@@ -36,6 +36,7 @@ public partial class TasherStyle
         ["onehp"] = new("1 HP: пистолеты", "у всех P250 и 1 HP — любое попадание смертельно", new[] { "weapon_p250" }, new ushort[] { 36 }, false, 1),
         ["nades"] = new("Война гранат", "у всех бесконечные HE-гранаты и броня", new[] { "weapon_hegrenade" }, new ushort[] { 44 }, true),
         ["invis"] = new("Невидимки", "все почти невидимы, у всех только нож — слушай шаги", Array.Empty<string>(), Array.Empty<ushort>(), false),
+        ["invisall"] = new("Невидимки с оружием", "игроков не видно, видно только их оружие; закупка обычная", Array.Empty<string>(), Array.Empty<ushort>(), false, Free: true),
         ["wh"] = new("Все с ВХ", "все видят всех сквозь стены, оружие обычное", Array.Empty<string>(), Array.Empty<ushort>(), false, Free: true),
         ["hs"] = new("Только в голову", "урон проходит только в голову, оружие обычное", Array.Empty<string>(), Array.Empty<ushort>(), false, Free: true, NeedCvar: "mp_damage_headshot_only"),
         ["bhop"] = new("Распрыжка", "зажми пробел — прыжки сами, оружие обычное", Array.Empty<string>(), Array.Empty<ushort>(), false, Free: true, NeedCvar: "sv_autobunnyhopping"),
@@ -50,6 +51,8 @@ public partial class TasherStyle
     private SpecialMode? _special;
     private string _specialKind = "", _lastSpecial = "";
     private string? _forcedSpecial;
+    private string _forcedBy = "";
+    private readonly Dictionary<ulong, int> _kingRoundAt = new(); // SteamID → с какого раунда (счётчик _roundNo из Balance.cs) KING снова может заказать особый раунд
     private DateTime _specialAt;
     private int _sinceSpecial, _specialGap = 2;
     private bool _acqHooked;
@@ -123,7 +126,7 @@ public partial class TasherStyle
         RegisterListener<Listeners.OnMapStart>(_ =>
         {
             _glows.Clear(); // сущности прошлой карты уже удалены
-            RestoreSpecial(); _forcedSpecial = null; _resetNext.Clear(); _sinceSpecial = 0; _specialGap = NextGap(); _rulesProxy = null;
+            RestoreSpecial(); _forcedSpecial = null; _forcedBy = ""; _kingRoundAt.Clear(); _resetNext.Clear(); _sinceSpecial = 0; _specialGap = NextGap(); _rulesProxy = null;
         });
         AddCommand("css_special", "Следующий раунд — особый: css_special <режим|random|off>", CmdSpecial);
         // запрет закупки и подбора чужого оружия на время особого раунда
@@ -219,11 +222,13 @@ public partial class TasherStyle
             var slots = _resetNext.ToArray(); _resetNext.Clear();
             AddTimer(0.2f, () => { if (_special is { Free: false }) return; foreach (var s in slots) { var p = Utilities.GetPlayerFromSlot(s); if (p != null) ResetLoadout(p); } }, TimerFlags.STOP_ON_MAPCHANGE);
         }
-        if (!Config.FunEnabled) return HookResult.Continue;
+        // раунд, заказанный KING (или админом), запускается и когда случайные особые раунды выключены (FunEnabled)
+        string? kind = null;
+        if (_forcedSpecial != null) { kind = _forcedSpecial; _forcedSpecial = null; _forcedBy = ""; }
+        if (kind == null && !Config.FunEnabled) return HookResult.Continue;
         int round = rules.TotalRoundsPlayed + 1, max = ConInt("mp_maxrounds", 24), half = max / 2;
         _sinceSpecial++;
-        string? kind = null;
-        if (_forcedSpecial != null) { kind = _forcedSpecial; _forcedSpecial = null; }
+        if (kind != null) { }
         else if (round != 1 && round != half + 1 && (max <= 0 || round <= max) && _sinceSpecial >= _specialGap && HumansInTeams() >= Math.Max(1, Config.SpecialMinHumans))
         {
             var all = Config.SpecialModes.Where(k => SpecialModes.TryGetValue(k, out var x) && ModeReady(x)).Distinct().ToList();
@@ -286,6 +291,7 @@ public partial class TasherStyle
         }
         if (!force) return;
         if (_specialKind == "invis") SetAlpha(pawn, 25);
+        if (_specialKind == "invisall") SetAlpha(pawn, 0);
         if (_specialKind == "wh") AddGlow(p);
     }
 
@@ -363,7 +369,7 @@ public partial class TasherStyle
         foreach (var (k, v) in _cvarOrig) Server.ExecuteCommand($"{k} {v}");
         _cvarOrig.Clear();
         foreach (var s in _glows.Keys.ToArray()) RemoveGlow(s);
-        if (_specialKind == "invis")
+        if (_specialKind is "invis" or "invisall")
             foreach (var p in Utilities.GetPlayers())
                 if (p is { IsValid: true } && p.PlayerPawn.Value is { IsValid: true } pawn) SetAlpha(pawn, 255);
         _special = null; _specialKind = "";

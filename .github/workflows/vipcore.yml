@@ -21,6 +21,7 @@ jobs:
           dotnet publish VipCoreApi/VipCoreApi.csproj -c Release -p:Version=2.0.3 -o ../out/VipCoreApi
           dotnet publish VIPCore/VIPCore.csproj -c Release -p:Version=2.0.3 -o ../out/VIPCore
           dotnet publish modules/VIP_SmokeColor/VIP_SmokeColor.csproj -c Release -p:Version=2.0.3 -o ../out/VIP_SmokeColor
+          dotnet publish modules/VIP_Tasher/VIP_Tasher.csproj -c Release -p:Version=2.0.3 -o ../out/VIP_Tasher
       - name: Package
         working-directory: plugins/vipcore
         run: |
@@ -34,8 +35,9 @@ jobs:
           cp -r out/VIPCore $P/plugins/VIPCore
           cp -r src/VIPCore/lang $P/plugins/VIPCore/lang
           mkdir -p $P/plugins/VIP_SmokeColor && cp out/VIP_SmokeColor/VIP_SmokeColor.dll $P/plugins/VIP_SmokeColor/
+          mkdir -p $P/plugins/VIP_Tasher && cp out/VIP_Tasher/VIP_Tasher.dll $P/plugins/VIP_Tasher/
           cp cs2menumanager.toml $P/shared/CS2MenuManager/config.toml
-          test -f $P/plugins/VIPCore/VIPCore.dll && test -f $P/plugins/VIPCore/CS2MenuManager.dll && test -f $P/plugins/VIP_SmokeColor/VIP_SmokeColor.dll
+          test -f $P/plugins/VIPCore/VIPCore.dll && test -f $P/plugins/VIPCore/CS2MenuManager.dll && test -f $P/plugins/VIP_SmokeColor/VIP_SmokeColor.dll && test -f $P/plugins/VIP_Tasher/VIP_Tasher.dll
           (cd pkg && zip -qr ../VIPCore-tasher.zip addons)
           unzip -l VIPCore-tasher.zip
       - name: Release

@@ -65,7 +65,7 @@ public class MenuManager
     }
 
     private static readonly string[] TasherOrder =
-        ["Health", "Armor", "DefuseKit", "Grenades", "Healthshot", "Zeus", "Money", "HealthRegen", "Vampirism"];
+        ["Health", "Armor", "DefuseKit", "Grenades", "Healthshot", "Zeus", "CustomRounds", "Money", "HealthRegen", "Vampirism", "Bhop", "Web", "AntiFlash", "NoFallDamage"];
 
     private static readonly HashSet<string> EquipmentFeatures =
         ["Health", "Armor", "DefuseKit", "Grenades", "Healthshot", "Zeus"];
@@ -88,6 +88,8 @@ public class MenuManager
     private static readonly PluginCapability<Func<CCSPlayerController, (string Name, int State)[]>> SettingsCap = new("tasher:settings");
     private static readonly PluginCapability<Action<CCSPlayerController, int>> SettingsToggleCap = new("tasher:settings_toggle");
     private const string Site = "tashercs.ru";
+    // особые раунды по заказу KING (TASHER Style, KingRounds.cs)
+    private static readonly PluginCapability<Func<CCSPlayerController, string>> SpecialStatusCap = new("tasher:special_status");
 
     // пункты вкладки «Игра»: название, команда (ответ приходит в чат), описание и иконка карточки (имя SVG в аддоне меню)
     private static readonly (string Name, string Cmd, string Desc, string Icon)[] GameItems =
@@ -110,6 +112,9 @@ public class MenuManager
     {
         ["Money"] = ("Доплата к деньгам в начале раунда", "cash"), ["HealthRegen"] = ("Здоровье восстанавливается вне боя", "regen"),
         ["Vampirism"] = ("Часть урона возвращается здоровьем", "vamp"),
+        ["NoFallDamage"] = ("Прыгай с любой высоты без урона", "fall"), ["AntiFlash"] = ("Флешки союзников тебя не слепят", "flash"),
+        ["Bhop"] = ("Зажми пробел — прыжки идут сами", "bhop"), ["Web"] = ("После раунда зажми E и лети, куда смотришь", "web"),
+        ["CustomRounds"] = ("Выбери режим следующего раунда · раз в 2 раунда", "star"),
     };
     private static readonly Dictionary<string, (string, string)> SettingInfo = new()
     {
@@ -179,7 +184,17 @@ public class MenuManager
                 }
                 var name = _plugin.Translate(player, feature.Name);
                 var vipNow = vip;
-                var opt = menu.AddMenuOption(string.IsNullOrEmpty(args.Display) ? name : $"{name} {args.Display}",
+                ChatMenuOption opt;
+                if (feature.Name == "CustomRounds" && hud != null)
+                {
+                    // особый раунд: в интерфейсе с мышью — панель режимов прямо в меню
+                    var why = TryCap(SpecialStatusCap)?.Invoke(player) ?? "Особые раунды сейчас недоступны";
+                    opt = menu.AddMenuOption(name, (c, _) => { if (c.IsValid && !VIPCore.Menus.TasherHud.OpenPanel(c, "special")) OnFeatureSelected(c, vipNow, feature); },
+                        state is FeatureState.NoAccess);
+                    Meta(opt, why.Length > 0 ? why : "Выбери режим следующего раунда · раз в 2 раунда", "star", why.Length > 0 ? "Посмотреть" : "Выбрать режим");
+                    continue;
+                }
+                opt = menu.AddMenuOption(string.IsNullOrEmpty(args.Display) ? name : $"{name} {args.Display}",
                     (controller, _) => OnFeatureSelected(controller, vipNow, feature), state is FeatureState.NoAccess);
                 var (fd, fi) = FeatureInfo.GetValueOrDefault(feature.Name, ("Бонус привилегии", "plus"));
                 Meta(opt, fd, fi);
