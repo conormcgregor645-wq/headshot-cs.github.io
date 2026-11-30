@@ -26,6 +26,56 @@ public static class TasherSite
         [JsonPropertyName("ect")] public bool OnCt { get; set; }
     }
 
+    public sealed class TopRow
+    {
+        [JsonPropertyName("p")] public int Place { get; set; }
+        [JsonPropertyName("n")] public string Name { get; set; } = "";
+        [JsonPropertyName("pts")] public long Pts { get; set; }
+        [JsonPropertyName("k")] public int Kills { get; set; }
+        [JsonPropertyName("d")] public int Deaths { get; set; }
+    }
+    public sealed class TopReply
+    {
+        [JsonPropertyName("list")] public List<TopRow> List { get; set; } = new();
+        [JsonPropertyName("me")] public TopRow? Me { get; set; }
+    }
+    public sealed class Quest
+    {
+        [JsonPropertyName("n")] public string Name { get; set; } = "";
+        [JsonPropertyName("l")] public string Level { get; set; } = "";
+        [JsonPropertyName("g")] public int Goal { get; set; }
+        [JsonPropertyName("h")] public int Have { get; set; }
+        [JsonPropertyName("d")] public bool Done { get; set; }
+        [JsonPropertyName("r")] public long Reward { get; set; }
+    }
+    public sealed class QuestWeek
+    {
+        [JsonPropertyName("ends")] public long Ends { get; set; }
+        [JsonPropertyName("list")] public List<Quest> List { get; set; } = new();
+    }
+    public sealed class QuestReply
+    {
+        [JsonPropertyName("list")] public List<Quest> List { get; set; } = new();
+        [JsonPropertyName("bonus")] public bool Bonus { get; set; }
+        [JsonPropertyName("bonusTk")] public long BonusTk { get; set; }
+        [JsonPropertyName("ends")] public long Ends { get; set; }
+        [JsonPropertyName("now")] public long Now { get; set; }
+        [JsonPropertyName("week")] public QuestWeek Week { get; set; } = new();
+    }
+    public sealed class Model
+    {
+        [JsonPropertyName("id")] public string Id { get; set; } = "";
+        [JsonPropertyName("n")] public string Name { get; set; } = "";
+        [JsonPropertyName("vip")] public string Vip { get; set; } = "";
+        [JsonPropertyName("until")] public long Until { get; set; }
+        [JsonPropertyName("on")] public bool On { get; set; }
+    }
+    private sealed class ModelsReply
+    {
+        [JsonPropertyName("list")] public List<Model>? List { get; set; }
+        [JsonPropertyName("now")] public long Now { get; set; }
+    }
+
     private sealed class InvReply { [JsonPropertyName("items")] public List<Skin>? Items { get; set; } }
     private sealed class ErrReply { [JsonPropertyName("error")] public string? Error { get; set; } }
 
@@ -72,6 +122,56 @@ public static class TasherSite
             return (r?.Items ?? new List<Skin>(), "");
         }
         catch { return (null, "Сайт не ответил, попробуй через минуту"); }
+    }
+
+    private static async Task<(T? Value, string Error)> GetJson<T>(string path, bool needAccount) where T : class
+    {
+        var c = Config();
+        if (c == null) return (null, "Меню ещё не подключено к сайту");
+        try
+        {
+            using var req = new HttpRequestMessage(HttpMethod.Get, c.Value.Url + path);
+            req.Headers.Add("x-game-key", c.Value.Key);
+            using var res = await Http.SendAsync(req);
+            if (needAccount && res.StatusCode == System.Net.HttpStatusCode.NotFound) return (null, "Зайди на tashercs.ru через Steam — там твой инвентарь");
+            if (!res.IsSuccessStatusCode) return (null, "Сайт не ответил, попробуй через минуту");
+            return (await res.Content.ReadFromJsonAsync<T>(), "");
+        }
+        catch { return (null, "Сайт не ответил, попробуй через минуту"); }
+    }
+
+    public static Task<(TopReply? Value, string Error)> Top(ulong steamId, bool allTime) =>
+        GetJson<TopReply>($"/api/game/top?sid={steamId}{(allTime ? "&period=all" : "")}", false);
+
+    public static Task<(QuestReply? Value, string Error)> Quests(ulong steamId) =>
+        GetJson<QuestReply>($"/api/game/quests?sid={steamId}", false);
+
+    /// <summary>Модели игрока; Until — переведено в «сколько дней осталось» по часам сайта.</summary>
+    public static async Task<(List<Model>? Items, long Now, string Error)> Models(ulong steamId)
+    {
+        var (r, err) = await GetJson<ModelsReply>($"/api/game/models?sid={steamId}", true);
+        return (r?.List, r?.Now ?? 0, err);
+    }
+
+    /// <summary>Надеть модель (id) или снять (null). Пусто — получилось, иначе текст ошибки.</summary>
+    public static async Task<string> SetModel(ulong steamId, string? id)
+    {
+        var c = Config();
+        if (c == null) return "Меню ещё не подключено к сайту";
+        try
+        {
+            using var req = new HttpRequestMessage(HttpMethod.Post, $"{c.Value.Url}/api/game/model")
+            {
+                Content = JsonContent.Create(new { sid = steamId.ToString(), id })
+            };
+            req.Headers.Add("x-game-key", c.Value.Key);
+            req.Headers.Add("x-tasher", "1");
+            using var res = await Http.SendAsync(req);
+            if (res.IsSuccessStatusCode) return "";
+            try { var e = await res.Content.ReadFromJsonAsync<ErrReply>(); if (!string.IsNullOrEmpty(e?.Error)) return e!.Error!; } catch (JsonException) { }
+            return "Не получилось, попробуй ещё раз";
+        }
+        catch { return "Сайт не ответил, попробуй через минуту"; }
     }
 
     /// <summary>Надеть или снять скин за сторону (t / ct). Пусто — получилось, иначе текст ошибки.</summary>

@@ -141,7 +141,7 @@
 	transition-duration: 0.12s;
 }
 
-.TmSkins .tm-back
+.TmSub .tm-back
 {
 	visibility: visible;
 }
@@ -253,7 +253,7 @@
 	flow-children: down;
 }
 
-.TmSkins .tm-main
+.TmSub .tm-main
 {
 	visibility: collapse;
 }
@@ -686,7 +686,7 @@
 	color: #8d9486;
 }
 
-.TmSkins .tm-hint
+.TmSub .tm-hint
 {
 	visibility: collapse;
 }
@@ -752,3 +752,376 @@
 	font-weight: bold;
 	color: #e8ebe4;
 }
+
+/* ---------- модели: та же сетка, что у скинов, без категорий, картинок и T / CT ---------- */
+.TmModels .tm-cats,
+.TmModels .tm-sk-side
+{
+	visibility: collapse;
+}
+
+.TmModels .tm-sk-pic
+{
+	height: 96px;
+}
+
+.TmModels .tm-sk-img
+{
+	width: 56px;
+	height: 56px;
+	background-image: url( "s2r://panorama/images/custom_game/tasher_menu/model.vsvg" );
+	wash-color: #b5e853;
+}
+
+/* ---------- топ-10 ---------- */
+.tm-top
+{
+	visibility: collapse;
+	width: 100%;
+	flow-children: down;
+}
+
+.TmTop .tm-top
+{
+	visibility: visible;
+}
+
+.tm-tr
+{
+	width: 100%;
+	height: 44px;
+	flow-children: right;
+	margin-bottom: 4px;
+	padding: 0px 14px;
+	background-color: #1a1c18;
+	border-radius: 10px;
+}
+
+.tm-tr.TmHidden
+{
+	visibility: collapse;
+}
+
+.tm-tr-head
+{
+	height: 30px;
+	background-color: #00000000;
+}
+
+.tm-tr-head Label
+{
+	font-size: 13px;
+	font-weight: bold;
+	letter-spacing: 2px;
+	text-transform: uppercase;
+	color: #6b7166;
+}
+
+.tm-tr Label
+{
+	vertical-align: center;
+}
+
+.tm-tr-p,
+.tm-tr-pb
+{
+	width: 52px;
+	vertical-align: center;
+}
+
+.tm-tr-pb
+{
+	height: 30px;
+	width: 38px;
+	margin-right: 14px;
+	border-radius: 8px;
+	background-color: #ffffff0d;
+}
+
+.tm-tr-pb Label
+{
+	horizontal-align: center;
+	font-family: 'Stratum2 Black Italic', Stratum2;
+	font-size: 17px;
+	color: #c3c9bd;
+}
+
+.tm-tr.TmP1 .tm-tr-pb { background-color: #f5c451; }
+.tm-tr.TmP2 .tm-tr-pb { background-color: #cfd6dd; }
+.tm-tr.TmP3 .tm-tr-pb { background-color: #d98a4e; }
+
+.tm-tr.TmP1 .tm-tr-pb Label,
+.tm-tr.TmP2 .tm-tr-pb Label,
+.tm-tr.TmP3 .tm-tr-pb Label
+{
+	color: #10130c;
+}
+
+.tm-tr-n
+{
+	width: fill-parent-flow(1.0);
+	font-size: 18px;
+	font-weight: bold;
+	color: #ffffff;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tm-tr-k,
+.tm-tr-kd
+{
+	width: 130px;
+	font-size: 16px;
+	color: #9aa196;
+	text-align: right;
+}
+
+.tm-tr-s
+{
+	width: 140px;
+	font-family: 'Stratum2 Black Italic', Stratum2;
+	font-size: 20px;
+	color: #b5e853;
+	text-align: right;
+}
+
+.tm-tr-head .tm-tr-s
+{
+	font-family: Stratum2;
+}
+
+/* моя строка: в топе — подсветка, ниже топа — отдельная строка */
+.tm-tr.TmMe
+{
+	background-color: #b5e8531f;
+	border: 1px solid #b5e85366;
+}
+
+#tm_rme
+{
+	margin-top: 8px;
+}
+
+/* ---------- задания ---------- */
+.tm-quests
+{
+	visibility: collapse;
+	width: 100%;
+	flow-children: down;
+}
+
+.TmQuests .tm-quests
+{
+	visibility: visible;
+}
+
+.tm-q-grid
+{
+	width: 100%;
+	flow-children: right;
+}
+
+.tm-q
+{
+	width: fill-parent-flow(1.0);
+	margin-right: 12px;
+	flow-children: down;
+	padding: 16px;
+	background-color: #1a1c18;
+	border: 1px solid #ffffff0f;
+	border-radius: 14px;
+}
+
+.tm-q.TmHidden
+{
+	visibility: collapse;
+}
+
+.tm-q.TmDone
+{
+	border-color: #b5e85373;
+	background-color: gradient( linear, 0% 0%, 0% 100%, from( #b5e85314 ), color-stop( 0.6, #1a1c18 ), to( #1a1c18 ) );
+}
+
+.tm-q .tm-cb
+{
+	visibility: visible;
+}
+
+.tm-q.TmDone .tm-cb
+{
+	background-color: #b5e853;
+	border-color: #b5e853;
+}
+
+.tm-q.TmDone .tm-cb-ic
+{
+	opacity: 1;
+	transform: scale3d( 1, 1, 1 );
+}
+
+.tm-q-l
+{
+	vertical-align: center;
+	font-size: 13px;
+	font-weight: bold;
+	letter-spacing: 2px;
+	text-transform: uppercase;
+	color: #b5e853;
+}
+
+.tm-q-n
+{
+	width: 100%;
+	height: 52px;
+	font-family: 'Stratum2 Black Italic', Stratum2;
+	font-size: 20px;
+	color: #ffffff;
+}
+
+.tm-q-bar
+{
+	width: 100%;
+	height: 8px;
+	margin-top: 10px;
+	border-radius: 4px;
+	background-color: #ffffff14;
+}
+
+.tm-q-fill
+{
+	height: 100%;
+	width: 0%;
+	border-radius: 4px;
+	background-color: #b5e853;
+	transition-property: width;
+	transition-duration: 0.3s;
+	transition-timing-function: ease-out;
+}
+
+.tm-q-foot
+{
+	width: 100%;
+	flow-children: right;
+	margin-top: 10px;
+}
+
+.tm-q-h
+{
+	width: fill-parent-flow(1.0);
+	font-size: 16px;
+	font-weight: bold;
+	color: #e8ebe4;
+}
+
+.tm-q-r
+{
+	font-family: 'Stratum2 Black Italic', Stratum2;
+	font-size: 18px;
+	color: #b5e853;
+}
+
+.tm-q-bonus
+{
+	horizontal-align: center;
+	margin: 14px 0px 18px;
+	font-size: 16px;
+	font-weight: bold;
+	color: #e8ebe4;
+}
+
+.tm-q-wk
+{
+	margin-bottom: 8px;
+}
+
+.tm-w
+{
+	width: 100%;
+	height: 44px;
+	flow-children: right;
+	margin-bottom: 4px;
+	padding: 0px 14px;
+	background-color: #1a1c18;
+	border-radius: 10px;
+}
+
+.tm-w.TmHidden
+{
+	visibility: collapse;
+}
+
+.tm-w Label
+{
+	vertical-align: center;
+}
+
+.tm-w-l
+{
+	width: 170px;
+	font-size: 13px;
+	font-weight: bold;
+	letter-spacing: 1px;
+	text-transform: uppercase;
+	color: #8d9486;
+}
+
+.tm-w-n
+{
+	width: fill-parent-flow(1.0);
+	font-size: 16px;
+	font-weight: bold;
+	color: #ffffff;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tm-w-bar
+{
+	width: 180px;
+	margin: 0px 16px;
+	vertical-align: center;
+}
+
+.tm-w-h
+{
+	width: 90px;
+	font-size: 15px;
+	color: #c3c9bd;
+	text-align: right;
+}
+
+.tm-w-r
+{
+	width: 110px;
+	font-family: 'Stratum2 Black Italic', Stratum2;
+	font-size: 17px;
+	color: #b5e853;
+	text-align: right;
+}
+
+.tm-w.TmDone .tm-w-n
+{
+	color: #b5e853;
+}
+.pr0 .tm-q-fill { width: 0%; }
+.pr5 .tm-q-fill { width: 5%; }
+.pr10 .tm-q-fill { width: 10%; }
+.pr15 .tm-q-fill { width: 15%; }
+.pr20 .tm-q-fill { width: 20%; }
+.pr25 .tm-q-fill { width: 25%; }
+.pr30 .tm-q-fill { width: 30%; }
+.pr35 .tm-q-fill { width: 35%; }
+.pr40 .tm-q-fill { width: 40%; }
+.pr45 .tm-q-fill { width: 45%; }
+.pr50 .tm-q-fill { width: 50%; }
+.pr55 .tm-q-fill { width: 55%; }
+.pr60 .tm-q-fill { width: 60%; }
+.pr65 .tm-q-fill { width: 65%; }
+.pr70 .tm-q-fill { width: 70%; }
+.pr75 .tm-q-fill { width: 75%; }
+.pr80 .tm-q-fill { width: 80%; }
+.pr85 .tm-q-fill { width: 85%; }
+.pr90 .tm-q-fill { width: 90%; }
+.pr95 .tm-q-fill { width: 95%; }
+.pr100 .tm-q-fill { width: 100%; }

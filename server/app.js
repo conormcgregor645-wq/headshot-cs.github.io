@@ -302,6 +302,36 @@ post("/api/game/equip", ctx => {
   const e = { t: false, ct: false }; for (const l of r.loadout) if (l.id === ctx.body.id) e[l.team] = true;
   return { ok: true, et: e.t, ect: e.ct };
 });
+// топ-10 рейтинга и своё место (месяц или всё время)
+get("/api/game/top", ctx => {
+  needGame(ctx);
+  const sid = String(ctx.query.get("sid") || ""), period = ctx.query.get("period") === "all" ? "all" : GL.month(now());
+  const all = statsTop(period), row = (p, i) => ({ p: i + 1, n: p.n || "Игрок", pts: p.pts || 0, k: period === "all" ? p.k || 0 : p.mk || 0, d: period === "all" ? p.d || 0 : p.md || 0 });
+  const i = all.findIndex(p => p.sid === sid);
+  return { period, list: all.slice(0, 10).map(row), me: i >= 0 ? row(all[i], i) : null };
+});
+// задания дня и недели игрока (по SteamID — аккаунт на сайте не нужен)
+get("/api/game/quests", ctx => {
+  needGame(ctx);
+  const sid = String(ctx.query.get("sid") || ""); if (!/^\d{17}$/.test(sid)) bad("Неверный SteamID");
+  const q = QUESTS.state(sid), m = x => ({ n: x.n, l: x.lvn, g: x.goal, h: x.have, d: x.done, r: x.reward });
+  return { list: q.list.map(m), bonus: q.bonus, bonusTk: q.bonusTk, ends: q.ends, x: q.x, week: { ends: q.week.ends, list: q.week.list.map(m) }, now: now() };
+});
+// модели игрока: купленные (со сроком) и модели привилегии; надетая — eq
+get("/api/game/models", ctx => {
+  needGame(ctx);
+  const u = gameUser(String(ctx.query.get("sid") || "")), c = userCos(u), own = new Set(c.own);
+  const list = [...COSM.values()].filter(it => it.cat === "model" && (own.has(it.id) || (it.vip && tierOk(u.steamid, it.vip))))
+    .map(it => ({ id: it.id, n: it.n, vip: it.vip || "", until: c.until[it.id] || 0, on: c.eq.model === it.id }))
+    .sort((a, b) => b.on - a.on || (a.vip ? 0 : 1) - (b.vip ? 0 : 1) || a.n.localeCompare(b.n, "ru"));
+  return { list, now: now() };
+});
+post("/api/game/model", ctx => {
+  needGame(ctx);
+  const u = gameUser(String(ctx.body.sid || "")); rateLimit("gmd:" + u.id, 20, 10e3);
+  const r = cosEquip(u, "model", ctx.body.id == null ? null : String(ctx.body.id));
+  return { ok: true, eq: r.cos.eq.model || null };
+});
 
 // кейсы из пропуска, которые можно открыть бесплатно: { k: сколько }
 const freeCases = uid => Object.fromEntries(db.prepare("SELECT k, n FROM case_free WHERE user_id=? AND n>0").all(uid).map(r => [r.k, r.n]));
@@ -980,13 +1010,12 @@ post("/api/cos/tag", ctx => {
   const u2 = db.prepare("SELECT * FROM users WHERE id=?").get(u.id);
   return { ...out, cos: userCos(u2), purchases: userPurchases(u.id) };
 });
-post("/api/cos/eq", ctx => {
-  const u = needUser(ctx);
-  const cat = COS_EQ_CATS.includes(ctx.body.cat) ? ctx.body.cat : bad("Неверный раздел");
+function cosEquip(u, catIn, id) {
+  const cat = COS_EQ_CATS.includes(catIn) ? catIn : bad("Неверный раздел");
   const eq = userCos(u).eq;
-  if (ctx.body.id == null) delete eq[cat];
+  if (id == null) delete eq[cat];
   else {
-    const it = COSM.get(String(ctx.body.id)); if (!it || it.cat !== cat) bad("Такого предмета нет");
+    const it = COSM.get(String(id)); if (!it || it.cat !== cat) bad("Такого предмета нет");
     if (it.vip) { if (!tierOk(u.steamid, it.vip)) bad(`«${it.n}» — модель привилегии ${it.vip} и старше`, 403); }
     else if (!db.prepare("SELECT 1 FROM cos_own WHERE user_id=? AND item_id=?").get(u.id, it.id)) bad("Сначала купи этот предмет", 409);
     if (it.v === "img:custom" && !db.prepare("SELECT 1 FROM cos_img WHERE sid=? AND cat=?").get(u.steamid, cat)) bad("Сначала загрузи свою картинку", 409);
@@ -995,7 +1024,8 @@ post("/api/cos/eq", ctx => {
   db.prepare("UPDATE users SET cos_eq=? WHERE id=?").run(JSON.stringify(eq), u.id);
   styleSync();
   return { cos: userCos({ ...u, cos_eq: JSON.stringify(eq) }) };
-});
+}
+post("/api/cos/eq", ctx => cosEquip(needUser(ctx), ctx.body.cat, ctx.body.id));
 
 // ---------- банлист, статусы, итоги месяца (публично) ----------
 get("/api/bans", () => ({ bans: CTL.listBans() }));
