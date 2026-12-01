@@ -6729,10 +6729,14 @@ function emoCard(it){const n=(COS.em||[]).indexOf(it.id)+1,own=n>0||!!COS.own[it
    <div class="em-in"><b class="em-n">${esc(it.n)}</b>${own?`<button type="button" class="ghost em-b" data-embind="${n}" title="Скопировать бинд" aria-label="Скопировать бинд для ${esc(it.n)}">Бинд</button>`:`<button type="button" class="steam em-b" data-embuy="${it.id}">${fmt(it.p)} ₽</button>`}</div></article>`}
 function emoVid(card,on){const v=card&&card.querySelector("video");if(!v)return;if(on){if(!v.src)v.src=v.dataset.src;const p=v.play();if(p&&p.catch)p.catch(()=>{});card.classList.add("on")}else{v.pause();card.classList.remove("on")}}
 let emoIO=null;
-function emoWire(box){const touch=matchMedia("(hover:none)").matches,still=matchMedia("(prefers-reduced-motion:reduce)").matches;
-  if(still)return;
-  if(touch&&"IntersectionObserver"in window){if(emoIO)emoIO.disconnect();emoIO=new IntersectionObserver(es=>es.forEach(e=>emoVid(e.target,e.isIntersecting&&e.intersectionRatio>.6)),{threshold:[0,.6]});box.querySelectorAll(".em-card.vid").forEach(c=>emoIO.observe(c))}
-  else box.querySelectorAll(".em-card.vid").forEach(c=>{c.addEventListener("pointerenter",()=>emoVid(c,true));c.addEventListener("pointerleave",()=>emoVid(c,false));c.addEventListener("focusin",()=>emoVid(c,true));c.addEventListener("focusout",()=>emoVid(c,false))})}
+function emoWire(box){const touch=matchMedia("(hover:none)").matches,still=matchMedia("(prefers-reduced-motion:reduce)").matches,cards=box.querySelectorAll(".em-card.vid");
+  // наведение (и фокус с клавиатуры) — всегда: это действие игрока, даже при «уменьшить движение» в Windows
+  cards.forEach(c=>{c.addEventListener("pointerenter",e=>{if(e.pointerType!=="touch")emoVid(c,true)});c.addEventListener("pointerleave",e=>{if(e.pointerType!=="touch")emoVid(c,false)});
+    c.addEventListener("focusin",()=>emoVid(c,true));c.addEventListener("focusout",()=>emoVid(c,false));
+    // на телефоне — нажатие на превью включает и выключает
+    const m=c.querySelector(".em-m");if(m&&touch)m.addEventListener("click",()=>emoVid(c,!c.classList.contains("on")))});
+  // на телефоне без «уменьшить движение» — играет, пока карточка на экране
+  if(touch&&!still&&"IntersectionObserver"in window){if(emoIO)emoIO.disconnect();emoIO=new IntersectionObserver(es=>es.forEach(e=>emoVid(e.target,e.isIntersecting&&e.intersectionRatio>.6)),{threshold:[0,.6]});cards.forEach(c=>emoIO.observe(c))}}
 function drawEmotes(){const box=$("emoBox");if(!box)return;const all=CI.filter(x=>x.cat==="emote"),mine=(COS.em||[]).map(id=>all.find(x=>x.id===id)).filter(Boolean);
   const L=emoF==="mine"?mine:all.filter(x=>emoF==="all"||x.k===emoF).sort((a,b)=>DANCE_VID.has(b.id)-DANCE_VID.has(a.id)||a.n.localeCompare(b.n,"en"));
   const ch=[["all","Все",all.length],["mine","Мои",mine.length]];
