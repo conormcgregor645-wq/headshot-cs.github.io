@@ -3664,6 +3664,24 @@ body{font-family:var(--f-body);-webkit-font-smoothing:antialiased;text-rendering
 .pf-tile:first-child b{color:var(--accent)}
 .pf-h2{margin-top:26px}
 .pf-rows>div{padding-block:12px}
+
+/* ===== инвентарь и площадка: чистые карточки — картинка, название, цена; действия выезжают при наведении ===== */
+:is(#v-inventory,#v-market) .iv{border:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:16px;padding:12px 14px 14px}
+:is(#v-inventory,#v-market) .iv:hover{border-color:color-mix(in srgb,var(--rc) 45%,var(--line))}
+:is(#v-inventory,#v-market) .iv .val{font:800 17px/1.2 var(--f-display);color:var(--fg);font-variant-numeric:tabular-nums}
+#v-inventory .iv.on .val::after{content:" · надето";font:600 12px var(--f-body);color:var(--accent)}
+@media (hover:hover) and (pointer:fine){
+  #v-inventory .iv-acts{position:absolute;left:8px;right:8px;bottom:8px;z-index:3;padding:8px;border-radius:12px;background:rgba(14,15,13,.97);border:1px solid var(--line);box-shadow:0 -12px 30px rgba(0,0,0,.55);opacity:0;translate:0 10px;pointer-events:none;transition:opacity .18s ease,translate .24s var(--ease)}
+  #v-inventory .iv:hover .iv-acts,#v-inventory .iv:focus-within .iv-acts{opacity:1;translate:0 0;pointer-events:auto}
+}
+@media (prefers-reduced-motion:reduce){#v-inventory .iv-acts{transition:none}}
+/* кейсы: цена без плашки, карточка без лишних рамок */
+#v-skins .ccard{border-radius:18px}
+#v-skins .ccard:hover{border-color:rgba(255,255,255,.14)}
+/* магазин: подпись под привилегиями — читаемым размером */
+#v-shop .note,#v-shop .t6-note{font-size:13px;line-height:1.6;color:var(--muted);max-width:80ch}
+/* площадка: сводка сверху — спокойные цифры */
+#v-market .mk-st b,#v-market .mk-box b{font-family:var(--f-display)}
 </style>
 </head>
 <body>
