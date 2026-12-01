@@ -51,6 +51,7 @@ public partial class TasherStyle
     private string _specialKind = "", _lastSpecial = "";
     private string? _forcedSpecial;
     private string _forcedBy = "";
+    private ulong _forcedBySid; // SteamID KING, чей заказ стоит на следующий раунд (0 — заказ админа или нет заказа)
     private readonly Dictionary<ulong, int> _kingRoundAt = new(); // SteamID → с какого раунда (счётчик _roundNo из Balance.cs) KING снова может заказать особый раунд
     private DateTime _specialAt;
     private int _sinceSpecial, _specialGap = 2;
@@ -125,7 +126,7 @@ public partial class TasherStyle
         RegisterListener<Listeners.OnMapStart>(_ =>
         {
             _glows.Clear(); // сущности прошлой карты уже удалены
-            RestoreSpecial(); _forcedSpecial = null; _forcedBy = ""; _kingRoundAt.Clear(); _resetNext.Clear(); _sinceSpecial = 0; _specialGap = NextGap(); _rulesProxy = null;
+            RestoreSpecial(); _forcedSpecial = null; _forcedBy = ""; _forcedBySid = 0; _kingRoundAt.Clear(); _resetNext.Clear(); _sinceSpecial = 0; _specialGap = NextGap(); _rulesProxy = null;
         });
         AddCommand("css_special", "Следующий раунд — особый: css_special <режим|random|off>", CmdSpecial);
         // запрет закупки и подбора чужого оружия на время особого раунда
@@ -223,7 +224,7 @@ public partial class TasherStyle
         }
         // раунд, заказанный KING (или админом), запускается и когда случайные особые раунды выключены (FunEnabled)
         string? kind = null;
-        if (_forcedSpecial != null) { kind = _forcedSpecial; _forcedSpecial = null; _forcedBy = ""; }
+        if (_forcedSpecial != null) { kind = _forcedSpecial; _forcedSpecial = null; _forcedBy = ""; _forcedBySid = 0; }
         if (kind == null && !Config.FunEnabled) return HookResult.Continue;
         int round = rules.TotalRoundsPlayed + 1, max = ConInt("mp_maxrounds", 24), half = max / 2;
         _sinceSpecial++;
@@ -393,7 +394,7 @@ public partial class TasherStyle
     {
         if (p != null && !AdminManager.PlayerHasPermissions(p, "@css/root")) { info.ReplyToCommand("[TASHER] Нет доступа"); return; }
         var arg = info.ArgCount > 1 ? info.GetArg(1).Trim().ToLowerInvariant() : "random";
-        if (arg == "off") { _forcedSpecial = null; info.ReplyToCommand("[TASHER] Особый раунд отменён"); return; }
+        if (arg == "off") { KingOrderDropped(); _forcedSpecial = null; info.ReplyToCommand("[TASHER] Особый раунд отменён"); return; }
         if (arg == "random")
         {
             // раньше при единственном доступном режиме (он же прошлый) список был пуст и команда падала
@@ -405,6 +406,7 @@ public partial class TasherStyle
         }
         if (!SpecialModes.TryGetValue(arg, out var m)) { info.ReplyToCommand("[TASHER] Режимы: " + string.Join(", ", SpecialModes.Keys) + ", random, off"); return; }
         if (!ModeReady(m)) { info.ReplyToCommand($"[TASHER] Режим {arg} на этом сервере недоступен (нет квара {m.NeedCvar})"); return; }
+        KingOrderDropped();
         _forcedSpecial = arg;
         info.ReplyToCommand($"[TASHER] Следующий раунд — особый: {m.Name} ({arg})");
         Server.PrintToChatAll($"{Prefix}Следующий раунд — {ChatColors.Gold}особый: {m.Name}");
