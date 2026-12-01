@@ -3479,6 +3479,39 @@ body{font-variant-numeric:tabular-nums}
 .rt-prizes{gap:0}
 .rt-prizes li{background:none;border:0;border-radius:0;padding:2px 22px 2px 0;min-width:0}
 .rt-prizes li+li{border-left:1px solid var(--line);padding-left:22px}
+/* ===== главная: сцена режимов (центр — Public, по бокам закрытые локации «Скоро») ===== */
+.home-hero::before{display:none}
+.hub{position:relative;width:100%;aspect-ratio:21/9;max-height:74vh;margin-top:-6px;isolation:isolate}
+.hub-art{position:absolute;inset:0;z-index:-1;background:var(--hubimg,url(img/map-dust2.jpg)) center/cover no-repeat;
+  -webkit-mask-image:radial-gradient(ellipse 56% 58% at 50% 50%,#000 42%,transparent 100%);mask-image:radial-gradient(ellipse 56% 58% at 50% 50%,#000 42%,transparent 100%);transition:filter .3s ease}
+.hub:has(.hub-pub:hover) .hub-art,.hub:has(.hub-go:hover) .hub-art{filter:brightness(1.12) saturate(1.08)}
+.hub-pin{--pinc:rgba(255,255,255,.28);position:absolute;left:var(--x);top:var(--y);z-index:2;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--fg)}
+.hub-pin::after{content:"";width:8px;height:34px;background:linear-gradient(var(--pinc),var(--pinc)) 50% 0/2px calc(100% - 6px) no-repeat,radial-gradient(circle at 50% calc(100% - 3px),var(--pinc) 3px,transparent 3.5px)}
+.hub-tag{display:inline-flex;align-items:center;gap:9px;padding:10px 15px;border-radius:6px;background:#0e100c;border:1px solid rgba(255,255,255,.1);white-space:nowrap;line-height:1;transition:background .15s,color .15s,border-color .15s}
+.hub-pub{--pinc:var(--accent)}
+.hub-pub .hub-tag{padding:12px 18px;border-color:var(--accent);font:italic 900 22px/1 var(--f-display);letter-spacing:.01em}
+.hub-pub .hub-tag .dot{width:8px;height:8px}
+.hub-pub .hub-tag span{font-size:18px}
+.hub-pub small{margin:6px 0 -2px;font-size:12px;font-weight:700;color:var(--fg);text-shadow:0 1px 3px rgba(0,0,0,.9)}
+.hub-pub:hover .hub-tag,.hub-pub:focus-visible .hub-tag{background:var(--accent);color:var(--on-accent)}
+.hub-pub:hover .hub-tag .dot{background:var(--on-accent)}
+.hub-soon{cursor:default}
+.hub-soon .hub-tag{padding:8px 12px;gap:7px;background:rgba(10,11,9,.88);color:var(--muted);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.1em}
+.hub-soon svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.hub-go{position:absolute;left:50%;bottom:7%;z-index:2;transform:translateX(-50%);padding:14px 28px;border-radius:10px;background:var(--accent);color:var(--on-accent);font-weight:900;font-size:16px;white-space:nowrap;transition:background .15s,transform .1s}
+.hub-go:hover{background:#c2ef68}.hub-go:active{transform:translateX(-50%) scale(.97)}
+.hub-more{display:none}
+@media (max-width:700px){
+  .hub{aspect-ratio:4/3.4}
+  .hub-art{-webkit-mask-image:radial-gradient(ellipse 62% 60% at 50% 50%,#000 50%,transparent 100%);mask-image:radial-gradient(ellipse 62% 60% at 50% 50%,#000 50%,transparent 100%)}
+  .hub-soon{display:none}
+  .hub-pub{--y:44%!important}
+  .hub-pub .hub-tag{font-size:18px}
+  .hub-go{bottom:4%}
+  .hub{margin-bottom:22px}
+  .hub-more{display:block;position:absolute;left:0;right:0;bottom:-24px;text-align:center;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+}
+@media (prefers-reduced-motion:reduce){.hub-art,.hub-tag,.hub-go{transition:none}}
 </style>
 </head>
 <body>
@@ -3537,11 +3570,19 @@ body{font-variant-numeric:tabular-nums}
     <div class="view" id="v-play">
       <div class="home-hero">
       <div class="page-head home-head"><h1>Заходи играть</h1></div>
-      <div class="modes-grid">
-        <a class="mode-card" href="#public"><i class="ny-cap" aria-hidden="true"></i>
-          <div class="mc-head"><b>PUBLIC</b><span><i class="dot"></i><span id="pubOnline">0</span></span></div>
-          <span class="mc-foot"><span id="pubCount">0 серверов</span><span class="go">Открыть</span></span>
+      <div class="hub" role="group" aria-label="Режимы серверов">
+        <!-- картинка сцены: img/hub.webp (центр — Public, по бокам — закрытые локации); пока её нет, стоит map-dust2.jpg -->
+        <div class="hub-art" aria-hidden="true"></div>
+        <a class="hub-pin hub-pub" href="#public" style="--x:50%;--y:40%">
+          <span class="hub-tag"><b>PUBLIC</b><i class="dot"></i><span id="pubOnline">0</span></span>
+          <small id="pubCount">0 серверов</small>
         </a>
+        <span class="hub-pin hub-soon" style="--x:13%;--y:52%"><span class="hub-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Скоро</span></span>
+        <span class="hub-pin hub-soon" style="--x:30%;--y:30%"><span class="hub-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Скоро</span></span>
+        <span class="hub-pin hub-soon" style="--x:70%;--y:30%"><span class="hub-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Скоро</span></span>
+        <span class="hub-pin hub-soon" style="--x:87%;--y:52%"><span class="hub-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Скоро</span></span>
+        <a class="hub-go" href="#public">Играть на Public</a>
+        <span class="hub-more">Ещё 4 режима — скоро</span>
       </div>
       </div>
       <section class="site-stats">
