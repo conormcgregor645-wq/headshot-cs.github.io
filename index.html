@@ -3484,7 +3484,19 @@ body{font-variant-numeric:tabular-nums}
 .hub{position:relative;width:100%;aspect-ratio:21/9;max-height:74vh;margin-top:-6px;isolation:isolate}
 .hub-art{position:absolute;inset:0;z-index:-1;background:var(--hubimg,url(img/hub.webp?v=1)) center/cover no-repeat;
   -webkit-mask-image:radial-gradient(ellipse 72% 80% at 50% 50%,#000 72%,transparent 100%);mask-image:radial-gradient(ellipse 72% 80% at 50% 50%,#000 72%,transparent 100%);transition:filter .3s ease}
-.hub:has(.hub-pub:hover) .hub-art,.hub:has(.hub-go:hover) .hub-art{filter:brightness(1.12) saturate(1.08)}
+.hub-art{transition:filter .3s ease}
+.hub-zone{position:absolute;inset:0;z-index:0;background:var(--hubimg,url(img/hub.webp?v=1)) center/cover no-repeat;clip-path:var(--cp);opacity:0;filter:brightness(1.5) saturate(1.15);transition:opacity .25s ease}
+.hub-z-pub{cursor:pointer}
+.hub-z-soon{cursor:not-allowed;filter:brightness(1.35) saturate(.9)}
+.hub:has(.hub-zone:hover,.hub-pin:hover,.hub-go:hover) .hub-art{filter:brightness(.55) saturate(.85)}
+.hub-z-pub:hover,.hub:has(.hub-pub:hover,.hub-go:hover) .hub-z-pub{opacity:1}
+.hub-z1:hover,.hub:has(.hub-s1:hover) .hub-z1,.hub-z2:hover,.hub:has(.hub-s2:hover) .hub-z2,.hub-z3:hover,.hub:has(.hub-s3:hover) .hub-z3,.hub-z4:hover,.hub:has(.hub-s4:hover) .hub-z4{opacity:.85}
+.hub:has(.hub-z-pub:hover) .hub-pub .hub-tag{background:var(--accent);color:var(--on-accent)}
+.hub:has(.hub-z-pub:hover) .hub-pub .hub-tag .dot{background:var(--on-accent)}
+.hub:has(.hub-z1:hover) .hub-s1 .hub-tag,.hub:has(.hub-z2:hover) .hub-s2 .hub-tag,.hub:has(.hub-z3:hover) .hub-s3 .hub-tag,.hub:has(.hub-z4:hover) .hub-s4 .hub-tag,.hub-soon:hover .hub-tag{color:var(--fg);border-color:rgba(255,255,255,.3)}
+.hub-pin{pointer-events:none}.hub-pin .hub-tag,.hub-pub small{pointer-events:auto}
+@media (hover:none),(max-width:700px){.hub-zone{display:none}}
+@media (prefers-reduced-motion:reduce){.hub-zone{transition:none}}
 .hub-pin{--pinc:rgba(255,255,255,.28);position:absolute;left:var(--x);top:var(--y);z-index:2;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--fg)}
 .hub-pin::after{content:"";width:8px;height:34px;background:linear-gradient(var(--pinc),var(--pinc)) 50% 0/2px calc(100% - 6px) no-repeat,radial-gradient(circle at 50% calc(100% - 3px),var(--pinc) 3px,transparent 3.5px)}
 .hub-tag{display:inline-flex;align-items:center;gap:9px;padding:10px 15px;border-radius:6px;background:#0e100c;border:1px solid rgba(255,255,255,.1);white-space:nowrap;line-height:1;transition:background .15s,color .15s,border-color .15s}
@@ -3573,14 +3585,19 @@ body{font-variant-numeric:tabular-nums}
       <div class="hub" role="group" aria-label="Режимы серверов">
         <!-- картинка сцены: img/hub.webp (центр — Public, по бокам — закрытые локации); 1916x821, webp -->
         <div class="hub-art" aria-hidden="true"></div>
+        <a class="hub-zone hub-z-pub" href="#public" style="--cp:polygon(29.2% 53.6%,30.0% 43.8%,36.0% 39.0%,36.5% 30.5%,39.7% 26.2%,43.8% 30.5%,46.5% 32.6%,54.3% 32.6%,60.0% 34.7%,65.2% 35.6%,69.4% 42.6%,70.0% 62.1%,71.1% 73.1%,67.8% 78.2%,61.1% 80.1%,52.2% 80.6%,44.9% 78.2%,29.0% 74.5%)" aria-hidden="true" tabindex="-1"></a>
+        <span class="hub-zone hub-z-soon hub-z1" style="--cp:polygon(2.0% 63.9%,3.1% 46.3%,6.3% 42.6%,12.1% 34.3%,13.2% 44.8%,15.9% 48.7%,16.3% 71.3%,5.2% 72.5%)" aria-hidden="true"></span>
+        <span class="hub-zone hub-z-soon hub-z2" style="--cp:polygon(17.1% 59.1%,18.4% 47.5%,23.0% 40.0%,28.6% 41.2%,28.8% 73.3%,17.1% 72.1%)" aria-hidden="true"></span>
+        <span class="hub-zone hub-z-soon hub-z3" style="--cp:polygon(71.0% 57.2%,71.6% 43.6%,78.3% 35.1%,82.0% 44.8%,84.1% 58.5%,84.1% 73.3%,72.0% 74.5%)" aria-hidden="true"></span>
+        <span class="hub-zone hub-z-soon hub-z4" style="--cp:polygon(85.0% 58.7%,85.4% 44.8%,93.9% 42.4%,96.7% 47.3%,97.7% 58.5%,98.2% 71.3%,86.1% 72.5%)" aria-hidden="true"></span>
         <a class="hub-pin hub-pub" href="#public" style="--x:50%;--y:34%">
           <span class="hub-tag"><b>PUBLIC</b><i class="dot"></i><span id="pubOnline">0</span></span>
           <small id="pubCount">0 серверов</small>
         </a>
-        <span class="hub-pin hub-soon" style="--x:8%;--y:44%"><span class="hub-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Скоро</span></span>
-        <span class="hub-pin hub-soon" style="--x:23.5%;--y:41%"><span class="hub-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Скоро</span></span>
-        <span class="hub-pin hub-soon" style="--x:76%;--y:45%"><span class="hub-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Скоро</span></span>
-        <span class="hub-pin hub-soon" style="--x:91%;--y:44%"><span class="hub-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Скоро</span></span>
+        <span class="hub-pin hub-soon hub-s1" style="--x:8%;--y:44%"><span class="hub-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Скоро</span></span>
+        <span class="hub-pin hub-soon hub-s2" style="--x:23.5%;--y:41%"><span class="hub-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Скоро</span></span>
+        <span class="hub-pin hub-soon hub-s3" style="--x:76%;--y:45%"><span class="hub-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Скоро</span></span>
+        <span class="hub-pin hub-soon hub-s4" style="--x:91%;--y:44%"><span class="hub-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Скоро</span></span>
         <a class="hub-go" href="#public">Играть на Public</a>
         <span class="hub-more">Ещё 4 режима — скоро</span>
       </div>
