@@ -244,7 +244,8 @@ public partial class TasherStyle
         {
             if (p is not { IsValid: true, IsBot: false } || p.PlayerPawn.Value is not { IsValid: true } pawn) continue;
             var st = _inspect.GetValueOrDefault(p.Slot);
-            if (!pawn.IsHoldingLookAtWeapon) { if (st.Held > 0 || st.Fired) _inspect[p.Slot] = (0, false, st.LastTap); continue; }
+            var ws = pawn.WeaponServices?.As<CCSPlayer_WeaponServices>();
+            if (ws == null || !ws.IsHoldingLookAtWeapon) { if (st.Held > 0 || st.Fired) _inspect[p.Slot] = (0, false, st.LastTap); continue; }
             var now = Server.CurrentTime;
             if (st.Held <= 0) { _inspect[p.Slot] = (now, false, st.LastTap); continue; }
             if (st.Fired || now - st.Held < HoldToWheel || !PrefOn(p.SteamID, OffDanceKey) || _emoteBridge == null) continue;
