@@ -429,6 +429,23 @@ const bal = u => db.prepare("SELECT tk, rub FROM users WHERE id=?").get(u.id);
   ok(![...COS.values()].some(x => x.cat === "badge") && ![...PM.REWARDS.free, ...PM.REWARDS.prem].flat().some(r => r.t === "cos" && /^bd_/.test(r.id)), "значков больше нет");
   { const v = user(802, 0, 0); ok(P.adminXp(v.steamid, 4500).lv === 2 && P.adminXp(v.steamid, -9999).xp === 0 && P.adminXp(v.steamid, 1e9).lv === 50, "админ выдаёт и снимает опыт пропуска (в пределах 0…50 ур.)"); }
   const b = P.brief(sid); ok(b.lv === 50 && b.prem === 1 && b.s === "Сезон 1 · Зима" && b.un > 0, "данные для !pass", b);
+  // полный прогон: новый игрок с премиумом забирает все 50 уровней обеих веток — каждая награда реально выдана
+  { const v = user(803, 0, 1000), vs = v.steamid; P.buyPremium(v); db.prepare("UPDATE pass SET xp=? WHERE sid=?").run(50 * PM.XP_LEVEL, vs);
+    const tk0 = bal(v).tk; grants.length = 0;
+    const r = P.claim(v, { all: true }), all = [...PM.REWARDS.free, ...PM.REWARDS.prem].flat();
+    const nCase = k => all.filter(x => x.t === "case" && x.k === k).length, tkSum = all.filter(x => x.t === "tk").reduce((t, x) => t + x.v, 0);
+    const cf = Object.fromEntries(db.prepare("SELECT k,n FROM case_free WHERE user_id=?").all(v.id).map(x => [x.k, x.n]));
+    const own = new Map(db.prepare("SELECT item_id,until FROM cos_own WHERE user_id=?").all(v.id).map(x => [x.item_id, x.until]));
+    const cos = all.filter(x => x.t === "cos"), st = all.filter(x => x.t === "status");
+    ok(r.got.length === all.length && r.got.every(g => g.txt), "все награды 50 уровней обеих веток выданы, у каждой есть текст", r.got.length + "/" + all.length);
+    ok([...new Set(all.filter(x => x.t === "case").map(x => x.k))].every(k => cf[k] === nCase(k)), "каждый кейс из пропуска лежит в бесплатных кейсах нужное число раз", cf);
+    ok(cos.every(x => own.has(x.id) && (x.d ? own.get(x.id) === T1 + x.d * 864e5 : own.get(x.id) == null)), "всё оформление в «Моих вещах»; модели — на свой срок, остальное — навсегда", [...own]);
+    ok(own.get("md_santa") === T1 + 30 * 864e5 && own.get("md_mikuxmas") === T1 + 30 * 864e5 && own.get("md_omon2") === T1 + 30 * 864e5, "Санта, Мику и ОМОН (штурм) — по 30 дней");
+    ok(grants.length === st.length && st.every(x => grants.some(g => g[0] === vs && g[1] === x.tier && g[2] === x.d)), "все статусы выданы (VIP, ELITE, LEGEND, KING)", grants);
+    ok(bal(v).tk === tk0 + tkSum, "TasherCoins за уровни зачислены полностью: " + tkSum, bal(v).tk - tk0);
+    ok(P.boostMult(vs, "xp2", T1) === 2 && P.boostMult(vs, "tk2", T1) === 2, "бусты включились");
+    ok(P.state(vs).me.unclaimed === 0 && thr(() => P.claim(v, { track: "p", lv: 50 }), /Уже получено/), "повторно ничего не выдаётся");
+  }
   T1 = Date.UTC(2027, 1, 5); ok(P.state(sid).season === null && P.addXp(sid, 100, T1) === 0 && thr(() => P.claim(u, { all: true }), /закончился/), "после конца сезона опыт и награды закрыты");
 }
 
