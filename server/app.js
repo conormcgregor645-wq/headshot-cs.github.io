@@ -848,6 +848,7 @@ retireItems("badge_refund", { like: "bd\\_%" }, "значки убраны с с
 retireItems("white_fx_refund", { list: ["tr_0", "tc_0"] }, "белые трассеры и след гранат теперь у всех бесплатно"); // 25.11.2026
 retireItems("mvp_refund", { like: "mv\\_%" }, "звуки MVP убраны с сервера"); // 25.11.2026
 retireItems("hero_models_vip", { list: ["md_spiderman", "md_flash", "md_batman"] }, "Человек-паук, Флэш и Бэтмен стали моделями привилегий TITAN, LEGEND и KING", { freeTk: 0 }); // 27.11.2026
+retireItems("emotes_dances_only", { list: ["em_bendy", "em_bandofthefort", "em_blowkiss", "em_bring_it_on", "em_calculated", "em_celebration", "em_confused", "em_chug", "em_cry", "em_dab", "em_loser", "em_dustingoffhands", "em_dustoffshoulders", "em_facepalm", "em_fishing", "em_flex", "em_fonzie_pistol", "em_golfclap", "em_handsignals", "em_heelclick", "em_ibreakyou", "em_iheartyou", "em_laugh", "em_make_it_rain", "em_nottoday", "em_rockpaperscissor_rock", "em_rockpaperscissor_paper", "em_rockpaperscissor_scissor", "em_salt", "em_salute", "em_snap", "em_stagebow", "em_thumbsdown", "em_thumbsup", "em_wave", "em_yeet", "em_youre_awesome"] }, "эмоции убраны из магазина, остались только танцы"); // 01.12.2026
 retireItems("trail_cleanup_refund", { list: ["tr_3", "tr_7", "sm_9"] }, "оранжевый и золотой трейлы и графитовый дым убраны из магазина"); // 25.11.2026
 // 25.11.2026: сувенирные предметы без наклеек турнира получают их (и сразу обновляются в игре, если надеты)
 (function fixSouvenirStickers() {
@@ -1061,7 +1062,7 @@ post("/api/shop/cos", ctx => {
 // эмоция или танец в игре — навсегда; ничего не надевается: в игре !e — список купленных, !e <номер> — включить
 post("/api/shop/emote", ctx => {
   const u = needUser(ctx); rateLimit("cos:" + u.id, 30, 60e3);
-  const it = COSM.get(String(ctx.body.id || "")); if (!it || it.cat !== "emote") bad("Такой эмоции нет");
+  const it = COSM.get(String(ctx.body.id || "")); if (!it || it.cat !== "emote") bad("Такого танца нет");
   const out = tx(db, () => {
     if (db.prepare("SELECT 1 FROM cos_own WHERE user_id=? AND item_id=?").get(u.id, it.id)) bad(`«${it.n}» уже у тебя`, 409);
     const balance = addMoney(u.id, "rub", -it.p, "shop", "cos:" + it.id, { what: `${it.k === "d" ? "Танец" : "Эмоция"} «${it.n}»` });

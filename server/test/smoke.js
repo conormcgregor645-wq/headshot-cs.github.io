@@ -353,11 +353,11 @@ const call = async (cookie, p, body, h = {}) => { const r = await fetch(B + p, b
     ok(RCMDS.includes("css_tasher_style_reload"), "сервер перечитывает стили сразу", RCMDS);
     await call(O4, "/api/admin/balance", { user: wid, cur: "rub", delta: 200, reason: "тест эмоций" });
     { const b0 = (await call(W, "/api/me")).j.user.balance;
-      r = await call(W, "/api/shop/emote", { id: "em_bendy" }); ok(r.s === 200 && r.j.balance === b0 - 49 && r.j.cos.em[0] === "em_bendy", "эмоция куплена за 49 ₽ — номер 1 в списке", r.j);
-      r = await call(W, "/api/shop/emote", { id: "em_flossdance" }); ok(r.s === 200 && r.j.balance === b0 - 49 - 79 && r.j.cos.em.join() === "em_bendy,em_flossdance", "танец за 79 ₽ — номер 2", r.j);
-      r = await call(W, "/api/shop/emote", { id: "em_bendy" }); ok(r.s === 409, "дважды не купить", r);
-      r = await call(W, "/api/shop/emote", { id: "nk_0" }); ok(r.s === 400, "через эмоции другое не купить", r);
-      r = await call(W, "/api/shop/cos", { id: "em_wave" }); ok(r.s === 400, "эмоция не надевается как оформление", r); }
+      r = await call(W, "/api/shop/emote", { id: "em_dancemoves" }); ok(r.s === 200 && r.j.balance === b0 - 79 && r.j.cos.em[0] === "em_dancemoves", "танец куплен за 79 ₽ — номер 1 в списке", r.j);
+      r = await call(W, "/api/shop/emote", { id: "em_flossdance" }); ok(r.s === 200 && r.j.balance === b0 - 79 - 79 && r.j.cos.em.join() === "em_dancemoves,em_flossdance", "танец за 79 ₽ — номер 2", r.j);
+      r = await call(W, "/api/shop/emote", { id: "em_dancemoves" }); ok(r.s === 409, "дважды не купить", r);
+      r = await call(W, "/api/shop/emote", { id: "nk_0" }); ok(r.s === 400, "через танцы другое не купить", r);
+      r = await call(W, "/api/shop/cos", { id: "em_hula" }); ok(r.s === 400, "танец не надевается как оформление", r); }
     r = await call(W, "/api/cos/eq", { cat: "tag", id: null }); ok(r.s === 200 && !r.j.cos.eq.tag && r.j.cos.tag === "PRO", "тег можно снять, не теряя его", r.j);
     await new Promise(z => setTimeout(z, 900));
     { const c = STYLE.compose({ tier: "VIP", clanTag: "TST", clanColor: "#5aa9ff" }); ok(c.chat === "{silver}[VIP] {lightblue}[TST]" && c.score === "VIP", "без своего тега в чате — тег клана", c); }
