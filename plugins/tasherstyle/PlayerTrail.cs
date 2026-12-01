@@ -1,4 +1,4 @@
-// Трейл за игроком: цветной след за живым игроком, виден всем. Цвет — tasher_style.ptrail (как у следа гранат:
+// Трейл за игроком: цветной след из спины живого игрока, виден всем. Цвет — tasher_style.ptrail (как у следа гранат:
 // "r g b" или "anim:<палитра>"). Сайт пишет туда купленный трейл, а LEGEND, TITAN и KING без покупки получают трейл
 // цвета своей привилегии. Выключается в !menu → Настройки → «Трейл за игроком».
 // Отрезки луча: раз в ~0.125 с от прошлой точки до текущей, живут полсекунды; общий лимит — чтобы не нагружать сервер.
@@ -36,7 +36,9 @@ public partial class TasherStyle
             { _ptrailLast.Remove(p.Slot); continue; }
             // невидимки в особом раунде — без следа, иначе он выдаёт игрока
             if (_specialKind == "invisall") continue;
-            var cur = new Vector(o.X, o.Y, o.Z + 6f);
+            // след выходит из спины: на высоте поясницы и чуть позади игрока (по направлению взгляда)
+            var yaw = pawn.EyeAngles.Y * MathF.PI / 180f;
+            var cur = new Vector(o.X - MathF.Cos(yaw) * 10f, o.Y - MathF.Sin(yaw) * 10f, o.Z + pawn.ViewOffset.Z * 0.62f);
             if (_ptrailLast.TryGetValue(p.Slot, out var last))
             {
                 float dx = cur.X - last.X, dy = cur.Y - last.Y, dz = cur.Z - last.Z, d2 = dx * dx + dy * dy + dz * dz;
