@@ -63,7 +63,7 @@
 .md-tag.own{background:rgba(10,11,9,.72);color:var(--fg);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(6px)}
 .md-sw{position:absolute;top:12px;right:12px;z-index:2;padding:4px 9px;border-radius:999px;font-size:11px;font-weight:800;color:var(--fg);background:rgba(10,11,9,.6);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(6px)}
 .md-in{position:relative;z-index:2;margin-top:auto;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:46px 14px 16px;
-  background:linear-gradient(180deg,transparent,rgba(9,10,8,.82) 38%,#070a10 72%)}
+  background:linear-gradient(180deg,transparent,rgba(9,10,8,.82) 38%,#090a08 72%)}
 .md-rar{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--mc)}
 .md-rar::before{content:"";width:7px;height:7px;transform:rotate(45deg);background:var(--mc);box-shadow:none}
 .md-n{font-size:16px;font-weight:900;font-style:italic;line-height:1.15;letter-spacing:.01em;text-wrap:balance;margin-bottom:6px}
@@ -3461,7 +3461,7 @@ select option{background-color:var(--panel);color:var(--fg)}
 /* ===== чистовой слой: сплошные тёмные панели вместо полупрозрачных серых, без стекла и мигания ===== */
 :root{--ink:#060705!important;--panel:#0e100c;--panel-2:#151812;--line:rgba(255,255,255,.065);--muted:#8f9488}
 body::before{background:linear-gradient(180deg,rgba(6,7,5,.8) 0,rgba(6,7,5,.95) 26%,#060705 55%),var(--bgimg) center top/cover no-repeat,#060705!important}
-.rail{background:#070a10!important}
+.rail{background:#090a08!important}
 *,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .steam{background:var(--accent)!important;background-image:none!important}
 .steam:hover{filter:none;background:#c2ef68!important}
@@ -3636,22 +3636,14 @@ body{font-family:var(--f-body);-webkit-font-smoothing:antialiased;text-rendering
 #v-stats .rt-c{gap:0;color:#c3c8bd;font-weight:600;font-variant-numeric:tabular-nums}
 #v-stats .rt-pl{font:800 16px/1 var(--f-display);color:var(--muted);font-variant-numeric:tabular-nums}
 #v-stats .rt-row.t1 .rt-pl{color:#ecc65a}#v-stats .rt-row.t2 .rt-pl{color:#cfd6e0}#v-stats .rt-row.t3 .rt-pl{color:#d9905e}
-#v-stats .rt-row .rt-pts{height:auto;padding:0;background:none;border:0;clip-path:none;box-shadow:none}
-#v-stats .rt-row .rt-pts::before,#v-stats .rt-row .rt-pts::after{display:none}
-#v-stats .rt-row .rt-pts span{margin:0;font:800 16px/1 var(--f-display);color:var(--fg);font-variant-numeric:tabular-nums}
-#v-stats .rt-row.top .rt-pts span{color:var(--accent)}
 /* пьедестал: первое место выше, цвет медали — свечение сверху, очки крупно, приз — строкой */
 #v-stats .podium-m{align-items:end;gap:16px}
 #v-stats .pd{border:1px solid var(--line);border-radius:18px;background:radial-gradient(120% 70% at 50% 0%,color-mix(in srgb,var(--mc) 16%,transparent),transparent 62%),var(--panel);padding:26px 18px 22px}
 #v-stats .pd.p1{padding:40px 18px 30px;border-color:color-mix(in srgb,var(--mc) 40%,transparent)}
 #v-stats .pd::after{height:2px;opacity:.8}
 #v-stats .pd-num{opacity:.05}
-#v-stats .pd .rt-pts.big{height:auto;padding:0;margin-top:8px;background:none;clip-path:none}
-#v-stats .pd .rt-pts.big::before,#v-stats .pd .rt-pts.big::after{display:none}
-#v-stats .pd .rt-pts.big span{margin:0;font:800 30px/1 var(--f-display);color:var(--fg)}
-#v-stats .pd.p1 .rt-pts.big span{font-size:38px;color:var(--mc)}
 #v-stats .pd .pd-prize{margin-top:10px;padding:0;background:none!important;border-radius:0;font-size:13px;font-weight:600;color:var(--muted)!important;box-shadow:none}
-#v-stats .pd .rt-pts.big,#v-stats .pd .rt-pts.big span{-webkit-text-stroke:0;text-shadow:none;outline:0;box-shadow:none;border:0;background:none}
+
 #v-stats #q-stats{max-width:420px;border-radius:12px}
 
 /* ===== профиль: статистика плитками, служебное — коротким списком; цифры в шапке без иконок ===== */
@@ -3682,6 +3674,40 @@ body{font-family:var(--f-body);-webkit-font-smoothing:antialiased;text-rendering
 #v-shop .note,#v-shop .t6-note{font-size:13px;line-height:1.6;color:var(--muted);max-width:80ch}
 /* площадка: сводка сверху — спокойные цифры */
 #v-market .mk-st b,#v-market .mk-box b{font-family:var(--f-display)}
+
+/* ===== задания: без цветных полос и пустых колец — сложность словом, полоса прогресса снизу, ступени недели цифрами ===== */
+#v-quests .qx-t.qx-v2{display:flex;flex-direction:column;gap:14px;min-height:150px;padding:18px 20px;border:1px solid var(--line);border-top:1px solid var(--line);border-radius:16px;background:var(--panel)}
+#v-quests .qx-t.qx-v2::before,#v-quests .qx-t.qx-v2::after{display:none}
+#v-quests .qx-v2 .qx-top{display:flex;justify-content:space-between;align-items:center}
+#v-quests .qx-v2 .qx-lv{font-size:13px;font-weight:700;color:var(--qc)}
+#v-quests .qx-rw{padding:5px 10px;border-radius:8px;background:rgba(181,232,83,.1);color:var(--accent);font:800 14px/1 var(--f-display);font-variant-numeric:tabular-nums}
+#v-quests .qx-v2 .qx-n{font:700 19px/1.3 var(--f-body);color:var(--fg)}
+#v-quests .qx-foot{margin-top:auto;display:flex;align-items:center;gap:12px}
+#v-quests .qx-foot .qx-bar{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.06);overflow:hidden}
+#v-quests .qx-foot .qx-bar i{display:block;height:100%;width:var(--p);border-radius:3px;background:var(--accent);transition:width .6s var(--ease)}
+#v-quests .qx-foot .qx-pg{font-size:13px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+#v-quests .qx-v2.done{border-color:rgba(181,232,83,.35)}
+#v-quests .qx-v2.done .qx-pg{color:var(--accent)}
+#v-quests .qx-bonus{border:1px solid var(--line);border-style:solid;background:var(--panel);border-radius:14px}
+/* неделя: строки одной панели, номер ступени простой цифрой, без вертикальной линии */
+#v-quests .qx-week{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;padding:0;gap:0}
+#v-quests .qx-w{margin:0;border:0;border-radius:0;background:transparent;border-bottom:1px solid rgba(255,255,255,.05);padding:16px 20px}
+#v-quests .qx-w:last-child{border-bottom:0}
+#v-quests .qx-w::before,#v-quests .qx-w::after{display:none}
+#v-quests .qx-week::before,#v-quests .qx-week::after,#v-quests .qx-st::before,#v-quests .qx-st::after{display:none}
+#v-quests .qx-st{width:34px;height:34px;border-radius:10px;border:0;background:rgba(255,255,255,.05);color:var(--muted);font:800 15px/34px var(--f-display);text-align:center;box-shadow:none}
+#v-quests .qx-w.done .qx-st{background:rgba(181,232,83,.14);color:var(--accent)}
+#v-quests .qx-st svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.6;vertical-align:-3px}
+#v-quests .qx-w .qx-bar{height:5px;background:rgba(255,255,255,.06)}
+#v-quests .qx-w .qx-bar i{background:var(--accent)}
+/* внизу: два бонуса цифрами и правила одним абзацем */
+#v-quests .qx-info2{display:grid;grid-template-columns:repeat(2,minmax(0,220px)) minmax(0,1fr);gap:14px;align-items:stretch}
+#v-quests .qx-fact{display:flex;flex-direction:column;gap:6px;padding:18px 20px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
+#v-quests .qx-fact b{font:800 24px/1 var(--f-display);color:var(--accent)}
+#v-quests .qx-fact span{font-size:13px;color:var(--muted)}
+#v-quests .qx-rules{margin:0;padding:18px 20px;border-radius:16px;background:var(--panel);border:1px solid var(--line);font-size:14px;line-height:1.65;color:#c3c8bd}
+@media (max-width:900px){#v-quests .qx-info2{grid-template-columns:1fr 1fr}#v-quests .qx-rules{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){#v-quests .qx-foot .qx-bar i{transition:none}}
 </style>
 </head>
 <body>
@@ -5843,19 +5869,20 @@ function drawQuests(){const q=qsData(),box=$("qBody");if(!box)return;
     <div class="qx-pot"><div><small>Сегодня</small><b>${fmt(sum)} ТК</b></div>${wk?`<div><small>За неделю</small><b>${fmt(wsum)} ТК</b></div>`:""}</div></header>
   ${guest?`<div class="qx-guest"><span>Войди, чтобы видеть свой прогресс и получать награды.</span><button class="steam" data-login>Войти через Steam</button></div>`:""}
   <section class="qx-sec"><div class="qx-sh"><h2>Задания дня</h2><span class="qx-tm">Новые через <b id="qLeft">${qsLeft()}</b></span></div>
-    <div class="qx-day">${q.list.map(x=>{const col=QCOL[x.lv]||"#b5e853";return`<article class="qx-t${x.done?" done":""}" style="--qc:${col}">
+    <div class="qx-day">${q.list.map(x=>{const col=QCOL[x.lv]||"#b5e853",dn=x.done&&!guest,p=x.goal?Math.round(Math.min(1,hv(x)/x.goal)*100):0;return`<article class="qx-t qx-v2${dn?" done":""}" style="--qc:${col};--p:${dn?100:p}%">
       <div class="qx-top"><span class="qx-lv">${esc(x.lvn||"")}</span><span class="qx-rw">+${fmt(x.reward)} ТК</span></div>
-      <div class="qx-mid">${qRing(hv(x),x.goal,col,x.done&&!guest)}<div><b class="qx-n">${esc(x.n)}</b><span class="qx-pg">${x.done&&!guest?"Выполнено, TasherCoins начислены":`${fmt(hv(x))} из ${fmt(x.goal)}`}</span></div></div></article>`}).join("")}</div>
+      <b class="qx-n">${esc(x.n)}</b>
+      <div class="qx-foot"><div class="qx-bar"><i></i></div><span class="qx-pg">${dn?"Готово":`${fmt(hv(x))} / ${fmt(x.goal)}`}</span></div></article>`}).join("")}</div>
     <div class="qx-bonus${q.bonus&&!guest?" done":""}"><div class="qx-dots">${q.list.map(x=>`<i class="${x.done&&!guest?"on":""}"></i>`).join("")}</div>
       <span>${q.bonus&&!guest?"Все задания дня выполнены":"Выполни все три задания дня"}</span><b>+${fmt(q.bonusTk)} ТК</b></div></section>
   ${wk?`<section class="qx-sec"><div class="qx-sh"><h2>Задания недели</h2><span class="qx-tm">Новые через <b id="qwLeft">${qWeekLeft(q)}</b></span></div>
     <p class="qx-wn">Пять ступеней, от простой к самой сложной. Выполнено ${guest?0:wdone} из ${wk.list.length}.</p>
     <ol class="qx-week">${wk.list.map((x,i)=>{const col=QWCOL[i]||"#b5e853",p=x.goal?Math.round(Math.min(1,hv(x)/x.goal)*100):0,dn=x.done&&!guest;
-      return`<li class="qx-w${dn?" done":""}" style="--qc:${col};--p:${p}%"><span class="qx-st">${["I","II","III","IV","V"][i]||i+1}</span>
-        <div class="qx-wb"><b class="qx-n">${esc(x.n)}</b><div class="qx-bar"><i></i></div><span class="qx-pg">${dn?"Выполнено, TasherCoins начислены":`${fmt(hv(x))} из ${fmt(x.goal)}`}</span></div>
+      return`<li class="qx-w${dn?" done":""}" style="--qc:${col};--p:${p}%"><span class="qx-st">${dn?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>':i+1}</span>
+        <div class="qx-wb"><b class="qx-n">${esc(x.n)}</b><div class="qx-bar"><i></i></div><span class="qx-pg">${dn?"Готово, TasherCoins начислены":`${fmt(hv(x))} / ${fmt(x.goal)}`}</span></div>
         <span class="qx-rw">+${fmt(x.reward)} ТК</span></li>`}).join("")}</ol></section>`:""}
-  <section class="qx-info"><div><h3>Бонусы прямо в игре</h3><ul><li><b>+${FUNI.fb} TasherCoins</b> за первую кровь в раунде</li><li><b>+${FUNI.ace} TasherCoins</b> за эйс — ${FUNI.aceK} убийств за раунд</li></ul></div>
-    <div><h3>Что засчитывается</h3><ul><li>Только игра на нашем сервере, разминка не в счёт.</li><li>Убийства своих и самоубийства не засчитываются.</li><li>В игре: <code>!quests</code> — задания, <code>!rank</code> — место, <code>!tk</code> — баланс, <code>!top</code> — топ-10.</li><li>Если ещё не заходил на сайт, награды копятся и придут при первом входе через Steam.</li></ul></div></section>`}
+  <section class="qx-info qx-info2"><div class="qx-fact"><b>+${FUNI.fb} ТК</b><span>за первую кровь в раунде</span></div><div class="qx-fact"><b>+${FUNI.ace} ТК</b><span>за эйс — ${FUNI.aceK} убийств за раунд</span></div>
+    <p class="qx-rules">Считается только игра на нашем сервере, без разминки; убийства своих и самоубийства не в счёт. В игре: <code>!quests</code> задания, <code>!rank</code> место, <code>!tk</code> баланс, <code>!top</code> топ-10. Не заходил на сайт — награды копятся и придут при первом входе через Steam.</p></section>`}
 setInterval(()=>{const e=$("qLeft");if(e)e.textContent=qsLeft();const e2=$("qwLeft");if(e2)e2.textContent=qWeekLeft(qsData());const q=qsData();if(SRV&&q&&q.ends&&Date.now()>q.ends+5e3&&!qsBusy){qsBusy=1;api("/api/quests").then(r=>qsSet(r.quests)).catch(()=>{}).finally(()=>{qsBusy=0})}},30e3);
 var qsBusy=0;setTimeout(()=>{try{qsNav()}catch(e){}});
 function srvWheelSet(w){if(!w)return;WH.streak=Math.min(7,w.streak|0);WH.prize=Number.isInteger(w.prize)&&WSEG[w.prize]?w.prize:null;WH.again=w.again?1:0;WH.last=w.canSpin?"":mskDay()}
