@@ -50,6 +50,14 @@ public class MenuManager
         plugin.AddCommand("css_vip", "Меню сервера: привилегия, настройки, рейтинг", (player, _) => OpenHub(player, 0));
         plugin.AddCommand("css_menu", "Меню сервера: привилегия, настройки, рейтинг", (player, _) => OpenHub(player, 1));
         plugin.AddCommand("css_settings", "Меню сервера: настройки", (player, _) => OpenHub(player, 1));
+        // колесо танцев (интерфейс с мышью); без аддона меню — список танцев в чат (!e из TASHER Style)
+        foreach (var cmd in new[] { "css_dw", "css_dances", "css_dance" })
+            plugin.AddCommand(cmd, "Колесо танцев", (player, _) =>
+            {
+                if (player is not { IsValid: true } || player.IsBot) return;
+                if (_plugin.MenuMode == 2 && VIPCore.Menus.TasherHud.ToggleDances(_plugin, player)) return;
+                player.ExecuteClientCommandFromServer("css_e");
+            });
         plugin.AddCommand("css_vip_admin", "opens the VIP admin menu", OnAdminMenuCommand);
         plugin.AddCommand("css_admin_vip", "opens the VIP admin menu", OnAdminMenuCommand);
         plugin.AddCommandListener("say", OnSayCommand);
@@ -166,6 +174,8 @@ public class MenuManager
         ["Трассеры пуль"] = ("Линия от каждого выстрела", "tracer"), ["След гранат"] = ("Цветной след броска", "gren"),
         ["Урон у прицела"] = ("Цифры урона при попадании", "dmg"), ["Своя модель"] = ("Модель персонажа из магазина", "model"),
         ["Эффект убийства"] = ("Вспышка на месте убийства", "boom"), ["Звук убийства"] = ("Звук при каждом убийстве", "note"),
+        ["Трейл за игроком"] = ("Цветной след за спиной", "trail"),
+        ["Танцы на F"] = ("Зажми F — откроется колесо танцев", "star"), ["Меню на F дважды"] = ("Нажми F два раза — откроется это меню", "plus"),
     };
 
     private static T? TryCap<T>(PluginCapability<T> cap) where T : class
@@ -266,6 +276,17 @@ public class MenuManager
                 var (sd, si) = SettingInfo.GetValueOrDefault(it.Name, ("Личная настройка", "plus"));
                 Meta(so, sd, si);
             }
+            // своя клавиша: сервер не может назначить кнопку сам (CS2 не даёт), поэтому — готовые команды в чат и консоль
+            Meta(menu.AddMenuOption("Своя клавиша", (c, _) =>
+            {
+                if (!c.IsValid) return;
+                VIPCore.Menus.TasherHud.Close(c);
+                c.PrintToChat($" {ChatColors.Gold}[TASHER]{ChatColors.Default} Открой консоль (~) и вставь, вместо {ChatColors.Lime}g{ChatColors.Default} и {ChatColors.Lime}m{ChatColors.Default} — любые клавиши:");
+                c.PrintToChat($" {ChatColors.Lime}bind g css_dw{ChatColors.Default} — колесо танцев");
+                c.PrintToChat($" {ChatColors.Lime}bind m css_menu{ChatColors.Default} — меню сервера");
+                c.PrintToConsole("[TASHER] bind g css_dw    // колесо танцев");
+                c.PrintToConsole("[TASHER] bind m css_menu  // меню сервера");
+            }), "Команды bind для колеса танцев и меню", "kit", "Показать");
         }
 
         // 3. Игра: рейтинг, TasherCoins, задания, пропуск — ответ приходит в чат

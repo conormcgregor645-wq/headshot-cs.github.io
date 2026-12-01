@@ -92,6 +92,13 @@ def set_value(s, key, value):
 
 raw = set_value(raw, "ChatTriggersEnabled", "false")      # слова в чате («dab», «floss») не включают эмоции — только меню, !e и бинды
 raw = set_value(raw, "StopDamageWhenInEmote", "false")    # во время эмоции по игроку можно стрелять — честно
+# !dances и !dance теперь открывают наше колесо танцев (VIPCore), старое меню плагина — !dancelist; эмоций в магазине нет
+def set_list(s, key, items):
+    s2, n = re.subn(r'("%s"\s*:\s*)\[[^\]]*\]' % re.escape(key), lambda m: m.group(1) + json.dumps(items), s, count=1)
+    if not n: print(f"ВНИМАНИЕ: в конфиге нет ключа {key} — не изменён")
+    return s2
+raw = set_list(raw, "DanceCommand", ["dancelist"])
+raw = set_list(raw, "EmoteCommand", ["emotelist"])
 try:
     j = json.loads(no_comments(raw))
 except ValueError as e:

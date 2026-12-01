@@ -18,13 +18,16 @@ namespace TasherStyle;
 
 public partial class TasherStyle
 {
-    // биты в tasher_prefs.off: 1 — трассеры, 2 — след гранат, 4 — эффект убийства, 8 — звук убийства, 16 — звук MVP, 32 — урон у прицела, 64 — своя модель, 128 — своё оружие, 256 — трейл за игроком
-    private const int OffTracer = 1, OffTrail = 2, OffKillFx = 4, OffKillSnd = 8, OffMvp = 16, OffDamage = 32, OffModel = 64, OffWModel = 128, OffPTrail = 256;
+    // биты в tasher_prefs.off: 1 — трассеры, 2 — след гранат, 4 — эффект убийства, 8 — звук убийства, 16 — звук MVP, 32 — урон у прицела, 64 — своя модель, 128 — своё оружие, 256 — трейл за игроком,
+    // 512 — колесо танцев на зажатую F (выкл), 1024 — меню на двойное F (это бит «включено»: по умолчанию выключено)
+    private const int OffTracer = 1, OffTrail = 2, OffKillFx = 4, OffKillSnd = 8, OffMvp = 16, OffDamage = 32, OffModel = 64, OffWModel = 128, OffPTrail = 256,
+        OffDanceKey = 512, OnMenuKey = 1024;
     private readonly ConcurrentDictionary<ulong, int> _prefs = new();
     // белый по умолчанию — у всех, без покупки
     private const string DefaultWhite = "255 255 255";
 
-    private record MenuItem(int Bit, string Name, string Shop, Func<PlayerStyle?, bool> Owned);
+    // Inv — бит означает «включено» (пункт по умолчанию выключен)
+    private record MenuItem(int Bit, string Name, string Shop, Func<PlayerStyle?, bool> Owned, bool Inv = false);
 
     private static readonly MenuItem[] SettingsItems =
     {
@@ -35,9 +38,12 @@ public partial class TasherStyle
         new(OffKillFx, "Эффект убийства", "эффекты убийства", s => s is { KillFx.Length: > 0 }),
         new(OffKillSnd, "Звук убийства", "звуки убийства", s => s is { KillSnd.Length: > 0 }),
         new(OffPTrail, "Трейл за игроком", "трейла за игроком", s => s is { PTrail.Length: > 0 }),
+        new(OffDanceKey, "Танцы на F", "", _ => true),
+        new(OnMenuKey, "Меню на F дважды", "", _ => true, true),
     };
 
     private bool PrefOn(ulong sid, int bit) => !(_prefs.TryGetValue(sid, out var f) && (f & bit) != 0);
+    private bool ItemOn(ulong sid, MenuItem it) => it.Inv ? !PrefOn(sid, it.Bit) : PrefOn(sid, it.Bit);
 
     private static async Task CreatePrefsTableAsync(MySqlConnection c)
     {
@@ -86,7 +92,7 @@ public partial class TasherStyle
         Func<CCSPlayerController, (string Name, int State)[]> list = p =>
         {
             var style = StyleOf(p);
-            return SettingsItems.Select(it => (it.Name, it.Owned(style) ? (PrefOn(p.SteamID, it.Bit) ? 1 : 0) : -1)).ToArray();
+            return SettingsItems.Select(it => (it.Name, it.Owned(style) ? (ItemOn(p.SteamID, it) ? 1 : 0) : -1)).ToArray();
         };
         Action<CCSPlayerController, int> toggle = (p, i) => { if (i >= 0 && i < SettingsItems.Length) Toggle(p, SettingsItems[i]); };
         Capabilities.RegisterPluginCapability(SettingsCap, () => list);
@@ -103,7 +109,7 @@ public partial class TasherStyle
         }
         var off = _prefs.GetValueOrDefault(p.SteamID) ^ it.Bit;
         SavePref(p.SteamID, off);
-        var on = (off & it.Bit) == 0;
+        var on = ((off & it.Bit) == 0) != it.Inv;
         p.PrintToChat($"{Prefix}{it.Name}: {(on ? $"{ChatColors.Lime}включено" : $"{ChatColors.Red}выключено")}");
     }
 }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Картинки моделей игроков для меню сервера (панель «Модели»).
+"""Картинки моделей игроков для меню сервера (панель «Модели») и танцев (колесо танцев).
 
 Берёт портреты с сайта (img/models/<ключ>.webp), делает PNG 240×320 в tools/menu/models/ и пишет стили
 tools/menu/tasher_models.css: класс mdl-<ключ> на карточке включает картинку. Build-Menu.ps1 кладёт PNG в аддон
@@ -30,5 +30,23 @@ for it in items:
     css.append(f'.TmModels .mdl-{v} .tm-sk-img {{ width: 93px; height: 124px; wash-color: #ffffff00; border-radius: 8px; '
                f'background-image: url( "s2r://panorama/images/custom_game/tasher_menu/models/{v}_png.vtex" ); }}')
     n += 1
+# танцы: кадр превью с сайта (img/dances/em_<ключ>.webp) → круглая картинка в колесе танцев (класс dn-<ключ>)
+dances = [x for x in json.load(open(os.path.join(root, "server", "data", "cosmetics.json"), encoding="utf-8")) if x.get("cat") == "emote"]
+nd = 0
+for it in dances:
+    src = os.path.join(root, "img", "dances", it["id"] + ".webp")
+    if not os.path.exists(src):
+        continue
+    k = it["id"][3:]
+    im = Image.open(src).convert("RGB")
+    w, h = im.size
+    # квадрат вокруг фигуры: она в центре кадра 3:4, чуть ниже середины
+    sz = int(w * 0.9); x0 = (w - sz) // 2; y0 = min(h - sz, int(h * 0.24))
+    im = im.crop((x0, y0, x0 + sz, y0 + sz)).resize((128, 128), Image.LANCZOS)
+    im.save(os.path.join(out, "dance_" + k + ".png"), optimize=True)
+    css.append(f'.dn-{k} .tw-img {{ wash-color: #ffffff00; '
+               f'background-image: url( "s2r://panorama/images/custom_game/tasher_menu/models/dance_{k}_png.vtex" ); }}')
+    nd += 1
+print("танцев:", nd)
 open(os.path.join(here, "tasher_models.css"), "w", encoding="utf-8").write("\n".join(css) + "\n")
 print("портретов:", n)
