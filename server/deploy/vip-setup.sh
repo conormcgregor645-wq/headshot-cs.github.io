@@ -168,11 +168,13 @@ log "5/6 Запуск и проверка"
 SINCE=$(date '+%Y-%m-%d %H:%M:%S')
 systemctl start cs2
 N=$(echo $MODS | wc -w); OKC=""
+# лог CS2 с ботами за секунды вырастает до сотен КБ: «printf "$J" | grep -q» при pipefail ложно проваливается
+# (grep -q выходит на первой находке, printf получает SIGPIPE) — поэтому grep -q читает лог через <<<, без трубы
 for i in $(seq 1 36); do
   J=$(journalctl -u cs2 --since "$SINCE" --no-pager -o cat)
-  if printf '%s' "$J" | grep -q "Failed to load plugin.*\(VIP\|Vip\|TASHER\|Tasher\)"; then break; fi
+  if grep -q "Failed to load plugin.*\(VIP\|Vip\|TASHER\|Tasher\)" <<<"$J"; then break; fi
   C=$(printf '%s' "$J" | grep -c "Finished loading plugin \[VIP\]" || true)
-  if [ "$C" -ge $((N + 1)) ] && printf '%s' "$J" | grep -q "Finished loading plugin TASHER Style"; then OKC=1; break; fi
+  if [ "$C" -ge $((N + 1)) ] && grep -q "Finished loading plugin TASHER Style" <<<"$J"; then OKC=1; break; fi
   sleep 5; printf '.'
 done; echo
 J=$(journalctl -u cs2 --since "$SINCE" --no-pager -o cat)
@@ -181,12 +183,12 @@ if [ -z "$OKC" ]; then
   printf '%s\n' "$J" | grep -iE "vip|tasher|exception|error" | grep -v "Finished loading" | tail -20 | cut -c1-240
   restore; die "плагины загрузились не полностью — вернул как было. Пришли вывод выше"
 fi
-if printf '%s\n' "$J" | grep -q "запрет закупки недоступен"; then
+if grep -q "запрет закупки недоступен" <<<"$J"; then
   echo "  внимание: особые раунды работают без запрета закупки (лишнее оружие отбирается после закупки) — обнови CounterStrikeSharp"
 fi
 # скины: WeaponPaints должен загрузиться целиком (с библиотекой меню), иначе сайт не применяет скины сразу
 sleep 3; J=$(journalctl -u cs2 --since "$SINCE" --no-pager -o cat)
-if printf '%s' "$J" | grep -q "Error while loading required plugins"; then
+if grep -q "Error while loading required plugins" <<<"$J"; then
   printf '%s\n' "$J" | grep -iE "weaponpaints|menumanager" | tail -10 | cut -c1-240
   printf '\n\033[1;33mВНИМАНИЕ: WeaponPaints не нашёл библиотеку меню — скины с сайта применятся только после перезахода. Пришли вывод выше\033[0m\n'
 else echo "WeaponPaints: загружен полностью, скины с сайта применяются сразу"; fi
