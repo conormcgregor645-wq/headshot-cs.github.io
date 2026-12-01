@@ -3755,20 +3755,24 @@ body{font-family:var(--f-body);-webkit-font-smoothing:antialiased;text-rendering
 .em-f button{border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:10px;padding:8px 12px;font:700 14px/1 var(--f-body,inherit);cursor:pointer;display:inline-flex;gap:8px;align-items:center}
 .em-f button span{color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
 .em-f button[aria-selected="true"]{background:#b5e853;color:#11160a;border-color:#b5e853}.em-f button[aria-selected="true"] span{color:#2b3a12}
-.em-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
-.em-card{display:grid;grid-template-columns:48px minmax(0,1fr);grid-template-rows:auto auto;gap:12px 12px;align-items:center;padding:12px;border-radius:12px;background:#121410;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
-.em-card.own{box-shadow:inset 0 0 0 1px rgba(181,232,83,.35)}
-.em-ic{position:relative;width:48px;height:48px;border-radius:10px;display:grid;place-items:center;background:#1b1e17;color:#b5e853}
-.em-card.dn .em-ic{color:#a78bfa}
-.em-ic svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.em-ic svg circle{fill:currentColor;stroke:none}
-.em-no{position:absolute;right:-6px;top:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:7px;background:#b5e853;color:#11160a;font:800 12px/20px var(--f-display);text-align:center}
-.em-in{min-width:0}.em-n{display:block;font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.em-k{font-size:12px;color:var(--muted)}
-.em-b{grid-column:1/-1;width:100%;justify-content:center;padding:9px 0;border-radius:10px;font-size:14px}
+.em-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.em-card{display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:#121410;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.em-card.own{box-shadow:inset 0 0 0 1px rgba(181,232,83,.4)}
+.em-m{position:relative;aspect-ratio:3/4;background:#1a1c17;overflow:hidden}
+.em-m img,.em-m video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.em-m video{opacity:0;transition:opacity .2s ease-out}.em-card.on .em-m video{opacity:1}
+.em-m::after{content:"";position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(0deg,rgba(18,20,16,.85),transparent);pointer-events:none}
+.em-ph{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;color:#5d6455}
+.em-ph svg{width:44px;height:44px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.em-ph svg circle{fill:currentColor;stroke:none}
+.em-ph small{font-size:12px}
+.em-no{position:absolute;left:8px;top:8px;z-index:1;padding:4px 8px;border-radius:8px;background:#b5e853;color:#11160a;font:800 12px/1 var(--f-display)}
+.em-in{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 10px 10px 12px;min-width:0}
+.em-n{display:block;min-width:0;font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.em-b{flex:none;justify-content:center;padding:8px 12px;border-radius:10px;font-size:14px}
 .em-b.steam{background:rgba(181,232,83,.1)!important;color:#d7f59c!important;box-shadow:inset 0 0 0 1px rgba(181,232,83,.3)!important}
 .em-b.steam:hover{background:#b5e853!important;color:#11160a!important}
 .em-head code{white-space:nowrap}
-@media (max-width:640px){.em-head{flex-direction:column;align-items:flex-start}.em-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.em-card{grid-template-columns:40px minmax(0,1fr);padding:10px}.em-ic{width:40px;height:40px}}
+@media (max-width:640px){.em-head{flex-direction:column;align-items:flex-start}.em-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.em-in{flex-direction:column;align-items:stretch;padding:8px}.em-b{width:100%}}
 </style>
 </head>
 <body>
@@ -6718,20 +6722,27 @@ function cosPlay(it){if(!Array.isArray(it.v))return;try{it.v.forEach(([f,d],i)=>
 // ===== эмоции и танцы в игре: покупка навсегда за рубли; номер = место в «Моих» (бинд css_e N) =====
 let emoF="all";
 const EMO_IC={e:'<circle cx="12" cy="4.6" r="2.2"/><path d="M12 7v7M12 9.5 7 7.5M12 9.5l4.5-3.5M12 14l-3 7M12 14l3 7"/>',d:'<circle cx="12" cy="4.6" r="2.2"/><path d="M5 9.5l4.5 1.5h5L19 8M9.5 11l-1 5-2.5 5M14.5 11l1 5 3 4"/>'};
-function emoCard(it){const n=(COS.em||[]).indexOf(it.id)+1,own=n>0||!!COS.own[it.id],d=it.k==="d";
-  return`<article class="em-card${own?" own":""}${d?" dn":""}"><div class="em-ic" aria-hidden="true"><svg viewBox="0 0 24 24">${EMO_IC[d?"d":"e"]}</svg>${own&&n?`<span class="em-no">${n}</span>`:""}</div>
-   <div class="em-in"><b class="em-n">${esc(it.n)}</b><span class="em-k">${d?"Танец":"Эмоция"}</span></div>
-   ${own?`<button type="button" class="ghost em-b" data-embind="${n}" title="Скопировать бинд" aria-label="Скопировать бинд для ${esc(it.n)}"><code>!e ${n||""}</code></button>`:`<button type="button" class="steam em-b" data-embuy="${it.id}">${fmt(it.p)} ₽</button>`}</article>`}
+// превью танцев (записаны в игре): img/dances/<id>.mp4 + кадр .webp; на ПК играет при наведении, на телефоне — когда карточка на экране
+const DANCE_VID=new Set(["em_aerobicchamp", "em_breakdance", "em_capoeira", "em_charleston", "em_chicken", "em_dancemoves", "em_dg_disco", "em_disco_t3", "em_easternbloc", "em_electroshuffle", "em_fancyfeet", "em_hillbilly_shuffle", "em_hula", "em_infinidab", "em_intensity", "em_irishjig", "em_koreaneagle", "em_kpop", "em_livinglarge", "em_luchador", "em_nobones", "em_poprock", "em_shoot", "em_smoothdrive", "em_warehousedance", "em_wiggle", "em_worm"]);
+function emoCard(it){const n=(COS.em||[]).indexOf(it.id)+1,own=n>0||!!COS.own[it.id],v=DANCE_VID.has(it.id);
+  return`<article class="em-card${own?" own":""}${v?" vid":""}"><div class="em-m">${v?`<img src="img/dances/${it.id}.webp" alt="" loading="lazy" decoding="async"><video muted loop playsinline preload="none" data-src="img/dances/${it.id}.mp4" aria-label="Превью: ${esc(it.n)}"></video>`:`<span class="em-ph" aria-hidden="true"><svg viewBox="0 0 24 24">${EMO_IC.d}</svg><small>Превью скоро</small></span>`}${own&&n?`<span class="em-no" title="Номер для бинда">!e ${n}</span>`:""}</div>
+   <div class="em-in"><b class="em-n">${esc(it.n)}</b>${own?`<button type="button" class="ghost em-b" data-embind="${n}" title="Скопировать бинд" aria-label="Скопировать бинд для ${esc(it.n)}">Бинд</button>`:`<button type="button" class="steam em-b" data-embuy="${it.id}">${fmt(it.p)} ₽</button>`}</div></article>`}
+function emoVid(card,on){const v=card&&card.querySelector("video");if(!v)return;if(on){if(!v.src)v.src=v.dataset.src;const p=v.play();if(p&&p.catch)p.catch(()=>{});card.classList.add("on")}else{v.pause();card.classList.remove("on")}}
+let emoIO=null;
+function emoWire(box){const touch=matchMedia("(hover:none)").matches,still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  if(still)return;
+  if(touch&&"IntersectionObserver"in window){if(emoIO)emoIO.disconnect();emoIO=new IntersectionObserver(es=>es.forEach(e=>emoVid(e.target,e.isIntersecting&&e.intersectionRatio>.6)),{threshold:[0,.6]});box.querySelectorAll(".em-card.vid").forEach(c=>emoIO.observe(c))}
+  else box.querySelectorAll(".em-card.vid").forEach(c=>{c.addEventListener("pointerenter",()=>emoVid(c,true));c.addEventListener("pointerleave",()=>emoVid(c,false));c.addEventListener("focusin",()=>emoVid(c,true));c.addEventListener("focusout",()=>emoVid(c,false))})}
 function drawEmotes(){const box=$("emoBox");if(!box)return;const all=CI.filter(x=>x.cat==="emote"),mine=(COS.em||[]).map(id=>all.find(x=>x.id===id)).filter(Boolean);
-  const L=emoF==="mine"?mine:all.filter(x=>emoF==="all"||x.k===emoF).sort((a,b)=>a.n.localeCompare(b.n,"en"));
+  const L=emoF==="mine"?mine:all.filter(x=>emoF==="all"||x.k===emoF).sort((a,b)=>DANCE_VID.has(b.id)-DANCE_VID.has(a.id)||a.n.localeCompare(b.n,"en"));
   const ch=[["all","Все",all.length],["mine","Мои",mine.length]];
   box.innerHTML=`<div class="em-head"><p>Танцуй в игре командой <b>!e</b> — там список твоих с номерами. Бинд на клавишу: <code>bind x "css_e 1"</code>. Покупка навсегда.</p><span class="co-bal">Баланс <b>${fmt(ME.balance)} ₽</b></span></div>
    <div class="em-f" role="tablist">${ch.map(([k,t,c])=>`<button type="button" role="tab" data-emf="${k}" aria-selected="${emoF===k}">${t}<span>${c}</span></button>`).join("")}</div>
-   ${L.length?`<div class="em-grid">${L.map(emoCard).join("")}</div>`:`<div class="co-empty"><b>Пока пусто</b><span>Купленные танцы появятся здесь с номером для бинда.</span></div>`}`}
+   ${L.length?`<div class="em-grid">${L.map(emoCard).join("")}</div>`:`<div class="co-empty"><b>Пока пусто</b><span>Купленные танцы появятся здесь с номером для бинда.</span></div>`}`;emoWire(box)}
 document.addEventListener("click",async e=>{if(!e.target.closest("#emoBox"))return;let b;
   if(b=e.target.closest("[data-emf]")){emoF=b.dataset.emf;drawEmotes();return}
   if(b=e.target.closest("[data-embind]")){const t=`bind x "css_e ${b.dataset.embind}"`;try{await navigator.clipboard.writeText(t);toast(`Скопировано: ${t} — вставь в консоль, x поменяй на свою клавишу`)}catch(_){toast(t)}return}
-  if(b=e.target.closest("[data-embuy]")){if(!needLogin())return;const it=CI.find(x=>x.id===b.dataset.embuy);if(!it)return;if(!SRV){toast("Эмоции покупаются на сайте сервера");return}
+  if(b=e.target.closest("[data-embuy]")){if(!needLogin())return;const it=CI.find(x=>x.id===b.dataset.embuy);if(!it)return;if(!SRV){toast("Танцы покупаются на сайте сервера");return}
     if(ME.balance<it.p){toast(`Не хватает ${fmt(it.p-ME.balance)} ₽ — пополни баланс`);return}if(!armed(b,`Купить за ${fmt(it.p)} ₽?`))return;b.disabled=true;
     try{const r=await api("/api/shop/emote",{id:it.id});ME.balance=r.balance;srvCosSet(r.cos);srvPurchasesSet(r.purchases);drawChip();keepScroll(drawEmotes);const n=(COS.em||[]).indexOf(it.id)+1;toast(`«${it.n}» твой — в игре !e ${n}`)}catch(err){toast(err.message);if(b.isConnected)b.disabled=false}}});
 let shopTab="tiers";
