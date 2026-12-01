@@ -1,4 +1,4 @@
-/* TASHER: меню сервера (!menu / !vip) — в стиле сайта tashercs.ru: графит, лайм #7fd1ae, жирный курсив.
+/* TASHER: меню сервера (!menu / !vip) — в стиле сайта tashercs.ru: графит, лайм #b5e853, жирный курсив.
    Panorama CSS: цвета только hex (#rrggbbaa), flow-children вместо flex, visibility: collapse вместо display: none,
    нет calc() и переменных. Картинки скинов — в tasher_skins.css (генерируется gen-skins.js). */
 
@@ -17,7 +17,7 @@
 	flow-children: down;
 	padding: 26px 30px 22px;
 	background-color: #0e0f0df5;
-	border: 1px solid #7fd1ae2e;
+	border: 1px solid #b5e8532e;
 	border-radius: 18px;
 	box-shadow: #000000b0 0px 30px 80px 0px;
 	opacity: 1;
@@ -55,7 +55,7 @@
 	font-weight: bold;
 	letter-spacing: 3px;
 	text-transform: uppercase;
-	color: #7fd1ae;
+	color: #b5e853;
 }
 
 .tm-title
@@ -81,7 +81,7 @@
 	font-weight: bold;
 	letter-spacing: 3px;
 	text-transform: uppercase;
-	color: #8b8e94;
+	color: #8d9486;
 }
 
 .tm-side-v
@@ -89,7 +89,7 @@
 	horizontal-align: right;
 	font-family: 'Stratum2 Black Italic', Stratum2;
 	font-size: 32px;
-	color: #7fd1ae;
+	color: #b5e853;
 }
 
 .tm-close
@@ -110,7 +110,7 @@
 	vertical-align: center;
 	font-size: 22px;
 	font-weight: bold;
-	color: #e3e8ed;
+	color: #e8ebe4;
 }
 
 .tm-close:hover
@@ -134,8 +134,8 @@
 	margin-right: 18px;
 	padding: 0px 18px 0px 12px;
 	flow-children: right;
-	background-color: #7fd1ae14;
-	border: 1px solid #7fd1ae66;
+	background-color: #b5e85314;
+	border: 1px solid #b5e85366;
 	border-radius: 12px;
 	transition-property: background-color;
 	transition-duration: 0.12s;
@@ -151,7 +151,7 @@
 	vertical-align: center;
 	font-size: 17px;
 	font-weight: bold;
-	color: #7fd1ae;
+	color: #b5e853;
 }
 
 .tm-back-ic
@@ -162,13 +162,13 @@
 	margin-right: 6px;
 	background-image: url( "s2r://panorama/images/custom_game/tasher_menu/back.vsvg" );
 	background-size: 100% 100%;
-	wash-color: #7fd1ae;
+	wash-color: #b5e853;
 }
 
 .tm-back:hover
 {
 	sound: "UIPanorama.generic_button_rollover";
-	background-color: #7fd1ae2e;
+	background-color: #b5e8532e;
 }
 
 .tm-back:active
@@ -204,7 +204,7 @@
 	vertical-align: center;
 	font-family: 'Stratum2 Black Italic', Stratum2;
 	font-size: 19px;
-	color: #bec3c8;
+	color: #c3c9bd;
 }
 
 .tm-tab:hover
@@ -215,12 +215,12 @@
 
 .tm-tab.TmActive
 {
-	background-color: #7fd1ae;
+	background-color: #b5e853;
 }
 
 .tm-tab.TmActive Label
 {
-	color: #07140e;
+	color: #10130c;
 }
 
 .tm-tab.TmHidden
@@ -242,7 +242,7 @@
 {
 	horizontal-align: center;
 	font-size: 16px;
-	color: #8b8e94;
+	color: #8d9486;
 	margin-bottom: 14px;
 }
 
@@ -294,7 +294,7 @@
 	margin: 0px 6px 12px 6px;
 	flow-children: down;
 	padding: 16px 16px 16px;
-	background-color: #181b21;
+	background-color: #1a1c18;
 	border: 1px solid #ffffff0f;
 	border-radius: 14px;
 	transition-property: background-color, border;
@@ -304,8 +304,8 @@
 .tm-card:hover
 {
 	sound: "UIPanorama.generic_button_rollover";
-	background-color: #1e2127;
-	border-color: #7fd1ae66;
+	background-color: #20231d;
+	border-color: #b5e85366;
 }
 
 .tm-card:active
@@ -320,8 +320,8 @@
 
 .tm-card.TmOn
 {
-	border-color: #7fd1ae73;
-	background-color: gradient( linear, 0% 0%, 0% 100%, from( #7fd1ae14 ), color-stop( 0.6, #181b21 ), to( #181b21 ) );
+	border-color: #b5e85373;
+	background-color: gradient( linear, 0% 0%, 0% 100%, from( #b5e85314 ), color-stop( 0.6, #1a1c18 ), to( #1a1c18 ) );
 }
 
 .tm-card-top
@@ -338,12 +338,12 @@
 	width: 30px;
 	height: 30px;
 	background-size: 100% 100%;
-	wash-color: #7fd1ae;
+	wash-color: #b5e853;
 }
 
 .tm-card.TmLocked .tm-ic
 {
-	wash-color: #696c72;
+	wash-color: #6b7166;
 }
 
 /* галочка: только у пунктов «включить / выключить» */
@@ -374,7 +374,7 @@
 	vertical-align: center;
 	background-image: url( "s2r://panorama/images/custom_game/tasher_menu/check.vsvg" );
 	background-size: 100% 100%;
-	wash-color: #07140e;
+	wash-color: #10130c;
 	opacity: 0;
 	transform: scale3d( 0.6, 0.6, 1 );
 	transition-property: opacity, transform;
@@ -384,8 +384,8 @@
 
 .TmOn .tm-cb
 {
-	background-color: #7fd1ae;
-	border-color: #7fd1ae;
+	background-color: #b5e853;
+	border-color: #b5e853;
 }
 
 .TmOn .tm-cb-ic
@@ -407,7 +407,7 @@
 	height: 40px;
 	margin-top: 4px;
 	font-size: 15px;
-	color: #969ba0;
+	color: #9aa196;
 }
 
 .tm-card-act
@@ -416,7 +416,7 @@
 	height: 38px;
 	margin-top: 10px;
 	border-radius: 10px;
-	background-color: #7fd1ae;
+	background-color: #b5e853;
 	transition-property: background-color;
 	transition-duration: 0.12s;
 }
@@ -427,12 +427,12 @@
 	vertical-align: center;
 	font-size: 16px;
 	font-weight: bold;
-	color: #07140e;
+	color: #10130c;
 }
 
 .tm-card:hover .tm-card-act
 {
-	background-color: #94dbbd;
+	background-color: #c6f06e;
 }
 
 /* включённый пункт: кнопка «Выключить» спокойная, серая */
@@ -443,7 +443,7 @@
 
 .tm-card.TmOn .tm-card-act Label
 {
-	color: #e3e8ed;
+	color: #e8ebe4;
 }
 
 .tm-card.TmOn:hover .tm-card-act
@@ -453,12 +453,12 @@
 
 .tm-card.TmLocked
 {
-	background-color: #13161c;
+	background-color: #151613;
 }
 
 .tm-card.TmLocked .tm-card-name
 {
-	color: #8b8e94;
+	color: #8d9486;
 }
 
 .tm-card.TmLocked .tm-card-act
@@ -468,7 +468,7 @@
 
 .tm-card.TmLocked .tm-card-act Label
 {
-	color: #696c72;
+	color: #6b7166;
 }
 
 /* иконки (SVG в аддоне, перекрашиваются wash-color) */
@@ -502,7 +502,7 @@
 	horizontal-align: center;
 	margin: 70px 0px 80px;
 	font-size: 18px;
-	color: #8b8e94;
+	color: #8d9486;
 }
 
 .TmEmpty .tm-sk-empty
@@ -523,7 +523,7 @@
 	margin: 0px 6px 12px 6px;
 	flow-children: down;
 	padding: 10px 12px 12px;
-	background-color: #181b21;
+	background-color: #1a1c18;
 	border: 1px solid #ffffff0f;
 	border-bottom: 3px solid #b0c3d9;
 	border-radius: 14px;
@@ -538,8 +538,8 @@
 
 .tm-sk.TmOn
 {
-	background-color: #1c1f25;
-	border-color: #7fd1ae80;
+	background-color: #1e2318;
+	border-color: #b5e85380;
 }
 
 /* полоска редкости снизу */
@@ -599,7 +599,7 @@
 {
 	margin-top: 4px;
 	font-size: 13px;
-	color: #8b8e94;
+	color: #8d9486;
 }
 
 .tm-sk-n
@@ -637,24 +637,24 @@
 	font-size: 13px;
 	font-weight: bold;
 	letter-spacing: 2px;
-	color: #8b8e94;
+	color: #8d9486;
 }
 
 .tm-side:hover
 {
 	sound: "UIPanorama.generic_button_rollover";
-	border-color: #7fd1ae99;
+	border-color: #b5e85399;
 }
 
 .tm-side.TmOn
 {
-	background-color: #7fd1ae;
-	border-color: #7fd1ae;
+	background-color: #b5e853;
+	border-color: #b5e853;
 }
 
 .tm-side.TmOn Label
 {
-	color: #07140e;
+	color: #10130c;
 }
 
 /* сторона, за которую оружие не выдаётся (АК — только T, M4 — только CT) */
@@ -679,7 +679,7 @@
 	vertical-align: center;
 	font-size: 16px;
 	font-weight: bold;
-	color: #e3e8ed;
+	color: #e8ebe4;
 }
 
 .tm-hint
@@ -687,7 +687,7 @@
 	vertical-align: center;
 	font-size: 15px;
 	font-weight: bold;
-	color: #8b8e94;
+	color: #8d9486;
 }
 
 .TmSub .tm-hint
@@ -735,7 +735,7 @@
 	horizontal-align: center;
 	vertical-align: center;
 	background-size: 100% 100%;
-	wash-color: #e3e8ed;
+	wash-color: #e8ebe4;
 }
 
 .tm-pg-prev
@@ -754,7 +754,7 @@
 	margin: 0px 12px;
 	font-size: 16px;
 	font-weight: bold;
-	color: #e3e8ed;
+	color: #e8ebe4;
 }
 
 /* ---------- модели: та же сетка, что у скинов, без категорий, картинок и T / CT ---------- */
@@ -777,7 +777,7 @@
 	width: 56px;
 	height: 56px;
 	background-image: url( "s2r://panorama/images/custom_game/tasher_menu/model.vsvg" );
-	wash-color: #7fd1ae;
+	wash-color: #b5e853;
 }
 
 /* ---------- топ-10 ---------- */
@@ -800,7 +800,7 @@
 	flow-children: right;
 	margin-bottom: 4px;
 	padding: 0px 14px;
-	background-color: #181b21;
+	background-color: #1a1c18;
 	border-radius: 10px;
 }
 
@@ -821,7 +821,7 @@
 	font-weight: bold;
 	letter-spacing: 2px;
 	text-transform: uppercase;
-	color: #696c72;
+	color: #6b7166;
 }
 
 .tm-tr Label
@@ -850,7 +850,7 @@
 	horizontal-align: center;
 	font-family: 'Stratum2 Black Italic', Stratum2;
 	font-size: 17px;
-	color: #bec3c8;
+	color: #c3c9bd;
 }
 
 .tm-tr.TmP1 .tm-tr-pb { background-color: #f5c451; }
@@ -861,7 +861,7 @@
 .tm-tr.TmP2 .tm-tr-pb Label,
 .tm-tr.TmP3 .tm-tr-pb Label
 {
-	color: #07140e;
+	color: #10130c;
 }
 
 .tm-tr-n
@@ -879,7 +879,7 @@
 {
 	width: 130px;
 	font-size: 16px;
-	color: #969ba0;
+	color: #9aa196;
 	text-align: right;
 }
 
@@ -888,7 +888,7 @@
 	width: 140px;
 	font-family: 'Stratum2 Black Italic', Stratum2;
 	font-size: 20px;
-	color: #7fd1ae;
+	color: #b5e853;
 	text-align: right;
 }
 
@@ -900,8 +900,8 @@
 /* моя строка: в топе — подсветка, ниже топа — отдельная строка */
 .tm-tr.TmMe
 {
-	background-color: #7fd1ae1f;
-	border: 1px solid #7fd1ae66;
+	background-color: #b5e8531f;
+	border: 1px solid #b5e85366;
 }
 
 #tm_rme
@@ -934,7 +934,7 @@
 	margin-right: 12px;
 	flow-children: down;
 	padding: 16px;
-	background-color: #181b21;
+	background-color: #1a1c18;
 	border: 1px solid #ffffff0f;
 	border-radius: 14px;
 }
@@ -946,8 +946,8 @@
 
 .tm-q.TmDone
 {
-	border-color: #7fd1ae73;
-	background-color: gradient( linear, 0% 0%, 0% 100%, from( #7fd1ae14 ), color-stop( 0.6, #181b21 ), to( #181b21 ) );
+	border-color: #b5e85373;
+	background-color: gradient( linear, 0% 0%, 0% 100%, from( #b5e85314 ), color-stop( 0.6, #1a1c18 ), to( #1a1c18 ) );
 }
 
 .tm-q .tm-cb
@@ -957,8 +957,8 @@
 
 .tm-q.TmDone .tm-cb
 {
-	background-color: #7fd1ae;
-	border-color: #7fd1ae;
+	background-color: #b5e853;
+	border-color: #b5e853;
 }
 
 .tm-q.TmDone .tm-cb-ic
@@ -974,7 +974,7 @@
 	font-weight: bold;
 	letter-spacing: 2px;
 	text-transform: uppercase;
-	color: #7fd1ae;
+	color: #b5e853;
 }
 
 .tm-q-n
@@ -1000,7 +1000,7 @@
 	height: 100%;
 	width: 0%;
 	border-radius: 4px;
-	background-color: #7fd1ae;
+	background-color: #b5e853;
 	transition-property: width;
 	transition-duration: 0.3s;
 	transition-timing-function: ease-out;
@@ -1018,14 +1018,14 @@
 	width: fill-parent-flow(1.0);
 	font-size: 16px;
 	font-weight: bold;
-	color: #e3e8ed;
+	color: #e8ebe4;
 }
 
 .tm-q-r
 {
 	font-family: 'Stratum2 Black Italic', Stratum2;
 	font-size: 18px;
-	color: #7fd1ae;
+	color: #b5e853;
 }
 
 .tm-q-bonus
@@ -1034,7 +1034,7 @@
 	margin: 14px 0px 18px;
 	font-size: 16px;
 	font-weight: bold;
-	color: #e3e8ed;
+	color: #e8ebe4;
 }
 
 .tm-q-wk
@@ -1049,7 +1049,7 @@
 	flow-children: right;
 	margin-bottom: 4px;
 	padding: 0px 14px;
-	background-color: #181b21;
+	background-color: #1a1c18;
 	border-radius: 10px;
 }
 
@@ -1070,7 +1070,7 @@
 	font-weight: bold;
 	letter-spacing: 1px;
 	text-transform: uppercase;
-	color: #8b8e94;
+	color: #8d9486;
 }
 
 .tm-w-n
@@ -1094,7 +1094,7 @@
 {
 	width: 90px;
 	font-size: 15px;
-	color: #bec3c8;
+	color: #c3c9bd;
 	text-align: right;
 }
 
@@ -1103,13 +1103,13 @@
 	width: 110px;
 	font-family: 'Stratum2 Black Italic', Stratum2;
 	font-size: 17px;
-	color: #7fd1ae;
+	color: #b5e853;
 	text-align: right;
 }
 
 .tm-w.TmDone .tm-w-n
 {
-	color: #7fd1ae;
+	color: #b5e853;
 }
 .pr0 .tm-q-fill { width: 0%; }
 .pr5 .tm-q-fill { width: 5%; }
@@ -1140,14 +1140,14 @@
 	height: 56px;
 	background-image: url( "s2r://panorama/images/custom_game/tasher_menu/star.vsvg" );
 	background-size: 100% 100%;
-	wash-color: #7fd1ae;
+	wash-color: #b5e853;
 }
 
 .TmSpecial .tm-sk-w
 {
 	height: 36px;
 	font-size: 13px;
-	color: #969ba0;
+	color: #9aa196;
 }
 
 /* ---------- памятка привилегии: что входит (без переключателей) ---------- */
@@ -1176,7 +1176,7 @@
 	margin: 0px 6px 8px 6px;
 	padding: 0px 14px;
 	flow-children: right;
-	background-color: #181b21;
+	background-color: #1a1c18;
 	border: 1px solid #ffffff0f;
 	border-radius: 10px;
 }
@@ -1200,7 +1200,7 @@
 	vertical-align: center;
 	font-size: 16px;
 	font-weight: bold;
-	color: #e3e8ed;
+	color: #e8ebe4;
 	text-overflow: ellipsis;
 	white-space: nowrap;
 }
@@ -1225,8 +1225,8 @@
 	width: 100%;
 	flow-children: right;
 	padding: 22px 24px;
-	background-color: gradient( linear, 0% 0%, 0% 100%, from( #7fd1ae1a ), to( #181b21 ) );
-	border: 1px solid #7fd1ae59;
+	background-color: gradient( linear, 0% 0%, 0% 100%, from( #b5e8531a ), to( #1a1c18 ) );
+	border: 1px solid #b5e85359;
 	border-radius: 16px;
 	margin-bottom: 14px;
 }
@@ -1238,7 +1238,7 @@
 	vertical-align: center;
 	margin-right: 22px;
 	border-radius: 16px;
-	background-color: #7fd1ae1f;
+	background-color: #b5e8531f;
 }
 
 .tm-st-ic .tm-ic
@@ -1262,20 +1262,20 @@
 	font-weight: bold;
 	letter-spacing: 2px;
 	text-transform: uppercase;
-	color: #8b8e94;
+	color: #8d9486;
 }
 
 .tm-st-big
 {
 	font-family: 'Stratum2 Black Italic', Stratum2;
 	font-size: 46px;
-	color: #7fd1ae;
+	color: #b5e853;
 }
 
 .tm-st-sub
 {
 	font-size: 15px;
-	color: #bec3c8;
+	color: #c3c9bd;
 }
 
 .tm-st-barw
@@ -1301,7 +1301,7 @@
 {
 	margin-top: 6px;
 	font-size: 14px;
-	color: #969ba0;
+	color: #9aa196;
 }
 
 .tm-sr
@@ -1311,7 +1311,7 @@
 	flow-children: right;
 	margin-bottom: 4px;
 	padding: 0px 16px;
-	background-color: #181b21;
+	background-color: #1a1c18;
 	border-radius: 10px;
 }
 
@@ -1329,7 +1329,7 @@
 {
 	width: fill-parent-flow(1.0);
 	font-size: 16px;
-	color: #969ba0;
+	color: #9aa196;
 }
 
 .tm-sr-v
