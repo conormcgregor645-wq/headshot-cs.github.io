@@ -42,6 +42,7 @@ New-Item -ItemType Directory -Force -Path $cl, $cs, $ci, $gl, $gs, $gi | Out-Nul
 # портреты моделей (PNG): игра читает растровую картинку через обёртку <имя>_png.vtex
 $cm = "$ci\models"; $gm = "$gi\models"; New-Item -ItemType Directory -Force -Path $cm, $gm | Out-Null
 $pics = @(Get-ChildItem "$here\models\*.png" -ErrorAction SilentlyContinue)
+# минимальная обёртка из справочника s2r-skills (resource-compiler): картинка <имя>_png.png → <имя>_png.vtex
 $vtex = @'
 <!-- dmx encoding keyvalues2_noids 1 format vtex 1 -->
 "CDmeVtex"
@@ -53,42 +54,15 @@ $vtex = @'
 			"m_name" "string" "InputTexture0"
 			"m_fileName" "string" "panorama/images/custom_game/tasher_menu/models/__FILE__"
 			"m_colorSpace" "string" "srgb"
-			"m_typeString" "string" "2D"
-			"m_imageProcessorArray" "element_array"
-			[
-			]
 		}
 	]
-	"m_outputTypeString" "string" "2D"
-	"m_outputFormat" "string" "RGBA8888"
-	"m_nOutputMinDimension" "int" "0"
-	"m_nOutputMaxDimension" "int" "0"
-	"m_textureOutputChannelArray" "element_array"
-	[
-		"CDmeTextureOutputChannel"
-		{
-			"m_inputTextureArray" "string_array"
-			[
-				"InputTexture0"
-			]
-			"m_srcChannels" "string" "rgba"
-			"m_dstChannels" "string" "rgba"
-			"m_mipAlgorithm" "CDmeImageProcessor"
-			{
-				"m_algorithm" "string" ""
-				"m_stringArg" "string" ""
-				"m_vFloat4Arg" "vector4" "0 0 0 0"
-			}
-			"m_outputColorSpace" "string" "srgb"
-		}
-	]
-	"m_vClamp" "vector3" "0 0 0"
-	"m_bNoLod" "bool" "0"
+	"m_outputFormat" "string" "BGRA8888"
 }
 '@
+Get-ChildItem "$cm\*" -ErrorAction SilentlyContinue | Remove-Item -Force
 foreach ($p in $pics) {
-    Copy-Item $p.FullName "$cm\$($p.Name)" -Force
-    [IO.File]::WriteAllText("$cm\$($p.BaseName)_png.vtex", ($vtex -replace '__FILE__', $p.Name) -replace "`r?`n", "`r`n", $utf8)
+    Copy-Item $p.FullName "$cm\$($p.BaseName)_png.png" -Force
+    [IO.File]::WriteAllText("$cm\$($p.BaseName)_png.vtex", ($vtex -replace '__FILE__', "$($p.BaseName)_png.png") -replace "`r?`n", "`r`n", $utf8)
 }
 # иконки (SVG): копируем как есть, компилируются в .vsvg_c
 $icons = Get-ChildItem "$here\icons\*.svg"
@@ -109,9 +83,11 @@ $info = @'
 Say $true "исходники в $CONTENT"
 
 # 2. компиляция
-$inputs = @("-i", "$cs\tasher_menu.vcss", "-i", "$cs\tasher_skins.vcss", "-i", "$cs\tasher_models.vcss", "-i", "$cl\tasher_menu.vxml")
+# сначала картинки и иконки, потом стили и разметка, которые на них ссылаются
+$inputs = @()
 foreach ($p in $pics) { $inputs += @("-i", "$cm\$($p.BaseName)_png.vtex") }
 foreach ($i in $icons) { $inputs += @("-i", "$ci\$($i.Name)") }
+$inputs += @("-i", "$cs\tasher_menu.vcss", "-i", "$cs\tasher_skins.vcss", "-i", "$cs\tasher_models.vcss", "-i", "$cl\tasher_menu.vxml")
 & $RC -game "$CS2Path\game\csgo" @inputs -f -nop4 -v
 if ($LASTEXITCODE -ne 0) { Say $false "resourcecompiler завершился с ошибкой $LASTEXITCODE — пришли вывод выше"; exit 1 }
 $ok = $true

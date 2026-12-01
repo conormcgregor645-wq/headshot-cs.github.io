@@ -9,14 +9,16 @@ const FEE = 0.05;
 const MAX_LOTS = 30;           // открытых лотов у одного игрока
 const PAGE = 48;
 const feeOf = price => (price >= 2 ? Math.max(1, Math.round(price * FEE)) : 0);
-// цена лота: от 1 TasherCoin до трёх цен сайта (но не меньше 100 TasherCoins) — защита от опечаток
+// цена лота: от 1 TasherCoin до трёх цен сайта (но не меньше 100 TasherCoins) плюс две цены наклеек — защита от опечаток
 const maxPrice = v => Math.max(100, Math.round(v * 3));
 
-function makeMarket({ db, tx, addMoney, itemValue, catOf, now = Date.now, log = console }) {
-  const lotQ = db.prepare(`SELECT m.*, i.w, i.s, i.r, i.wear, i.st, i.sv, i.sp, i.fx, i.seed, i.user_id owner, i.state istate, u.name seller
+function makeMarket({ db, tx, addMoney, itemValue, stkVal = () => 0, stkOf = () => undefined, catOf, now = Date.now, log = console }) {
+  // предмет для витрины: stk — наклейки (5 слотов), stv — их цена в TasherCoins
+  const pubIt = (r, id) => ({ id, w: r.w, s: r.s, r: r.r, wear: r.wear, st: !!r.st, sv: !!r.sv, sp: r.sp || undefined, fx: r.fx || undefined, seed: r.seed, stk: stkOf(r), stv: stkVal(r) || undefined });
+  const lotQ = db.prepare(`SELECT m.*, i.w, i.s, i.r, i.wear, i.st, i.sv, i.sp, i.fx, i.seed, i.stk, i.user_id owner, i.state istate, u.name seller
     FROM market m JOIN items i ON i.id=m.item_id JOIN users u ON u.id=m.seller_id WHERE m.id=?`);
   const pubLot = r => ({ id: r.id, price: r.price, t: r.created_at, seller: r.seller || "Игрок", sid: r.seller_id,
-    it: { id: r.item_id, w: r.w, s: r.s, r: r.r, wear: r.wear, st: !!r.st, sv: !!r.sv, sp: r.sp || undefined, fx: r.fx || undefined, seed: r.seed }, v: Math.max(1, itemValue(r)) });
+    it: pubIt(r, r.item_id), v: Math.max(1, itemValue(r)) });
 
   function listItem(u, itemId, priceRaw) {
     const price = Number(priceRaw);
@@ -24,9 +26,9 @@ function makeMarket({ db, tx, addMoney, itemValue, catOf, now = Date.now, log = 
     return tx(() => {
       const it = db.prepare("SELECT * FROM items WHERE id=? AND user_id=? AND state='inv'").get(itemId, u.id);
       if (!it) throw Object.assign(new Error("Предмет не найден или уже использован"), { code: 409 });
-      const v = Math.max(1, itemValue(it));
+      const stv = stkVal(it), lim = maxPrice(Math.max(1, itemValue(it))) + stv * 2;
       if (!Number.isInteger(price) || price < 1) throw Object.assign(new Error("Цена — целое число TasherCoins, от 1"), { code: 400 });
-      if (price > maxPrice(v)) throw Object.assign(new Error(`Слишком высокая цена: не больше ${maxPrice(v).toLocaleString("ru-RU")} ${tcw(maxPrice(v))} для этого скина`), { code: 400 });
+      if (price > lim) throw Object.assign(new Error(`Слишком высокая цена: не больше ${lim.toLocaleString("ru-RU")} ${tcw(lim)} для этого скина${stv ? " с наклейками" : ""}`), { code: 400 });
       const n = db.prepare("SELECT COUNT(*) n FROM market WHERE seller_id=? AND state='open'").get(u.id).n;
       if (n >= MAX_LOTS) throw Object.assign(new Error(`Можно выставить не больше ${MAX_LOTS} скинов одновременно`), { code: 409 });
       db.prepare("UPDATE items SET state='market', closed_at=? WHERE id=?").run(now(), it.id);
@@ -65,7 +67,7 @@ function makeMarket({ db, tx, addMoney, itemValue, catOf, now = Date.now, log = 
 
   // витрина: фильтры и сортировка в JS (имена скинов бывают кириллицей — SQLite LIKE её не сравнивает без учёта регистра)
   function browse({ q = "", cat = "", r = "", sort = "new", offset = 0 } = {}) {
-    const rows = db.prepare(`SELECT m.*, i.w, i.s, i.r, i.wear, i.st, i.sv, i.sp, i.fx, i.seed, u.name seller
+    const rows = db.prepare(`SELECT m.*, i.w, i.s, i.r, i.wear, i.st, i.sv, i.sp, i.fx, i.seed, i.stk, u.name seller
       FROM market m JOIN items i ON i.id=m.item_id AND i.state='market' JOIN users u ON u.id=m.seller_id WHERE m.state='open' ORDER BY m.id DESC LIMIT 5000`).all();
     const ql = String(q).toLowerCase().trim().slice(0, 60), rr = r === "" || r == null ? null : Number(r);
     let list = rows.filter(x => (!ql || `${x.w} | ${x.s}`.toLowerCase().includes(ql)) && (!cat || catOf(x.w) === cat) && (rr == null || x.r === rr));
@@ -76,20 +78,20 @@ function makeMarket({ db, tx, addMoney, itemValue, catOf, now = Date.now, log = 
   }
 
   function mine(u) {
-    const open = db.prepare(`SELECT m.*, i.w, i.s, i.r, i.wear, i.st, i.sv, i.sp, i.fx, i.seed, u.name seller FROM market m JOIN items i ON i.id=m.item_id JOIN users u ON u.id=m.seller_id
+    const open = db.prepare(`SELECT m.*, i.w, i.s, i.r, i.wear, i.st, i.sv, i.sp, i.fx, i.seed, i.stk, u.name seller FROM market m JOIN items i ON i.id=m.item_id JOIN users u ON u.id=m.seller_id
       WHERE m.seller_id=? AND m.state='open' ORDER BY m.id DESC`).all(u.id).map(pubLot);
-    const hist = db.prepare(`SELECT m.id, m.price, m.fee, m.state, m.closed_at, m.seller_id, m.buyer_id, i.w, i.s, i.r, i.wear, i.st, i.sv, i.sp, i.fx, i.seed, i.id item_id
+    const hist = db.prepare(`SELECT m.id, m.price, m.fee, m.state, m.closed_at, m.seller_id, m.buyer_id, i.w, i.s, i.r, i.wear, i.st, i.sv, i.sp, i.fx, i.seed, i.stk, i.id item_id
       FROM market m JOIN items i ON i.id=m.item_id WHERE (m.seller_id=? OR m.buyer_id=?) AND m.state='sold' ORDER BY m.closed_at DESC LIMIT 50`).all(u.id, u.id)
       .map(r => ({ id: r.id, kind: r.seller_id === u.id ? "sold" : "bought", price: r.price, fee: r.seller_id === u.id ? r.fee : 0, got: r.seller_id === u.id ? r.price - r.fee : -r.price, t: r.closed_at,
-        it: { id: r.item_id, w: r.w, s: r.s, r: r.r, wear: r.wear, st: !!r.st, sv: !!r.sv, sp: r.sp || undefined, fx: r.fx || undefined, seed: r.seed } }));
+        it: pubIt(r, r.item_id) }));
     return { open, hist, max: MAX_LOTS };
   }
 
   // последние продажи (лента на витрине)
   function feed() {
-    return db.prepare(`SELECT m.id, m.price, m.closed_at, i.w, i.s, i.r, i.wear, i.st, i.sv, i.sp, i.fx, i.seed, i.id item_id FROM market m JOIN items i ON i.id=m.item_id
+    return db.prepare(`SELECT m.id, m.price, m.closed_at, i.w, i.s, i.r, i.wear, i.st, i.sv, i.sp, i.fx, i.seed, i.stk, i.id item_id FROM market m JOIN items i ON i.id=m.item_id
       WHERE m.state='sold' ORDER BY m.closed_at DESC LIMIT 12`).all()
-      .map(r => ({ id: r.id, price: r.price, t: r.closed_at, it: { id: r.item_id, w: r.w, s: r.s, r: r.r, wear: r.wear, st: !!r.st, sv: !!r.sv, sp: r.sp || undefined, fx: r.fx || undefined, seed: r.seed } }));
+      .map(r => ({ id: r.id, price: r.price, t: r.closed_at, it: pubIt(r, r.item_id) }));
   }
 
   return { listItem, cancel, buy, browse, mine, feed, FEE, MAX_LOTS };

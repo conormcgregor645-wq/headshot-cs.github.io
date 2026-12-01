@@ -230,7 +230,7 @@ function syncGame(u) {
     // своя модель игрока надета — перчатки в игру не отдаём: на чужой модели они ложатся криво (а на моделях
     // привилегий проступали даже после снятия плагином). Снял модель — перчатки вернутся при следующей синхронизации.
     const fu = db.prepare("SELECT * FROM users WHERE id=?").get(u.id) || u;
-    const noGloves = !!userCos(fu).eq.model;
+    const noGloves = !!cosState(fu).eq.model;
     return db.prepare("SELECT l.team, i.w, i.s, i.wear, i.seed, i.st, i.stk FROM loadout l JOIN items i ON i.id=l.item_id WHERE l.user_id=? AND i.state='inv'").all(u.id)
       .filter(r => !(noGloves && W_CAT.get(r.w) === "gloves"))
       .map(r => ({ team: r.team, it: { w: r.w, s: r.s, wear: r.wear, seed: r.seed, st: !!r.st, stk: stkOf(r) } }));
@@ -337,8 +337,8 @@ get("/api/game/wallet", ctx => {
 // модели игрока: купленные (со сроком) и модели привилегии; надетая — eq
 get("/api/game/models", ctx => {
   needGame(ctx);
-  const u = gameUser(String(ctx.query.get("sid") || "")), c = userCos(u), own = new Set(c.own);
-  const list = [...COSM.values()].filter(it => it.cat === "model" && (own.has(it.id) || (it.vip && tierOk(u.steamid, it.vip))))
+  const u = gameUser(String(ctx.query.get("sid") || "")), c = cosState(u), own = new Set(c.own);
+  const list = [...COSM.values()].filter(it => it.cat === "model" && own.has(it.id))
     .map(it => ({ id: it.id, n: it.n, v: it.v, vip: it.vip || "", until: c.until[it.id] || 0, on: c.eq.model === it.id }))
     .sort((a, b) => b.on - a.on || (a.vip ? 0 : 1) - (b.vip ? 0 : 1) || a.n.localeCompare(b.n, "ru"));
   return { list, now: now() };
@@ -346,8 +346,8 @@ get("/api/game/models", ctx => {
 post("/api/game/model", ctx => {
   needGame(ctx);
   const u = gameUser(String(ctx.body.sid || "")); rateLimit("gmd:" + u.id, 20, 10e3);
-  const r = cosEquip(u, "model", ctx.body.id == null ? null : String(ctx.body.id));
-  return { ok: true, eq: r.cos.eq.model || null };
+  const r = cosEquip(u, "model", ctx.body.id == null ? null : String(ctx.body.id), true);
+  return { ok: true, eq: r.eq.model || null };
 });
 
 // кейсы из пропуска, которые можно открыть бесплатно: { k: сколько }
@@ -387,7 +387,33 @@ const STK_TK_PER_USD = 76, STK_MIN = 5, STK_DEF = [15, 60, 120, 250, 40, 60, 80]
 const STK_DISC = { VIP: 5, PREMIUM: 8, ELITE: 11, LEGEND: 14, TITAN: 17, KING: 20 };
 const STK_VAR = new Map(); try { for (const x of JSON.parse(fs.readFileSync(path.join(__dirname, "..", "img", "stk.json"), "utf8"))) STK_VAR.set(x[0], x[1] | 0); } catch (e) {}
 let STK_USD = {}; try { STK_USD = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "tools", "prices_stickers.json"), "utf8")); } catch (e) {}
-const stkPrice = n => { const u = +STK_USD[n]; return u > 0 ? Math.max(STK_MIN, Math.round(u * STK_TK_PER_USD)) : STK_DEF[STK_VAR.get(n) || 0] || STK_DEF[0]; };
+// Редких наклеек (часто золотых и голо старых турниров) на площадках нет. Их цену оцениваем: обычная версия той же наклейки ×
+// типичная наценка этого вида (голо, фольга, золото…) на том же турнире; нет обычной — средняя цена этого вида на турнире.
+const STK_EST = (() => {
+  const nm = n => String(n).replace(/\s+/g, " ").trim();
+  const parse = n => { const m = nm(n).match(/^(.*?)\s*\(([^)]+)\)\s*(?:\|\s*(.*))?$/); return m ? { base: m[1] + (m[3] ? " | " + m[3] : ""), kind: m[2], ev: m[3] || "" } : { base: nm(n), kind: "", ev: (nm(n).split(" | ")[1] || "") }; };
+  const usd = new Map(); for (const [k, v] of Object.entries(STK_USD)) if (+v > 0) usd.set(nm(k), +v);
+  const med = a => { if (!a.length) return 0; const b = a.slice().sort((x, y) => x - y), h = b.length >> 1; return b.length % 2 ? b[h] : (b[h - 1] + b[h]) / 2; };
+  const ratio = new Map(), kindEv = new Map(); // "вид|турнир" → наценки к обычной; "вид|турнир" → цены
+  for (const [k, v] of usd) {
+    const p = parse(k); if (!p.kind) continue;
+    const key = p.kind + "|" + p.ev, base = usd.get(p.base);
+    if (base) (ratio.get(key) || ratio.set(key, []).get(key)).push(v / base), (ratio.get(p.kind + "|") || ratio.set(p.kind + "|", []).get(p.kind + "|")).push(v / base);
+    (kindEv.get(key) || kindEv.set(key, []).get(key)).push(v);
+  }
+  const out = new Map();
+  for (const n of STK_VAR.keys()) {
+    if (usd.has(nm(n))) continue;
+    const p = parse(n); if (!p.kind) continue;
+    const base = usd.get(p.base), r = (ratio.get(p.kind + "|" + p.ev) || []).length >= 3 ? med(ratio.get(p.kind + "|" + p.ev)) : med(ratio.get(p.kind + "|") || []);
+    const v = base && r ? base * r : med(kindEv.get(p.kind + "|" + p.ev) || []);
+    if (v > 0) out.set(n, v);
+  }
+  return out;
+})();
+const stkPrice = n => { const u = +STK_USD[n] || +STK_USD[String(n).replace(/\s+/g, " ")] || STK_EST.get(n) || 0; return u > 0 ? Math.max(STK_MIN, Math.round(u * STK_TK_PER_USD)) : STK_DEF[STK_VAR.get(n) || 0] || STK_DEF[0]; };
+// наклейки на предмете в TasherCoins; у сувенирных наклейки выданы даром — в цену лота их не засчитываем
+const stkValOf = r => { if (!r || r.sv) return 0; const a = stkOf(r); return a ? a.reduce((s, x) => s + (x && STK_VAR.has(x.n) ? stkPrice(x.n) : 0), 0) : 0; };
 const stkDisc = sid => { const s = sid ? CTL.statuses().find(x => x.sid === sid) : null; return s ? STK_DISC[s.t] || 0 : 0; };
 let STK_PRICES = null;
 get("/api/stickers/prices", ctx => {
@@ -437,7 +463,7 @@ post("/api/items/sell", ctx => {
 });
 
 // ---------- торговая площадка ----------
-const MARKET = makeMarket({ db, tx: fn => tx(db, fn), addMoney, itemValue: G.itemValue, catOf: w => W_CAT.get(w) || "" });
+const MARKET = makeMarket({ db, tx: fn => tx(db, fn), addMoney, itemValue: G.itemValue, stkVal: stkValOf, stkOf, catOf: w => W_CAT.get(w) || "" });
 const mkCall = f => { try { return f(); } catch (e) { if (!(e instanceof HttpError) && Number.isInteger(e.code)) bad(e.message, e.code); throw e; } };
 get("/api/market", ctx => { const g = k => String(ctx.query.get(k) || ""); return { ...MARKET.browse({ q: g("q"), cat: g("cat"), r: g("r"), sort: g("sort"), offset: +g("offset") || 0 }), feed: MARKET.feed(), fee: MARKET.FEE }; });
 get("/api/market/my", ctx => { const u = needUser(ctx); return MARKET.mine(u); });
@@ -778,7 +804,7 @@ function styleRows() {
     if (!nick && !smoke && !kill && !snd && !trail && !ptrail && !tracer && !mvp && !model && !wmodel && !tag) continue;
     const r = row(u.steamid);
     if (nick) r.nick = nick.id; if (smoke) r.smokeHex = smoke.v; if (tag) r.tag = tag;
-    if (kill) r.killFx = kill.v; if (snd) r.killSnd = snd.id.slice(3); if (trail) r.trailHex = trail.v; if (ptrail) r.ptrailHex = ptrail.v; if (tracer) r.tracerHex = tracer.v; if (mvp) r.mvpSnd = mvp.id.slice(3); if (model && (!model.vip || tierOk(u.steamid, model.vip))) r.model = model.v; if (wmodel) r.wmodel = wmodel;
+    if (kill) r.killFx = kill.v; if (snd) r.killSnd = snd.id.slice(3); if (trail) r.trailHex = trail.v; if (ptrail) r.ptrailHex = ptrail.v; if (tracer) r.tracerHex = tracer.v; if (mvp) r.mvpSnd = mvp.id.slice(3); if (model && (!model.vip || vipModelOk(u.steamid, model.vip))) r.model = model.v; if (wmodel) r.wmodel = wmodel;
   }
   // модели привилегий сами не надеваются: игрок выбирает их в «Моих вещах» на сайте или в меню в игре
   return [...rows.values()];
@@ -789,9 +815,10 @@ if (CFG.wpCnf && require.main === module) { setTimeout(() => styleSync(), 4000).
 
 // ---------- магазин: статусы и оформление профиля за рубли с баланса ----------
 const TIER_P = { VIP: 99, PREMIUM: 199, ELITE: 349, LEGEND: 549, TITAN: 699, KING: 999 };
-// модели привилегий (it.vip): в магазине их нет; пока есть статус, модель лежит в «Моих вещах» (userCos) и надевается вручную
+// модели привилегий (it.vip): не продаются и не видны на сайте; модель доступна только при этой самой активной привилегии
+// (активен KING — только Бэтмен, не модель TITAN) и надевается вручную в игре: !menu → Игра → Модели (cosState)
 const TIER_ORD = Object.keys(TIER_P);
-const tierOk = (sid, need) => { const s = CTL.statuses().find(x => x.sid === sid); return !!s && TIER_ORD.indexOf(s.t) >= TIER_ORD.indexOf(need); };
+const vipModelOk = (sid, tier) => { const s = sid && CTL.statuses().find(x => x.sid === sid); return !!s && s.t === tier; };
 const PERIODS = { 30: 0, 90: 0.1, 180: 0.2 };
 const tierPrice = (tier, days) => Math.round(TIER_P[tier] * days / 30 * (1 - PERIODS[days]) / 10) * 10 - 1;
 // предметы, убранные из магазина: один раз возвращаем деньги за купленные (₽ на баланс), за полученные из пропуска — 500 TasherCoins
@@ -863,15 +890,22 @@ function expireModels(force, quiet) {
   if (!quiet) styleSync();
 }
 if (require.main === module) setInterval(() => expireModels(true), 60e3).unref();
-function userCos(u) {
+// полное состояние оформления (для игры и для сохранения); сайту — userCos, без моделей привилегий
+function cosState(u) {
   expireModels(); let eq = {}; try { eq = JSON.parse(u.cos_eq || "{}"); } catch (e) {} delete eq.badge;
   const rows = db.prepare("SELECT item_id, until FROM cos_own WHERE user_id=? ORDER BY created_at").all(u.id);
   const until = {}; for (const r of rows) if (r.until) until[r.item_id] = r.until;
-  // модели привилегий не продаются: пока у игрока есть статус не ниже нужного, модель лежит в «Моих вещах» и надевается вручную
-  const vipOwn = [...COSM.values()].filter(x => x.cat === "model" && x.vip && u.steamid && tierOk(u.steamid, x.vip)).map(x => x.id);
+  // модель привилегии — только у игрока с этой активной привилегией; надевается в игре
+  const vipOwn = [...COSM.values()].filter(x => x.cat === "model" && x.vip && u.steamid && vipModelOk(u.steamid, x.vip)).map(x => x.id);
   const own = [...rows.map(r => r.item_id), ...vipOwn];
   if (eq.model && !own.includes(eq.model)) delete eq.model; // срок модели истёк или статус кончился
   return { own, until, eq, tag: u.cos_tag || "", img: cosImgState(u.steamid) };
+}
+const isVipModel = id => !!(COSM.get(id) || {}).vip;
+function userCos(u) {
+  const c = cosState(u), eq = { ...c.eq };
+  if (eq.model && isVipModel(eq.model)) delete eq.model;
+  return { ...c, own: c.own.filter(id => !isVipModel(id)), eq };
 }
 
 // ---- свои картинки для рейтинга: «Свой фон рейтинга» (подиум) и «Своя полоска» (строка таблицы) ----
@@ -1006,7 +1040,7 @@ post("/api/shop/cos", ctx => {
       if (it.p > 0) balance = addMoney(u.id, "rub", -it.p, "shop", "cos:" + it.id, { what: `Оформление: ${it.n}` });
       db.prepare("INSERT INTO cos_own(user_id,item_id,created_at) VALUES(?,?,?)").run(u.id, it.id, now());
     }
-    const eq = userCos(fresh).eq; eq[it.cat] = it.id;
+    const eq = cosState(fresh).eq; eq[it.cat] = it.id;
     db.prepare("UPDATE users SET cos_eq=? WHERE id=?").run(JSON.stringify(eq), u.id);
     return { balance, cos: userCos({ ...fresh, cos_eq: JSON.stringify(eq) }), purchases: userPurchases(u.id) };
   });
@@ -1028,7 +1062,7 @@ post("/api/shop/model", ctx => {
     const until = Math.max(now(), own ? own.until : 0) + days * 86400e3;
     if (own) db.prepare("UPDATE cos_own SET until=? WHERE user_id=? AND item_id=?").run(until, u.id, it.id);
     else db.prepare("INSERT INTO cos_own(user_id,item_id,created_at,until) VALUES(?,?,?,?)").run(u.id, it.id, now(), until);
-    const fresh = db.prepare("SELECT * FROM users WHERE id=?").get(u.id), eq = userCos(fresh).eq; eq.model = it.id;
+    const fresh = db.prepare("SELECT * FROM users WHERE id=?").get(u.id), eq = cosState(fresh).eq; eq.model = it.id;
     db.prepare("UPDATE users SET cos_eq=? WHERE id=?").run(JSON.stringify(eq), u.id);
     return { balance, until, extended: !!own, cos: userCos({ ...fresh, cos_eq: JSON.stringify(eq) }) };
   });
@@ -1057,13 +1091,13 @@ post("/api/cos/tag", ctx => {
   const u2 = db.prepare("SELECT * FROM users WHERE id=?").get(u.id);
   return { ...out, cos: userCos(u2), purchases: userPurchases(u.id) };
 });
-function cosEquip(u, catIn, id) {
+function cosEquip(u, catIn, id, game = false) {
   const cat = COS_EQ_CATS.includes(catIn) ? catIn : bad("Неверный раздел");
-  const eq = userCos(u).eq;
+  const eq = cosState(u).eq;
   if (id == null) delete eq[cat];
   else {
     const it = COSM.get(String(id)); if (!it || it.cat !== cat) bad("Такого предмета нет");
-    if (it.vip) { if (!tierOk(u.steamid, it.vip)) bad(`«${it.n}» — модель привилегии ${it.vip} и старше`, 403); }
+    if (it.vip) { if (!game) bad(`«${it.n}» надевается только в игре: !menu → Игра → Модели`, 403); if (!vipModelOk(u.steamid, it.vip)) bad(`«${it.n}» — модель привилегии ${it.vip}, она доступна, пока ${it.vip} — твоя активная привилегия`, 403); }
     else if (!db.prepare("SELECT 1 FROM cos_own WHERE user_id=? AND item_id=?").get(u.id, it.id)) bad("Сначала купи этот предмет", 409);
     if (it.v === "img:custom" && !db.prepare("SELECT 1 FROM cos_img WHERE sid=? AND cat=?").get(u.steamid, cat)) bad("Сначала загрузи свою картинку", 409);
     eq[cat] = it.id;
@@ -1071,7 +1105,7 @@ function cosEquip(u, catIn, id) {
   db.prepare("UPDATE users SET cos_eq=? WHERE id=?").run(JSON.stringify(eq), u.id);
   styleSync();
   if (catIn === "model") syncGame(u); // перчатки: с моделью — без них, без модели — снова в игре
-  return { cos: userCos({ ...u, cos_eq: JSON.stringify(eq) }) };
+  return { cos: userCos({ ...u, cos_eq: JSON.stringify(eq) }), eq };
 }
 post("/api/cos/eq", ctx => cosEquip(needUser(ctx), ctx.body.cat, ctx.body.id));
 

@@ -1,6 +1,6 @@
 // Особые раунды по заказу KING: в меню (!menu → Привилегия → «Особый раунд») KING выбирает режим, и следующий раунд
 // становится особым. Сам режим запускает движок особых раундов (Fun.cs) — так же, как css_special у админа.
-// Правила: раз в 2 раунда на каждого KING, не в разминку, и только если следующий раунд ещё никто не заказал.
+// Правила: раз в 3 раунда на каждого KING, не в разминку, и только если следующий раунд ещё никто не заказал.
 // VIPCore спрашивает отсюда через capability (типы только из .NET и CounterStrikeSharp):
 //   tasher:special_modes   — список режимов (ключ, название, описание)
 //   tasher:special_status  — можно ли сейчас заказать ("" — можно, иначе причина)
@@ -39,7 +39,7 @@ public partial class TasherStyle
         if (Rules() is { WarmupPeriod: true }) return "Во время разминки особые раунды не заказываются";
         if (_forcedSpecial != null && SpecialModes.TryGetValue(_forcedSpecial, out var q))
             return _forcedBy.Length > 0 ? $"Следующий раунд уже заказан: {q.Name} ({_forcedBy})" : $"Следующий раунд уже особый: {q.Name}";
-        // заказал в раунде N → особый раунд N+1, следующий заказ можно с раунда N+2 (особый — N+3): раз в 2 раунда
+        // заказал в раунде N → особый раунд N+1, следующий заказ можно с раунда N+3 (особый — N+4): раз в 3 раунда
         if (_kingRoundAt.TryGetValue(p.SteamID, out var next) && _roundNo < next)
         {
             var left = next - _roundNo;
@@ -55,7 +55,7 @@ public partial class TasherStyle
         if (Array.IndexOf(KingModes, key) < 0 || !SpecialModes.TryGetValue(key, out var m) || !ModeReady(m)) return "Такого режима нет";
         _forcedSpecial = key;
         _forcedBy = p.PlayerName;
-        _kingRoundAt[p.SteamID] = _roundNo + 2;
+        _kingRoundAt[p.SteamID] = _roundNo + 3;
         Server.PrintToChatAll($"{Prefix}{ChatColors.Gold}KING {p.PlayerName}{ChatColors.Default} заказал особый раунд: {ChatColors.Gold}{m.Name}{ChatColors.Default} — начнётся со следующего раунда");
         return "";
     }
