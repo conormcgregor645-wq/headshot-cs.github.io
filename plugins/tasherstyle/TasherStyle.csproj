@@ -8,4 +8,10 @@
     <PackageReference Include="CounterStrikeSharp.API" Version="1.0.376" />
     <PackageReference Include="MySqlConnector" Version="2.4.0" />
   </ItemGroup>
+  <ItemGroup>
+    <!-- эмоции и танцы: интерфейс плагина FortniteEmotes; сама сборка не копируется — в игре её даёт плагин -->
+    <ProjectReference Include="..\emotes-api\FortniteEmotesNDancesAPI.csproj">
+      <Private>False</Private>
+    </ProjectReference>
+  </ItemGroup>
 </Project>

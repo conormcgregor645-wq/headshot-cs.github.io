@@ -56,7 +56,17 @@ function sqlFor(rows, fx = 0) {
   return out.join("\n");
 }
 
-function makeStyleSync({ cnf, bin = "mysql", db = "weaponpaints", collect, reload, log = console }) {
+// купленные эмоции и танцы для плагина (таблица tasher_emotes создаётся TASHER Style): steamid -> ключи через запятую
+const EMOTE_KEY = /^[A-Za-z0-9_]{1,48}$/;
+function emotesSql(rows) {
+  const ok = rows.filter(r => /^\d{17}$/.test(r.sid) && BigInt(r.sid) > STEAM64).map(r => [r.sid, r.keys.filter(k => EMOTE_KEY.test(k)).join(",")]).filter(r => r[1]);
+  const out = ["START TRANSACTION;", "DELETE FROM tasher_emotes;"];
+  if (ok.length) out.push("INSERT INTO tasher_emotes (steamid,emotes) VALUES " + ok.map(([sid, e]) => `(${sid},${q(e)})`).join(",") + ";");
+  out.push("COMMIT;");
+  return out.join("\n");
+}
+
+function makeStyleSync({ cnf, bin = "mysql", db = "weaponpaints", collect, emotes = () => [], reload, log = console }) {
   let running = false, again = false, warned = false, lastSql = "";
   const run = (args, input) => new Promise((ok, no) => {
     const p = execFile(bin, [`--defaults-extra-file=${cnf}`, "--default-character-set=utf8mb4", "-N", "-B", db, ...args], { timeout: 15000 }, (err, out, e2) => err ? no(new Error(String(e2 || err.message).trim().slice(0, 300))) : ok(String(out)));
@@ -65,10 +75,10 @@ function makeStyleSync({ cnf, bin = "mysql", db = "weaponpaints", collect, reloa
     if (input == null) p.stdin.end(); else p.stdin.end(input);
   });
   async function once() {
-    const [has, cols] = (await run(["-e", "SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='tasher_style'; SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='tasher_style' AND COLUMN_NAME IN ('kill_fx','kill_snd','trail','tracer','mvp_snd','model','wmodel','ptrail')"])).trim().split(/\s+/);
+    const [has, cols, hasEm] = (await run(["-e", "SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='tasher_style'; SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='tasher_style' AND COLUMN_NAME IN ('kill_fx','kill_snd','trail','tracer','mvp_snd','model','wmodel','ptrail'); SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='tasher_emotes'"])).trim().split(/\s+/);
     if (has !== "1") { if (!warned) { warned = true; log.log("[style] таблицы tasher_style ещё нет — плагин TASHER Style не установлен"); } return { skipped: true }; }
     warned = false;
-    const sql = sqlFor(collect(), Number(cols) || 0);
+    const sql = sqlFor(collect(), Number(cols) || 0) + (hasEm === "1" ? "\n" + emotesSql(emotes()) : "");
     if (sql === lastSql) return { same: true };
     await run([], sql); lastSql = sql;
     try { await reload(); } catch (e) {}
@@ -85,4 +95,4 @@ function makeStyleSync({ cnf, bin = "mysql", db = "weaponpaints", collect, reloa
   };
 }
 
-module.exports = { compose, sqlFor, makeStyleSync, cleanTag, NICK_COL, KILL_FX, KILL_SND, MVP_SND };
+module.exports = { compose, sqlFor, emotesSql, makeStyleSync, cleanTag, NICK_COL, KILL_FX, KILL_SND, MVP_SND };

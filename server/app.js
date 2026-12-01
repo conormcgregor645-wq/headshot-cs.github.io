@@ -809,7 +809,16 @@ function styleRows() {
   // модели привилегий сами не надеваются: игрок выбирает их в «Моих вещах» на сайте или в меню в игре
   return [...rows.values()];
 }
-styleSync = STYLE.makeStyleSync({ cnf: CFG.wpCnf, bin: CFG.mysqlBin, collect: styleRows,
+// купленные эмоции и танцы: steamid -> ключи плагина в порядке покупки (номер для !e в игре)
+function emoteRows() {
+  const m = new Map();
+  for (const r of db.prepare("SELECT u.steamid sid, o.item_id id FROM cos_own o JOIN users u ON u.id=o.user_id WHERE o.item_id LIKE 'em\\_%' ESCAPE '\\' ORDER BY o.created_at, o.rowid").all()) {
+    const it = COSM.get(r.id); if (!it || it.cat !== "emote" || !r.sid) continue;
+    if (!m.has(r.sid)) m.set(r.sid, []); m.get(r.sid).push(it.v);
+  }
+  return [...m].map(([sid, keys]) => ({ sid, keys }));
+}
+styleSync = STYLE.makeStyleSync({ cnf: CFG.wpCnf, bin: CFG.mysqlBin, collect: styleRows, emotes: emoteRows,
   reload: () => CFG.gameServers.length && CFG.gameRcon ? A2S.rconExec(CFG.gameServers[0], CFG.gameRcon, "css_tasher_style_reload", 3000) : null });
 if (CFG.wpCnf && require.main === module) { setTimeout(() => styleSync(), 4000).unref(); setInterval(() => styleSync(), 60e3).unref(); }
 
@@ -899,7 +908,9 @@ function cosState(u) {
   const vipOwn = [...COSM.values()].filter(x => x.cat === "model" && x.vip && u.steamid && vipModelOk(u.steamid, x.vip)).map(x => x.id);
   const own = [...rows.map(r => r.item_id), ...vipOwn];
   if (eq.model && !own.includes(eq.model)) delete eq.model; // срок модели истёк или статус кончился
-  return { own, until, eq, tag: u.cos_tag || "", img: cosImgState(u.steamid) };
+  // эмоции и танцы — в порядке покупки: номер в списке = номер для бинда в игре (css_e 3)
+  const em = rows.map(r => r.item_id).filter(id => (COSM.get(id) || {}).cat === "emote");
+  return { own, until, eq, tag: u.cos_tag || "", img: cosImgState(u.steamid), em };
 }
 const isVipModel = id => !!(COSM.get(id) || {}).vip;
 function userCos(u) {
@@ -1046,6 +1057,21 @@ post("/api/shop/cos", ctx => {
   });
   })();
   styleSync(); return out;
+});
+// эмоция или танец в игре — навсегда; ничего не надевается: в игре !e — список купленных, !e <номер> — включить
+post("/api/shop/emote", ctx => {
+  const u = needUser(ctx); rateLimit("cos:" + u.id, 30, 60e3);
+  const it = COSM.get(String(ctx.body.id || "")); if (!it || it.cat !== "emote") bad("Такой эмоции нет");
+  const out = tx(db, () => {
+    if (db.prepare("SELECT 1 FROM cos_own WHERE user_id=? AND item_id=?").get(u.id, it.id)) bad(`«${it.n}» уже у тебя`, 409);
+    const balance = addMoney(u.id, "rub", -it.p, "shop", "cos:" + it.id, { what: `${it.k === "d" ? "Танец" : "Эмоция"} «${it.n}»` });
+    db.prepare("INSERT INTO cos_own(user_id,item_id,created_at) VALUES(?,?,?)").run(u.id, it.id, now());
+    const fresh = db.prepare("SELECT * FROM users WHERE id=?").get(u.id);
+    return { balance, cos: userCos(fresh), purchases: userPurchases(u.id) };
+  });
+  console.log(`[shop] ${u.name}(${u.id}) эмоция ${it.v} за ${it.p} ₽`);
+  styleSync();
+  return out;
 });
 // модель персонажа на срок: 7 дней, 30 дней или год; повторная покупка продлевает срок, модель сразу надевается
 post("/api/shop/model", ctx => {

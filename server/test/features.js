@@ -177,6 +177,8 @@ const bal = u => db.prepare("SELECT tk, rub FROM users WHERE id=?").get(u.id);
   ok(!bad.killFx && !bad.killSnd && !bad.trail && !bad.tracer, "чужие значения эффектов не проходят", bad);
   ok(/kill_fx,kill_snd,trail,tracer\) VALUES \(\d{17},'\{grey\}\[Новенький\]','','','','ring','8bit','255,255,255','235,75,75'\)/.test(STYLE.sqlFor([{ sid: sidN(2), killFx: "ring", killSnd: "8bit", trailHex: "#ffffff", tracerHex: "#eb4b4b" }], true)), "эффекты пишутся в таблицу плагина");
   ok(!/kill_fx/.test(STYLE.sqlFor([{ sid: sidN(2), killFx: "ring" }], false)), "старый плагин без колонок эффектов — пишем без них");
+  { const e = STYLE.emotesSql([{ sid: sidN(3), keys: ["Emote_Bendy", "Emote_FlossDance", "bad'key"] }, { sid: "1", keys: ["Emote_Wave"] }, { sid: sidN(4), keys: [] }]);
+    ok(/DELETE FROM tasher_emotes;\nINSERT INTO tasher_emotes \(steamid,emotes\) VALUES \(\d{17},'Emote_Bendy,Emote_FlossDance'\);\nCOMMIT;/.test(e), "купленные эмоции пишутся для плагина по порядку покупки, мусор отброшен", e); }
   ok(/'storm','','','',''\)/.test(STYLE.sqlFor([{ sid: sidN(2), killFx: "storm", mvpSnd: "wops" }], 5)), "звук MVP больше не пишется (убран)");
   ok(STYLE.compose({ trailHex: "anim:rainbow", tracerHex: "#ff8a3d", smokeHex: "random" }).trail === "anim:rainbow" && STYLE.compose({ tracerHex: "#ff8a3d" }).tracer === "255,138,61" && STYLE.compose({ trailHex: "anim:evil" }).trail === "", "легендарные цвета передаются плагину как есть, неизвестные — нет");
   const sql = STYLE.sqlFor([{ sid: sidN(1), tag: "a'b{red}" }, { sid: "123" }]);
