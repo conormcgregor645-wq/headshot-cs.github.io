@@ -3482,21 +3482,27 @@ body{font-variant-numeric:tabular-nums}
 /* ===== главная: сцена режимов (центр — Public, по бокам закрытые локации «Скоро») ===== */
 .home-hero::before{display:none}
 .hub{position:relative;width:100%;aspect-ratio:21/9;max-height:74vh;margin-top:-6px;isolation:isolate}
-.hub-art{position:absolute;inset:0;z-index:-1;background:var(--hubimg,url(img/hub.webp?v=2)) center/cover no-repeat;
-  -webkit-mask-image:radial-gradient(ellipse 64% 70% at 50% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 64% 70% at 50% 50%,#000 55%,transparent 100%);transition:filter .3s ease}
-.hub-art{transition:filter .3s ease}
-.hub-zone{position:absolute;inset:0;z-index:0;background:var(--hubimg,url(img/hub.webp?v=2)) center/cover no-repeat;clip-path:var(--cp);opacity:0;filter:brightness(1.5) saturate(1.15);transition:opacity .25s ease}
+/* края картинки растворяются полностью (closest-side: к краю блока прозрачность ровно 100%) — без видимой рамки */
+.hub-art,.hub-spot{position:absolute;inset:0;background:var(--hubimg,url(img/hub.webp?v=2)) center/cover no-repeat;pointer-events:none}
+.hub-art{z-index:-2;-webkit-mask-image:radial-gradient(closest-side at 50% 52%,#000 58%,transparent 100%);mask-image:radial-gradient(closest-side at 50% 52%,#000 58%,transparent 100%);transition:filter .35s ease}
+/* подсветка локации при наведении: мягкое пятно света вокруг неё вместо вырезанного многоугольника */
+.hub-spot{z-index:-1;opacity:0;filter:brightness(1.4) saturate(1.12);--sx:50%;--sy:52%;--sw:24%;--sh:34%;
+  -webkit-mask-image:radial-gradient(var(--sw) var(--sh) at var(--sx) var(--sy),#000 45%,transparent 100%);mask-image:radial-gradient(var(--sw) var(--sh) at var(--sx) var(--sy),#000 45%,transparent 100%);transition:opacity .3s ease}
+.hub-zone{position:absolute;inset:0;z-index:0;clip-path:var(--cp)}
 .hub-z-pub{cursor:pointer}
-.hub-z-soon{cursor:not-allowed;filter:brightness(1.35) saturate(.9)}
-.hub:has(.hub-zone:hover,.hub-pin:hover,.hub-go:hover) .hub-art{filter:brightness(.55) saturate(.85)}
-.hub-z-pub:hover,.hub:has(.hub-pub:hover,.hub-go:hover) .hub-z-pub{opacity:1}
-.hub-z1:hover,.hub:has(.hub-s1:hover) .hub-z1,.hub-z2:hover,.hub:has(.hub-s2:hover) .hub-z2,.hub-z3:hover,.hub:has(.hub-s3:hover) .hub-z3,.hub-z4:hover,.hub:has(.hub-s4:hover) .hub-z4{opacity:.85}
+.hub-z-soon{cursor:not-allowed}
+.hub:has(.hub-zone:hover,.hub-pin:hover,.hub-go:hover) .hub-art{filter:brightness(.6) saturate(.85)}
+.hub:has(.hub-z-pub:hover,.hub-pub:hover,.hub-go:hover) .hub-spot{opacity:1}
+.hub:has(.hub-z1:hover,.hub-s1:hover) .hub-spot{opacity:.8;--sx:10%;--sy:50%;--sw:10%;--sh:24%}
+.hub:has(.hub-z2:hover,.hub-s2:hover) .hub-spot{opacity:.8;--sx:23%;--sy:49%;--sw:9%;--sh:24%}
+.hub:has(.hub-z3:hover,.hub-s3:hover) .hub-spot{opacity:.8;--sx:77%;--sy:50%;--sw:9%;--sh:24%}
+.hub:has(.hub-z4:hover,.hub-s4:hover) .hub-spot{opacity:.8;--sx:91%;--sy:50%;--sw:10%;--sh:24%}
 .hub:has(.hub-z-pub:hover) .hub-pub .hub-tag{background:var(--accent);color:var(--on-accent)}
 .hub:has(.hub-z-pub:hover) .hub-pub .hub-tag .dot{background:var(--on-accent)}
 .hub:has(.hub-z1:hover) .hub-s1 .hub-tag,.hub:has(.hub-z2:hover) .hub-s2 .hub-tag,.hub:has(.hub-z3:hover) .hub-s3 .hub-tag,.hub:has(.hub-z4:hover) .hub-s4 .hub-tag,.hub-soon:hover .hub-tag{color:var(--fg);border-color:rgba(255,255,255,.3)}
 .hub-pin{pointer-events:none}.hub-pin .hub-tag,.hub-pub small{pointer-events:auto}
-@media (hover:none),(max-width:700px){.hub-zone{display:none}}
-@media (prefers-reduced-motion:reduce){.hub-zone{transition:none}}
+@media (hover:none),(max-width:700px){.hub-zone,.hub-spot{display:none}}
+@media (prefers-reduced-motion:reduce){.hub-spot{transition:none}}
 .hub-pin{--pinc:rgba(255,255,255,.28);position:absolute;left:var(--x);top:var(--y);z-index:2;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--fg)}
 .hub-pin::after{content:"";width:8px;height:34px;background:linear-gradient(var(--pinc),var(--pinc)) 50% 0/2px calc(100% - 6px) no-repeat,radial-gradient(circle at 50% calc(100% - 3px),var(--pinc) 3px,transparent 3.5px)}
 .hub-tag{display:inline-flex;align-items:center;gap:9px;padding:10px 15px;border-radius:6px;background:#0e100c;border:1px solid rgba(255,255,255,.1);white-space:nowrap;line-height:1;transition:background .15s,color .15s,border-color .15s}
@@ -3515,7 +3521,7 @@ body{font-variant-numeric:tabular-nums}
 .hub-more{display:none}
 @media (max-width:700px){
   .hub{aspect-ratio:4/3.4}
-  .hub-art{-webkit-mask-image:radial-gradient(ellipse 62% 60% at 50% 50%,#000 50%,transparent 100%);mask-image:radial-gradient(ellipse 62% 60% at 50% 50%,#000 50%,transparent 100%)}
+  .hub-art{-webkit-mask-image:radial-gradient(closest-side at 50% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(closest-side at 50% 50%,#000 55%,transparent 100%)}
   .hub-soon{display:none}
   .hub-pub{--y:29%!important}
   .hub-pub .hub-tag{font-size:18px}
@@ -3584,7 +3590,7 @@ body{font-variant-numeric:tabular-nums}
       <div class="page-head home-head"><h1>Заходи играть</h1></div>
       <div class="hub" role="group" aria-label="Режимы серверов">
         <!-- картинка сцены: img/hub.webp (центр — Public, по бокам — закрытые локации); 1916x821, webp -->
-        <div class="hub-art" aria-hidden="true"></div>
+        <div class="hub-art" aria-hidden="true"></div><div class="hub-spot" aria-hidden="true"></div>
         <a class="hub-zone hub-z-pub" href="#public" style="--cp:polygon(29.5% 48.7%,30.2% 38.0%,36.3% 36.1%,36.5% 26.2%,40.2% 21.2%,43.9% 25.6%,44.3% 29.0%,47.0% 27.3%,54.3% 27.3%,59.0% 29.0%,65.9% 30.5%,69.0% 36.5%,69.5% 53.6%,71.1% 68.2%,67.3% 73.1%,52.2% 73.3%,44.9% 68.5%,38.6% 66.0%,29.6% 66.0%)" aria-hidden="true" tabindex="-1"></a>
         <span class="hub-zone hub-z-soon hub-z1" style="--cp:polygon(2.1% 61.5%,3.1% 48.7%,4.2% 40.2%,6.8% 36.5%,12.5% 35.1%,13.2% 40.2%,15.8% 46.3%,17.3% 52.4%,17.0% 63.6%,10.4% 64.3%)" aria-hidden="true"></span>
         <span class="hub-zone hub-z-soon hub-z2" style="--cp:polygon(17.3% 63.9%,17.5% 52.4%,18.8% 40.2%,23.0% 33.4%,28.5% 34.6%,28.8% 51.2%,29.0% 64.8%)" aria-hidden="true"></span>
