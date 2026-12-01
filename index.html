@@ -3530,6 +3530,36 @@ body{font-variant-numeric:tabular-nums}
   .hub-more{display:block;position:absolute;left:0;right:0;bottom:-24px;text-align:center;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 }
 @media (prefers-reduced-motion:reduce){.hub-art,.hub-tag,.hub-go{transition:none}}
+/* ===== главная: локации — светлые плашки в уголках-рамках, тонкая ножка с точкой; сцена тонет в ночном небе со звёздами ===== */
+.hub::before{content:"";position:absolute;inset:-6% -4%;z-index:-3;pointer-events:none;background:radial-gradient(closest-side,rgba(9,13,20,.95) 40%,rgba(9,13,20,0))}
+.hub::after{content:"";position:absolute;inset:-8% 0;z-index:-3;pointer-events:none;opacity:.7;
+  background:radial-gradient(1.3px 1.3px at 6% 14%,#fff 60%,transparent),radial-gradient(1px 1px at 13% 72%,#fff 60%,transparent),radial-gradient(1.6px 1.6px at 21% 6%,#dfe8ff 60%,transparent),
+  radial-gradient(1px 1px at 34% 92%,#fff 60%,transparent),radial-gradient(1.2px 1.2px at 47% 3%,#fff 60%,transparent),radial-gradient(1px 1px at 61% 95%,#dfe8ff 60%,transparent),
+  radial-gradient(1.5px 1.5px at 74% 8%,#fff 60%,transparent),radial-gradient(1px 1px at 86% 82%,#fff 60%,transparent),radial-gradient(1.3px 1.3px at 93% 22%,#dfe8ff 60%,transparent),
+  radial-gradient(1px 1px at 98% 60%,#fff 60%,transparent),radial-gradient(1.2px 1.2px at 2% 48%,#fff 60%,transparent),radial-gradient(1px 1px at 55% 99%,#fff 60%,transparent);
+  -webkit-mask-image:radial-gradient(closest-side,transparent 62%,#000 100%);mask-image:radial-gradient(closest-side,transparent 62%,#000 100%)}
+.hub-pin{--pinc:rgba(255,255,255,.8)}
+.hub-pin::after{width:8px;height:30px;background:linear-gradient(var(--pinc),var(--pinc)) 50% 0/1px calc(100% - 7px) no-repeat,radial-gradient(circle at 50% calc(100% - 3.5px),var(--pinc) 3px,transparent 3.5px)}
+.hub-tag{position:relative;gap:10px;padding:12px 18px;border-radius:3px;border:0;background:#f3f5f0;color:#0d0f0b;font:800 15px/1 var(--f-body);letter-spacing:.03em;text-transform:uppercase;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.hub-tag::before{content:"";position:absolute;inset:-7px;pointer-events:none;--bc:rgba(255,255,255,.4);transition:inset .2s var(--eo,ease),opacity .2s;
+  background:linear-gradient(var(--bc),var(--bc)) 0 0/10px 1.5px no-repeat,linear-gradient(var(--bc),var(--bc)) 0 0/1.5px 10px no-repeat,
+  linear-gradient(var(--bc),var(--bc)) 100% 0/10px 1.5px no-repeat,linear-gradient(var(--bc),var(--bc)) 100% 0/1.5px 10px no-repeat,
+  linear-gradient(var(--bc),var(--bc)) 0 100%/10px 1.5px no-repeat,linear-gradient(var(--bc),var(--bc)) 0 100%/1.5px 10px no-repeat,
+  linear-gradient(var(--bc),var(--bc)) 100% 100%/10px 1.5px no-repeat,linear-gradient(var(--bc),var(--bc)) 100% 100%/1.5px 10px no-repeat}
+.hub-pub .hub-tag{padding:14px 22px;font:italic 900 22px/1 var(--f-display);letter-spacing:.01em}
+.hub-pub .hub-tag::before{--bc:var(--accent)}
+.hub-pub .hub-tag .dot{width:7px;height:7px;background:#7aa62a}
+.hub-pub .hub-tag span{font-size:19px}
+.hub-pub:hover .hub-tag,.hub-pub:focus-visible .hub-tag,.hub:has(.hub-z-pub:hover,.hub-go:hover) .hub-pub .hub-tag{background:var(--accent);color:var(--on-accent)}
+.hub-pub:hover .hub-tag::before,.hub:has(.hub-z-pub:hover,.hub-go:hover) .hub-pub .hub-tag::before{inset:-10px}
+.hub-pub:hover .hub-tag .dot,.hub:has(.hub-z-pub:hover,.hub-go:hover) .hub-pub .hub-tag .dot{background:var(--on-accent)}
+.hub-soon{--pinc:rgba(255,255,255,.4)}
+.hub-soon .hub-tag{padding:10px 14px;gap:7px;background:rgba(243,245,240,.86);color:#5b6256;font-size:12px;letter-spacing:.1em}
+.hub-soon .hub-tag::before{--bc:rgba(255,255,255,.22)}
+.hub:has(.hub-z1:hover) .hub-s1 .hub-tag,.hub:has(.hub-z2:hover) .hub-s2 .hub-tag,.hub:has(.hub-z3:hover) .hub-s3 .hub-tag,.hub:has(.hub-z4:hover) .hub-s4 .hub-tag,.hub-soon:hover .hub-tag{background:#fff;color:#0d0f0b;border:0}
+.hub:has(.hub-z1:hover) .hub-s1 .hub-tag::before,.hub:has(.hub-z2:hover) .hub-s2 .hub-tag::before,.hub:has(.hub-z3:hover) .hub-s3 .hub-tag::before,.hub:has(.hub-z4:hover) .hub-s4 .hub-tag::before,.hub-soon:hover .hub-tag::before{inset:-10px;--bc:rgba(255,255,255,.6)}
+@media (max-width:700px){.hub-pub .hub-tag{font-size:18px;padding:12px 18px}.hub-pub .hub-tag span{font-size:16px}.hub::after{display:none}}
+@media (prefers-reduced-motion:reduce){.hub-tag::before{transition:none}}
 </style>
 </head>
 <body>
