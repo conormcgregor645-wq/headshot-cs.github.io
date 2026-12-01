@@ -1081,6 +1081,10 @@ post("/api/cos/tag", ctx => {
     if (!tag) bad("Впиши тег");
     if (!/^[A-Z0-9]{1,6}$/.test(tag)) bad("Тег: латинские буквы и цифры, до 6 символов");
     if (tag === fresh.cos_tag) bad("Такой тег уже стоит");
+    // теги уникальны: чужой тег игрока, тег клана или название привилегии — «занято»
+    if (["VIP", "PREMIUM", "ELITE", "LEGEND", "TITAN", "KING", "ADMIN", "TASHER"].includes(tag)
+      || db.prepare("SELECT 1 FROM users WHERE UPPER(cos_tag)=? AND id<>?").get(tag, u.id)
+      || db.prepare("SELECT 1 FROM clans WHERE UPPER(tag)=?").get(tag)) bad(`Тег [${tag}] уже занят, выбери другой`);
     const balance = addMoney(u.id, "rub", -it.p, "shop", "cos:tag", { what: `Свой тег в чате [${tag}]` });
     db.prepare("INSERT OR IGNORE INTO cos_own(user_id,item_id,created_at) VALUES(?,?,?)").run(u.id, "tag", now());
     eq.tag = "tag";

@@ -22,28 +22,22 @@ const mskDay = t => new Date(t + MSK).toISOString().slice(0, 10);
 // (ножи, перчатки, Prime/«цветные» люксы) и немного статусов (ELITE/LEGEND на 3 дня, KING на 7). Все кейсы — из server/data/cases.json,
 // оформление — из cosmetics.json; уже купленное оформление конвертируется в TasherCoins через give().
 function rewards() {
-  const C = k => ({ t: "case", k }), O = id => ({ t: "cos", id }), S = (tier, d) => ({ t: "status", tier, d }), B = (k, h) => ({ t: "boost", k, h });
+  const C = k => ({ t: "case", k }), O = (id, d) => (d ? { t: "cos", id, d } : { t: "cos", id }), S = (tier, d) => ({ t: "status", tier, d }), B = (k, h) => ({ t: "boost", k, h });
+  // Обычная ветка: в основном TasherCoins, редкие недорогие кейсы и оформление, VIP на 3 дня в конце.
   const FREE = {
-    3: O("nk_2"), 5: C("pistol"), 6: B("xp2", 24), 7: C("cblackandwhite"), 8: C("pistol"), 9: C("pistol"), 10: O("sm_0"),
-    11: O("tc_1"), 12: O("nk_0"), 13: C("cgreen"), 14: O("sd_drum"), 15: C("pistol"), 16: B("tk2", 24), 17: C("cblue"), 18: O("bg_i_nydust"), 19: O("tr_4"), 20: O("tc_4"),
-    21: C("forb"), 22: O("nk_1"), 23: O("sd_ding"), 24: C("cgreen"), 25: B("tk2", 48), 26: O("sm_2"), 27: C("cyellow"), 28: C("cgreen"),
-    29: B("xp2", 24), 30: O("kl_spark"), 31: C("cblue"), 32: O("kl_star"), 33: O("tr_1"), 34: C("secret"), 35: C("forb"), 36: C("cyellow"), 37: C("desert"),
-    38: O("sd_coin"), 39: O("tr_gold"), 40: O("fr_lime"), 41: C("cyellow"), 42: B("tk2", 24), 43: O("fr_ice"), 44: C("secret"), 45: C("desert"),
-    46: O("tc_2"), 47: C("cred"), 48: C("fire"), 50: S("VIP", 3),
+    3: O("nk_2"), 5: C("pistol"), 6: B("xp2", 24), 10: O("sm_0"), 15: C("cgreen"), 16: B("tk2", 24), 20: C("pistol"),
+    25: B("tk2", 48), 30: O("tr_4"), 35: C("cblue"), 40: C("pistol"), 42: B("xp2", 24), 45: C("cgreen"), 50: S("VIP", 3),
   };
+  // Премиум: модель «Санта» на 30 дней уже на 5 уровне, эксклюзивы Winter Ops, несколько сильных кейсов, статусы.
   const PREM = {
-    2: C("fire"), 3: O("sd_bell"), 4: C("tasher"), 5: C("cpremium1"), 6: B("xp2", 48), 7: C("sniper"), 8: O("fr_emer"),
-    9: C("cpremium2"), 10: O("nk_grad1"), 11: C("tasher"), 12: O("sd_8bit"), 13: C("cvanilla"), 14: O("tc_neon"), 15: S("ELITE", 3),
-    16: C("cdamascussteel"), 17: C("sniper"), 18: O("tr_wops"), 19: C("cultraviolet"), 20: O("kl_bolt"), 21: C("cpremium3"), 22: O("nk_wops"),
-    23: C("ctigertooth"), 24: O("kl_tornado"), 25: C("knife"), 26: C("ccasehardened"), 27: C("cagents"), 28: O("kl_conf"), 29: C("ccrimsonweb"),
-    30: O("tc_3"), 31: C("cpremium4"), 32: O("kl_storm"), 33: O("sm_wops"), 34: C("cfade"), 35: S("LEGEND", 3), 36: C("cdoppler"), 37: O("bg_i_wops"),
-    38: O("tc_wops"), 39: C("clore"), 40: O("sm_4"), 41: C("cpremium5"), 42: O("kl_nova"), 43: O("bg_i_nyfire"),
-    44: C("cluxurygloves"), 45: C("knife"), 46: O("fr_wops"), 47: C("gloves"), 48: O("fr_plasma"), 49: C("cluxurygloves"),
+    2: C("fire"), 5: O("md_santa", 30), 6: B("xp2", 48), 10: C("tasher"), 15: S("ELITE", 3), 18: O("tr_wops"), 20: C("cpremium1"),
+    22: O("nk_wops"), 25: C("knife"), 30: C("cpremium3"), 32: O("kl_storm"), 33: O("sm_wops"), 35: S("LEGEND", 3), 37: O("bg_i_wops"),
+    38: O("tc_wops"), 40: C("cpremium5"), 45: C("gloves"), 46: O("fr_wops"),
   };
   const free = [], prem = [];
   for (let lv = 1; lv <= LEVELS; lv++) {
     free.push([FREE[lv] || { t: "tk", v: 100 + 10 * lv }]);
-    prem.push(lv === 50 ? [S("KING", 7), O("fr_winter"), C("king")] : [PREM[lv] || { t: "tk", v: 200 + 20 * lv }]);
+    prem.push(lv === 50 ? [S("KING", 7), O("fr_winter")] : [PREM[lv] || { t: "tk", v: 200 + 20 * lv }]);
   }
   return { free, prem };
 }
@@ -131,7 +125,16 @@ function makePass({ db, tx, addMoney, giveItem, rollCase, caseByK, cosById, addG
       case "cos": {
         const it = cosById(rw.id);
         if (!it) return "";
-        if (db.prepare("SELECT 1 FROM cos_own WHERE user_id=? AND item_id=?").get(u.id, it.id)) {
+        const own = db.prepare("SELECT until FROM cos_own WHERE user_id=? AND item_id=?").get(u.id, it.id);
+        if (rw.d) { // временная награда (модель на N дней): продлевает срок, навсегда купленное — в ТК
+          const days = `${rw.d} ${rw.d === 1 ? "день" : rw.d < 5 ? "дня" : "дней"}`;
+          if (own && own.until == null) { const v = it.p * 5; addMoney(u.id, "tk", v, "pass", "lv" + lv, { what: `${note}: «${it.n}» уже есть навсегда — ${v} ${tcw(v)}` }); return `${v} ${tcw(v)} вместо «${it.n}» (уже есть)`; }
+          const until = Math.max(own ? own.until : 0, now()) + rw.d * 864e5;
+          if (own) db.prepare("UPDATE cos_own SET until=? WHERE user_id=? AND item_id=?").run(until, u.id, it.id);
+          else db.prepare("INSERT INTO cos_own(user_id,item_id,created_at,until) VALUES(?,?,?,?)").run(u.id, it.id, now(), until);
+          return `Модель «${it.n}» на ${days}`;
+        }
+        if (own) {
           const v = it.p * 10; addMoney(u.id, "tk", v, "pass", "lv" + lv, { what: `${note}: «${it.n}» уже было — ${v} ${tcw(v)}` }); return `${v} ${tcw(v)} вместо «${it.n}» (уже было)`;
         }
         db.prepare("INSERT INTO cos_own(user_id,item_id,created_at) VALUES(?,?,?)").run(u.id, it.id, now()); return `«${it.n}»`;
