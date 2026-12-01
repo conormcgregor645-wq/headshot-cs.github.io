@@ -3482,8 +3482,8 @@ body{font-variant-numeric:tabular-nums}
 /* ===== главная: сцена режимов (центр — Public, по бокам закрытые локации «Скоро») ===== */
 .home-hero::before{display:none}
 .hub{position:relative;width:100%;aspect-ratio:21/9;max-height:74vh;margin-top:-6px;isolation:isolate}
-.hub-art{position:absolute;inset:0;z-index:-1;background:var(--hubimg,url(img/map-dust2.jpg)) center/cover no-repeat;
-  -webkit-mask-image:radial-gradient(ellipse 56% 58% at 50% 50%,#000 42%,transparent 100%);mask-image:radial-gradient(ellipse 56% 58% at 50% 50%,#000 42%,transparent 100%);transition:filter .3s ease}
+.hub-art{position:absolute;inset:0;z-index:-1;background:var(--hubimg,url(img/hub.webp?v=1)) center/cover no-repeat;
+  -webkit-mask-image:radial-gradient(ellipse 72% 80% at 50% 50%,#000 72%,transparent 100%);mask-image:radial-gradient(ellipse 72% 80% at 50% 50%,#000 72%,transparent 100%);transition:filter .3s ease}
 .hub:has(.hub-pub:hover) .hub-art,.hub:has(.hub-go:hover) .hub-art{filter:brightness(1.12) saturate(1.08)}
 .hub-pin{--pinc:rgba(255,255,255,.28);position:absolute;left:var(--x);top:var(--y);z-index:2;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--fg)}
 .hub-pin::after{content:"";width:8px;height:34px;background:linear-gradient(var(--pinc),var(--pinc)) 50% 0/2px calc(100% - 6px) no-repeat,radial-gradient(circle at 50% calc(100% - 3px),var(--pinc) 3px,transparent 3.5px)}
@@ -3571,16 +3571,16 @@ body{font-variant-numeric:tabular-nums}
       <div class="home-hero">
       <div class="page-head home-head"><h1>Заходи играть</h1></div>
       <div class="hub" role="group" aria-label="Режимы серверов">
-        <!-- картинка сцены: img/hub.webp (центр — Public, по бокам — закрытые локации); пока её нет, стоит map-dust2.jpg -->
+        <!-- картинка сцены: img/hub.webp (центр — Public, по бокам — закрытые локации); 1916x821, webp -->
         <div class="hub-art" aria-hidden="true"></div>
-        <a class="hub-pin hub-pub" href="#public" style="--x:50%;--y:40%">
+        <a class="hub-pin hub-pub" href="#public" style="--x:50%;--y:34%">
           <span class="hub-tag"><b>PUBLIC</b><i class="dot"></i><span id="pubOnline">0</span></span>
           <small id="pubCount">0 серверов</small>
         </a>
-        <span class="hub-pin hub-soon" style="--x:13%;--y:52%"><span class="hub-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Скоро</span></span>
-        <span class="hub-pin hub-soon" style="--x:30%;--y:30%"><span class="hub-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Скоро</span></span>
-        <span class="hub-pin hub-soon" style="--x:70%;--y:30%"><span class="hub-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Скоро</span></span>
-        <span class="hub-pin hub-soon" style="--x:87%;--y:52%"><span class="hub-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Скоро</span></span>
+        <span class="hub-pin hub-soon" style="--x:8%;--y:44%"><span class="hub-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Скоро</span></span>
+        <span class="hub-pin hub-soon" style="--x:23.5%;--y:41%"><span class="hub-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Скоро</span></span>
+        <span class="hub-pin hub-soon" style="--x:76%;--y:45%"><span class="hub-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Скоро</span></span>
+        <span class="hub-pin hub-soon" style="--x:91%;--y:44%"><span class="hub-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Скоро</span></span>
         <a class="hub-go" href="#public">Играть на Public</a>
         <span class="hub-more">Ещё 4 режима — скоро</span>
       </div>
