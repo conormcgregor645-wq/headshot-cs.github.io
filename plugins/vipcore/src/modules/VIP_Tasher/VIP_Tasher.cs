@@ -134,12 +134,22 @@ public class Web : VipFeature<bool>
     private bool _postRound;
     private readonly Dictionary<int, (Vector Anchor, DateTime Since, CBeam? Beam)> _hooks = new();
     private readonly HashSet<int> _hinted = new();
+    // цвет паутинки меняется каждый раунд — по кругу, без повторов подряд
+    private static readonly Color[] WebColors =
+    {
+        Color.FromArgb(255, 235, 240, 255), Color.FromArgb(255, 181, 232, 83), Color.FromArgb(255, 56, 211, 255),
+        Color.FromArgb(255, 255, 107, 139), Color.FromArgb(255, 167, 139, 250), Color.FromArgb(255, 255, 196, 81),
+        Color.FromArgb(255, 94, 240, 200), Color.FromArgb(255, 255, 138, 61)
+    };
+    private static int _webColorIdx;
+    private static Color _webColor = WebColors[0];
 
     public Web(VipTasher plugin, IVipCoreApi api) : base("Web", api)
     {
         plugin.RegisterEventHandler<EventRoundEnd>((_, _) =>
         {
             _postRound = true; _hinted.Clear();
+            _webColorIdx = (_webColorIdx + 1) % WebColors.Length; _webColor = WebColors[_webColorIdx];
             foreach (var p in Utilities.GetPlayers())
                 if (p is { IsValid: true, IsBot: false } && PlayerHasFeature(p) && IsFeatureEnabled(p))
                     p.PrintToChat($" {ChatColors.Green}[TASHER]{ChatColors.Default} Раунд окончен — {ChatColors.Lime}паутинка{ChatColors.Default} работает: зажми {ChatColors.Gold}E{ChatColors.Default} и смотри, куда лететь");
@@ -218,7 +228,7 @@ public class Web : VipFeature<bool>
         {
             var b = Utilities.CreateEntityByName<CBeam>("beam");
             if (b == null) return null;
-            b.Render = Color.FromArgb(255, 235, 240, 255);
+            b.Render = _webColor;
             b.Width = 1.2f; b.EndWidth = 1.2f;
             b.Teleport(from, new QAngle(), new Vector());
             b.EndPos.X = to.X; b.EndPos.Y = to.Y; b.EndPos.Z = to.Z;
