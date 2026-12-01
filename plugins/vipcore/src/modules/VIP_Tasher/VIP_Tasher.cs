@@ -169,6 +169,13 @@ public class Web : VipFeature<bool>
         return new Vector(o.X, o.Y, o.Z + pawn.ViewOffset.Z);
     }
 
+    // паутина выходит из живота (а не из глаз): ~36 юнитов над ногами, присев — ниже
+    private static Vector Belly(CCSPlayerPawn pawn)
+    {
+        var o = pawn.AbsOrigin!;
+        return new Vector(o.X, o.Y, o.Z + pawn.ViewOffset.Z * 0.56f);
+    }
+
     private static Vector Forward(QAngle a)
     {
         double pitch = a.X * Math.PI / 180, yaw = a.Y * Math.PI / 180;
@@ -190,7 +197,7 @@ public class Web : VipFeature<bool>
             {
                 var f = Forward(pawn.EyeAngles);
                 var anchor = new Vector(eye.X + f.X * Reach, eye.Y + f.Y * Reach, eye.Z + f.Z * Reach);
-                h = (anchor, DateTime.UtcNow, MakeBeam(eye, anchor));
+                h = (anchor, DateTime.UtcNow, MakeBeam(Belly(pawn), anchor));
                 _hooks[slot] = h;
             }
             if ((DateTime.UtcNow - h.Since).TotalSeconds > MaxSeconds) continue; // паутина держит не дольше 3 секунд
@@ -200,7 +207,7 @@ public class Web : VipFeature<bool>
             pawn.Teleport(null, null, new Vector(d.X / len * Pull, d.Y / len * Pull, d.Z / len * Pull));
             if (h.Beam is { IsValid: true } b)
             {
-                b.Teleport(eye, null, null);
+                b.Teleport(Belly(pawn), null, null);
             }
         }
     }

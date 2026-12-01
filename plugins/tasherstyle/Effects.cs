@@ -203,323 +203,326 @@ public partial class TasherStyle
         return Color.FromArgb(255, (int)(a.R + (b.R - a.R) * t), (int)(a.G + (b.G - a.G) * t), (int)(a.B + (b.B - a.B) * t));
     }
 
-    // Эффекты убийства анимированы: каждый собирается из коротких кадров (лучи живут 0.05–0.1 с и сменяют друг друга),
-    // поэтому искры летят, кольца расходятся, пламя поднимается, а вихрь вращается.
-    private void KillEffect(string kind, float x, float y, float z)
+    // ---------- эффекты убийства ----------
+    // Каждый эффект — постоянный набор лучей, которые плавно двигаются каждый тик (а не мигающие кадры из новых лучей):
+    // нет мерцания, мало сущностей (до ~50 на эффект), лимит MaxBeams не обрезает эффект на середине.
+    // Лучи складываются по яркости, поэтому «прозрачность» — это затемнение цвета к чёрному (Fade).
+    private struct Seg
     {
-        var rnd = Random.Shared;
+        public float X1, Y1, Z1, X2, Y2, Z2, W; public Color C;
+        public Seg(float x1, float y1, float z1, float x2, float y2, float z2, Color c, float w) { X1 = x1; Y1 = y1; Z1 = z1; X2 = x2; Y2 = y2; Z2 = z2; C = c; W = w; }
+    }
+    private sealed class FxAnim { public CBeam?[] B = Array.Empty<CBeam?>(); public float Start, Dur; public Func<float, int, Seg?> F = null!; }
+    private readonly List<FxAnim> _fx = new();
+    private bool _fxHooked;
+
+    private static Color Fade(Color c, float k) { k = Math.Clamp(k, 0f, 1f); return Color.FromArgb(255, (int)(c.R * k), (int)(c.G * k), (int)(c.B * k)); }
+    private static float EaseOut(float t) { t = Math.Clamp(t, 0f, 1f); var u = 1f - t; return 1f - u * u * u; }
+    // плавное появление в начале и угасание в конце: 0 → 1 → 0
+    private static float Env(float t, float fadeIn, float fadeOut) => Math.Clamp(Math.Min(fadeIn <= 0 ? 1f : t / fadeIn, fadeOut <= 0 ? 1f : (1f - t) / fadeOut), 0f, 1f);
+
+    // n лучей живут dur секунд; f(t, i) — луч i в момент t (0..1), null — луч сейчас не виден
+    private void Fx(int n, float dur, Func<float, int, Seg?> f)
+    {
+        if (!_fxHooked) { _fxHooked = true; RegisterListener<Listeners.OnTick>(FxTick); RegisterListener<Listeners.OnMapStart>(_ => _fx.Clear()); }
+        if (_fx.Count >= 16 || _beams + n > Math.Max(50, Config.MaxBeams)) return;
+        var a = new FxAnim { B = new CBeam?[n], Start = Server.CurrentTime, Dur = dur, F = f };
         var owner = _killFxOwner;
-        const float F = 0.05f; // шаг кадра
-        switch (kind)
+        for (var i = 0; i < n; i++)
         {
-            case "spark": // искры: разлетаются из груди и падают по дуге, остывая от белого к оранжевому
+            var b = Utilities.CreateEntityByName<CBeam>("beam");
+            if (b == null || !b.IsValid) continue;
+            var sg = f(0f, i) ?? new Seg(0, 0, -16000, 0, 0, -16000, Color.Black, 0f);
+            b.Render = sg.C; b.Width = sg.W; b.EndWidth = sg.W;
+            b.Teleport(new Vector(sg.X1, sg.Y1, sg.Z1), new QAngle(0, 0, 0), new Vector(0, 0, 0));
+            b.EndPos.X = sg.X2; b.EndPos.Y = sg.Y2; b.EndPos.Z = sg.Z2;
+            b.DispatchSpawn();
+            if (owner != 0) _spectatorBeams[b] = owner;
+            a.B[i] = b; _beams++;
+        }
+        _fx.Add(a);
+    }
+
+    private void FxTick()
+    {
+        if (_fx.Count == 0) return;
+        var now = Server.CurrentTime;
+        for (var k = _fx.Count - 1; k >= 0; k--)
+        {
+            var a = _fx[k];
+            var t = (now - a.Start) / a.Dur;
+            if (t >= 1f || t < 0f)
             {
-                float cz = z + 42f;
-                var dirs = Enumerable.Range(0, 14).Select(_ => RandomDir(rnd)).ToArray();
-                var sp = dirs.Select(_ => 1.4f + rnd.NextSingle() * 0.8f).ToArray();
-                Color hot = Color.FromArgb(255, 255, 250, 220), warm = Color.FromArgb(255, 255, 196, 81), cold = Color.FromArgb(255, 255, 110, 40);
-                for (var f = 0; f < 9; f++)
-                {
-                    var ff = f;
-                    Frame(ff * F, owner, () =>
-                    {
-                        for (var i = 0; i < dirs.Length; i++)
-                        {
-                            var (dx, dy, dz) = dirs[i];
-                            float r1 = (6f + ff * 9f) * sp[i], r2 = r1 + 10f, g1 = ff * ff * 0.9f, g2 = (ff + 0.6f) * (ff + 0.6f) * 0.9f;
-                            var c = ff < 3 ? Mix(hot, warm, ff / 3f) : Mix(warm, cold, (ff - 3) / 5f);
-                            Beam(x + dx * r1, y + dy * r1, cz + dz * r1 - g1, x + dx * r2, y + dy * r2, cz + dz * r2 - g2, c, ff < 4 ? 2.2f : 1.4f, F * 1.4f);
-                        }
-                    });
-                }
-                Frame(0, owner, () => Circle(x, y, cz, 10f, 10, hot, 3f, 0.08f));
-                break;
+                foreach (var b in a.B) { if (b == null) continue; _spectatorBeams.Remove(b); _beams = Math.Max(0, _beams - 1); if (b.IsValid) b.Remove(); }
+                _fx.RemoveAt(k); continue;
             }
-            case "bolt": // разряд: два мерцающих удара молнии с неба и электрическая волна по земле
+            for (var i = 0; i < a.B.Length; i++)
             {
-                Color blue = Color.FromArgb(255, 56, 211, 255), pale = Color.FromArgb(255, 190, 240, 255);
-                void Strike(float life)
-                {
-                    const int seg = 9;
-                    float px = x + (rnd.NextSingle() - 0.5f) * 60f, py = y + (rnd.NextSingle() - 0.5f) * 60f, pz = z + 560f;
-                    for (var i = 1; i <= seg; i++)
-                    {
-                        var last = i == seg;
-                        float nx = last ? x : x + (rnd.NextSingle() - 0.5f) * 50f, ny = last ? y : y + (rnd.NextSingle() - 0.5f) * 50f, nz = z + 560f - 555f * i / seg;
-                        Beam(px, py, pz, nx, ny, nz, blue, 5f, life);
-                        Beam(px, py, pz, nx, ny, nz, Color.White, 1.4f, life);
-                        if (i is 3 or 6) { var (bx, by, _) = RandomDir(rnd); Beam(nx, ny, nz, nx + bx * 60f, ny + by * 60f, nz - 70f, pale, 1.6f, life); }
-                        px = nx; py = ny; pz = nz;
-                    }
-                }
-                Frame(0, owner, () => Strike(0.12f));
-                Frame(0.16f, owner, () => Strike(0.2f));
-                for (var f = 0; f < 7; f++)
-                {
-                    var ff = f;
-                    Frame(0.18f + ff * F, owner, () =>
-                    {
-                        var r = 12f + ff * 11f;
-                        for (var i = 0; i < 8; i++)
-                        {
-                            var a = i * MathF.Tau / 8f + ff * 0.3f;
-                            float jx = MathF.Cos(a + 0.25f) * (r + 6f), jy = MathF.Sin(a + 0.25f) * (r + 6f);
-                            Beam(x + MathF.Cos(a) * r, y + MathF.Sin(a) * r, z + 3f, x + jx, y + jy, z + 3f, ff % 2 == 0 ? blue : Color.White, 2.2f, F * 1.3f);
-                        }
-                    });
-                }
-                break;
-            }
-            case "conf": // конфетти: хлопушка выстреливает вверх, кусочки кружатся и падают
-            {
-                const int n = 22;
-                var p = Enumerable.Range(0, n).Select(_ =>
-                {
-                    var a = rnd.NextSingle() * MathF.Tau; var h = 0.35f + rnd.NextSingle() * 0.5f;
-                    return (vx: MathF.Cos(a) * h * 9f, vy: MathF.Sin(a) * h * 9f, vz: 14f + rnd.NextSingle() * 8f, spin: rnd.NextSingle() * MathF.Tau);
-                }).ToArray();
-                for (var f = 0; f < 14; f++)
-                {
-                    var ff = f;
-                    Frame(ff * F, owner, () =>
-                    {
-                        for (var i = 0; i < n; i++)
-                        {
-                            var q = p[i]; float t = ff;
-                            float cx = x + q.vx * t, cy = y + q.vy * t, cz = z + 30f + q.vz * t - 1.6f * t * t;
-                            if (cz < z + 2f) continue;
-                            var ang = q.spin + ff * 0.9f;
-                            Beam(cx, cy, cz, cx + MathF.Cos(ang) * 5f, cy + MathF.Sin(ang) * 5f, cz + MathF.Sin(ang * 1.7f) * 3f, Palette[i % Palette.Length], 2.8f, F * 1.3f);
-                        }
-                    });
-                }
-                break;
-            }
-            case "ring": // золотое кольцо: три ударные волны расходятся от тела, в центре поднимается столб света
-            {
-                Color gold = Color.FromArgb(255, 245, 196, 81), pale = Color.FromArgb(255, 255, 236, 170);
-                for (var w = 0; w < 3; w++)
-                    for (var f = 0; f < 8; f++)
-                    {
-                        var ff = f; var ww = w;
-                        Frame(ww * 0.14f + ff * F, owner, () => Circle(x, y, z + 4f + ww * 2f, 10f + ff * 9f, 16, Mix(pale, gold, ff / 7f), ff < 4 ? 3.2f : 2f, F * 1.3f));
-                    }
-                for (var f = 0; f < 6; f++)
-                {
-                    var ff = f;
-                    Frame(ff * F, owner, () => { var h = 30f + ff * 30f; Beam(x, y, z + 4f, x, y, z + h, gold, 4f - ff * 0.4f, ff == 5 ? 0.5f : F * 1.3f); Beam(x, y, z + 4f, x, y, z + h, Color.White, 1.2f, ff == 5 ? 0.5f : F * 1.3f); });
-                }
-                break;
-            }
-            case "frost": // снежинка: шесть ледяных лучей прорастают по земле, на них вырастают ветки, сверху сыплет снег
-            {
-                Color ice = Color.FromArgb(255, 125, 211, 252), white = Color.FromArgb(255, 235, 248, 255);
-                float gz = z + 4f;
-                for (var f = 1; f <= 6; f++)
-                {
-                    var ff = f;
-                    Frame(ff * F, owner, () =>
-                    {
-                        float r0 = (ff - 1) * 8f, r1 = ff * 8f, life = 1.1f - ff * F;
-                        for (var i = 0; i < 6; i++)
-                        {
-                            var a = i * MathF.PI / 3f; float cx = MathF.Cos(a), cy = MathF.Sin(a);
-                            Beam(x + cx * r0, y + cy * r0, gz, x + cx * r1, y + cy * r1, gz, ice, 2.8f, life);
-                            if (ff is 3 or 5)
-                                foreach (var sgn in new[] { -1f, 1f })
-                                {
-                                    var b = a + sgn * 0.75f; var l = ff == 3 ? 13f : 9f;
-                                    Beam(x + cx * r1, y + cy * r1, gz, x + cx * r1 + MathF.Cos(b) * l, y + cy * r1 + MathF.Sin(b) * l, gz, white, 1.5f, life);
-                                }
-                        }
-                    });
-                }
-                Frame(0.35f, owner, () => Circle(x, y, gz, 52f, 18, white, 1.2f, 0.7f));
-                var flakes = Enumerable.Range(0, 12).Select(_ => (a: rnd.NextSingle() * MathF.Tau, r: rnd.NextSingle() * 46f, h: 70f + rnd.NextSingle() * 60f)).ToArray();
-                for (var f = 0; f < 12; f++)
-                {
-                    var ff = f;
-                    Frame(0.1f + ff * F, owner, () =>
-                    {
-                        foreach (var q in flakes)
-                        {
-                            float pz = z + q.h - ff * 7f; if (pz < gz) continue;
-                            float px = x + MathF.Cos(q.a) * q.r + MathF.Sin(ff * 0.7f + q.a) * 4f, py = y + MathF.Sin(q.a) * q.r;
-                            Beam(px, py, pz, px, py, pz - 4f, Color.White, 2.4f, F * 1.3f);
-                        }
-                    });
-                }
-                break;
-            }
-            case "fire": // пламя: языки огня колышутся и поднимаются, от жёлтого у земли к красному сверху, вылетают искры
-            {
-                Color core = Color.FromArgb(255, 255, 236, 140), mid = Color.FromArgb(255, 255, 150, 40), top = Color.FromArgb(255, 235, 60, 30);
-                var tongues = Enumerable.Range(0, 10).Select(i => (a: MathF.Tau * i / 10f + rnd.NextSingle() * 0.4f, r: 6f + rnd.NextSingle() * 16f, h: 70f + rnd.NextSingle() * 50f, ph: rnd.NextSingle() * 6f)).ToArray();
-                for (var f = 0; f < 14; f++)
-                {
-                    var ff = f;
-                    Frame(ff * F, owner, () =>
-                    {
-                        var grow = MathF.Min(1f, ff / 4f) * (ff > 10 ? 1f - (ff - 10) / 4f : 1f);
-                        foreach (var q in tongues)
-                        {
-                            float bx = x + MathF.Cos(q.a) * q.r, by = y + MathF.Sin(q.a) * q.r, h = q.h * grow;
-                            const int seg = 4; float px = bx, py = by, pz = z + 2f;
-                            for (var s = 1; s <= seg; s++)
-                            {
-                                float t = (float)s / seg, sway = MathF.Sin(ff * 0.8f + q.ph + t * 3f) * 7f * t;
-                                float nx = bx + (x - bx) * t * 0.7f + MathF.Cos(q.a + 1.57f) * sway, ny = by + (y - by) * t * 0.7f + MathF.Sin(q.a + 1.57f) * sway, nz = z + 2f + h * t;
-                                Beam(px, py, pz, nx, ny, nz, t < 0.5f ? Mix(core, mid, t * 2f) : Mix(mid, top, (t - 0.5f) * 2f), 5f * (1.1f - t), F * 1.3f);
-                                px = nx; py = ny; pz = nz;
-                            }
-                        }
-                        if (ff % 2 == 0)
-                            for (var i = 0; i < 3; i++)
-                            {
-                                var ang = rnd.NextSingle() * MathF.Tau; var rad = rnd.NextSingle() * 22f; float ex = x + MathF.Cos(ang) * rad, ey = y + MathF.Sin(ang) * rad, ez = z + 40f + rnd.NextSingle() * 80f;
-                                Beam(ex, ey, ez, ex, ey, ez + 6f, core, 1.6f, 0.15f);
-                            }
-                    });
-                }
-                break;
-            }
-            case "tornado": // вихрь: зелёная воронка вращается и растёт вверх
-            {
-                Color lime = Color.FromArgb(255, 181, 232, 83), pale = Color.FromArgb(255, 230, 255, 190);
-                for (var f = 0; f < 14; f++)
-                {
-                    var ff = f;
-                    Frame(ff * F, owner, () =>
-                    {
-                        float height = MathF.Min(170f, 40f + ff * 18f), phase = ff * 0.55f;
-                        for (var arm = 0; arm < 2; arm++)
-                        {
-                            const int n = 12;
-                            float a0 = phase + arm * MathF.PI, px = x + MathF.Cos(a0) * 8f, py = y + MathF.Sin(a0) * 8f, pz = z + 2f;
-                            for (var i = 1; i <= n; i++)
-                            {
-                                float t = (float)i / n, ang = a0 + t * MathF.Tau * 1.6f, rad = 8f + t * 46f;
-                                float nx = x + MathF.Cos(ang) * rad, ny = y + MathF.Sin(ang) * rad, nz = z + 2f + t * height;
-                                Beam(px, py, pz, nx, ny, nz, arm == 0 ? lime : Mix(lime, pale, t), arm == 0 ? 2.6f : 1.4f, F * 1.3f);
-                                px = nx; py = ny; pz = nz;
-                            }
-                        }
-                    });
-                }
-                Frame(0, owner, () => Circle(x, y, z + 3f, 30f, 14, lime, 1.6f, 0.7f));
-                break;
-            }
-            case "star": // звезда: контур рисуется по лучу, вспыхивает и выпускает столб света
-            {
-                Color gold = Color.FromArgb(255, 255, 207, 64), pale = Color.FromArgb(255, 255, 244, 200);
-                float gz = z + 4f;
-                (float X, float Y) P(int i, float s) { var a = -MathF.PI / 2f + i * MathF.PI / 5f; var r = (i % 2 == 0 ? 52f : 21f) * s; return (x + MathF.Cos(a) * r, y + MathF.Sin(a) * r); }
-                for (var i = 0; i < 10; i++)
-                {
-                    var ii = i;
-                    Frame(ii * 0.035f, owner, () => { var (ax, ay) = P(ii, 1f); var (bx, by) = P(ii + 1, 1f); Beam(ax, ay, gz, bx, by, gz, gold, 3.2f, 1.1f - ii * 0.035f); });
-                }
-                for (var f = 0; f < 6; f++)
-                {
-                    var ff = f;
-                    Frame(0.38f + ff * F, owner, () =>
-                    {
-                        var sc = 1f + ff * 0.16f;
-                        for (var i = 0; i < 10; i++) { var (ax, ay) = P(i, sc); var (bx, by) = P(i + 1, sc); Beam(ax, ay, gz + 1f, bx, by, gz + 1f, Mix(pale, gold, ff / 5f), 2f - ff * 0.25f, F * 1.3f); }
-                        var h = 40f + ff * 26f; Beam(x, y, gz, x, y, z + h, gold, 3.5f, ff == 5 ? 0.45f : F * 1.3f); Beam(x, y, gz, x, y, z + h, Color.White, 1f, ff == 5 ? 0.45f : F * 1.3f);
-                    });
-                }
-                break;
-            }
-            case "rainbow": // радуга: дуга вырастает от одного края до другого и держится
-            {
-                Color[] rb = { Color.FromArgb(255, 255, 80, 80), Color.FromArgb(255, 255, 160, 60), Color.FromArgb(255, 255, 230, 80),
-                               Color.FromArgb(255, 120, 230, 100), Color.FromArgb(255, 70, 170, 255), Color.FromArgb(255, 160, 100, 255) };
-                var dir = rnd.NextSingle() * MathF.Tau; float ux = MathF.Cos(dir), uy = MathF.Sin(dir);
-                const int seg = 10;
-                for (var i = 0; i < seg; i++)
-                {
-                    var ii = i;
-                    Frame(ii * 0.04f, owner, () =>
-                    {
-                        float a1 = MathF.PI * ii / seg, a2 = MathF.PI * (ii + 1) / seg;
-                        for (var k = 0; k < rb.Length; k++)
-                        {
-                            var r = 72f - k * 6f;
-                            Beam(x + ux * MathF.Cos(a1) * r, y + uy * MathF.Cos(a1) * r, z + 4f + MathF.Sin(a1) * r,
-                                 x + ux * MathF.Cos(a2) * r, y + uy * MathF.Cos(a2) * r, z + 4f + MathF.Sin(a2) * r, rb[k], 3.4f, 1.2f - ii * 0.04f);
-                        }
-                    });
-                }
-                Frame(0.4f, owner, () => { foreach (var e in new[] { -1f, 1f }) Circle(x + ux * 69f * e, y + uy * 69f * e, z + 3f, 10f, 8, Color.White, 1.4f, 0.6f); });
-                break;
-            }
-            case "nova": // сверхновая: свет стягивается в точку и взрывается лучами во все стороны
-            {
-                Color[] cols = { Color.FromArgb(255, 200, 90, 255), Color.FromArgb(255, 255, 90, 200), Color.White };
-                float cz = z + 40f;
-                for (var f = 0; f < 4; f++) { var ff = f; Frame(ff * F, owner, () => Circle(x, y, cz, 56f - ff * 14f, 14, cols[ff % 2], 2.4f, F * 1.3f)); }
-                var dirs = Enumerable.Range(0, 20).Select(_ => RandomDir(rnd)).ToArray();
-                for (var f = 0; f < 7; f++)
-                {
-                    var ff = f;
-                    Frame(0.2f + ff * F, owner, () =>
-                    {
-                        for (var i = 0; i < dirs.Length; i++)
-                        {
-                            var (dx, dy, dz) = dirs[i]; float r1 = 4f + ff * 12f, r2 = r1 + 18f + ff * 3f;
-                            Beam(x + dx * r1, y + dy * r1, cz + dz * r1, x + dx * r2, y + dy * r2, cz + dz * r2, cols[i % cols.Length], i % 3 == 2 ? 1.2f : 2.6f, F * 1.3f);
-                        }
-                        Circle(x, y, cz, 8f + ff * 13f, 16, cols[0], 2.2f - ff * 0.2f, F * 1.3f);
-                    });
-                }
-                Frame(0.2f, owner, () => Circle(x, y, cz, 6f, 8, Color.White, 5f, 0.1f));
-                break;
-            }
-            case "storm": // снежная буря (эксклюзив Winter Ops): ледяная воронка вращается, по земле расходится иней, кружит снег
-            {
-                Color[] cols = { Color.FromArgb(255, 159, 220, 255), Color.FromArgb(255, 94, 240, 200), Color.FromArgb(255, 232, 247, 255) };
-                float gz = z + 4f;
-                var flakes = Enumerable.Range(0, 16).Select(_ => (a: rnd.NextSingle() * MathF.Tau, r: 14f + rnd.NextSingle() * 50f, h: 15f + rnd.NextSingle() * 110f)).ToArray();
-                for (var f = 0; f < 16; f++)
-                {
-                    var ff = f;
-                    Frame(ff * F, owner, () =>
-                    {
-                        float phase = ff * 0.5f, height = MathF.Min(120f, 30f + ff * 14f);
-                        for (var arm = 0; arm < 3; arm++)
-                        {
-                            const int n = 9;
-                            float a0 = phase + arm * MathF.Tau / 3f, px = x + MathF.Cos(a0) * 12f, py = y + MathF.Sin(a0) * 12f, pz = gz;
-                            for (var i = 1; i <= n; i++)
-                            {
-                                float t = (float)i / n, ang = a0 + t * MathF.Tau * 1.2f, rad = 12f + t * 40f;
-                                float nx = x + MathF.Cos(ang) * rad, ny = y + MathF.Sin(ang) * rad, nz = gz + t * height;
-                                Beam(px, py, pz, nx, ny, nz, cols[arm], 2.2f, F * 1.3f);
-                                px = nx; py = ny; pz = nz;
-                            }
-                        }
-                        foreach (var q in flakes)
-                        {
-                            float ang = q.a + ff * 0.35f, pz = z + q.h - ff * 3f; if (pz < gz) continue;
-                            float px = x + MathF.Cos(ang) * q.r, py = y + MathF.Sin(ang) * q.r;
-                            Beam(px, py, pz, px + MathF.Cos(ang + 1.57f) * 4f, py + MathF.Sin(ang + 1.57f) * 4f, pz - 2f, Color.White, 2.2f, F * 1.3f);
-                        }
-                        if (ff % 4 == 0) Circle(x, y, gz, 20f, 14, cols[1], 2.2f, 0.25f);
-                        if (ff % 4 == 2) Circle(x, y, gz, 50f, 18, cols[0], 1.6f, 0.25f);
-                    });
-                }
-                break;
+                var b = a.B[i]; if (b is not { IsValid: true }) continue;
+                Seg sg;
+                try { sg = a.F(t, i) ?? new Seg(0, 0, -16000, 0, 0, -16000, Color.Black, 0f); } catch { continue; }
+                b.Teleport(new Vector(sg.X1, sg.Y1, sg.Z1), null, null);
+                b.EndPos.X = sg.X2; b.EndPos.Y = sg.Y2; b.EndPos.Z = sg.Z2;
+                b.Render = sg.C; b.Width = sg.W; b.EndWidth = sg.W;
+                Utilities.SetStateChanged(b, "CBeam", "m_vecEndPos");
+                Utilities.SetStateChanged(b, "CBaseModelEntity", "m_clrRender");
+                Utilities.SetStateChanged(b, "CBeam", "m_fWidth");
+                Utilities.SetStateChanged(b, "CBeam", "m_fEndWidth");
             }
         }
     }
 
-    private void Circle(float x, float y, float z, float r, int n, Color c, float w, float life)
+    private static Seg Ring(float x, float y, float z, float r, int i, int n, Color c, float w)
     {
-        for (var i = 0; i < n; i++)
+        float a1 = MathF.Tau * i / n, a2 = MathF.Tau * (i + 1) / n;
+        return new Seg(x + MathF.Cos(a1) * r, y + MathF.Sin(a1) * r, z, x + MathF.Cos(a2) * r, y + MathF.Sin(a2) * r, z, c, w);
+    }
+
+    private void KillEffect(string kind, float x, float y, float z)
+    {
+        var rnd = Random.Shared;
+        Color white = Color.FromArgb(255, 255, 255, 255);
+        switch (kind)
         {
-            float a1 = MathF.Tau * i / n, a2 = MathF.Tau * (i + 1) / n;
-            Beam(x + MathF.Cos(a1) * r, y + MathF.Sin(a1) * r, z, x + MathF.Cos(a2) * r, y + MathF.Sin(a2) * r, z, c, w, life);
+            case "spark": // искры: брызги из груди разлетаются и падают по дуге, остывая от белого через золото к оранжевому
+            {
+                const float dur = 0.75f; float cz = z + 44f;
+                var sp = Enumerable.Range(0, 16).Select(_ => { var (dx, dy, dz) = RandomDir(rnd); dz = MathF.Abs(dz) * 0.8f + 0.1f; var v = 110f + rnd.NextSingle() * 90f; return (vx: dx * v, vy: dy * v, vz: dz * v + 60f); }).ToArray();
+                Color hot = Color.FromArgb(255, 255, 248, 220), gold = Color.FromArgb(255, 255, 196, 81), ember = Color.FromArgb(255, 255, 104, 36);
+                Fx(18, dur, (t, i) =>
+                {
+                    var T = t * dur;
+                    if (i >= 16) // вспышка в момент убийства
+                    {
+                        if (t > 0.16f) return null;
+                        var k = 1f - t / 0.16f; var l = 10f + 8f * k; var ax = i == 16 ? 1f : 0f;
+                        return new Seg(x - l * ax, y - l * (1 - ax), cz, x + l * ax, y + l * (1 - ax), cz, Fade(hot, k), 4f * k + 0.5f);
+                    }
+                    var q = sp[i]; float T0 = MathF.Max(0f, T - 0.035f);
+                    (float, float, float) P(float tt) => (x + q.vx * tt, y + q.vy * tt, cz + q.vz * tt - 380f * tt * tt);
+                    var (x1, y1, z1) = P(T0); var (x2, y2, z2) = P(T);
+                    if (z2 < z + 1f) return null;
+                    var c = t < 0.25f ? Mix(hot, gold, t / 0.25f) : Mix(gold, ember, (t - 0.25f) / 0.75f);
+                    return new Seg(x1, y1, z1, x2, y2, z2, Fade(c, 1f - t * t), 1.5f * (1f - t * 0.5f));
+                });
+                break;
+            }
+            case "bolt": // разряд: молния бьёт с неба дважды (с коротким провалом), по земле расходится электрическое кольцо
+            {
+                const float dur = 0.7f; const int seg = 8;
+                Color blue = Color.FromArgb(255, 70, 200, 255);
+                var paths = Enumerable.Range(0, 2).Select(_ =>
+                {
+                    var pts = new (float X, float Y, float Z)[seg + 1];
+                    for (var i = 0; i <= seg; i++) { var j = i == seg ? 0f : (i == 0 ? 30f : 22f); pts[i] = (x + (rnd.NextSingle() - 0.5f) * j * 2f, y + (rnd.NextSingle() - 0.5f) * j * 2f, z + 420f * (1f - (float)i / seg)); }
+                    return pts;
+                }).ToArray();
+                Fx(seg * 2 + 14, dur, (t, i) =>
+                {
+                    if (i < seg * 2)
+                    {
+                        int v = t < 0.12f ? 0 : t < 0.2f ? -1 : t < 0.5f ? 1 : -1; // вспышка, провал, вторая вспышка, гаснет
+                        if (v < 0) return null;
+                        var k = v == 0 ? 1f : 1f - (t - 0.2f) / 0.3f * 0.6f;
+                        var s = i % seg; var core = i >= seg; var pts = paths[v];
+                        return new Seg(pts[s].X, pts[s].Y, pts[s].Z, pts[s + 1].X, pts[s + 1].Y, pts[s + 1].Z, core ? Fade(white, k) : Fade(blue, k), core ? 1.1f : 3.6f);
+                    }
+                    var r0 = (t - 0.12f) / 0.88f; if (r0 < 0f) return null;
+                    var e = EaseOut(r0);
+                    return Ring(x, y, z + 3f, 8f + 62f * e, i - seg * 2, 14, Fade(i % 2 == 0 ? blue : white, 1f - r0), 2f * (1f - r0 * 0.6f));
+                });
+                break;
+            }
+            case "conf": // конфетти: хлопушка выстреливает вверх, кусочки кувыркаются и плавно оседают
+            {
+                const float dur = 1.3f; const int n = 24;
+                var p = Enumerable.Range(0, n).Select(_ => { var a = rnd.NextSingle() * MathF.Tau; var h = 50f + rnd.NextSingle() * 60f; return (vx: MathF.Cos(a) * h, vy: MathF.Sin(a) * h, vz: 190f + rnd.NextSingle() * 90f, spin: rnd.NextSingle() * MathF.Tau, rs: 8f + rnd.NextSingle() * 8f); }).ToArray();
+                Fx(n, dur, (t, i) =>
+                {
+                    var q = p[i]; var T = t * dur;
+                    var drag = (1f - MathF.Exp(-2.2f * T)) / 2.2f; // скорость гаснет — кусочки «парят»
+                    float cx = x + q.vx * drag, cy = y + q.vy * drag, cz = z + 36f + q.vz * drag - 150f * T * T;
+                    if (cz < z + 2f) return null;
+                    var ang = q.spin + T * q.rs;
+                    var c = Fade(Palette[i % Palette.Length], Env(t, 0.05f, 0.3f));
+                    return new Seg(cx, cy, cz, cx + MathF.Cos(ang) * 4.5f, cy + MathF.Sin(ang) * 4.5f, cz + MathF.Sin(ang * 1.3f) * 2.5f, c, 2.6f);
+                });
+                break;
+            }
+            case "ring": // золотое кольцо: две ударные волны мягко расходятся по земле, из центра поднимается и тает столб света
+            {
+                const float dur = 0.9f;
+                Color gold = Color.FromArgb(255, 245, 196, 81), pale = Color.FromArgb(255, 255, 238, 180);
+                Fx(34, dur, (t, i) =>
+                {
+                    if (i < 32)
+                    {
+                        var w = i / 16; var r0 = (t - w * 0.18f) / 0.75f; if (r0 < 0f || r0 > 1f) return null;
+                        var e = EaseOut(r0);
+                        return Ring(x, y, z + 3f + w, 10f + 66f * e, i % 16, 16, Fade(Mix(pale, gold, e), MathF.Pow(1f - r0, 1.4f)), 2.8f - 1.6f * r0);
+                    }
+                    var h = 20f + 110f * EaseOut(t / 0.4f); var k = Env(t, 0.06f, 0.55f);
+                    return i == 32 ? new Seg(x, y, z + 2f, x, y, z + h, Fade(gold, k), 4f * k + 0.5f) : new Seg(x, y, z + 2f, x, y, z + h, Fade(white, k), 1.1f);
+                });
+                break;
+            }
+            case "frost": // снежинка: шесть ледяных лучей прорастают по земле, на них распускаются веточки, сверху падает снег
+            {
+                const float dur = 1.2f; float gz = z + 3f;
+                Color ice = Color.FromArgb(255, 125, 211, 252), pale = Color.FromArgb(255, 225, 245, 255);
+                var flakes = Enumerable.Range(0, 10).Select(_ => (a: rnd.NextSingle() * MathF.Tau, r: 8f + rnd.NextSingle() * 44f, h: 60f + rnd.NextSingle() * 60f, ph: rnd.NextSingle() * 6f)).ToArray();
+                Fx(6 + 12 + 10, dur, (t, i) =>
+                {
+                    var k = Env(t, 0f, 0.3f);
+                    if (i < 6) // главные лучи
+                    {
+                        var a = i * MathF.PI / 3f; var r = 46f * EaseOut(t / 0.35f);
+                        return new Seg(x, y, gz, x + MathF.Cos(a) * r, y + MathF.Sin(a) * r, gz, Fade(ice, k), 2.4f);
+                    }
+                    if (i < 18) // веточки: пара на каждом луче, раскрываются вслед за ним
+                    {
+                        var j = i - 6; var arm = j / 2; var sgn = j % 2 == 0 ? -1f : 1f;
+                        var g = EaseOut((t - 0.18f) / 0.3f); if (g <= 0f) return null;
+                        var a = arm * MathF.PI / 3f; float bx = x + MathF.Cos(a) * 28f, by = y + MathF.Sin(a) * 28f, b = a + sgn * 0.8f, l = 14f * g;
+                        return new Seg(bx, by, gz, bx + MathF.Cos(b) * l, by + MathF.Sin(b) * l, gz, Fade(pale, k), 1.3f);
+                    }
+                    var q = flakes[i - 18]; var T = t * dur; float pz = z + q.h - 55f * T; if (pz < gz) return null;
+                    float px = x + MathF.Cos(q.a) * q.r + MathF.Sin(T * 3f + q.ph) * 3f, py = y + MathF.Sin(q.a) * q.r;
+                    return new Seg(px, py, pz, px, py, pz - 3f, Fade(white, Env(t, 0.1f, 0.25f)), 2.2f);
+                });
+                break;
+            }
+            case "fire": // пламя: языки огня колышутся и поднимаются от жёлтого у земли к красному сверху, вверх летят угольки
+            {
+                const float dur = 1.1f; const int tongues = 8, seg = 3;
+                Color core = Color.FromArgb(255, 255, 230, 130), mid = Color.FromArgb(255, 255, 146, 40), top = Color.FromArgb(255, 220, 56, 28);
+                var tg = Enumerable.Range(0, tongues).Select(i => (a: MathF.Tau * i / tongues + rnd.NextSingle() * 0.4f, r: 6f + rnd.NextSingle() * 12f, h: 60f + rnd.NextSingle() * 36f, ph: rnd.NextSingle() * 6f)).ToArray();
+                var em = Enumerable.Range(0, 6).Select(_ => (a: rnd.NextSingle() * MathF.Tau, r: rnd.NextSingle() * 16f, d: rnd.NextSingle() * 0.4f, v: 90f + rnd.NextSingle() * 60f)).ToArray();
+                Fx(tongues * seg + 6, dur, (t, i) =>
+                {
+                    var T = t * dur;
+                    if (i < tongues * seg)
+                    {
+                        var q = tg[i / seg]; var s = i % seg;
+                        var grow = EaseOut(t / 0.25f) * Env(t, 0f, 0.35f);
+                        var flick = 0.85f + 0.15f * MathF.Sin(T * 14f + q.ph);
+                        float bx = x + MathF.Cos(q.a) * q.r, by = y + MathF.Sin(q.a) * q.r, h = q.h * grow * flick;
+                        (float, float, float) P(float u)
+                        {
+                            var sway = MathF.Sin(T * 7f + q.ph + u * 3f) * 6f * u;
+                            return (bx + (x - bx) * u * 0.75f + MathF.Cos(q.a + 1.57f) * sway, by + (y - by) * u * 0.75f + MathF.Sin(q.a + 1.57f) * sway, z + 2f + h * u);
+                        }
+                        float u0 = (float)s / seg, u1 = (float)(s + 1) / seg;
+                        var (x1, y1, z1) = P(u0); var (x2, y2, z2) = P(u1);
+                        var c = u0 < 0.34f ? core : u0 < 0.67f ? mid : top;
+                        return new Seg(x1, y1, z1, x2, y2, z2, Fade(c, Env(t, 0.08f, 0.3f)), 4.6f * (1f - u0 * 0.7f));
+                    }
+                    var e = em[i - tongues * seg]; var tt = T - e.d; if (tt < 0f) return null;
+                    float ex = x + MathF.Cos(e.a) * e.r + MathF.Sin(tt * 5f) * 3f, ey = y + MathF.Sin(e.a) * e.r, ez = z + 30f + e.v * tt;
+                    return new Seg(ex, ey, ez, ex, ey, ez + 4f, Fade(core, 1f - tt / (dur - e.d)), 1.4f);
+                });
+                break;
+            }
+            case "tornado": // вихрь: зелёная воронка закручивается, растёт вверх и рассеивается
+            {
+                const float dur = 1.2f; const int n = 10;
+                Color lime = Color.FromArgb(255, 181, 232, 83), pale = Color.FromArgb(255, 226, 255, 186);
+                Fx(n * 2 + 14, dur, (t, i) =>
+                {
+                    var T = t * dur; var k = Env(t, 0.1f, 0.3f);
+                    if (i >= n * 2) return Ring(x, y, z + 3f, 24f + 10f * EaseOut(t), i - n * 2, 14, Fade(lime, k * 0.6f), 1.2f);
+                    var arm = i / n; var s = i % n; var height = 150f * EaseOut(t / 0.5f); var phase = T * 9f + arm * MathF.PI;
+                    (float, float, float) P(float u) { var ang = phase + u * MathF.Tau * 1.4f; var rad = 7f + u * 40f; return (x + MathF.Cos(ang) * rad, y + MathF.Sin(ang) * rad, z + 2f + u * height); }
+                    float u0 = (float)s / n, u1 = (float)(s + 1) / n;
+                    var (x1, y1, z1) = P(u0); var (x2, y2, z2) = P(u1);
+                    return new Seg(x1, y1, z1, x2, y2, z2, Fade(arm == 0 ? lime : Mix(lime, pale, u0), k), arm == 0 ? 2.2f : 1.3f);
+                });
+                break;
+            }
+            case "star": // звезда: контур прочерчивается по земле, вспыхивает, мягко пульсирует и тает; в центре — столб света
+            {
+                const float dur = 1.2f; float gz = z + 3f;
+                Color gold = Color.FromArgb(255, 255, 207, 64), pale = Color.FromArgb(255, 255, 244, 200);
+                (float X, float Y) P(int i, float sc) { var a = -MathF.PI / 2f + i * MathF.PI / 5f; var r = (i % 2 == 0 ? 48f : 19f) * sc; return (x + MathF.Cos(a) * r, y + MathF.Sin(a) * r); }
+                Fx(12, dur, (t, i) =>
+                {
+                    var k = Env(t, 0f, 0.3f);
+                    if (i < 10)
+                    {
+                        var draw = Math.Clamp((t / 0.35f) * 10f - i, 0f, 1f); if (draw <= 0f) return null; // ребро дорисовывается по очереди
+                        var sc = t < 0.35f ? 1f : 1f + 0.08f * MathF.Sin((t - 0.35f) * 18f);
+                        var (ax, ay) = P(i, sc); var (bx, by) = P(i + 1, sc);
+                        var flash = t is > 0.35f and < 0.45f ? Mix(white, gold, (t - 0.35f) / 0.1f) : gold;
+                        return new Seg(ax, ay, gz, ax + (bx - ax) * draw, ay + (by - ay) * draw, gz, Fade(flash, k), 2.6f);
+                    }
+                    var p0 = (t - 0.35f) / 0.65f; if (p0 < 0f) return null;
+                    var h = 30f + 90f * EaseOut(p0 / 0.4f); var kk = Env(p0, 0.1f, 0.5f);
+                    return new Seg(x, y, gz, x, y, z + h, Fade(i == 10 ? pale : white, kk), i == 10 ? 3.6f * kk + 0.4f : 1f);
+                });
+                break;
+            }
+            case "rainbow": // радуга: дуга вырастает от одного края до другого, держится и тает
+            {
+                const float dur = 1.5f; const int seg = 8;
+                Color[] rb = { Color.FromArgb(255, 255, 80, 80), Color.FromArgb(255, 255, 160, 60), Color.FromArgb(255, 255, 230, 80),
+                               Color.FromArgb(255, 120, 230, 100), Color.FromArgb(255, 70, 170, 255), Color.FromArgb(255, 160, 100, 255) };
+                var dir = rnd.NextSingle() * MathF.Tau; float ux = MathF.Cos(dir), uy = MathF.Sin(dir);
+                Fx(seg * rb.Length, dur, (t, i) =>
+                {
+                    var band = i / seg; var s = i % seg;
+                    var draw = Math.Clamp((t / 0.4f) * seg - s, 0f, 1f); if (draw <= 0f) return null;
+                    var r = 64f - band * 5.5f;
+                    float a1 = MathF.PI * s / seg, a2 = MathF.PI * (s + draw) / seg;
+                    return new Seg(x + ux * MathF.Cos(a1) * r, y + uy * MathF.Cos(a1) * r, z + 3f + MathF.Sin(a1) * r,
+                                   x + ux * MathF.Cos(a2) * r, y + uy * MathF.Cos(a2) * r, z + 3f + MathF.Sin(a2) * r, Fade(rb[band], Env(t, 0f, 0.3f)), 3f);
+                });
+                break;
+            }
+            case "nova": // сверхновая: свет стягивается в точку, затем взрывается лучами и ударной волной
+            {
+                const float dur = 1.0f; float cz = z + 40f;
+                Color violet = Color.FromArgb(255, 200, 90, 255), pink = Color.FromArgb(255, 255, 90, 200);
+                var dirs = Enumerable.Range(0, 18).Select(_ => RandomDir(rnd)).ToArray();
+                Fx(12 + 18 + 16, dur, (t, i) =>
+                {
+                    if (i < 12) // стягивание
+                    {
+                        if (t > 0.22f) return null; var p0 = t / 0.22f;
+                        return Ring(x, y, cz, 52f * (1f - EaseOut(p0)) + 4f, i, 12, Fade(i % 2 == 0 ? violet : pink, 0.4f + 0.6f * p0), 2.2f);
+                    }
+                    var b = (t - 0.22f) / 0.78f; if (b < 0f) return null;
+                    var e = EaseOut(b); var k = MathF.Pow(1f - b, 1.3f);
+                    if (i < 30)
+                    {
+                        var (dx, dy, dz) = dirs[i - 12]; float r1 = 6f + 70f * e, r2 = r1 + 14f * (1f - b) + 4f;
+                        return new Seg(x + dx * r1, y + dy * r1, cz + dz * r1, x + dx * r2, y + dy * r2, cz + dz * r2, Fade((i % 3) switch { 0 => violet, 1 => pink, _ => white }, k), i % 3 == 2 ? 1f : 2.2f);
+                    }
+                    return Ring(x, y, cz, 8f + 80f * e, i - 30, 16, Fade(violet, k), 2.2f * (1f - b * 0.6f));
+                });
+                break;
+            }
+            case "storm": // снежная буря (эксклюзив Winter Ops): ледяная воронка вращается, вокруг кружит снег
+            {
+                const float dur = 1.4f; const int n = 8;
+                Color[] cols = { Color.FromArgb(255, 159, 220, 255), Color.FromArgb(255, 94, 240, 200), Color.FromArgb(255, 232, 247, 255) };
+                var flakes = Enumerable.Range(0, 12).Select(_ => (a: rnd.NextSingle() * MathF.Tau, r: 14f + rnd.NextSingle() * 44f, h: 15f + rnd.NextSingle() * 100f)).ToArray();
+                Fx(n * 3 + 12, dur, (t, i) =>
+                {
+                    var T = t * dur; var k = Env(t, 0.08f, 0.3f);
+                    if (i < n * 3)
+                    {
+                        var arm = i / n; var s = i % n; var height = 120f * EaseOut(t / 0.5f); var phase = T * 7f + arm * MathF.Tau / 3f;
+                        (float, float, float) P(float u) { var ang = phase + u * MathF.Tau * 1.2f; var rad = 10f + u * 38f; return (x + MathF.Cos(ang) * rad, y + MathF.Sin(ang) * rad, z + 3f + u * height); }
+                        float u0 = (float)s / n, u1 = (float)(s + 1) / n;
+                        var (x1, y1, z1) = P(u0); var (x2, y2, z2) = P(u1);
+                        return new Seg(x1, y1, z1, x2, y2, z2, Fade(cols[arm], k), 1.9f);
+                    }
+                    var q = flakes[i - n * 3]; float ang = q.a + T * 2.5f, pz = z + q.h - 20f * T; if (pz < z + 3f) return null;
+                    float px = x + MathF.Cos(ang) * q.r, py = y + MathF.Sin(ang) * q.r;
+                    return new Seg(px, py, pz, px + MathF.Cos(ang + 1.57f) * 3.5f, py + MathF.Sin(ang + 1.57f) * 3.5f, pz - 1.5f, Fade(white, k), 2f);
+                });
+                break;
+            }
         }
     }
 

@@ -235,6 +235,14 @@ const call = async (cookie, p, body, h = {}) => { const r = await fetch(B + p, b
         r = await call(C, "/api/items/stickers", { id: it.id, stk: [{ n: nm, wear: 0.5 }, null, null, null, null] }); ok(r.s === 200 && r.j.cost === 0, "та же наклейка с другой потёртостью — бесплатно", r.j);
         r = await call(C, "/api/items/stickers", { id: it.id, stk: [null, null, null, null, null] }); ok(r.s === 200 && r.j.cost === 0, "снять наклейки — бесплатно", r.j);
         r = await call(C, "/api/items/stickers", { id: it.id, stk: [{ n: "Нет такой наклейки", wear: 0 }, null, null, null, null] }); ok(r.s === 400, "несуществующая наклейка не принимается", r);
+        // площадка: у лота видны наклейки и их цена, потолок цены лота растёт на две цены наклеек
+        r = await call(C, "/api/items/stickers", { id: it.id, stk: [{ n: nm, wear: 0 }, { n: nm, wear: 0.1 }, null, null, null] }); ok(r.s === 200, "две наклейки на скин для площадки", r.j);
+        r = await call(C, "/api/market/list", { id: it.id, price: 1 });
+        ok(r.s === 200, "скин с наклейками выставлен", r);
+        r = await call("", "/api/market");
+        const lot = r.j.lots.find(l => l.it.id === it.id);
+        ok(lot && Array.isArray(lot.it.stk) && lot.it.stk[0].n === nm && lot.it.stv === price * 2, "на площадке видны наклейки лота и их сумма", lot && lot.it);
+        if (lot) { r = await call(C, "/api/market/cancel", { id: lot.id }); ok(r.s === 200, "лот снят", r); }
       }
     }
   }
@@ -269,6 +277,17 @@ const call = async (cookie, p, body, h = {}) => { const r = await fetch(B + p, b
     // статусы
     r = await call(O2, "/api/admin/grant", { target: "76561190000000005", tier: "PREMIUM", days: 30 }); ok(r.s === 200 && r.j.statuses.some(s => s.sid === "76561190000000005" && s.t === "PREMIUM"), "статус выдан", r);
     html = await (await fetch(B + "/", { headers: { cookie: U5 } })).text(); ok(/"statuses":\[\{"sid":"76561190000000005","t":"PREMIUM"/.test(html), "статус виден на сайте");
+    // модели привилегий: только модель активной привилегии, только в игре, на сайте их нет
+    r = await call(O2, "/api/admin/grant", { target: "76561190000000005", tier: "KING", days: 30 }); ok(r.s === 200, "выдан KING", r.s);
+    {
+      const gm = async () => (await (await fetch(B + "/api/game/models?sid=76561190000000005", { headers: { "x-game-key": "gk-test" } })).json()).list.map(x => x.id);
+      const l = await gm(); ok(l.includes("md_batman") && !l.includes("md_spiderman") && !l.includes("md_flash"), "в игре у KING только Бэтмен, без моделей TITAN и LEGEND", l);
+      const me5 = (await call(U5, "/api/me")).j; ok(!me5.cos.own.some(id => ["md_batman", "md_spiderman", "md_flash"].includes(id)), "модели привилегий не показываются на сайте", me5.cos.own);
+      r = await call(U5, "/api/cos/eq", { cat: "model", id: "md_batman" }); ok(r.s === 403, "модель привилегии на сайте не надевается", r);
+      r = await call("", "/api/game/model", { sid: "76561190000000005", id: "md_spiderman" }, { "x-game-key": "gk-test" }); ok(r.s === 403, "модель TITAN при активном KING не надеть", r);
+      r = await call("", "/api/game/model", { sid: "76561190000000005", id: "md_batman" }, { "x-game-key": "gk-test" }); ok(r.s === 200 && r.j.eq === "md_batman", "Бэтмен надевается в игре", r.j);
+      const me6 = (await call(U5, "/api/me")).j; ok(!me6.cos.eq.model, "надетая модель привилегии не видна в профиле на сайте", me6.cos.eq);
+    }
     r = await call(O2, "/api/admin/revoke", { sid: "76561190000000005" }); ok(r.s === 200 && !r.j.statuses.length, "статус снят", r);
     // управление сервером
     r = await call(O2, "/api/admin/server"); ok(r.s === 200 && r.j.players.length === 3 && r.j.players.find(p => p.n === "-NaiFF1337").sid === "76561199579039737" && r.j.maps.length > 3, "админка: игроки на сервере с номерами и SteamID", r.j);

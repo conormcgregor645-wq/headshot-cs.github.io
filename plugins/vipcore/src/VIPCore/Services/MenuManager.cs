@@ -159,7 +159,7 @@ public class MenuManager
         ["Vampirism"] = ("Часть урона возвращается здоровьем", "vamp"),
         ["NoFallDamage"] = ("Прыгай с любой высоты без урона", "fall"), ["AntiFlash"] = ("Флешки союзников тебя не слепят", "flash"),
         ["Bhop"] = ("Зажми пробел — прыжки идут сами", "bhop"), ["Web"] = ("После раунда зажми E и лети, куда смотришь", "web"),
-        ["CustomRounds"] = ("Выбери режим следующего раунда · раз в 2 раунда", "star"),
+        ["CustomRounds"] = ("Выбери режим следующего раунда · раз в 3 раунда", "star"),
     };
     private static readonly Dictionary<string, (string, string)> SettingInfo = new()
     {
@@ -223,7 +223,7 @@ public class MenuManager
                     var why = TryCap(SpecialStatusCap)?.Invoke(player) ?? "Особые раунды сейчас недоступны";
                     var o = menu.AddMenuOption(name, (c, _) => { if (c.IsValid && (hud == null || !VIPCore.Menus.TasherHud.OpenPanel(c, "special"))) OnFeatureSelected(c, vipNow, feature); },
                         state is FeatureState.NoAccess);
-                    Meta(o, why.Length > 0 ? why : "Выбери режим следующего раунда · раз в 2 раунда", "star", why.Length > 0 ? "Посмотреть" : "Выбрать режим");
+                    Meta(o, why.Length > 0 ? why : "Выбери режим следующего раунда · раз в 3 раунда", "star", why.Length > 0 ? "Посмотреть" : "Выбрать режим");
                 }
                 else if (feature.Name == "Respawn")
                 {
