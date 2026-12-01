@@ -42,7 +42,8 @@ New-Item -ItemType Directory -Force -Path $cl, $cs, $ci, $gl, $gs, $gi | Out-Nul
 # портреты моделей (PNG): игра читает растровую картинку через обёртку <имя>_png.vtex
 $cm = "$ci\models"; $gm = "$gi\models"; New-Item -ItemType Directory -Force -Path $cm, $gm | Out-Null
 $pics = @(Get-ChildItem "$here\models\*.png" -ErrorAction SilentlyContinue)
-# обёртка картинки <имя>_png.png → <имя>_png.vtex; тип 2D обязателен (без него: «Unknown ImageType_t 0»)
+# обёртка картинки <имя>_png.png → <имя>_png.vtex: полное описание, как у текстур CS2, файл без BOM
+# (короткое описание даёт «Unknown ImageType_t 0»; проверено сборкой 01.12.2026)
 $vtex = @'
 <!-- dmx encoding keyvalues2_noids 1 format vtex 1 -->
 "CDmeVtex"
@@ -55,16 +56,40 @@ $vtex = @'
 			"m_fileName" "string" "panorama/images/custom_game/tasher_menu/models/__FILE__"
 			"m_colorSpace" "string" "srgb"
 			"m_typeString" "string" "2D"
+			"m_imageProcessorArray" "element_array"
+			[
+			]
 		}
 	]
 	"m_outputTypeString" "string" "2D"
-	"m_outputFormat" "string" "BGRA8888"
+	"m_outputFormat" "string" "RGBA8888"
+	"m_textureOutputChannelArray" "element_array"
+	[
+		"CDmeTextureOutputChannel"
+		{
+			"m_inputTextureArray" "string_array"
+			[
+				"InputTexture0"
+			]
+			"m_srcChannels" "string" "rgba"
+			"m_dstChannels" "string" "rgba"
+			"m_mipAlgorithm" "CDmeImageProcessor"
+			{
+				"m_algorithm" "string" ""
+				"m_stringArg" "string" ""
+				"m_vFloat4Arg" "vector4" "0 0 0 0"
+			}
+			"m_outputColorSpace" "string" "srgb"
+		}
+	]
+	"m_vClamp" "vector3" "0 0 0"
+	"m_bNoLod" "bool" "0"
 }
 '@
 Get-ChildItem "$cm\*" -ErrorAction SilentlyContinue | Remove-Item -Force
 foreach ($p in $pics) {
     Copy-Item $p.FullName "$cm\$($p.BaseName)_png.png" -Force
-    [IO.File]::WriteAllText("$cm\$($p.BaseName)_png.vtex", (($vtex -replace '__FILE__', "$($p.BaseName)_png.png") -replace "`r?`n", "`r`n"), $utf8)
+    [IO.File]::WriteAllText("$cm\$($p.BaseName)_png.vtex", (($vtex -replace '__FILE__', "$($p.BaseName)_png.png") -replace "`r?`n", "`r`n"), (New-Object Text.UTF8Encoding $false))
 }
 # иконки (SVG): копируем как есть, компилируются в .vsvg_c
 $icons = Get-ChildItem "$here\icons\*.svg"
