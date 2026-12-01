@@ -62,7 +62,7 @@ $vtex = @'
 Get-ChildItem "$cm\*" -ErrorAction SilentlyContinue | Remove-Item -Force
 foreach ($p in $pics) {
     Copy-Item $p.FullName "$cm\$($p.BaseName)_png.png" -Force
-    [IO.File]::WriteAllText("$cm\$($p.BaseName)_png.vtex", ($vtex -replace '__FILE__', "$($p.BaseName)_png.png") -replace "`r?`n", "`r`n", $utf8)
+    [IO.File]::WriteAllText("$cm\$($p.BaseName)_png.vtex", (($vtex -replace '__FILE__', "$($p.BaseName)_png.png") -replace "`r?`n", "`r`n"), $utf8)
 }
 # иконки (SVG): копируем как есть, компилируются в .vsvg_c
 $icons = Get-ChildItem "$here\icons\*.svg"
