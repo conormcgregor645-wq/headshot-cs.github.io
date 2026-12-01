@@ -1339,7 +1339,7 @@ async function authRoutes(req, res, url) {
 }
 
 // ---------- статика сайта ----------
-const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".avif": "image/avif", ".svg": "image/svg+xml", ".ico": "image/x-icon", ".txt": "text/plain; charset=utf-8", ".woff2": "font/woff2", ".woff": "font/woff" };
+const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".avif": "image/avif", ".svg": "image/svg+xml", ".ico": "image/x-icon", ".txt": "text/plain; charset=utf-8", ".woff2": "font/woff2", ".woff": "font/woff", ".mp4": "video/mp4", ".webm": "video/webm" };
 const DENY = /^\/(server|tools|\.git|\.github|node_modules)(\/|$)|\/\.[^/]/;
 // несуществующий адрес: людям показываем страницу 404 (она же перенаправляет /shop на /#shop), программам — короткий текст
 function notFound(req, res) {
@@ -1363,7 +1363,17 @@ function serveStatic(req, res, url) {
     const head = { "content-type": MIME[ext] || "application/octet-stream", "cache-control": ext === ".html" ? "no-cache" : longCache ? "public, max-age=31536000, immutable" : "public, max-age=3600", "last-modified": st.mtime.toUTCString() };
     const since = Date.parse(req.headers["if-modified-since"] || "");
     if (since && Math.floor(st.mtimeMs / 1000) * 1000 <= since) { res.writeHead(304, head); return res.end(); }
-    res.writeHead(200, { ...head, "content-length": st.size });
+    // видео (превью танцев): Safari запрашивает кусками — отвечаем на Range
+    const rg = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || "");
+    if (rg && (ext === ".mp4" || ext === ".webm")) {
+      let a = rg[1] === "" ? st.size - Number(rg[2]) : Number(rg[1]), b = rg[1] !== "" && rg[2] !== "" ? Number(rg[2]) : st.size - 1;
+      a = Math.max(0, a); b = Math.min(st.size - 1, b);
+      if (a > b) { res.writeHead(416, { "content-range": `bytes */${st.size}` }); return res.end(); }
+      res.writeHead(206, { ...head, "accept-ranges": "bytes", "content-range": `bytes ${a}-${b}/${st.size}`, "content-length": b - a + 1 });
+      if (req.method === "HEAD") return res.end();
+      return fs.createReadStream(file, { start: a, end: b }).on("error", () => res.destroy()).pipe(res);
+    }
+    res.writeHead(200, { ...head, "accept-ranges": "bytes", "content-length": st.size });
     if (req.method === "HEAD") return res.end();
     fs.createReadStream(file).on("error", () => res.destroy()).pipe(res);
   });
