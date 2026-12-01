@@ -344,6 +344,8 @@ const call = async (cookie, p, body, h = {}) => { const r = await fetch(B + p, b
     const me0 = (await call(W, "/api/me")).j.user, tk0 = me0.tk;
     r = await call(W, "/api/clans/create", { name: "Тестовый клан", tag: "tst", color: "#5aa9ff" });
     ok(r.s === 200 && r.j.my && r.j.my.lead && r.j.clans.some(c => c.t === "TST" && c.members.length === 1) && r.j.me.tk === tk0 - 50000, "клан создан, списано 50 000 ТК", r.j);
+    r = await call(W, "/api/cos/tag", { tag: "tst" }); ok(r.s === 400 && /занят/.test(r.j.error || ""), "тег клана занят", r.j);
+    r = await call(W, "/api/cos/tag", { tag: "king" }); ok(r.s === 400 && /занят/.test(r.j.error || ""), "название привилегии как тег — занято", r.j);
     r = await call(W, "/api/cos/tag", { tag: "pro" }); ok(r.s === 200 && r.j.cos.tag === "PRO" && r.j.cos.eq.tag === "tag" && r.j.balance === me0.balance - 79, "свой тег в чате куплен за 79 ₽", r.j);
     await new Promise(z => setTimeout(z, 900));
     const sql = fs.readFileSync(SQLLOG, "utf8");
