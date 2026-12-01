@@ -36,7 +36,7 @@ function rewards() {
   };
   const free = [], prem = [];
   for (let lv = 1; lv <= LEVELS; lv++) {
-    free.push(lv === 50 ? [O("md_omon2", 30)] : [FREE[lv] || { t: "tk", v: 100 + 10 * lv }]);
+    free.push(lv === 50 ? [O("md_jokechrist", 30)] : [FREE[lv] || { t: "tk", v: 100 + 10 * lv }]);
     prem.push(lv === 50 ? [O("md_mikuxmas", 30)] : [PREM[lv] || { t: "tk", v: 200 + 20 * lv }]);
   }
   return { free, prem };
