@@ -3623,6 +3623,47 @@ body{font-family:var(--f-body);-webkit-font-smoothing:antialiased;text-rendering
 /* заголовки страниц появляются спокойно: подъём и проявление вместо «шторки» */
 .view.enter .pb-text h1,.view.enter .page-head h1,.view.enter .pf-nm h1,.view.enter .cl-id h1,.view.enter .mode-hero h1,.view.enter .lb-hero h1{animation:fxUp .6s var(--ease) both}
 @media (prefers-reduced-motion:reduce){:where(.t6,.ccard,.wcard,.sv,.iv,.mode-card,.pd,.a3,.tc,.co-it,.mdl-c,button,.steam,.ghost){transition:none}.view.enter *{animation:none!important}}
+
+/* ===== рейтинг: одна спокойная таблица вместо стопки карточек, цифры без иконок, пьедестал ступенями ===== */
+#v-stats .rt{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;gap:0}
+#v-stats .rt-row{height:56px;margin:0;border-radius:0;background:transparent;box-shadow:none;border-bottom:1px solid rgba(255,255,255,.05);transition:background-color .15s ease}
+#v-stats .rt-row:last-child{border-bottom:0}
+#v-stats .rt-row:not(.rt-h):hover{background:rgba(255,255,255,.035)}
+#v-stats .rt-row.rt-h{height:44px;background:rgba(255,255,255,.025);font-size:12px;font-weight:600;color:var(--muted);cursor:default}
+#v-stats .rt-row.top:not(.has-bg){background:transparent}
+#v-stats .rt-row.me{background:rgba(181,232,83,.07)}
+#v-stats .rt-c svg{display:none}
+#v-stats .rt-c{gap:0;color:#c3c8bd;font-weight:600;font-variant-numeric:tabular-nums}
+#v-stats .rt-pl{font:800 16px/1 var(--f-display);color:var(--muted);font-variant-numeric:tabular-nums}
+#v-stats .rt-row.t1 .rt-pl{color:#ecc65a}#v-stats .rt-row.t2 .rt-pl{color:#cfd6e0}#v-stats .rt-row.t3 .rt-pl{color:#d9905e}
+#v-stats .rt-row .rt-pts{height:auto;padding:0;background:none;border:0;clip-path:none;box-shadow:none}
+#v-stats .rt-row .rt-pts::before,#v-stats .rt-row .rt-pts::after{display:none}
+#v-stats .rt-row .rt-pts span{margin:0;font:800 16px/1 var(--f-display);color:var(--fg);font-variant-numeric:tabular-nums}
+#v-stats .rt-row.top .rt-pts span{color:var(--accent)}
+/* пьедестал: первое место выше, цвет медали — свечение сверху, очки крупно, приз — строкой */
+#v-stats .podium-m{align-items:end;gap:16px}
+#v-stats .pd{border:1px solid var(--line);border-radius:18px;background:radial-gradient(120% 70% at 50% 0%,color-mix(in srgb,var(--mc) 16%,transparent),transparent 62%),var(--panel);padding:26px 18px 22px}
+#v-stats .pd.p1{padding:40px 18px 30px;border-color:color-mix(in srgb,var(--mc) 40%,transparent)}
+#v-stats .pd::after{height:2px;opacity:.8}
+#v-stats .pd-num{opacity:.05}
+#v-stats .pd .rt-pts.big{height:auto;padding:0;margin-top:8px;background:none;clip-path:none}
+#v-stats .pd .rt-pts.big::before,#v-stats .pd .rt-pts.big::after{display:none}
+#v-stats .pd .rt-pts.big span{margin:0;font:800 30px/1 var(--f-display);color:var(--fg)}
+#v-stats .pd.p1 .rt-pts.big span{font-size:38px;color:var(--mc)}
+#v-stats .pd .pd-prize{margin-top:10px;padding:0;background:none!important;border-radius:0;font-size:13px;font-weight:600;color:var(--muted)!important;box-shadow:none}
+#v-stats .pd .rt-pts.big,#v-stats .pd .rt-pts.big span{-webkit-text-stroke:0;text-shadow:none;outline:0;box-shadow:none;border:0;background:none}
+#v-stats #q-stats{max-width:420px;border-radius:12px}
+
+/* ===== профиль: статистика плитками, служебное — коротким списком; цифры в шапке без иконок ===== */
+.pf-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:4px 0 8px}
+@media (max-width:700px){.pf-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pf-tile{padding:14px}.pf-tile b{font-size:22px}}
+.pf-tile{display:flex;flex-direction:column;gap:6px;padding:18px 18px 16px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+.pf-tile b{font:800 28px/1 var(--f-display);color:var(--fg);font-variant-numeric:tabular-nums}
+.pf-tile span{font-size:13px;font-weight:600;color:var(--muted)}
+.pf-tile small{font-size:12px;color:var(--muted);opacity:.8}
+.pf-tile:first-child b{color:var(--accent)}
+.pf-h2{margin-top:26px}
+.pf-rows>div{padding-block:12px}
 </style>
 </head>
 <body>
@@ -4835,6 +4876,8 @@ function pfHTML(p,own){const st=statusOf(p),cl=clanOf(p)||(own?myClan:null),on=i
   <div class="pf-tabs" role="tablist">${tabs.map(([k,n,ic])=>`<button role="tab" data-pft="${k}" aria-selected="${k===cur}">${svgI(PI[ic])}<span>${n}</span></button>`).join("")}</div>
   <section class="pf-panel">${pfPanel(p,own,cur)}</section>`}
 function pfRows(rows){return`<div class="pf-rows">${rows.map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join("")}</div>`}
+// игровая статистика плитками (крупная цифра, подпись снизу), служебное — коротким списком «Аккаунт»
+function pfTiles(t){return`<div class="pf-tiles">${t.map(([a,b,sub])=>`<div class="pf-tile"><b>${b}</b><span>${a}</span>${sub?`<small>${sub}</small>`:""}</div>`).join("")}</div>`}
 // надетые скины другого игрока — с сервера (/api/loadout), кэш на минуту; пока грузится — пусто, потом вкладка перерисуется
 const PLD=new Map();
 function pfLoadoutSrv(p){const c=PLD.get(p.sid);if(c&&Date.now()-c.t<60e3)return c.l;
@@ -4852,8 +4895,10 @@ function pfLoadout(p,own){if(p.real&&!own)return SRV&&/^\d{17}$/.test(p.sid||"")
 function pfPanel(p,own,tab){
   if(tab==="info"){const reg=daysAgo(40+(p.id*53)%690),on=isOn(p),cl=clanOf(p)||(own?myClan:null);
     const rk=p.real?placeOf(p):0,wr=p.rp?Math.round(p.rw/p.rp*100)+"%":"—";
-    if(SRV&&p===ME)return`<h2>Информация</h2>`+pfRows([["ID",String(ME.id)],["SteamID",esc(ME.steamid||"")],["Роль",ME.role==="owner"?"Владелец":ME.role==="admin"?"Администратор":"Игрок"],["Дата регистрации",dts(new Date(ME.created||Date.now()))],["Место в рейтинге месяца",rk?"#"+rk:"Пока нет — сыграй на сервере"],["Очков за месяц",fmt(ME.m|0)],["Время в игре",ptStr(ME.pt)],["Помощей",fmt(ME.as|0)],["Выиграно раундов",ME.rp?`${fmt(ME.rw)} из ${fmt(ME.rp)} (${wr})`:"—"],["Клан","Нет"]]);
-    if(p.real)return`<h2>Информация</h2>`+pfRows([["SteamID",esc(p.sid)],["Место в рейтинге месяца","#"+rk],["Очков за месяц",fmt(p.m)],["Время в игре",ptStr(p.pt)],["Помощей",fmt(p.as)],["Выиграно раундов",p.rp?`${fmt(p.rw)} из ${fmt(p.rp)} (${wr})`:"—"],["Последний раз на сервере",p.online?"Сейчас в игре":dts(lastIn(p),1)]]);
+    if(SRV&&p===ME)return`<h2>Статистика месяца</h2>`+pfTiles([["Место в рейтинге",rk?"#"+rk:"—",rk?"":"сыграй на сервере"],["Очков за месяц",fmt(ME.m|0)],["Время в игре",ptStr(ME.pt)],["Помощей",fmt(ME.as|0)],["Выиграно раундов",ME.rp?fmt(ME.rw):"—",ME.rp?`из ${fmt(ME.rp)} · ${wr}`:""]])
+      +`<h2 class="pf-h2">Аккаунт</h2>`+pfRows([["ID",String(ME.id)],["SteamID",esc(ME.steamid||"")],["Роль",ME.role==="owner"?"Владелец":ME.role==="admin"?"Администратор":"Игрок"],["Дата регистрации",dts(new Date(ME.created||Date.now()))],["Клан",myClan?esc(myClan.n):"Нет"]]);
+    if(p.real)return`<h2>Статистика месяца</h2>`+pfTiles([["Место в рейтинге","#"+rk],["Очков за месяц",fmt(p.m)],["Время в игре",ptStr(p.pt)],["Помощей",fmt(p.as)],["Выиграно раундов",p.rp?fmt(p.rw):"—",p.rp?`из ${fmt(p.rp)} · ${wr}`:""]])
+      +`<h2 class="pf-h2">Аккаунт</h2>`+pfRows([["SteamID",esc(p.sid)],["Последний раз на сервере",p.online?"Сейчас в игре":dts(lastIn(p),1)]]);
     let h=`<h2>Информация</h2>`+pfRows([["ID",String(790000+((p.id*7919)%9000))],["Роль","Игрок"],["Дата регистрации",dts(reg)],["Место в рейтинге месяца","#"+placeOf(p)],["Часов на проекте",fmt(p.hrs)+" ч"],["Клан",cl?esc(cl.n):"Нет"],["Последний сервер",on?SERVERS[p.id%SERVERS.length].name:"Неизвестно"],["Последний вход",dts(lastIn(p),1)]]);
     return h}
   if(tab==="skins"){const l=pfLoadout(p,own);
@@ -6099,7 +6144,7 @@ $("rtMode").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if
 function drawStats(){const all=rtList(),q=$("q-stats").value.trim().toLowerCase(),mode=RT_MODE,month=mode==="month";
   $("v-stats").classList.toggle("rt-nomonth",!month);$("rtTitle").textContent=RT_TXT[mode][0];$("rtLead").textContent=RT_TXT[mode][1];
   $("rtList").classList.toggle("rt-all",mode==="all");$("rtList").classList.toggle("rt-tkl",mode==="tk");
-  const pod=all.slice(0,3),col=["#d4f58a","#d5dde8","#e0915f"];
+  const pod=all.slice(0,3),col=["#ecc65a","#cfd6e0","#d9905e"];
   setHTML($("podM"),[1,0,2].filter(k=>pod[k]).map(k=>{const p=pod[k],cl=clanOf(p);return`<button class="pd p${k+1}" data-p="${esc(p.n)}" style="--mc:${col[k]}"><span class="pd-num">${k+1}</span><span class="pd-av" style="--ac:${p.c}">${cosAvInner(p.n)||ini(p.n)}<i>${k+1}</i></span><b class="pd-nm">${esc(p.n)}${kingBadge(p)}</b><small class="pd-cl">${cl?`[${esc(cl.t)}] ${esc(cl.n)}`:"без клана"}</small>${mode==="tk"?tkChip(p.tkb|0,1):rtPts(rtVal(p),1)}${month?`<span class="pd-prize" data-tip="${RPRIZE(k).tip}">Приз: ${RPRIZE(k).t}</span>`:""}${(()=>{const bg=podBg(p);return bg?cosLayer(bg)+'<i class="pd-sh" aria-hidden="true"></i>':""})()}</button>`}).join(""));
   const rows=all.map((p,i)=>({p,i})).filter(({p})=>!q||p.n.toLowerCase().includes(q));
   if(!all.length){const loading=REAL_STATS&&!month&&!(mode==="all"?RT_ALL:RT_TK);
