@@ -9,6 +9,7 @@ using CounterStrikeSharp.API.Core;
 using CounterStrikeSharp.API.Core.Attributes.Registration;
 using CounterStrikeSharp.API.Core.Capabilities;
 using CounterStrikeSharp.API.Modules.Commands;
+using CounterStrikeSharp.API.Modules.Admin;
 using CounterStrikeSharp.API.Modules.Utils;
 using FortniteEmotes.API;
 using Microsoft.Extensions.Logging;
@@ -176,6 +177,101 @@ public partial class TasherStyle
 
     [MethodImpl(MethodImplOptions.NoInlining)]
     private bool PlayEmote(CCSPlayerController p, string key, out string err) => _emoteBridge!.Play(p, key, out err);
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private string[] AllDances() => _emoteBridge?.Dances() ?? Array.Empty<string>();
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private void StopDance(CCSPlayerController p) => _emoteBridge?.Stop(p);
+
+    // ---------- колесо танцев (рисует VIPCore: Menus/TasherHud.cs, команда css_dw) ----------
+    //   tasher:dances     — танцы игрока по порядку покупки (ключ плагина, название); главному админу — все
+    //   tasher:dance_play — включить танец по ключу, ответ: "" или текст ошибки
+    //   tasher:dance_stop — остановить танец
+    public static readonly PluginCapability<Func<CCSPlayerController, (string Key, string Name)[]>> DancesCap = new("tasher:dances");
+    public static readonly PluginCapability<Func<CCSPlayerController, string, string>> DancePlayCap = new("tasher:dance_play");
+    public static readonly PluginCapability<Action<CCSPlayerController>> DanceStopCap = new("tasher:dance_stop");
+
+    private static string NoColors(string s) => new string(s.Where(ch => ch >= ' ').ToArray()).Trim();
+
+    private void RegisterDanceCaps()
+    {
+        Func<CCSPlayerController, (string Key, string Name)[]> list = p =>
+        {
+            if (p is not { IsValid: true } || _emoteBridge == null) return Array.Empty<(string, string)>();
+            IEnumerable<string> keys = EmotesOf(p.SteamID);
+            if (CounterStrikeSharp.API.Modules.Admin.AdminManager.PlayerHasPermissions(p, "@css/root"))
+                try { keys = keys.Concat(AllDances().OrderBy(EmoteName, StringComparer.OrdinalIgnoreCase)).Distinct(StringComparer.OrdinalIgnoreCase); } catch { }
+            return keys.Select(k => (k, EmoteName(k))).ToArray();
+        };
+        Func<CCSPlayerController, string, string> play = (p, key) =>
+        {
+            if (p is not { IsValid: true }) return "";
+            if (_emoteBridge == null) return "Танцы на сервере пока выключены";
+            if (!EmoteOwned(p, key)) return $"«{EmoteName(key)}» не куплен — {Config.Site}";
+            try { return PlayEmote(p, key, out var err) ? "" : NoColors(err).Length > 0 ? NoColors(err) : "Сейчас танцевать нельзя"; }
+            catch (Exception e) { Logger.LogWarning("[TASHER Style] танец {Key}: {Error}", key, e.Message); return "Не получилось включить танец"; }
+        };
+        Action<CCSPlayerController> stop = p => { try { if (p is { IsValid: true }) StopDance(p); } catch { } };
+        Capabilities.RegisterPluginCapability(DancesCap, () => list);
+        Capabilities.RegisterPluginCapability(DancePlayCap, () => play);
+        Capabilities.RegisterPluginCapability(DanceStopCap, () => stop);
+    }
+
+    // ---------- клавиша F (осмотр оружия): зажать — колесо танцев, дважды — меню ----------
+    // Сервер не может назначить игроку клавишу (bind), поэтому используем ту, что игра и так присылает: осмотр оружия.
+    private readonly Dictionary<int, (float Held, bool Fired, float LastTap)> _inspect = new();
+    private const float HoldToWheel = 0.35f, DoubleTap = 0.45f;
+
+    private void LoadDanceKeys()
+    {
+        RegisterDanceCaps();
+        RegisterListener<Listeners.OnTick>(InspectTick);
+        RegisterListener<Listeners.OnClientDisconnect>(slot => _inspect.Remove(slot));
+        RegisterEventHandler<EventInspectWeapon>((e, _) =>
+        {
+            if (e.Userid is not { IsValid: true, IsBot: false } p) return HookResult.Continue;
+            // без поля «зажата F» — двойное F открывает колесо танцев; с ним — меню (если включено в настройках)
+            var cmd = _holdUnknown ? (PrefOn(p.SteamID, OffDanceKey) && _emoteBridge != null ? "css_dw" : "")
+                : ItemOn(p.SteamID, SettingsItems.First(i => i.Bit == OnMenuKey)) ? "css_menu" : "";
+            if (cmd.Length == 0) return HookResult.Continue;
+            var now = Server.CurrentTime;
+            var st = _inspect.GetValueOrDefault(p.Slot);
+            if (now - st.LastTap <= DoubleTap) { st.LastTap = 0; _inspect[p.Slot] = st; Server.NextFrame(() => { if (p.IsValid) p.ExecuteClientCommandFromServer(cmd); }); }
+            else { st.LastTap = now; _inspect[p.Slot] = st; }
+            return HookResult.Continue;
+        });
+    }
+
+    // зажата ли F: поле m_bIsHoldingLookAtWeapon у WeaponServices (читаем по схеме игры; если его нет — null,
+    // тогда колесо открывается двойным нажатием F, а меню на F отключается)
+    private bool _holdUnknown;
+    private static bool? HoldingInspect(CCSPlayerPawn pawn)
+    {
+        try
+        {
+            var ws = pawn.WeaponServices;
+            if (ws == null || ws.Handle == IntPtr.Zero) return false;
+            return CounterStrikeSharp.API.Modules.Memory.Schema.GetSchemaValue<bool>(ws.Handle, "CCSPlayer_WeaponServices", "m_bIsHoldingLookAtWeapon");
+        }
+        catch { return null; }
+    }
+
+    private void InspectTick()
+    {
+        if (_holdUnknown || Server.TickCount % 4 != 0) return;
+        foreach (var p in Utilities.GetPlayers())
+        {
+            if (p is not { IsValid: true, IsBot: false } || p.PlayerPawn.Value is not { IsValid: true } pawn) continue;
+            var st = _inspect.GetValueOrDefault(p.Slot);
+            var held = HoldingInspect(pawn);
+            if (held == null) { _holdUnknown = true; return; }
+            if (held == false) { if (st.Held > 0 || st.Fired) _inspect[p.Slot] = (0, false, st.LastTap); continue; }
+            var now = Server.CurrentTime;
+            if (st.Held <= 0) { _inspect[p.Slot] = (now, false, st.LastTap); continue; }
+            if (st.Fired || now - st.Held < HoldToWheel || !PrefOn(p.SteamID, OffDanceKey) || _emoteBridge == null) continue;
+            _inspect[p.Slot] = (st.Held, true, 0); // зажатие — не «двойное нажатие» для меню
+            p.ExecuteClientCommandFromServer("css_dw");
+        }
+    }
 }
 
 // всё, что касается API плагина эмоций, — только здесь
@@ -202,6 +298,9 @@ internal sealed class EmoteBridge
         _p.EmoteDenied(player, emote.Name);
         return HookResult.Handled;
     }
+
+    public string[] Dances() => _api.GetDanceList().Select(x => x.Name).ToArray();
+    public void Stop(CCSPlayerController p) => _api.StopEmote(p);
 
     public bool Play(CCSPlayerController p, string key, out string err)
     {

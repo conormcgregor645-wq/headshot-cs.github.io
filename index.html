@@ -3755,24 +3755,36 @@ body{font-family:var(--f-body);-webkit-font-smoothing:antialiased;text-rendering
 .em-f button{border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:10px;padding:8px 12px;font:700 14px/1 var(--f-body,inherit);cursor:pointer;display:inline-flex;gap:8px;align-items:center}
 .em-f button span{color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
 .em-f button[aria-selected="true"]{background:#b5e853;color:#11160a;border-color:#b5e853}.em-f button[aria-selected="true"] span{color:#2b3a12}
-.em-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
-.em-card{display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:#121410;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.em-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:14px}
+.em-card{position:relative;display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:#121410;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);transition:translate .18s cubic-bezier(.23,1,.32,1),box-shadow .18s}
+.em-card.vid:hover{translate:0 -3px;box-shadow:inset 0 0 0 1px rgba(181,232,83,.55),0 14px 30px rgba(0,0,0,.45)}
 .em-card.own{box-shadow:inset 0 0 0 1px rgba(181,232,83,.4)}
 .em-m{position:relative;aspect-ratio:3/4;background:#1a1c17;overflow:hidden}
 .em-m img,.em-m video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.em-m img{transition:scale .4s cubic-bezier(.23,1,.32,1)}.em-card.vid:hover .em-m img{scale:1.03}
 .em-m video{opacity:0;transition:opacity .2s ease-out}.em-card.on .em-m video{opacity:1}
-.em-m::after{content:"";position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(0deg,rgba(18,20,16,.85),transparent);pointer-events:none}
-.em-ph{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;color:#5d6455}
+.em-m::after{content:"";position:absolute;inset:auto 0 0 0;height:42%;background:linear-gradient(0deg,rgba(14,15,12,.95),rgba(14,15,12,0));pointer-events:none}
+.em-play{position:absolute;right:10px;top:10px;z-index:1;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(14,15,12,.6);backdrop-filter:blur(4px);transition:opacity .15s}
+.em-play svg{width:14px;height:14px;fill:#fff;margin-left:2px}.em-card.on .em-play{opacity:0}
+.em-ph{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;color:#4d5446}
 .em-ph svg{width:44px;height:44px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.em-ph svg circle{fill:currentColor;stroke:none}
-.em-ph small{font-size:12px}
-.em-no{position:absolute;left:8px;top:8px;z-index:1;padding:4px 8px;border-radius:8px;background:#b5e853;color:#11160a;font:800 12px/1 var(--f-display)}
-.em-in{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 10px 10px 12px;min-width:0}
-.em-n{display:block;min-width:0;font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.em-b{flex:none;justify-content:center;padding:8px 12px;border-radius:10px;font-size:14px}
+.em-ph small{font-size:12px;color:#6b7264}
+.em-cap{position:absolute;left:12px;right:12px;bottom:10px;z-index:1;display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
+.em-n{min-width:0;font:italic 800 17px/1.1 var(--f-display);color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.6);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.em-no{flex:none;padding:4px 7px;border-radius:7px;background:#b5e853;color:#11160a;font:800 12px/1 var(--f-display)}
+.em-in{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 10px 10px 12px}
+.em-pr{font:800 16px/1 var(--f-display);color:#fff;font-variant-numeric:tabular-nums}
+.em-own{font-size:13px;font-weight:700;color:#b5e853}
+.em-b{flex:none;justify-content:center;padding:8px 14px;border-radius:10px;font-size:14px}
 .em-b.steam{background:rgba(181,232,83,.1)!important;color:#d7f59c!important;box-shadow:inset 0 0 0 1px rgba(181,232,83,.3)!important}
-.em-b.steam:hover{background:#b5e853!important;color:#11160a!important}
+.em-card:hover .em-b.steam,.em-b.steam:hover{background:#b5e853!important;color:#11160a!important;box-shadow:none!important}
+.em-how{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 16px;padding:14px 16px;border-radius:14px;background:#121410;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.em-how ol{display:flex;flex-wrap:wrap;gap:8px 28px;margin:0;padding:0;list-style:none;counter-reset:s}
+.em-how li{counter-increment:s;display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center}
+.em-how li::before{content:counter(s);grid-row:span 2;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#1d2117;color:#b5e853;font:800 14px/1 var(--f-display)}
+.em-how b{font-size:14px;color:#fff}.em-how span{font-size:13px;color:var(--muted)}.em-how code{font:600 12px/1 ui-monospace,Menlo,Consolas,monospace;color:#dfe8cf}
 .em-head code{white-space:nowrap}
-@media (max-width:640px){.em-head{flex-direction:column;align-items:flex-start}.em-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.em-in{flex-direction:column;align-items:stretch;padding:8px}.em-b{width:100%}}
+@media (max-width:640px){.em-how{flex-direction:column;align-items:flex-start}.em-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.em-n{font-size:15px}.em-in{padding:8px}.em-b{padding:8px 10px}}
 </style>
 </head>
 <body>
@@ -6725,8 +6737,9 @@ const EMO_IC={e:'<circle cx="12" cy="4.6" r="2.2"/><path d="M12 7v7M12 9.5 7 7.5
 // превью танцев (записаны в игре): img/dances/<id>.mp4 + кадр .webp; на ПК играет при наведении, на телефоне — когда карточка на экране
 const DANCE_VID=new Set(["em_aerobicchamp", "em_breakdance", "em_capoeira", "em_charleston", "em_chicken", "em_dancemoves", "em_dg_disco", "em_disco_t3", "em_easternbloc", "em_electroshuffle", "em_fancyfeet", "em_hillbilly_shuffle", "em_hula", "em_infinidab", "em_intensity", "em_irishjig", "em_koreaneagle", "em_kpop", "em_livinglarge", "em_luchador", "em_nobones", "em_poprock", "em_shoot", "em_smoothdrive", "em_warehousedance", "em_wiggle", "em_worm"]);
 function emoCard(it){const n=(COS.em||[]).indexOf(it.id)+1,own=n>0||!!COS.own[it.id],v=DANCE_VID.has(it.id);
-  return`<article class="em-card${own?" own":""}${v?" vid":""}"><div class="em-m">${v?`<img src="img/dances/${it.id}.webp" alt="" loading="lazy" decoding="async"><video muted loop playsinline preload="none" data-src="img/dances/${it.id}.mp4" aria-label="Превью: ${esc(it.n)}"></video>`:`<span class="em-ph" aria-hidden="true"><svg viewBox="0 0 24 24">${EMO_IC.d}</svg><small>Превью скоро</small></span>`}${own&&n?`<span class="em-no" title="Номер для бинда">!e ${n}</span>`:""}</div>
-   <div class="em-in"><b class="em-n">${esc(it.n)}</b>${own?`<button type="button" class="ghost em-b" data-embind="${n}" title="Скопировать бинд" aria-label="Скопировать бинд для ${esc(it.n)}">Бинд</button>`:`<button type="button" class="steam em-b" data-embuy="${it.id}">${fmt(it.p)} ₽</button>`}</div></article>`}
+  return`<article class="em-card${own?" own":""}${v?" vid":""}"><div class="em-m">${v?`<img src="img/dances/${it.id}.webp" alt="" loading="lazy" decoding="async"><video muted loop playsinline preload="none" data-src="img/dances/${it.id}.mp4" aria-label="Превью: ${esc(it.n)}"></video><span class="em-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>`:`<span class="em-ph" aria-hidden="true"><svg viewBox="0 0 24 24">${EMO_IC.d}</svg><small>Превью скоро</small></span>`}
+     <div class="em-cap"><b class="em-n">${esc(it.n)}</b>${own&&n?`<span class="em-no">!e ${n}</span>`:""}</div></div>
+   <div class="em-in">${own?`<span class="em-own">Твой</span><button type="button" class="ghost em-b" data-embind="${n}" title="Скопировать команду bind" aria-label="Скопировать бинд для ${esc(it.n)}">Бинд</button>`:`<span class="em-pr">${fmt(it.p)} ₽</span><button type="button" class="steam em-b" data-embuy="${it.id}">Купить</button>`}</div></article>`}
 function emoVid(card,on){const v=card&&card.querySelector("video");if(!v)return;if(on){if(!v.src)v.src=v.dataset.src;const p=v.play();if(p&&p.catch)p.catch(()=>{});card.classList.add("on")}else{v.pause();card.classList.remove("on")}}
 let emoIO=null;
 function emoWire(box){const touch=matchMedia("(hover:none)").matches,still=matchMedia("(prefers-reduced-motion:reduce)").matches,cards=box.querySelectorAll(".em-card.vid");
@@ -6740,7 +6753,7 @@ function emoWire(box){const touch=matchMedia("(hover:none)").matches,still=match
 function drawEmotes(){const box=$("emoBox");if(!box)return;const all=CI.filter(x=>x.cat==="emote"),mine=(COS.em||[]).map(id=>all.find(x=>x.id===id)).filter(Boolean);
   const L=emoF==="mine"?mine:all.filter(x=>emoF==="all"||x.k===emoF).sort((a,b)=>DANCE_VID.has(b.id)-DANCE_VID.has(a.id)||a.n.localeCompare(b.n,"en"));
   const ch=[["all","Все",all.length],["mine","Мои",mine.length]];
-  box.innerHTML=`<div class="em-head"><p>Танцуй в игре командой <b>!e</b> — там список твоих с номерами. Бинд на клавишу: <code>bind x "css_e 1"</code>. Покупка навсегда.</p><span class="co-bal">Баланс <b>${fmt(ME.balance)} ₽</b></span></div>
+  box.innerHTML=`<div class="em-how"><ol><li><b>Купи танец</b><span>навсегда, за рубли</span></li><li><b>Зажми F в игре</b><span>откроется колесо танцев</span></li><li><b>Выбери танец</b><span>или <code>!e 3</code> в чате</span></li></ol><span class="co-bal">Баланс <b>${fmt(ME.balance)} ₽</b></span></div>
    <div class="em-f" role="tablist">${ch.map(([k,t,c])=>`<button type="button" role="tab" data-emf="${k}" aria-selected="${emoF===k}">${t}<span>${c}</span></button>`).join("")}</div>
    ${L.length?`<div class="em-grid">${L.map(emoCard).join("")}</div>`:`<div class="co-empty"><b>Пока пусто</b><span>Купленные танцы появятся здесь с номером для бинда.</span></div>`}`;emoWire(box)}
 document.addEventListener("click",async e=>{if(!e.target.closest("#emoBox"))return;let b;

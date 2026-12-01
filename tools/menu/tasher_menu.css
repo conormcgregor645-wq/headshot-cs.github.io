@@ -1360,3 +1360,185 @@
 {
 	visibility: collapse;
 }
+
+/* ---------- колесо танцев (как в GTA V): тёмное кольцо, 8 круглых кнопок, центр с подсказкой ---------- */
+.tw-root
+{
+	width: 100%;
+	height: 100%;
+	opacity: 1;
+	transition-property: opacity;
+	transition-duration: 0.15s;
+	transition-timing-function: ease-out;
+}
+.tw-root.TmHidden { visibility: collapse; opacity: 0; }
+.tw-scrim
+{
+	width: 100%;
+	height: 100%;
+	background-color: gradient( radial, 50% 50%, 0% 0%, 60% 60%, from( #000000b8 ), to( #00000000 ) );
+}
+.tw-ring
+{
+	width: 760px;
+	height: 760px;
+	horizontal-align: center;
+	vertical-align: center;
+	transform: scale3d( 1, 1, 1 );
+	transition-property: transform;
+	transition-duration: 0.18s;
+	transition-timing-function: ease-out;
+}
+.tw-root.TmHidden .tw-ring { transform: scale3d( 0.92, 0.92, 1 ); }
+/* полоса кольца под кнопками */
+.tw-band
+{
+	width: 690px;
+	height: 690px;
+	position: 35px 35px 0px;
+	border-radius: 50%;
+	background-color: #0e0f0de8;
+	border: 2px solid #b5e85326;
+	box-shadow: #000000c0 0px 30px 90px 0px;
+}
+.tw-slot
+{
+	width: 140px;
+	height: 168px;
+	flow-children: down;
+	border-radius: 20px;
+	padding-top: 8px;
+	transform: scale3d( 1, 1, 1 );
+	transition-property: transform, background-color;
+	transition-duration: 0.12s;
+	transition-timing-function: ease-out;
+}
+.tw-slot:hover { background-color: #b5e85314; transform: scale3d( 1.08, 1.08, 1 ); }
+.tw-slot.TmHidden { visibility: collapse; }
+.tw-p0 { position: 310px 34px 0px; }
+.tw-p1 { position: 495px 111px 0px; }
+.tw-p2 { position: 572px 296px 0px; }
+.tw-p3 { position: 495px 481px 0px; }
+.tw-p4 { position: 310px 558px 0px; }
+.tw-p5 { position: 125px 481px 0px; }
+.tw-p6 { position: 48px 296px 0px; }
+.tw-p7 { position: 125px 111px 0px; }
+.tw-img
+{
+	width: 104px;
+	height: 104px;
+	horizontal-align: center;
+	border-radius: 50%;
+	border: 3px solid #ffffff1f;
+	background-color: #1a1c18;
+	background-size: 100% 100%;
+	background-image: url( "s2r://panorama/images/custom_game/tasher_menu/star.vsvg" );
+	wash-color: #b5e853;
+	transition-property: border;
+	transition-duration: 0.12s;
+}
+.tw-slot:hover .tw-img { border: 3px solid #b5e853; }
+.tw-n
+{
+	width: 100%;
+	margin-top: 8px;
+	text-align: center;
+	font-size: 17px;
+	font-weight: bold;
+	color: #ffffff;
+	text-overflow: shrink;
+}
+.tw-k
+{
+	width: 100%;
+	text-align: center;
+	font-size: 13px;
+	color: #8f9688;
+}
+.tw-slot:hover .tw-k { color: #b5e853; }
+.tw-center
+{
+	width: 300px;
+	height: 300px;
+	position: 230px 230px 0px;
+	border-radius: 50%;
+	background-color: gradient( radial, 50% 30%, 0% 0%, 70% 70%, from( #1d2117 ), to( #121410 ) );
+	border: 2px solid #b5e85340;
+	flow-children: down;
+	padding-top: 58px;
+}
+.tw-kicker
+{
+	horizontal-align: center;
+	font-size: 15px;
+	font-weight: bold;
+	letter-spacing: 3px;
+	text-transform: uppercase;
+	color: #b5e853;
+}
+.tw-status
+{
+	width: 240px;
+	horizontal-align: center;
+	margin-top: 6px;
+	text-align: center;
+	font-family: 'Stratum2 Black Italic', Stratum2;
+	font-size: 30px;
+	text-transform: uppercase;
+	color: #ffffff;
+	text-overflow: shrink;
+}
+.tw-sub
+{
+	width: 230px;
+	horizontal-align: center;
+	margin-top: 4px;
+	text-align: center;
+	font-size: 14px;
+	color: #a2a998;
+}
+.tw-pager
+{
+	horizontal-align: center;
+	flow-children: right;
+	margin-top: 12px;
+}
+.tw-pg
+{
+	width: 34px;
+	height: 34px;
+	border-radius: 10px;
+	background-color: #ffffff12;
+}
+.tw-pg:hover { background-color: #b5e853; }
+.tw-pg:hover .tm-pg-ic { wash-color: #11160a; }
+.tw-pg.TmHidden { visibility: collapse; }
+.tw-page
+{
+	vertical-align: center;
+	margin: 0px 12px;
+	font-size: 15px;
+	font-weight: bold;
+	color: #cfd5c7;
+}
+.tw-stop
+{
+	horizontal-align: center;
+	margin-top: 10px;
+	padding: 7px 18px;
+	border-radius: 10px;
+	background-color: #ffffff12;
+}
+.tw-stop Label { font-size: 15px; font-weight: bold; color: #ffffff; }
+.tw-stop:hover { background-color: #e5484d; }
+.tw-stop.TmHidden { visibility: collapse; }
+.tw-close
+{
+	width: 40px;
+	height: 40px;
+	position: 690px 30px 0px;
+	border-radius: 12px;
+	background-color: #ffffff12;
+}
+.tw-close Label { horizontal-align: center; vertical-align: center; font-size: 18px; font-weight: bold; color: #ffffff; }
+.tw-close:hover { background-color: #e5484d; }

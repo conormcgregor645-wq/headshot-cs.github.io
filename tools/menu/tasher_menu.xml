@@ -747,5 +747,72 @@
 				</Panel>
 			</Panel>
 		</Panel>
+		<Panel id="tm_wheel" class="tw-root TmHidden" hittest="true">
+		<!-- колесо танцев (TasherHud.ToggleDances): 8 кнопок по кругу tw_s0…7, картинка — класс dn-<ключ> (tasher_models.css) -->
+		<Panel class="tw-scrim" hittest="false" />
+		<Panel class="tw-ring" hittest="true">
+			<Panel class="tw-band" hittest="false" />
+			<Button id="tw_s0" class="tw-slot tw-p0">
+				<Panel class="tw-img" hittest="false" />
+				<Label class="tw-n" hittest="false" text="{s:w0n}" />
+				<Label class="tw-k" hittest="false" text="{s:w0k}" />
+			</Button>
+			<Button id="tw_s1" class="tw-slot tw-p1">
+				<Panel class="tw-img" hittest="false" />
+				<Label class="tw-n" hittest="false" text="{s:w1n}" />
+				<Label class="tw-k" hittest="false" text="{s:w1k}" />
+			</Button>
+			<Button id="tw_s2" class="tw-slot tw-p2">
+				<Panel class="tw-img" hittest="false" />
+				<Label class="tw-n" hittest="false" text="{s:w2n}" />
+				<Label class="tw-k" hittest="false" text="{s:w2k}" />
+			</Button>
+			<Button id="tw_s3" class="tw-slot tw-p3">
+				<Panel class="tw-img" hittest="false" />
+				<Label class="tw-n" hittest="false" text="{s:w3n}" />
+				<Label class="tw-k" hittest="false" text="{s:w3k}" />
+			</Button>
+			<Button id="tw_s4" class="tw-slot tw-p4">
+				<Panel class="tw-img" hittest="false" />
+				<Label class="tw-n" hittest="false" text="{s:w4n}" />
+				<Label class="tw-k" hittest="false" text="{s:w4k}" />
+			</Button>
+			<Button id="tw_s5" class="tw-slot tw-p5">
+				<Panel class="tw-img" hittest="false" />
+				<Label class="tw-n" hittest="false" text="{s:w5n}" />
+				<Label class="tw-k" hittest="false" text="{s:w5k}" />
+			</Button>
+			<Button id="tw_s6" class="tw-slot tw-p6">
+				<Panel class="tw-img" hittest="false" />
+				<Label class="tw-n" hittest="false" text="{s:w6n}" />
+				<Label class="tw-k" hittest="false" text="{s:w6k}" />
+			</Button>
+			<Button id="tw_s7" class="tw-slot tw-p7">
+				<Panel class="tw-img" hittest="false" />
+				<Label class="tw-n" hittest="false" text="{s:w7n}" />
+				<Label class="tw-k" hittest="false" text="{s:w7k}" />
+			</Button>
+			<Panel class="tw-center" hittest="true">
+				<Label class="tw-kicker" hittest="false" text="{s:wtitle}" />
+				<Label class="tw-status" hittest="false" text="{s:wstatus}" />
+				<Label class="tw-sub" hittest="false" text="{s:wsub}" />
+				<Panel class="tw-pager" hittest="true">
+					<Button id="tw_prev" class="tw-pg">
+						<Panel class="tm-pg-ic tm-pg-prev" hittest="false" />
+					</Button>
+					<Label class="tw-page" hittest="false" text="{s:wpage}" />
+					<Button id="tw_next" class="tw-pg">
+						<Panel class="tm-pg-ic tm-pg-next" hittest="false" />
+					</Button>
+				</Panel>
+				<Button id="tw_stop" class="tw-stop">
+					<Label hittest="false" text="Стоп" />
+				</Button>
+			</Panel>
+			<Button id="tw_close" class="tw-close">
+				<Label hittest="false" text="X" />
+			</Button>
+		</Panel>
 	</Panel>
+</Panel>
 </root>

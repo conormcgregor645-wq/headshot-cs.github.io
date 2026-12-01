@@ -20,7 +20,7 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
 {
     public const string LayoutPath = "panorama/layout/custom_game/tasher_menu.xml";
     private const string Dialog = "tm_dialog";
-    private const int TabSlots = 5, CardSlots = 12, IdleClose = 120, SkinSlots = 10;
+    private const int TabSlots = 5, CardSlots = 12, IdleClose = 120, SkinSlots = 10, WheelSlots = 8, WheelIdle = 30;
     // иконки карточек (SVG в аддоне): Meta.Icon — одно из этих имён, на карточку ставится класс ic-<имя>
     private static readonly string[] IconKeys =
         ["cash", "regen", "vamp", "plus", "crown", "cart", "tracer", "gren", "dmg", "model", "boom", "note", "rank", "trophy", "coin", "target", "star", "gun", "fall", "flash", "bhop", "web",
@@ -70,6 +70,7 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
         public readonly int[] PrQ = [-1, -1, -1], PrW = [-1, -1, -1], PrS = [-1];
         // строковые семейства: иконка карточки / строки памятки (ic-…), портрет модели (mdl-…)
         public readonly string[] CdIc = new string[CardSlots], PkIc = new string[PerkSlots], SkMdl = new string[SkinSlots], StIc = new string[1];
+        public readonly string[] WhImg = new string[WheelSlots];
     }
     private static readonly Dictionary<int, Fam> Fams = new();
 
@@ -168,7 +169,7 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
     private static CCSCustomHudLayout? Entity(int slot)
     {
         if (EntOf(slot) is { } have) return have;
-        Opened.Remove(slot);
+        Opened.Remove(slot); Wheels.Remove(slot);
         Fams.Remove(slot); // новая сущность — классов на ней ещё нет
         var e = Utilities.CreateEntityByName<CCSCustomHudLayout>("custom_hud_layout");
         if (e is null) return null;
@@ -193,22 +194,15 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
 
     private static void DropEntity(int slot)
     {
-        Opened.Remove(slot); Fams.Remove(slot);
+        Opened.Remove(slot); Fams.Remove(slot); Wheels.Remove(slot);
         if (Ents.Remove(slot, out var e)) { try { if (e.IsValid) e.Remove(); } catch { } }
     }
 
     public void Open(CCSPlayerController player)
     {
         if (player is not { IsValid: true } || player.IsBot) return;
-        if (!ReferenceEquals(_hookedBy, plugin))
-        {
-            plugin.RegisterListener<Listeners.OnCustomHudClicked>(OnClicked);
-            plugin.RegisterListener<Listeners.OnTick>(Tick);
-            plugin.RegisterListener<Listeners.OnMapStart>(_ => { Ents.Clear(); Opened.Clear(); Fams.Clear(); });
-            plugin.RegisterListener<Listeners.CheckTransmit>(OnCheckTransmit);
-            plugin.RegisterListener<Listeners.OnClientDisconnect>(DropEntity);
-            _hookedBy = plugin; Opened.Clear();
-        }
+        Hook(plugin);
+        CloseWheel(player);
         var ent = Entity(player.Slot);
         if (ent is null) { player.PrintToChat($" {ChatColors.Gold}[TASHER]{ChatColors.Default} Меню сейчас недоступно."); return; }
 
@@ -230,6 +224,17 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
         Render(ent, player, st);
         SetClass(ent, player, st, Dialog, "TmHidden", false);
         ent.SetInputCaptureEnabled(player, true);
+    }
+
+    private static void Hook(BasePlugin plugin)
+    {
+        if (ReferenceEquals(_hookedBy, plugin)) return;
+        plugin.RegisterListener<Listeners.OnCustomHudClicked>(OnClicked);
+        plugin.RegisterListener<Listeners.OnTick>(Tick);
+        plugin.RegisterListener<Listeners.OnMapStart>(_ => { Ents.Clear(); Opened.Clear(); Fams.Clear(); Wheels.Clear(); });
+        plugin.RegisterListener<Listeners.CheckTransmit>(OnCheckTransmit);
+        plugin.RegisterListener<Listeners.OnClientDisconnect>(DropEntity);
+        _hookedBy = plugin; Opened.Clear(); Wheels.Clear();
     }
 
     public void OpenToAll()
@@ -743,6 +748,7 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
     // ---------- клики ----------
     private static void OnClicked(CCSPlayerController player, CCSCustomHudLayout layout, string buttonId)
     {
+        if (player is { IsValid: true } && Wheels.TryGetValue(player.Slot, out var wh)) { WheelClicked(player, layout, wh, buttonId); return; }
         if (player is not { IsValid: true } || !Opened.TryGetValue(player.Slot, out var st)) return;
         if (EntOf(player.Slot) is not { } ent || layout.Handle != ent.Handle) return;
         st.Touched = DateTime.UtcNow;
@@ -793,6 +799,7 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
     // R закрывает меню; без нажатий долго — закрываем сами (на случай, если у игрока нет аддона и он видит только курсор)
     private static void Tick()
     {
+        WheelTick();
         if (Opened.Count == 0) return;
         foreach (var slot in Opened.Keys.ToArray())
         {
@@ -801,6 +808,134 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
             if (p is not { IsValid: true }) { Opened.Remove(slot); continue; }
             var b = p.Buttons; var pressed = b & ~st.Prev; st.Prev = b;
             if ((pressed & PlayerButtons.Reload) != 0 || (DateTime.UtcNow - st.Touched).TotalSeconds > IdleClose) Close(p);
+        }
+    }
+
+    // ---------- колесо танцев (как в GTA V): до 8 своих танцев по кругу, клик — танцевать ----------
+    // Танцы, покупка и запуск — в TASHER Style (Emotes.cs, возможности tasher:dances / dance_play / dance_stop).
+    // Разметка — панель tm_wheel в том же аддоне: кнопки tw_s0…7 (картинка — класс dn-<ключ>, tasher_models.css), tw_prev/next, tw_stop, tw_close.
+    private const string WheelPanel = "tm_wheel";
+    private static readonly PluginCapability<Func<CCSPlayerController, (string Key, string Name)[]>> DancesCap = new("tasher:dances");
+    private static readonly PluginCapability<Func<CCSPlayerController, string, string>> DancePlayCap = new("tasher:dance_play");
+    private static readonly PluginCapability<Action<CCSPlayerController>> DanceStopCap = new("tasher:dance_stop");
+
+    private sealed class Wheel
+    {
+        public (string Key, string Name)[] Items = [];
+        public int Page;
+        public int Pages => Math.Max(1, (Items.Length + WheelSlots - 1) / WheelSlots);
+        public string Status = "";
+        public DateTime Touched = DateTime.UtcNow;
+        public PlayerButtons Prev;
+        public Fam F = new();
+        public readonly Dictionary<string, string> Vars = new();
+        public readonly Dictionary<string, bool> Classes = new();
+    }
+    private static readonly Dictionary<int, Wheel> Wheels = new();
+    public static bool IsWheelOpen(CCSPlayerController p) => Wheels.ContainsKey(p.Slot);
+
+    // ключ плагина → короткое имя картинки: Emote_Dance_Breakdance → breakdance (как id на сайте без em_)
+    private static readonly Regex DancePrefix = new("^(emote_)?(dance_)?", RegexOptions.Compiled);
+    private static string DanceImg(string key) { var k = DancePrefix.Replace(key.ToLowerInvariant(), ""); return Regex.IsMatch(k, "^[a-z0-9_]{1,24}$") ? k : ""; }
+
+    /// <summary>Открыть колесо танцев (повторный вызов — закрыть). false — нет аддона меню или плагина танцев.</summary>
+    public static bool ToggleDances(BasePlugin plugin, CCSPlayerController p)
+    {
+        if (p is not { IsValid: true } || p.IsBot) return false;
+        if (Wheels.ContainsKey(p.Slot)) { CloseWheel(p); return true; }
+        var list = Cap(DancesCap);
+        if (list == null) return false;
+        Hook(plugin);
+        Close(p);
+        var ent = Entity(p.Slot);
+        if (ent is null) return false;
+        if (!Fams.TryGetValue(p.Slot, out var fam)) Fams[p.Slot] = fam = new Fam();
+        var w = new Wheel { Prev = p.Buttons, F = fam };
+        try { w.Items = list(p); } catch { w.Items = []; }
+        Wheels[p.Slot] = w;
+        RenderWheel(ent, w);
+        ent.SetHasClass(WheelPanel, "TmHidden", false);
+        ent.SetInputCaptureEnabled(p, true);
+        return true;
+    }
+
+    public static void CloseWheel(CCSPlayerController? p)
+    {
+        if (p is not { IsValid: true } || !Wheels.Remove(p.Slot)) return;
+        if (EntOf(p.Slot) is not { } ent) return;
+        try { ent.SetInputCaptureEnabled(p, false); ent.SetHasClass(WheelPanel, "TmHidden", true); } catch { }
+    }
+
+    private static void WVar(CCSCustomHudLayout ent, Wheel w, string name, string value)
+    {
+        if (w.Vars.TryGetValue(name, out var old) && old == value) return;
+        w.Vars[name] = value; ent.SetDialogVariableString(WheelPanel, name, value);
+    }
+    private static void WClass(CCSCustomHudLayout ent, Wheel w, string panel, string cls, bool on)
+    {
+        var key = panel + "." + cls;
+        if (w.Classes.TryGetValue(key, out var old) && old == on) return;
+        w.Classes[key] = on; ent.SetHasClass(panel, cls, on);
+    }
+
+    private static void RenderWheel(CCSCustomHudLayout ent, Wheel w)
+    {
+        w.Page = Math.Clamp(w.Page, 0, w.Pages - 1);
+        var empty = w.Items.Length == 0;
+        WVar(ent, w, "wtitle", "Танцы");
+        WVar(ent, w, "wpage", w.Pages > 1 ? $"{w.Page + 1} / {w.Pages}" : "");
+        WVar(ent, w, "wstatus", w.Status.Length > 0 ? w.Status : empty ? "Танцев пока нет" : "Выбери танец");
+        WVar(ent, w, "wsub", empty ? "Купи на tashercs.ru → Магазин → Танцы" : "Клик — танцевать · R — закрыть");
+        WClass(ent, w, WheelPanel, "TmEmpty", empty);
+        WClass(ent, w, "tw_prev", "TmHidden", w.Pages <= 1);
+        WClass(ent, w, "tw_next", "TmHidden", w.Pages <= 1);
+        WClass(ent, w, "tw_stop", "TmHidden", empty);
+        for (var i = 0; i < WheelSlots; i++)
+        {
+            var id = $"tw_s{i}"; var n = w.Page * WheelSlots + i;
+            if (n >= w.Items.Length) { WClass(ent, w, id, "TmHidden", true); continue; }
+            var (key, name) = w.Items[n];
+            WVar(ent, w, $"w{i}n", name);
+            WVar(ent, w, $"w{i}k", $"!e {n + 1}");
+            var img = DanceImg(key);
+            if ((w.F.WhImg[i] ?? "") != img)
+            {
+                if (!string.IsNullOrEmpty(w.F.WhImg[i])) ent.SetHasClass(id, "dn-" + w.F.WhImg[i], false);
+                if (img.Length > 0) ent.SetHasClass(id, "dn-" + img, true);
+                w.F.WhImg[i] = img;
+            }
+            WClass(ent, w, id, "TmHidden", false);
+        }
+    }
+
+    private static void WheelClicked(CCSPlayerController p, CCSCustomHudLayout layout, Wheel w, string id)
+    {
+        if (EntOf(p.Slot) is not { } ent || layout.Handle != ent.Handle) return;
+        w.Touched = DateTime.UtcNow;
+        if (id == "tw_close") { CloseWheel(p); return; }
+        if (id == "tw_prev" && w.Pages > 1) { w.Page = (w.Page + w.Pages - 1) % w.Pages; w.Status = ""; RenderWheel(ent, w); return; }
+        if (id == "tw_next" && w.Pages > 1) { w.Page = (w.Page + 1) % w.Pages; w.Status = ""; RenderWheel(ent, w); return; }
+        if (id == "tw_stop") { Cap(DanceStopCap)?.Invoke(p); CloseWheel(p); return; }
+        if (!id.StartsWith("tw_s") || !int.TryParse(id[4..], out var i)) return;
+        var n = w.Page * WheelSlots + i;
+        if (i < 0 || i >= WheelSlots || n >= w.Items.Length) return;
+        var play = Cap(DancePlayCap);
+        var err = play == null ? "Танцы на сервере пока выключены" : play(p, w.Items[n].Key);
+        if (err.Length == 0) { CloseWheel(p); return; }
+        w.Status = err; RenderWheel(ent, w);
+    }
+
+    // R закрывает колесо; без нажатий 30 секунд — тоже
+    private static void WheelTick()
+    {
+        if (Wheels.Count == 0) return;
+        foreach (var slot in Wheels.Keys.ToArray())
+        {
+            var w = Wheels[slot];
+            var p = Utilities.GetPlayerFromSlot(slot);
+            if (p is not { IsValid: true }) { Wheels.Remove(slot); continue; }
+            var b = p.Buttons; var pressed = b & ~w.Prev; w.Prev = b;
+            if ((pressed & PlayerButtons.Reload) != 0 || (DateTime.UtcNow - w.Touched).TotalSeconds > WheelIdle) CloseWheel(p);
         }
     }
 

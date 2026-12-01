@@ -179,6 +179,7 @@ public partial class TasherStyle : BasePlugin, IPluginConfig<StyleConfig>
         LoadWeaponModels();
         LoadAdverts();
         LoadTestBots();
+        LoadDanceKeys();
         // рейтинг в Tab игра сбрасывает постоянно — выставляем каждый тик, как плагины рангов
         RegisterListener<Listeners.OnTick>(() => { if (Config.PremierScoreboardEnabled) foreach (var pl in Utilities.GetPlayers()) ApplyPremierRanking(pl); });
         RegisterEventHandler<EventPlayerSpawn>((e, _) =>
