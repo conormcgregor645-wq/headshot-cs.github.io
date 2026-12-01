@@ -140,7 +140,9 @@ public partial class TasherStyle
     }
 
     internal string[] EmotesOf(ulong sid) => _emotes.TryGetValue(sid, out var l) ? l : Array.Empty<string>();
-    internal bool EmoteOwned(CCSPlayerController p, string key) => !p.IsBot && EmotesOf(p.SteamID).Contains(key, StringComparer.OrdinalIgnoreCase);
+    // главный админ (@css/root) может включать любые — например, чтобы записать превью танцев для сайта
+    internal bool EmoteOwned(CCSPlayerController p, string key) => !p.IsBot && (EmotesOf(p.SteamID).Contains(key, StringComparer.OrdinalIgnoreCase)
+        || CounterStrikeSharp.API.Modules.Admin.AdminManager.PlayerHasPermissions(p, "@css/root"));
     internal void EmoteDenied(CCSPlayerController p, string key) =>
         p.PrintToChat($"{Prefix}{ChatColors.Red}«{EmoteName(key)}» не куплена.{ChatColors.Default} Эмоции и танцы — на {ChatColors.Lime}{Config.Site}{ChatColors.Default}, твои: {ChatColors.Lime}!e");
 
