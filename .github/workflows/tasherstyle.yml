@@ -2,7 +2,7 @@
 name: tasherstyle
 on:
   push:
-    paths: ["plugins/tasherstyle/**", ".github/workflows/tasherstyle.yml"]
+    paths: ["plugins/tasherstyle/**", "plugins/emotes-api/**", ".github/workflows/tasherstyle.yml"]
   workflow_dispatch:
 permissions:
   contents: write

@@ -233,6 +233,7 @@ public partial class TasherStyle : BasePlugin, IPluginConfig<StyleConfig>
                 await CreateInfoTablesAsync(c);
                 await CreatePunishTableAsync(c);
                 await CreatePrefsTableAsync(c);
+                try { await CreateEmotesTableAsync(c); } catch (Exception e) { Logger.LogError("[TASHER Style] таблица эмоций: {Error}", e.Message); }
                 await LoadPrefsAsync(c);
             }
             catch (Exception e) { Logger.LogError("[TASHER Style] база недоступна: {Error}", e.Message); }
@@ -285,6 +286,9 @@ public partial class TasherStyle : BasePlugin, IPluginConfig<StyleConfig>
                     // данные для !rank, !top, !tk, !quests и приветствия
                     try { await LoadInfoAsync(c); }
                     catch (Exception e) { Logger.LogError("[TASHER Style] не удалось прочитать данные игроков: {Error}", e.Message); }
+                    // купленные эмоции и танцы
+                    try { await LoadEmotesAsync(c); }
+                    catch (Exception e) { Logger.LogError("[TASHER Style] не удалось прочитать эмоции: {Error}", e.Message); }
                     // мут и гег
                     try { await LoadPunishAsync(c); }
                     catch (Exception e) { Logger.LogError("[TASHER Style] не удалось прочитать муты и геги: {Error}", e.Message); }
