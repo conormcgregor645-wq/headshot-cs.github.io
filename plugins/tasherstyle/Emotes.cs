@@ -228,24 +228,43 @@ public partial class TasherStyle
         RegisterListener<Listeners.OnClientDisconnect>(slot => _inspect.Remove(slot));
         RegisterEventHandler<EventInspectWeapon>((e, _) =>
         {
-            if (e.Userid is not { IsValid: true, IsBot: false } p || !ItemOn(p.SteamID, SettingsItems.First(i => i.Bit == OnMenuKey))) return HookResult.Continue;
+            if (e.Userid is not { IsValid: true, IsBot: false } p) return HookResult.Continue;
+            // без поля «зажата F» — двойное F открывает колесо танцев; с ним — меню (если включено в настройках)
+            var cmd = _holdUnknown ? (PrefOn(p.SteamID, OffDanceKey) && _emoteBridge != null ? "css_dw" : "")
+                : ItemOn(p.SteamID, SettingsItems.First(i => i.Bit == OnMenuKey)) ? "css_menu" : "";
+            if (cmd.Length == 0) return HookResult.Continue;
             var now = Server.CurrentTime;
             var st = _inspect.GetValueOrDefault(p.Slot);
-            if (now - st.LastTap <= DoubleTap) { st.LastTap = 0; _inspect[p.Slot] = st; Server.NextFrame(() => { if (p.IsValid) p.ExecuteClientCommandFromServer("css_menu"); }); }
+            if (now - st.LastTap <= DoubleTap) { st.LastTap = 0; _inspect[p.Slot] = st; Server.NextFrame(() => { if (p.IsValid) p.ExecuteClientCommandFromServer(cmd); }); }
             else { st.LastTap = now; _inspect[p.Slot] = st; }
             return HookResult.Continue;
         });
     }
 
+    // зажата ли F: поле m_bIsHoldingLookAtWeapon у WeaponServices (читаем по схеме игры; если его нет — null,
+    // тогда колесо открывается двойным нажатием F, а меню на F отключается)
+    private bool _holdUnknown;
+    private static bool? HoldingInspect(CCSPlayerPawn pawn)
+    {
+        try
+        {
+            var ws = pawn.WeaponServices;
+            if (ws == null || ws.Handle == IntPtr.Zero) return false;
+            return CounterStrikeSharp.API.Modules.Memory.Schema.GetSchemaValue<bool>(ws.Handle, "CCSPlayer_WeaponServices", "m_bIsHoldingLookAtWeapon");
+        }
+        catch { return null; }
+    }
+
     private void InspectTick()
     {
-        if (Server.TickCount % 4 != 0) return;
+        if (_holdUnknown || Server.TickCount % 4 != 0) return;
         foreach (var p in Utilities.GetPlayers())
         {
             if (p is not { IsValid: true, IsBot: false } || p.PlayerPawn.Value is not { IsValid: true } pawn) continue;
             var st = _inspect.GetValueOrDefault(p.Slot);
-            var ws = pawn.WeaponServices?.As<CCSPlayer_WeaponServices>();
-            if (ws == null || !ws.IsHoldingLookAtWeapon) { if (st.Held > 0 || st.Fired) _inspect[p.Slot] = (0, false, st.LastTap); continue; }
+            var held = HoldingInspect(pawn);
+            if (held == null) { _holdUnknown = true; return; }
+            if (held == false) { if (st.Held > 0 || st.Fired) _inspect[p.Slot] = (0, false, st.LastTap); continue; }
             var now = Server.CurrentTime;
             if (st.Held <= 0) { _inspect[p.Slot] = (now, false, st.LastTap); continue; }
             if (st.Fired || now - st.Held < HoldToWheel || !PrefOn(p.SteamID, OffDanceKey) || _emoteBridge == null) continue;
