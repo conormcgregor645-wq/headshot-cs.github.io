@@ -26,18 +26,18 @@ function rewards() {
   // Обычная ветка: в основном TasherCoins, редкие недорогие кейсы и оформление, VIP на 3 дня в конце.
   const FREE = {
     3: O("nk_2"), 5: C("pistol"), 6: B("xp2", 24), 10: O("sm_0"), 12: C("cblackandwhite"), 15: C("cgreen"), 16: B("tk2", 24), 20: C("pistol"), 23: O("tc_1"),
-    25: B("tk2", 48), 28: C("cblue"), 30: O("tr_4"), 35: C("cblue"), 38: O("pt_lime"), 40: C("pistol"), 42: B("xp2", 24), 45: C("cgreen"), 48: C("forb"),
+    25: B("tk2", 48), 28: C("cblue"), 30: O("tr_4"), 35: C("cblue"), 38: O("pt_lime"), 40: C("pistol"), 42: B("xp2", 24), 45: C("cgreen"), 48: C("forb"), 49: S("VIP", 3),
   };
   // Премиум: модель «Санта» на 30 дней уже на 5 уровне, эксклюзивы Winter Ops, несколько сильных кейсов, статусы.
   const PREM = {
     2: C("fire"), 5: O("md_santa", 30), 6: B("xp2", 48), 8: C("sniper"), 10: C("tasher"), 12: C("cvanilla"), 13: O("tr_neon"), 15: S("ELITE", 3), 18: O("tr_wops"), 20: C("cpremium1"),
     22: O("nk_wops"), 24: O("pt_aurora"), 25: C("knife"), 27: C("ccasehardened"), 28: O("tc_flame"), 30: C("cpremium3"), 32: O("kl_storm"), 33: O("sm_wops"), 35: S("LEGEND", 3), 37: O("bg_i_wops"),
-    38: O("tc_wops"), 40: C("cpremium5"), 42: C("cdoppler"), 43: O("sm_rainbow"), 45: C("gloves"), 46: O("fr_wops"),
+    38: O("tc_wops"), 40: C("cpremium5"), 42: C("cdoppler"), 43: O("sm_rainbow"), 45: C("gloves"), 46: O("fr_wops"), 48: O("fr_winter"), 49: S("KING", 7),
   };
   const free = [], prem = [];
   for (let lv = 1; lv <= LEVELS; lv++) {
-    free.push(lv === 50 ? [O("md_omon2", 30), S("VIP", 3)] : [FREE[lv] || { t: "tk", v: 100 + 10 * lv }]);
-    prem.push(lv === 50 ? [O("md_mikuxmas", 30), S("KING", 7), O("fr_winter")] : [PREM[lv] || { t: "tk", v: 200 + 20 * lv }]);
+    free.push(lv === 50 ? [O("md_omon2", 30)] : [FREE[lv] || { t: "tk", v: 100 + 10 * lv }]);
+    prem.push(lv === 50 ? [O("md_mikuxmas", 30)] : [PREM[lv] || { t: "tk", v: 200 + 20 * lv }]);
   }
   return { free, prem };
 }

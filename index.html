@@ -5818,9 +5818,9 @@ function psCell(tr,lv,list,me){const done=me&&me.claimed.includes(tr+lv),reached
   const st=done?" done":ready?" ready":plock?" plock":reached?"":" lock";
   const tag=ready?`button type="button" data-psclaim="${tr}${lv}" aria-label="Забрать: ${esc(a.n)}"`:"div";
   return`<${tag} class="pp-it ${tr==="p"?"pr":"fr"}${st}${big?" big":""}${a.tk?" tkc":""}${a.mdl?" mdl":""}" style="--rc:${a.rc}"><span class="pp-art">${a.art}</span>${more?`<span class="pp-more">+${more}</span>`:""}<span class="pp-nm"><b>${esc(a.n)}</b><small>${esc(a.k)}</small></span>${done?'<span class="pp-st ok" aria-label="Получено"></span>':plock?'<span class="pp-st lk" aria-hidden="true"></span>':""}${ready?'<span class="pp-get">Забрать</span>':""}</${ready?"button":"div"}>`}
-// витрина премиума: модель, ножи, перчатки, KING — по уровням из наград
+// витрина премиума: модели, ножи, перчатки — по уровням из наград
 function ppShow(p){const L=[];p.rewards.prem.forEach((l,i)=>l.forEach(r=>{const it=r.t==="cos"?cosI(r.id):null;
-    if((it&&it.cat==="model")||(r.t==="case"&&/^(knife|gloves)$/.test(r.k))||(r.t==="status"&&r.tier==="KING"))L.push([i+1,r])}));
+    if((it&&it.cat==="model")||(r.t==="case"&&/^(knife|gloves)$/.test(r.k)))L.push([i+1,r])}));
   return L.slice(0,4).map(([lv,r])=>{const a=ppInfo(r);return`<li style="--rc:${a.rc}"><span class="pp-sa">${a.art}</span><span class="pp-st2"><em>ур. ${lv}</em><b>${esc(a.n)}</b><small>${esc(a.k)}</small></span></li>`}).join("")}
 // шестигранник уровня с кольцом прогресса
 function ppHex(lv,pct){const P="M60 6 107 33v54L60 114 13 87V33z",L=330;return`<svg class="pp-hex" viewBox="0 0 120 120" aria-hidden="true"><path d="${P}" class="bg"/><path d="${P}" class="fg" style="stroke-dasharray:${L};stroke-dashoffset:${(L*(1-pct/100)).toFixed(1)}"/><text x="60" y="74" text-anchor="middle">${lv}</text></svg>`}
