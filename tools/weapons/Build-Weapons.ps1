@@ -13,6 +13,8 @@
 #     -Source  — папка, где лежат распакованные архивы (внутри каждого — папка weapons\...)
 #     -Addon   — имя аддона из csgo_addons (тот же, где модели игроков)
 #     -Porter  — папка CS2-AG2-Port (если не нашлась сама)
+#     -Compiled  — в -Source уже собранный пак (папки phase2, weapons, models, materials, particles с файлами *_c):
+#                  копирует его в аддон как есть, без пересборки, и делает weapons.vdata для всех моделей оружия в аддоне
 #     -VdataOnly — только пересобрать weapons.vdata (после обновления CS2), модели не трогать
 #     -FixMaterials — только починить и пересобрать материалы уже перенесённых моделей
 #
@@ -26,6 +28,7 @@ param(
     [string]$S2V = "$env:USERPROFILE\s2v\Source2Viewer-CLI.exe",
     [string]$CS2Path = "C:\Program Files (x86)\Steam\steamapps\common\Counter-Strike Global Offensive",
     [switch]$VdataOnly,
+    [switch]$Compiled,
     [switch]$FixMaterials
 )
 $ErrorActionPreference = "Stop"
@@ -88,10 +91,19 @@ if ($FixMaterials) {
 if (-not $VdataOnly) {
     if (-not $Source -or -not (Test-Path $Source)) { Say $false "укажи -Source — папку с распакованными архивами оружия"; exit 1 }
 }
-$gi = Get-Content "$CS2Path\game\csgo\gameinfo.gi" -Raw
-if ($gi -notmatch '"include"\s+"weapons"') {
-    Write-Warning 'В gameinfo.gi нет строки  "include" "weapons"  — без неё Workshop Manager не упакует модели оружия. Добавь её рядом с "include" "characters".'
+# Workshop Manager пакует только папки из строк "include" в gameinfo.gi; обновление CS2 эти строки стирает.
+$GI = "$CS2Path\game\csgo\gameinfo.gi"
+function Ensure-Include([string]$name) {
+    $l = @(Get-Content $GI)
+    if ($l -match ('"include"\s+"' + [regex]::Escape($name) + '"')) { return }
+    $i = ($l | Select-String '"include"\s+"maps"\s*$' | Select-Object -First 1)
+    if (-not $i) { Write-Warning "gameinfo.gi: не нашёл строку `"include`" `"maps`" — добавь `"include`" `"$name`" сам"; return }
+    if (-not (Test-Path "$GI.tasher.bak")) { Copy-Item $GI "$GI.tasher.bak" }
+    $n = $i.LineNumber - 1; $ind = $l[$n] -replace '"include".*$', ''
+    [IO.File]::WriteAllLines($GI, [string[]](@($l[0..$n]) + "$ind`"include`"       `"$name`"" + @($l[($n + 1)..($l.Count - 1)])), $utf8)
+    Say $true "gameinfo.gi: добавил `"include`" `"$name`" (копия: gameinfo.gi.tasher.bak)"
 }
+foreach ($n in @("characters", "weapons")) { Ensure-Include $n }
 
 # ---------------------------------------------------------------- 1. модели
 # Свои известные модели: имя файла -> ключ на сайте и название. Незнакомые получат ключ из имени файла.
@@ -104,18 +116,56 @@ $KNOWN = @{
     "neco_deagle_ag2"        = @("necodeagle", "Desert Eagle «Neco»")
     "sanic_mp5_ag2"          = @("sanicmp5", "MP5 «Sanic»")
     "this_is_fine_m4a4_ag2"  = @("thisisfine", "M4A4 «This is fine»")
+    # пак из 20 моделей (01.12.2026)
+    "sakuraaya_knife"        = @("sakura", "Нож «Сакура»")
+    "ak104_laffey_ag2"       = @("aklaffey", "AK «Laffey»")
+    "ak104_vodka_ag2"        = @("akvodka", "AK «Vodka»")
+    "ak103_hina_ag2"         = @("akhina", "AK «Hina»")
+    "bayonet_prs_ag2"        = @("bayonetprs", "Штык-нож «Сакура»")
+    "glock_doro_ag2"         = @("glockdoro", "Glock «Doro»")
+    "karambit_mfsn_ag2"      = @("karambitmfsn", "Керамбит «Ночь»")
+    "mp9_jxl_ag2"            = @("mp9jxl", "MP9 «Неон»")
+    "baiyuxiubi"             = @("karambitjade", "Керамбит «Нефрит»")
+    "bkh_m4a1_ag2"           = @("m4ice", "M4 «Лёд»")
+    "bkh_mp9_ag2"            = @("mp9ice", "MP9 «Лёд»")
+    "huoche_negev_ag2"       = @("negevexpress", "Negev «Экспресс»")
+    "baisi_m9_ag2"           = @("m9pink", "M9 «Розовый»")
+    "bkh_bayonet_ag2"        = @("bayonetice", "Штык-нож «Лёд»")
+    "bkh_butterfly_ag2"      = @("butterflyice", "Бабочка «Лёд»")
+    "mari_deagle_ag2"        = @("deaglemari", "Desert Eagle «Mari»")
+    "miku_mp7_ag2"           = @("mp7miku", "MP7 «Miku»")
+    "miyu_mp5_ag2"           = @("mp5miyu", "MP5 «Miyu»")
+    "miyu_usp_ag2"           = @("uspmiyu", "USP-S «Miyu»")
+    "reimu_m4a1_ag2"         = @("m4reimu", "M4 «Reimu»")
 }
 
 # какие модели берём: из -Source, а при -VdataOnly — уже собранные в аддоне
+# Готовый (собранный) пак: копируем как есть в аддон. Путь модели в игре — где лежит файл, а не имя внутри модели.
+if ($Compiled) {
+    Write-Host "`n1. Копирую собранный пак в аддон..." -ForegroundColor Cyan
+    foreach ($dir in (Get-ChildItem $Source -Directory)) {
+        Copy-Item $dir.FullName -Destination $GAME -Recurse -Force
+        Say $true "$($dir.Name) -> $GAME\$($dir.Name)"
+        Ensure-Include $dir.Name
+    }
+}
 $models = @()
-$scanDir = $(if ($VdataOnly) { "$GAME\weapons" } else { $Source })
+$fromGame = ($VdataOnly -or $Compiled)
+$scanDir = $(if ($fromGame) { $GAME } else { $Source })
 foreach ($f in (Get-ChildItem $scanDir -Recurse -Filter *.vmdl_c -ErrorAction SilentlyContinue)) {
-    $d = Invoke-Native $S2V @("-i", $f.FullName, "--block", "DATA")
-    $mn = [regex]::Match($d, 'm_name\s*=\s*"([^"]+)"')
-    if (-not $mn.Success) { continue }
-    $path = $mn.Groups[1].Value -replace '\\', '/'
-    if ($path -notlike "weapons/*") { continue }
-    if ($path -notmatch '\.vmdl$') { $path += ".vmdl" }
+    if ($fromGame) {
+        # модели в аддоне: путь = где лежит файл; берём только оружие (…/weapons/…), модели игроков пропускаем
+        $path = ($f.FullName.Substring($GAME.Length + 1) -replace '\\', '/') -replace '_c$', ''
+        if ($path -notmatch '(^|/)weapons/') { continue }
+        $d = Invoke-Native $S2V @("-i", $f.FullName, "--block", "DATA")
+    } else {
+        $d = Invoke-Native $S2V @("-i", $f.FullName, "--block", "DATA")
+        $mn = [regex]::Match($d, 'm_name\s*=\s*"([^"]+)"')
+        if (-not $mn.Success) { continue }
+        $path = $mn.Groups[1].Value -replace '\\', '/'
+        if ($path -notlike "weapons/*") { continue }
+        if ($path -notmatch '\.vmdl$') { $path += ".vmdl" }
+    }
     $rerl = Invoke-Native $S2V @("-i", $f.FullName, "--block", "RERL")
     $sk = [regex]::Match($rerl + "`n" + $d, 'animation/skeletons/weapons/[a-z0-9_]+\.vnmskel')
     $models += [pscustomobject]@{ File = $f.FullName; Path = $path; Name = [IO.Path]::GetFileNameWithoutExtension($path); Skel = $(if ($sk.Success) { $sk.Value } else { "" }) }
@@ -129,7 +179,7 @@ foreach ($m in $models) {
 $models = @($models | Where-Object { $_.Skel })
 if (-not $models.Count) { exit 1 }
 
-if (-not $VdataOnly) {
+if (-not $VdataOnly -and -not $Compiled) {
     # CS2-AG2-Port умеет разбирать и собирать модели, но берёт только модели игроков и переделывает анимации.
     # Делаем его копию для оружия: берём любые модели из weapons/ и пропускаем шаг переделки (они уже AnimGraph2).
     if (-not $Porter) {

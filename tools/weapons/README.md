@@ -20,3 +20,12 @@ powershell -ExecutionPolicy Bypass -File .\Build-Weapons.ps1 -Source "$env:USERP
 `sv_cheats 1`, `give weapon_tasher_<ключ>`.
 
 После крупного обновления CS2: `.\Build-Weapons.ps1 -Addon <аддон> -VdataOnly` и перезалить аддон.
+
+## Готовый собранный пак (файлы `*_c`, например «pack-20 weapons»)
+
+Модели уже собраны под CS2 — пересобирать не нужно. Скрипт копирует пак в аддон как есть, добавляет нужные
+строки `"include"` в `gameinfo.gi` и делает `weapons.vdata` для всех моделей оружия в аддоне:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\Build-Weapons.ps1 -Compiled -Source "$env:USERPROFILE\Downloads\pack-20 weapons" -Addon tasher_sounds -CS2Path "D:\SteamLibrary\steamapps\common\Counter-Strike Global Offensive"
+```
