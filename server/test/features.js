@@ -413,8 +413,9 @@ const bal = u => db.prepare("SELECT tk, rub FROM users WHERE id=?").get(u.id);
   ok(P.state(sid).me.lv === 50, "уровень не выше 50");
   db.prepare("INSERT INTO cos_own(user_id,item_id,created_at) VALUES(?,?,?)").run(u.id, "fr_winter", T1);
   const t1 = bal(u).tk; ong = 0; grants.length = 0;
-  r = P.claim(u, { track: "p", lv: 50 });
-  ok(grants.length === 1 && grants[0][1] === "KING" && grants[0][2] === 7 && ong === 1 && r.got.some(g => /2990 TasherCoins вместо «Зима 2026»/.test(g.txt)) && bal(u).tk === t1 + 2990, "уровень 50: KING на 7 дней, уже купленная рамка — ТК", r.got);
+  r = P.claim(u, { track: "p", lv: 49 }); const r48 = P.claim(u, { track: "p", lv: 48 });
+  ok(grants.length === 1 && grants[0][1] === "KING" && grants[0][2] === 7 && ong === 1 && r48.got.some(g => /2990 TasherCoins вместо «Зима 2026»/.test(g.txt)) && bal(u).tk === t1 + 2990, "уровень 49: KING на 7 дней; уровень 48: уже купленная рамка — ТК", r.got);
+  ok(PM.REWARDS.free[49].length === 1 && PM.REWARDS.prem[49].length === 1 && PM.REWARDS.free[49][0].t === "cos" && PM.REWARDS.prem[49][0].t === "cos", "на 50 уровне только модели");
   r = P.claim(u, { track: "f", lv: 10 }); ok(db.prepare("SELECT 1 FROM cos_own WHERE user_id=? AND item_id='sm_0'").get(u.id) && r.got[0].txt === "«Лайм»", "оформление из пропуска — в «Моих вещах»");
   // бусты: ×2 опыт на 24 ч (ур. 6), повторный буст продлевает срок; ×2 ТК — множитель для заработка за игру
   ok(P.boostMult(sid, "xp2", T1) === 1, "до буста множитель 1");
