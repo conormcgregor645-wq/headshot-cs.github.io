@@ -56,13 +56,44 @@ if [ ! -f "$CFG" ]; then
 fi
 if [ -f "$CFG" ]; then
   CFG="$CFG" python3 - <<'PY'
-import json, os
+import json, os, re, sys
 p = os.environ["CFG"]
-j = json.load(open(p, encoding="utf-8"))
-j["ChatTriggersEnabled"] = False      # слова в чате («dab», «floss») не включают эмоции — только меню, !e и бинды
-j["StopDamageWhenInEmote"] = False    # во время эмоции по игроку можно стрелять — честно
-j["EmoteAllowedPeriod"] = j.get("EmoteAllowedPeriod", 0)
-json.dump(j, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+# Конфиг плагина — JSON с комментариями «// …» (первой строкой и после значений), json.load такой не читает.
+# Поэтому значения меняем прямо в тексте (комментарии-подсказки остаются), а JSON разбираем только для проверки.
+raw = open(p, encoding="utf-8-sig", newline="").read()   # newline="" — переводы строк файла (CRLF) не трогаем
+
+def no_comments(s):
+    out, i, in_str = [], 0, False
+    while i < len(s):
+        c = s[i]
+        if in_str:
+            out.append(c)
+            if c == "\\":
+                out.append(s[i + 1]); i += 2; continue
+            if c == '"': in_str = False
+        elif c == '"':
+            in_str = True; out.append(c)
+        elif s.startswith("//", i):
+            j = s.find("\n", i); i = len(s) if j < 0 else j; continue
+        else:
+            out.append(c)
+        i += 1
+    return "".join(out)
+
+def set_value(s, key, value):
+    s2, n = re.subn(r'("%s"\s*:\s*)(true|false|-?\d+)' % re.escape(key), lambda m: m.group(1) + value, s, count=1)
+    if not n: print(f"ВНИМАНИЕ: в конфиге нет ключа {key} — не изменён")
+    return s2
+
+raw = set_value(raw, "ChatTriggersEnabled", "false")      # слова в чате («dab», «floss») не включают эмоции — только меню, !e и бинды
+raw = set_value(raw, "StopDamageWhenInEmote", "false")    # во время эмоции по игроку можно стрелять — честно
+try:
+    j = json.loads(no_comments(raw))
+except ValueError as e:
+    sys.exit(f"конфиг не разобрался ({e}) — файл не тронут")
+with open(p, "w", encoding="utf-8", newline="") as f:
+    f.write(raw)
+print(f"ChatTriggersEnabled={j.get('ChatTriggersEnabled')}  StopDamageWhenInEmote={j.get('StopDamageWhenInEmote')}  EmoteAllowedPeriod={j.get('EmoteAllowedPeriod')}")
 n = len(j.get("EmoteDances") or [])
 print(f"эмоций и танцев в конфиге: {n}" + ("  ВНИМАНИЕ: список пуст — в релизе не было конфига, эмоции не появятся" if n == 0 else ""))
 PY
