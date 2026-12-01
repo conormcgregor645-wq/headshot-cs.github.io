@@ -33,6 +33,11 @@ mkdir -p "$CSS/plugins/FortniteEmotesNDances" "$CSS/shared"
 # конфиг владельца не трогаем: копируем всё, кроме уже существующих файлов configs
 cp -a "$(dirname "$DLL")/." "$CSS/plugins/FortniteEmotesNDances/"
 find "$T/x" -type d -name shared | while read -r d; do cp -a "$d/." "$CSS/shared/"; done
+# смещения игры для плагина (CBaseEntity_CollisionRulesChanged и др.): CounterStrikeSharp читает все *.json из gamedata/,
+# без этого файла плагин падает при загрузке «Method … not found in gamedata.json»
+mkdir -p "$CSS/gamedata"
+find "$T/x" -type d -name gamedata | while read -r d; do cp -a "$d/." "$CSS/gamedata/"; done
+ls "$CSS/gamedata" | grep -qi fortnite && echo "gamedata плагина: $(ls "$CSS/gamedata" | grep -i fortnite | tr '\n' ' ')" || echo "ВНИМАНИЕ: в релизе нет gamedata для эмоций — плагин может не загрузиться"
 find "$T/x" -type d -path '*configs/plugins/FortniteEmotesNDances' | while read -r d; do mkdir -p "$(dirname "$CFG")"; cp -an "$d/." "$(dirname "$CFG")/"; done
 rm -rf "$T"
 [ -f "$CSS/shared/FortniteEmotesNDancesAPI/FortniteEmotesNDancesAPI.dll" ] && echo "API для TASHER Style: есть" || echo "ВНИМАНИЕ: нет shared/FortniteEmotesNDancesAPI — TASHER Style не сможет проверять покупки"
