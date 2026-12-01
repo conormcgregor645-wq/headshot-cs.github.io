@@ -42,7 +42,7 @@ New-Item -ItemType Directory -Force -Path $cl, $cs, $ci, $gl, $gs, $gi | Out-Nul
 # портреты моделей (PNG): игра читает растровую картинку через обёртку <имя>_png.vtex
 $cm = "$ci\models"; $gm = "$gi\models"; New-Item -ItemType Directory -Force -Path $cm, $gm | Out-Null
 $pics = @(Get-ChildItem "$here\models\*.png" -ErrorAction SilentlyContinue)
-# минимальная обёртка из справочника s2r-skills (resource-compiler): картинка <имя>_png.png → <имя>_png.vtex
+# обёртка картинки <имя>_png.png → <имя>_png.vtex; тип 2D обязателен (без него: «Unknown ImageType_t 0»)
 $vtex = @'
 <!-- dmx encoding keyvalues2_noids 1 format vtex 1 -->
 "CDmeVtex"
@@ -54,8 +54,10 @@ $vtex = @'
 			"m_name" "string" "InputTexture0"
 			"m_fileName" "string" "panorama/images/custom_game/tasher_menu/models/__FILE__"
 			"m_colorSpace" "string" "srgb"
+			"m_typeString" "string" "2D"
 		}
 	]
+	"m_outputTypeString" "string" "2D"
 	"m_outputFormat" "string" "BGRA8888"
 }
 '@
