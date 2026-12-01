@@ -67,7 +67,7 @@ public partial class TasherStyle
 
     private static readonly Color[] Palette =
     {
-        Color.FromArgb(255, 181, 232, 83), Color.FromArgb(255, 255, 107, 139), Color.FromArgb(255, 56, 211, 255),
+        Color.FromArgb(255, 127, 209, 174), Color.FromArgb(255, 255, 107, 139), Color.FromArgb(255, 56, 211, 255),
         Color.FromArgb(255, 245, 196, 81), Color.FromArgb(255, 167, 139, 250), Color.FromArgb(255, 255, 138, 61),
     };
     private static Color RandomBright() => Palette[Random.Shared.Next(Palette.Length)];
@@ -426,7 +426,7 @@ public partial class TasherStyle
             case "tornado": // вихрь: зелёная воронка закручивается, растёт вверх и рассеивается
             {
                 const float dur = 1.2f; const int n = 10;
-                Color lime = Color.FromArgb(255, 181, 232, 83), pale = Color.FromArgb(255, 226, 255, 186);
+                Color lime = Color.FromArgb(255, 127, 209, 174), pale = Color.FromArgb(255, 210, 242, 227);
                 Fx(n * 2 + 14, dur, (t, i) =>
                 {
                     var T = t * dur; var k = Env(t, 0.1f, 0.3f);
