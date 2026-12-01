@@ -1,6 +1,8 @@
 // Особые раунды по заказу KING: в меню (!menu → Привилегия → «Особый раунд») KING выбирает режим, и следующий раунд
 // становится особым. Сам режим запускает движок особых раундов (Fun.cs) — так же, как css_special у админа.
 // Правила: раз в 3 раунда на каждого KING, не в разминку, и только если следующий раунд ещё никто не заказал.
+// Кто первый — тот и заказал: проверка и запись идут подряд в главном потоке игры, второй KING получает «уже заказан»
+// и его очередь не тратится. Если админ меняет или отменяет заказ KING (css_special), очередь KING возвращается.
 // VIPCore спрашивает отсюда через capability (типы только из .NET и CounterStrikeSharp):
 //   tasher:special_modes   — список режимов (ключ, название, описание)
 //   tasher:special_status  — можно ли сейчас заказать ("" — можно, иначе причина)
@@ -48,6 +50,16 @@ public partial class TasherStyle
         return "";
     }
 
+    // админ заменил или отменил заказ KING — вернуть KING очередь и сказать ему
+    private void KingOrderDropped()
+    {
+        if (_forcedSpecial == null || _forcedBySid == 0) return;
+        _kingRoundAt.Remove(_forcedBySid);
+        var k = Utilities.GetPlayers().FirstOrDefault(x => x is { IsValid: true } && x.SteamID == _forcedBySid);
+        k?.PrintToChat($"{Prefix}Админ изменил особый раунд — твой заказ отменён, можно заказать снова");
+        _forcedBy = ""; _forcedBySid = 0;
+    }
+
     private string KingRequest(CCSPlayerController p, string key)
     {
         var why = KingStatus(p);
@@ -55,6 +67,7 @@ public partial class TasherStyle
         if (Array.IndexOf(KingModes, key) < 0 || !SpecialModes.TryGetValue(key, out var m) || !ModeReady(m)) return "Такого режима нет";
         _forcedSpecial = key;
         _forcedBy = p.PlayerName;
+        _forcedBySid = p.SteamID;
         _kingRoundAt[p.SteamID] = _roundNo + 3;
         Server.PrintToChatAll($"{Prefix}{ChatColors.Gold}KING {p.PlayerName}{ChatColors.Default} заказал особый раунд: {ChatColors.Gold}{m.Name}{ChatColors.Default} — начнётся со следующего раунда");
         return "";
