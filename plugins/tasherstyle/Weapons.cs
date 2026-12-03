@@ -2,10 +2,10 @@
 //  • в аддоне Мастерской лежат модели и СВОЙ scripts/weapons.vdata — копия игрового файла с добавленными записями
 //    (например weapon_tasher_rose), где указаны наши модели. Игроки скачивают аддон — игра знает эти записи,
 //    поэтому модель видно и от первого лица, и со стороны;
-//  • плагин выдаёт оружие заново и сразу переключает его на нашу запись: AcceptInput("ChangeSubclass", Vdata).
-//    Переключать уже выданное нельзя — от первого лица останется обычная модель без анимаций.
-//    Нож — через 1,5 с после возрождения (позже, чем WeaponPaints выдаёт нож из инвентаря): старый нож убираем, выдаём новый.
-//    Пистолет/автомат — когда у игрока появляется оружие класса Base (купил, поднял, выдали на старте).
+//  • плагин переключает оружие игрока на нашу запись у того же оружия: AcceptInput("ChangeSubclass", Vdata),
+//    без удаления и повторной выдачи (это роняло игру и сервер). Если оружие в руках — переключаем на прошлое
+//    и обратно, чтобы обновилась модель от первого лица. Нож — через 1,5 с после возрождения (после WeaponPaints),
+//    пистолет/автомат — когда у игрока появляется оружие класса Base; первые 1,5 с раунда ничего не трогаем.
 //    Если оружие со своей моделью поднял игрок без неё — возвращаем обычную запись (Base).
 //  • запись в vdata — копия записи того оружия, под чей скелет сделана модель (кукри — "526", Desert Eagle — "1"…),
 //    иначе анимации не совпадут и игра может упасть. Это делает tools/weapons/Build-Weapons.ps1, он же печатает
@@ -94,87 +94,69 @@ public partial class TasherStyle
         return list;
     }
 
-    private void ApplyWeaponModels(CCSPlayerController p, bool spawn, bool knifeRetry = false)
+    // Модель меняем у того же оружия: AcceptInput("ChangeSubclass") — без удаления и повторной выдачи.
+    // Удаление с выдачей заново роняло и игру игрока («OnPreserveEntity: missing client entity»),
+    // и сервер («WriteEnterPVS: GetEntServerClass failed»). Так же работает CS2-WeaponModelChanger.
+    private void ApplyWeaponModels(CCSPlayerController p, bool spawn)
     {
         if (!p.IsValid || !p.PawnIsAlive || p.PlayerPawn.Value is not { IsValid: true } pawn || pawn.WeaponServices is not { } ws) return;
         var since = Server.CurrentTime - _wRoundT;
         if (since >= 0 && since < RoundSettle)
         {
-            AddTimer(RoundSettle - since + 0.1f, () => { if (p.IsValid) ApplyWeaponModels(p, spawn, knifeRetry); }, TimerFlags.STOP_ON_MAPCHANGE);
+            AddTimer(RoundSettle - since + 0.1f, () => { if (p.IsValid) ApplyWeaponModels(p, spawn); }, TimerFlags.STOP_ON_MAPCHANGE);
             return;
         }
         try
         {
             var mine = MyWeaponModels(p);
             var weapons = ws.MyWeapons.Select(h => h.Value).Where(w => w is { IsValid: true }).Cast<CBasePlayerWeapon>().ToList();
-            var active = pawn.WeaponServices.ActiveWeapon.Value;
-
-            // нож: при возрождении меняем на свой
+            var active = ws.ActiveWeapon.Value;
             var knifeCfg = mine.FirstOrDefault(w => w.Slot == 2);
-            if (spawn && knifeCfg != null)
-            {
-                var knives = weapons.Where(w => IsKnife(w.DesignerName) || (_customWeapons.TryGetValue(w.Index, out var c) && c.Slot == 2)).ToList();
-                // нож в руках удалять нельзя: игра у игрока его ещё показывает и падает с «OnPreserveEntity: missing client entity».
-                // Сначала переключаем на другое оружие, нож меняем чуть позже
-                var other = weapons.FirstOrDefault(w => !knives.Contains(w) && !w.DesignerName.Contains("c4"));
-                if (!knifeRetry && active != null && knives.Any(k => k.Index == active.Index) && other != null)
-                {
-                    p.ExecuteClientCommandFromServer(other.DesignerName is "weapon_deagle" or "weapon_glock" or "weapon_hkp2000" or "weapon_usp_silencer" or "weapon_p250" or "weapon_fiveseven" or "weapon_tec9" or "weapon_cz75a" or "weapon_elite" or "weapon_revolver" ? "slot2" : "slot1");
-                    Logger.LogInformation("[TASHER Style] оружие: нож в руках у {Player} — сначала переключаем, меняем через 0,3 с", p.PlayerName);
-                    AddTimer(0.3f, () => { if (p.IsValid) ApplyWeaponModels(p, true, true); }, TimerFlags.STOP_ON_MAPCHANGE);
-                    return;
-                }
-                foreach (var w in knives)
-                { Logger.LogInformation("[TASHER Style] оружие: убран нож ent {Index} ({Name})", w.Index, w.DesignerName); _customWeapons.Remove(w.Index); w.Remove(); }
-                var knife = p.GiveNamedItem<CBasePlayerWeapon>("weapon_knife");
-                if (knife is { IsValid: true }) Fresh(knife, knifeCfg);
-                weapons = weapons.Where(w => w.IsValid).ToList();
-            }
-
-            // пистолеты и основное оружие: заменяем новым экземпляром (с теми же патронами)
+            var activeChanged = false;
             foreach (var w in weapons)
             {
-                if (!w.IsValid) continue;
                 var isCustom = _customWeapons.TryGetValue(w.Index, out var cur);
-                if (isCustom && cur!.Slot == 2) continue;
-                if (!isCustom && IsKnife(w.DesignerName)) continue;
-                var baseName = isCustom ? cur!.Base : w.DesignerName;
-                var cfg = mine.FirstOrDefault(c => c.Slot != 2 && c.Base == baseName);
-                var need = cfg != null ? !isCustom || cur!.Vdata != cfg.Vdata : isCustom; // своя модель или вернуть обычную
-                if (!need) continue;
-                if (active != null && active.Index == w.Index)
+                WeaponModelCfg? cfg;
+                if ((isCustom && cur!.Slot == 2) || (!isCustom && IsKnife(w.DesignerName)))
                 {
-                    // оружие в руках удалять нельзя (игра падает: «OnPreserveEntity: missing client entity»):
-                    // сначала переключаем на нож, меняем через 0,3 с и возвращаем оружие в руки
-                    var (ww, bn, cc) = (w, baseName, cfg);
-                    p.ExecuteClientCommandFromServer("slot3");
-                    Logger.LogInformation("[TASHER Style] оружие: {Name} в руках у {Player} — сначала переключаем, меняем через 0,3 с", w.DesignerName, p.PlayerName);
-                    AddTimer(0.3f, () => { if (p.IsValid && p.PawnIsAlive && ww.IsValid) Replace(p, ww, bn, cc, true); }, TimerFlags.STOP_ON_MAPCHANGE);
+                    // нож: снятая модель вернётся обычным ножом со следующего возрождения (нож выдаёт WeaponPaints)
+                    cfg = knifeCfg;
+                    if (cfg == null || (isCustom && cur!.Vdata == cfg.Vdata)) continue;
                 }
-                else Replace(p, w, baseName, cfg, false);
+                else
+                {
+                    var baseName = isCustom ? cur!.Base : w.DesignerName;
+                    cfg = mine.FirstOrDefault(c => c.Slot != 2 && c.Base == baseName);
+                    if (cfg == null)
+                    {
+                        // оружие со своей моделью поднял игрок без неё — возвращаем обычную запись
+                        if (isCustom) { Revert(w, cur!); if (active != null && active.Index == w.Index) activeChanged = true; }
+                        continue;
+                    }
+                    if (isCustom && cur!.Vdata == cfg.Vdata) continue;
+                }
+                Fresh(w, cfg);
+                if (active != null && active.Index == w.Index) activeChanged = true;
             }
+            if (activeChanged) Redeploy(p);
         }
         catch (Exception ex) { Logger.LogWarning("[TASHER Style] модели оружия: {Error}", ex.Message); }
     }
 
-    // Модель от первого лица берётся из записи vdata, с которой оружие пришло игроку. Если сменить запись у оружия,
-    // которое игрок уже держит, сменится только вид со стороны. Поэтому оружие не перекрашиваем, а выдаём заново.
-    private void Replace(CCSPlayerController p, CBasePlayerWeapon old, string baseName, WeaponModelCfg? cfg, bool wasActive)
+    private void Revert(CBasePlayerWeapon w, WeaponModelCfg cur)
     {
-        int clip = old.Clip1, reserve = old.ReserveAmmo[0];
-        Logger.LogInformation("[TASHER Style] оружие: замена ent {Index} ({Name}) → {Vdata}, игрок {Player}", old.Index, old.DesignerName, cfg?.Vdata ?? baseName, p.PlayerName);
-        _customWeapons.Remove(old.Index);
-        old.Remove();
-        var w = p.GiveNamedItem<CBasePlayerWeapon>(baseName);
-        if (w is not { IsValid: true }) return;
-        if (cfg != null) Fresh(w, cfg);
-        Server.NextFrame(() =>
-        {
-            if (!w.IsValid) return;
-            w.Clip1 = clip; Utilities.SetStateChanged(w, "CBasePlayerWeapon", "m_iClip1");
-            w.ReserveAmmo[0] = reserve; Utilities.SetStateChanged(w, "CBasePlayerWeapon", "m_pReserveAmmo");
-            if (wasActive && p.IsValid) p.ExecuteClientCommand(cfg?.Slot == 1 || baseName is "weapon_deagle" or "weapon_glock" or "weapon_hkp2000" or "weapon_usp_silencer" or "weapon_p250" or "weapon_fiveseven" or "weapon_tec9" or "weapon_cz75a" or "weapon_elite" or "weapon_revolver" ? "slot2" : "slot1");
-        });
+        _customWeapons.Remove(w.Index);
+        Logger.LogInformation("[TASHER Style] оружие: ent {Index} → {Base} (обычная модель)", w.Index, cur.Base);
+        try { w.AcceptInput("ChangeSubclass", value: cur.Base); }
+        catch (Exception ex) { Logger.LogWarning("[TASHER Style] обычная модель {Base}: {Error}", cur.Base, ex.Message); }
+    }
+
+    // модель в руках обновляется, когда оружие заново берут в руки: переключаем на прошлое оружие и обратно
+    // (оружие при этом не удаляется)
+    private void Redeploy(CCSPlayerController p)
+    {
+        p.ExecuteClientCommandFromServer("lastinv");
+        AddTimer(0.2f, () => { if (p.IsValid && p.PawnIsAlive) p.ExecuteClientCommandFromServer("lastinv"); }, TimerFlags.STOP_ON_MAPCHANGE);
     }
 
     // Новое оружие: запись ставим сразу (до отправки игроку) и ещё раз в следующем обновлении мира —
