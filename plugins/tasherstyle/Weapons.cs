@@ -22,6 +22,10 @@ namespace TasherStyle;
 public partial class TasherStyle
 {
     private readonly Dictionary<uint, WeaponModelCfg> _customWeapons = new(); // индекс оружия → наша модель
+    // начало раунда: игра в это время удаляет и пересоздаёт оружие. Выдача заново в этом окне роняет сервер
+    // («WriteEnterPVS: GetEntServerClass failed for ent N»), поэтому замены ждут, пока раунд устоится
+    private float _wRoundT = -100f;
+    private const float RoundSettle = 1.5f;
 
     private void LoadWeaponModels()
     {
@@ -30,7 +34,9 @@ public partial class TasherStyle
             foreach (var w in Config.WeaponModels.Values)
                 if (IsSafeModel(w.Model)) manifest.AddResource(w.Model);
         });
-        RegisterListener<Listeners.OnMapStart>(_ => _customWeapons.Clear());
+        RegisterListener<Listeners.OnMapStart>(_ => { _customWeapons.Clear(); _wRoundT = -100f; });
+        RegisterEventHandler<EventRoundPrestart>((_, _) => { _wRoundT = Server.CurrentTime; return HookResult.Continue; });
+        RegisterEventHandler<EventRoundStart>((_, _) => { _wRoundT = Server.CurrentTime; return HookResult.Continue; });
         // удалённое оружие забываем сразу: его номер игра отдаёт следующему предмету (например, автомату бота),
         // и без этого плагин считал бы чужой предмет своим ножом
         RegisterListener<Listeners.OnEntityDeleted>(ent =>
@@ -91,6 +97,12 @@ public partial class TasherStyle
     private void ApplyWeaponModels(CCSPlayerController p, bool spawn, bool knifeRetry = false)
     {
         if (!p.IsValid || !p.PawnIsAlive || p.PlayerPawn.Value is not { IsValid: true } pawn || pawn.WeaponServices is not { } ws) return;
+        var since = Server.CurrentTime - _wRoundT;
+        if (since >= 0 && since < RoundSettle)
+        {
+            AddTimer(RoundSettle - since + 0.1f, () => { if (p.IsValid) ApplyWeaponModels(p, spawn, knifeRetry); }, TimerFlags.STOP_ON_MAPCHANGE);
+            return;
+        }
         try
         {
             var mine = MyWeaponModels(p);
