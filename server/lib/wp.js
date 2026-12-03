@@ -68,8 +68,16 @@ function stickerCols(stk) {
 // строки для базы WeaponPaints по списку надетых предметов: [{team:"ct"|"t", it:{w,s,wear,seed,st,stk}}]
 function rowsFor(loadout) {
   const skins = [], knife = [], gloves = [], miss = [], agents = {};
+  // своя модель ножа надета: WeaponPaints выдаёт нож того типа, под который сделана модель (без раскраски),
+  // иначе модель керамбита ляжет на анимации бабочки. Остальные ножи этой стороны не пишем
+  const knifeOver = new Set();
+  for (const e of loadout) {
+    const t = TEAM[e.team];
+    if (t && e.knifeCls && /^weapon_[a-z0-9_]{3,40}$/.test(e.knifeCls) && !knifeOver.has(t)) { knife.push({ t, cls: e.knifeCls }); knifeOver.add(t); }
+  }
   for (const { team, it } of loadout) {
-    const t = TEAM[team]; if (!t) continue;
+    const t = TEAM[team]; if (!t || !it) continue;
+    if (knifeOver.has(t) && KNIFE[it.w]) continue;
     if (AGENT_W[it.w]) { if (AGENT_W[it.w] === t && AGENTS[it.s]) agents[t] = AGENTS[it.s]; continue; }
     const def = defOf(it.w); if (!def) continue;
     const paint = paintOf(def, it.s, it.seed);
