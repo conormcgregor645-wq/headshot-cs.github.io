@@ -88,7 +88,7 @@ public partial class TasherStyle
         return list;
     }
 
-    private void ApplyWeaponModels(CCSPlayerController p, bool spawn)
+    private void ApplyWeaponModels(CCSPlayerController p, bool spawn, bool knifeRetry = false)
     {
         if (!p.IsValid || !p.PawnIsAlive || p.PlayerPawn.Value is not { IsValid: true } pawn || pawn.WeaponServices is not { } ws) return;
         try
@@ -101,7 +101,18 @@ public partial class TasherStyle
             var knifeCfg = mine.FirstOrDefault(w => w.Slot == 2);
             if (spawn && knifeCfg != null)
             {
-                foreach (var w in weapons.Where(w => IsKnife(w.DesignerName) || (_customWeapons.TryGetValue(w.Index, out var c) && c.Slot == 2)))
+                var knives = weapons.Where(w => IsKnife(w.DesignerName) || (_customWeapons.TryGetValue(w.Index, out var c) && c.Slot == 2)).ToList();
+                // нож в руках удалять нельзя: игра у игрока его ещё показывает и падает с «OnPreserveEntity: missing client entity».
+                // Сначала переключаем на другое оружие, нож меняем чуть позже
+                var other = weapons.FirstOrDefault(w => !knives.Contains(w) && !w.DesignerName.Contains("c4"));
+                if (!knifeRetry && active != null && knives.Any(k => k.Index == active.Index) && other != null)
+                {
+                    p.ExecuteClientCommandFromServer(other.DesignerName is "weapon_deagle" or "weapon_glock" or "weapon_hkp2000" or "weapon_usp_silencer" or "weapon_p250" or "weapon_fiveseven" or "weapon_tec9" or "weapon_cz75a" or "weapon_elite" or "weapon_revolver" ? "slot2" : "slot1");
+                    Logger.LogInformation("[TASHER Style] оружие: нож в руках у {Player} — сначала переключаем, меняем через 0,3 с", p.PlayerName);
+                    AddTimer(0.3f, () => { if (p.IsValid) ApplyWeaponModels(p, true, true); }, TimerFlags.STOP_ON_MAPCHANGE);
+                    return;
+                }
+                foreach (var w in knives)
                 { Logger.LogInformation("[TASHER Style] оружие: убран нож ent {Index} ({Name})", w.Index, w.DesignerName); _customWeapons.Remove(w.Index); w.Remove(); }
                 var knife = p.GiveNamedItem<CBasePlayerWeapon>("weapon_knife");
                 if (knife is { IsValid: true }) Fresh(knife, knifeCfg);

@@ -219,13 +219,16 @@ public partial class TasherStyle
     // ---------- клавиша F (осмотр оружия): зажать — колесо танцев, дважды — меню ----------
     // Сервер не может назначить игроку клавишу (bind), поэтому используем ту, что игра и так присылает: осмотр оружия.
     private readonly Dictionary<int, (float Held, bool Fired, float LastTap)> _inspect = new();
+    // F «взведена»: видели её отпущенной у живого игрока в команде. При заходе (выбор команды, наблюдение)
+    // поле «зажата F» бывает true само по себе — без этого колесо танцев открывалось при входе на сервер
+    private readonly HashSet<int> _inspArmed = new();
     private const float HoldToWheel = 0.35f, DoubleTap = 0.45f;
 
     private void LoadDanceKeys()
     {
         RegisterDanceCaps();
         RegisterListener<Listeners.OnTick>(InspectTick);
-        RegisterListener<Listeners.OnClientDisconnect>(slot => _inspect.Remove(slot));
+        RegisterListener<Listeners.OnClientDisconnect>(slot => { _inspect.Remove(slot); _inspArmed.Remove(slot); });
         RegisterEventHandler<EventInspectWeapon>((e, _) =>
         {
             if (e.Userid is not { IsValid: true, IsBot: false } p) return HookResult.Continue;
@@ -262,9 +265,17 @@ public partial class TasherStyle
         {
             if (p is not { IsValid: true, IsBot: false } || p.PlayerPawn.Value is not { IsValid: true } pawn) continue;
             var st = _inspect.GetValueOrDefault(p.Slot);
+            // выбирает команду, мёртв или наблюдает — колесо не открываем и ждём, пока F снова будет отпущена
+            if (p.TeamNum < 2 || !p.PawnIsAlive)
+            {
+                _inspArmed.Remove(p.Slot);
+                if (st.Held > 0 || st.Fired) _inspect[p.Slot] = (0, false, st.LastTap);
+                continue;
+            }
             var held = HoldingInspect(pawn);
             if (held == null) { _holdUnknown = true; return; }
-            if (held == false) { if (st.Held > 0 || st.Fired) _inspect[p.Slot] = (0, false, st.LastTap); continue; }
+            if (held == false) { _inspArmed.Add(p.Slot); if (st.Held > 0 || st.Fired) _inspect[p.Slot] = (0, false, st.LastTap); continue; }
+            if (!_inspArmed.Contains(p.Slot)) continue; // «зажата» с самого появления — это не нажатие
             var now = Server.CurrentTime;
             if (st.Held <= 0) { _inspect[p.Slot] = (now, false, st.LastTap); continue; }
             if (st.Fired || now - st.Held < HoldToWheel || !PrefOn(p.SteamID, OffDanceKey) || _emoteBridge == null) continue;
