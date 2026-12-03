@@ -14,6 +14,8 @@
 // пистолет, основное), выключает в !menu («Своё оружие»).
 using CounterStrikeSharp.API;
 using CounterStrikeSharp.API.Core;
+using CounterStrikeSharp.API.Modules.Memory;
+using CounterStrikeSharp.API.Modules.Memory.DynamicFunctions;
 using CounterStrikeSharp.API.Modules.Timers;
 using Microsoft.Extensions.Logging;
 
@@ -25,10 +27,19 @@ public partial class TasherStyle
     // начало раунда: игра в это время удаляет и пересоздаёт оружие. Выдача заново в этом окне роняет сервер
     // («WriteEnterPVS: GetEntServerClass failed for ent N»), поэтому замены ждут, пока раунд устоится
     private float _wRoundT = -100f;
+    private bool _giveHooked;
     private const float RoundSettle = 1.5f;
 
     private void LoadWeaponModels()
     {
+        // главное место: модель ставим в момент выдачи оружия, до того как его увидит игрок (как WeaponPaints ставит ножи).
+        // Тогда анимации от первого лица берутся из нашей записи — нож и оружие держатся как оригинальные.
+        // Смена у уже выданного оружия (ниже, при возрождении и подборе) меняет модель, но анимации остаются старыми
+        if (Config.WeaponModels.Count > 0)
+        {
+            try { VirtualFunctions.GiveNamedItemFunc.Hook(OnGiveNamedItemW, HookMode.Post); _giveHooked = true; }
+            catch (Exception ex) { Logger.LogWarning("[TASHER Style] модели оружия: перехват выдачи недоступен ({Error})", ex.Message); }
+        }
         RegisterListener<Listeners.OnServerPrecacheResources>(manifest =>
         {
             foreach (var w in Config.WeaponModels.Values)
@@ -62,6 +73,44 @@ public partial class TasherStyle
                 Server.NextFrame(() => ApplyWeaponModels(p, false));
             return HookResult.Continue;
         });
+    }
+
+    // перехват живёт дольше плагина: без снятия при перезагрузке плагина следующая выдача оружия роняет сервер
+    private void UnhookWeaponGive()
+    {
+        if (!_giveHooked) return;
+        try { VirtualFunctions.GiveNamedItemFunc.Unhook(OnGiveNamedItemW, HookMode.Post); } catch { }
+        _giveHooked = false;
+    }
+
+    private HookResult OnGiveNamedItemW(DynamicHook h)
+    {
+        try
+        {
+            var its = h.GetParam<CCSPlayer_ItemServices>(0);
+            var w = h.GetReturn<CBasePlayerWeapon>();
+            if (its == null || w == null || !w.IsValid || w.DesignerName?.StartsWith("weapon_") != true) return HookResult.Continue;
+            var pawn = its.Pawn.Value;
+            if (pawn is not { IsValid: true } || !pawn.Controller.IsValid || pawn.Controller.Value == null) return HookResult.Continue;
+            var p = new CCSPlayerController(pawn.Controller.Value.Handle);
+            if (!p.IsValid || p.IsBot) return HookResult.Continue;
+            string? given = null;
+            try { given = h.GetParam<string>(1); } catch { }
+            var cfg = CfgFor(p, w, given);
+            if (cfg == null || (_customWeapons.TryGetValue(w.Index, out var cur) && cur.Vdata == cfg.Vdata)) return HookResult.Continue;
+            Fresh(w, cfg);
+        }
+        catch (Exception ex) { Logger.LogWarning("[TASHER Style] модели оружия при выдаче: {Error}", ex.Message); }
+        return HookResult.Continue;
+    }
+
+    private WeaponModelCfg? CfgFor(CCSPlayerController p, CBasePlayerWeapon w, string? given)
+    {
+        var mine = MyWeaponModels(p);
+        if (mine.Count == 0) return null;
+        if (IsKnife(w.DesignerName)) return mine.FirstOrDefault(c => c.Slot == 2);
+        var name = given is { Length: > 7 } g && g.StartsWith("weapon_") && !IsKnife(g) ? g : WeaponName(w);
+        return mine.FirstOrDefault(c => c.Slot != 2 && c.Base == name);
     }
 
     private void LogCustomWeapons(string why)
