@@ -880,6 +880,8 @@ retireItems("trail_cleanup_refund", { list: ["tr_3", "tr_7", "sm_9"] }, "ора�
 })();
 const COSM = new Map(JSON.parse(fs.readFileSync(path.join(__dirname, "data", "cosmetics.json"), "utf8")).map(x => [x.id, x]));
 const COS_EQ_CATS = ["frame", "bg", "rbg", "rrow", "nick", "smoke", "tag", "kill", "snd", "trail", "ptrail", "tracer", "model", "wknife", "wpistol", "wgun"]; // что надевается (свой тег покупается отдельно — /api/cos/tag)
+// продаются на срок: модели персонажей и модели оружия (нож, пистолет, основное — по одной на слот)
+const MDL_CATS = ["model", "wknife", "wpistol", "wgun"];
 // модели на срок: цена от базовой цены модели (it.p) — неделя 35 %, месяц 70 %, год 5 цен (на 40 % выгоднее помесячно)
 const MDL_DAYS = { 7: 0.35, 30: 0.7, 365: 5 };
 const mdlPrice = (it, days) => Math.max(19, Math.round(it.p * MDL_DAYS[days] / 10) * 10 - 1);
@@ -893,7 +895,8 @@ function expireModels(force, quiet) {
     for (const r of gone) {
       db.prepare("DELETE FROM cos_own WHERE user_id=? AND item_id=?").run(r.user_id, r.item_id);
       const u = db.prepare("SELECT cos_eq FROM users WHERE id=?").get(r.user_id); let eq = {}; try { eq = JSON.parse(u && u.cos_eq || "{}"); } catch (e) {}
-      if (eq.model === r.item_id) { delete eq.model; db.prepare("UPDATE users SET cos_eq=? WHERE id=?").run(JSON.stringify(eq), r.user_id); }
+      const slot = MDL_CATS.find(k => eq[k] === r.item_id);
+      if (slot) { delete eq[slot]; db.prepare("UPDATE users SET cos_eq=? WHERE id=?").run(JSON.stringify(eq), r.user_id); }
     }
   });
   console.log(`[shop] истёк срок моделей: ${gone.length}`);
@@ -909,6 +912,7 @@ function cosState(u) {
   const vipOwn = [...COSM.values()].filter(x => x.cat === "model" && x.vip && u.steamid && vipModelOk(u.steamid, x.vip)).map(x => x.id);
   const own = [...rows.map(r => r.item_id), ...vipOwn];
   if (eq.model && !own.includes(eq.model)) delete eq.model; // срок модели истёк или статус кончился
+  for (const k of ["wknife", "wpistol", "wgun"]) if (eq[k] && !own.includes(eq[k])) delete eq[k];
   // эмоции и танцы — в порядке покупки: номер в списке = номер для бинда в игре (css_e 3)
   const em = rows.map(r => r.item_id).filter(id => (COSM.get(id) || {}).cat === "emote");
   return { own, until, eq, tag: u.cos_tag || "", img: cosImgState(u.steamid), em };
@@ -1043,7 +1047,7 @@ post("/api/shop/cos", ctx => {
   const it = COSM.get(String(ctx.body.id || "")); if (!it || !COS_EQ_CATS.includes(it.cat) || it.cat === "tag") bad("Такого предмета нет");
   if (it.v === "img:custom") bad("Загрузи свою картинку кнопкой на карточке — это и есть покупка", 409);
   if (it.vip) bad(`«${it.n}» не продаётся — это модель привилегии ${it.vip}`, 403);
-  if (it.cat === "model" && !db.prepare("SELECT 1 FROM cos_own WHERE user_id=? AND item_id=?").get(u.id, it.id)) bad("Модели покупаются на срок — выбери срок на карточке", 409);
+  if (MDL_CATS.includes(it.cat) && !db.prepare("SELECT 1 FROM cos_own WHERE user_id=? AND item_id=?").get(u.id, it.id)) bad("Модели покупаются на срок — выбери срок на карточке", 409);
   if (it.ex && !db.prepare("SELECT 1 FROM cos_own WHERE user_id=? AND item_id=?").get(u.id, it.id)) bad(`«${it.n}» не продаётся — это награда пропуска «${it.ex}», уровень ${it.lv}`);
   return tx(db, () => {
     const fresh = db.prepare("SELECT * FROM users WHERE id=?").get(u.id);
@@ -1074,10 +1078,10 @@ post("/api/shop/emote", ctx => {
   styleSync();
   return out;
 });
-// модель персонажа на срок: 7 дней, 30 дней или год; повторная покупка продлевает срок, модель сразу надевается
+// модель персонажа или оружия на срок: 7 дней, 30 дней или год; повторная покупка продлевает срок, модель сразу надевается
 post("/api/shop/model", ctx => {
   const u = needUser(ctx); rateLimit("mdl:" + u.id, 20, 60e3);
-  const it = COSM.get(String(ctx.body.id || "")); if (!it || it.cat !== "model") bad("Такой модели нет");
+  const it = COSM.get(String(ctx.body.id || "")); if (!it || !MDL_CATS.includes(it.cat)) bad("Такой модели нет");
   if (it.vip) bad(`«${it.n}» не продаётся — это модель привилегии ${it.vip}`, 403);
   const days = Number(ctx.body.days); if (!Object.hasOwn(MDL_DAYS, days)) bad("Срок: 7 дней, 30 дней или год");
   expireModels(true);
@@ -1089,7 +1093,7 @@ post("/api/shop/model", ctx => {
     const until = Math.max(now(), own ? own.until : 0) + days * 86400e3;
     if (own) db.prepare("UPDATE cos_own SET until=? WHERE user_id=? AND item_id=?").run(until, u.id, it.id);
     else db.prepare("INSERT INTO cos_own(user_id,item_id,created_at,until) VALUES(?,?,?,?)").run(u.id, it.id, now(), until);
-    const fresh = db.prepare("SELECT * FROM users WHERE id=?").get(u.id), eq = cosState(fresh).eq; eq.model = it.id;
+    const fresh = db.prepare("SELECT * FROM users WHERE id=?").get(u.id), eq = cosState(fresh).eq; eq[it.cat] = it.id;
     db.prepare("UPDATE users SET cos_eq=? WHERE id=?").run(JSON.stringify(eq), u.id);
     return { balance, until, extended: !!own, cos: userCos({ ...fresh, cos_eq: JSON.stringify(eq) }) };
   });
