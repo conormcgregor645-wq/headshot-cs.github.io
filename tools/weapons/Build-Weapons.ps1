@@ -273,16 +273,36 @@ if (-not $root.ContainsKey('items_game')) { Say $false "в items_game.txt нет
 $rb = $root['items_game']
 $top = Get-Children $IL ($rb[0] + 1) $rb[1]
 if (-not ($top.ContainsKey('items') -and $top.ContainsKey('prefabs'))) { Say $false "в items_game.txt нет items или prefabs"; exit 1 }
-$itemsR = $top['items']; $prefR = $top['prefabs']
-$itemEntries = Get-Children $IL ($itemsR[0] + 1) $itemsR[1]
-$prefEntries = Get-Children $IL ($prefR[0] + 1) $prefR[1]
-# диагностика: сколько разобрано и какие ключи — если предметы не найдутся, видно почему
-Write-Host ("items_game: разделов items=" + $itemsR[1] + ", предметов=" + $itemEntries.Count + ", префабов=" + $prefEntries.Count) -ForegroundColor DarkGray
-Write-Host ("  первые ключи предметов: " + (@($itemEntries.Keys | Select-Object -First 8) -join ", ")) -ForegroundColor DarkGray
-Write-Host ("  первые ключи префабов: " + (@($prefEntries.Keys | Select-Object -First 5) -join ", ")) -ForegroundColor DarkGray
-$akLines = @(for ($q = 0; $q -lt $IL.Count; $q++) { if ($IL[$q] -match '^\s*"name"\s+"weapon_ak47"\s*$') { $q } })
-Write-Host ("  строк в файле: " + $IL.Count + "; items: " + $itemsR[0] + ".." + $itemsR[1] + "; prefabs: " + $prefR[0] + ".." + $prefR[1] + "; строки name=weapon_ak47: " + ($akLines -join ", ")) -ForegroundColor DarkGray
-Write-Host ("  ключи верхнего уровня: " + (@($top.Keys) -join ", ")) -ForegroundColor DarkGray
+# В items_game.txt разделы items и prefabs встречаются по нескольку раз (основной и добавки к событиям).
+# Ищем по всем, новые записи вставляем в самый большой раздел.
+function Get-AllBlocks([string[]]$A, [int]$open, [int]$close, [string]$name) {
+    $res = @(); $d = 0; $q = $open + 1
+    while ($q -lt $close) {
+        $t = $A[$q].Trim()
+        if ($d -eq 0 -and $t -match '^"([^"]+)"$' -and ($q + 1) -lt $close -and $A[$q + 1].Trim() -eq '{') {
+            $e = Get-Close $A ($q + 1)
+            if ($Matches[1] -eq $name) { $res += ,@($q, $e) }
+            $q = $e + 1; continue
+        }
+        $d += ([regex]::Matches($A[$q], '\{')).Count - ([regex]::Matches($A[$q], '\}')).Count
+        $q++
+    }
+    return ,$res
+}
+function Merge-Sections([string]$name, [ref]$biggest) {
+    $all = @{}; $best = $null; $bestN = -1
+    foreach ($b in (Get-AllBlocks $IL ($rb[0] + 1) $rb[1] $name)) {
+        $ch = Get-Children $IL ($b[0] + 1) $b[1]
+        foreach ($kv in $ch.GetEnumerator()) { if (-not $all.ContainsKey($kv.Key)) { $all[$kv.Key] = $kv.Value } }
+        if ($ch.Count -gt $bestN) { $bestN = $ch.Count; $best = $b }
+    }
+    $biggest.Value = $best
+    return $all
+}
+$itemsR = $null; $prefR = $null
+$itemEntries = Merge-Sections 'items' ([ref]$itemsR)
+$prefEntries = Merge-Sections 'prefabs' ([ref]$prefR)
+Write-Host ("items_game: предметов " + $itemEntries.Count + ", префабов " + $prefEntries.Count + "; вставка в items " + $itemsR[0] + ".." + $itemsR[1] + ", prefabs " + $prefR[0] + ".." + $prefR[1]) -ForegroundColor DarkGray
 $usedKeys = @{}
 foreach ($k in $itemEntries.Keys) { $usedKeys[$k] = $true }
 $nextKey = 60000
