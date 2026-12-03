@@ -128,8 +128,18 @@ public partial class TasherStyle
                 if (!isCustom && IsKnife(w.DesignerName)) continue;
                 var baseName = isCustom ? cur!.Base : w.DesignerName;
                 var cfg = mine.FirstOrDefault(c => c.Slot != 2 && c.Base == baseName);
-                if (cfg != null && (!isCustom || cur!.Vdata != cfg.Vdata)) Replace(p, w, baseName, cfg, active == w);
-                else if (cfg == null && isCustom) Replace(p, w, baseName, null, active == w); // чужая модель — обычное оружие
+                var need = cfg != null ? !isCustom || cur!.Vdata != cfg.Vdata : isCustom; // своя модель или вернуть обычную
+                if (!need) continue;
+                if (active != null && active.Index == w.Index)
+                {
+                    // оружие в руках удалять нельзя (игра падает: «OnPreserveEntity: missing client entity»):
+                    // сначала переключаем на нож, меняем через 0,3 с и возвращаем оружие в руки
+                    var (ww, bn, cc) = (w, baseName, cfg);
+                    p.ExecuteClientCommandFromServer("slot3");
+                    Logger.LogInformation("[TASHER Style] оружие: {Name} в руках у {Player} — сначала переключаем, меняем через 0,3 с", w.DesignerName, p.PlayerName);
+                    AddTimer(0.3f, () => { if (p.IsValid && p.PawnIsAlive && ww.IsValid) Replace(p, ww, bn, cc, true); }, TimerFlags.STOP_ON_MAPCHANGE);
+                }
+                else Replace(p, w, baseName, cfg, false);
             }
         }
         catch (Exception ex) { Logger.LogWarning("[TASHER Style] модели оружия: {Error}", ex.Message); }
