@@ -28,6 +28,7 @@ public partial class TasherStyle
     // («WriteEnterPVS: GetEntServerClass failed for ent N»), поэтому замены ждут, пока раунд устоится
     private float _wRoundT = -100f;
     private bool _giveHooked;
+    private ulong _wItemId = 0x7F000000_00000000; // свой номер экземпляра: без него игра не показывает название
     private const float RoundSettle = 1.5f;
 
     private void LoadWeaponModels()
@@ -204,7 +205,7 @@ public partial class TasherStyle
     {
         _customWeapons.Remove(w.Index);
         Logger.LogInformation("[TASHER Style] оружие: ent {Index} → {Base} (обычная модель)", w.Index, cur.Base);
-        try { w.AcceptInput("ChangeSubclass", value: cur.Base); }
+        try { w.AcceptInput("ChangeSubclass", value: cur.Base); w.AttributeManager.Item.CustomName = ""; }
         catch (Exception ex) { Logger.LogWarning("[TASHER Style] обычная модель {Base}: {Error}", cur.Base, ex.Message); }
     }
 
@@ -232,6 +233,13 @@ public partial class TasherStyle
                 w.AcceptInput("ChangeSubclass", value: cfg.Vdata);
                 var it = w.AttributeManager.Item;
                 if (cfg.Def > 0) it.ItemDefinitionIndex = (ushort)cfg.Def;
+                // название с сайта (вписывает vip-setup.sh из каталога) — в игре видно вместо обычного имени оружия
+                if (cfg.Name.Length > 0)
+                {
+                    var id = _wItemId++;
+                    it.ItemID = id; it.ItemIDLow = (uint)(id & 0xFFFFFFFF); it.ItemIDHigh = (uint)(id >> 32);
+                    it.CustomName = cfg.Name;
+                }
                 // раскраска из инвентаря рассчитана на обычную модель — на своей модели она не нужна
                 it.NetworkedDynamicAttributes.Attributes.RemoveAll();
                 it.AttributeList.Attributes.RemoveAll();

@@ -152,6 +152,12 @@ ts = {"Host": "127.0.0.1", "Port": 3306, "User": "wp", "Password": os.environ["D
 # что владелец настроил сам (озвучка серий, реклама в чате) — не затираем при обновлении
 for k in ("VoiceEnabled", "VoiceSounds", "Adverts", "AdvertMinutes", "Models", "WeaponModels"):
     if k in old: ts[k] = old[k]
+# названия своих моделей оружия — из каталога сайта (в игре их видно в названии оружия)
+try:
+    cat = {x["v"]: x["n"] for x in json.load(open("/opt/tasher/server/data/cosmetics.json", encoding="utf-8")) if x.get("cat") in ("wknife", "wpistol", "wgun")}
+    for k, w in (ts.get("WeaponModels") or {}).items():
+        if k in cat: w["Name"] = cat[k]
+except Exception as e: print("названия моделей оружия не обновлены:", e)
 json.dump(ts, open(tsf, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 json.dump(groups, open(os.path.join(d, "vip.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 # сообщения плагинов на русском
