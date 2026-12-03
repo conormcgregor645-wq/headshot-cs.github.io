@@ -39,7 +39,7 @@ function compose(r) {
   const killFx = KILL_FX.has(r.killFx) ? r.killFx : "", killSnd = KILL_SND.has(r.killSnd) ? r.killSnd : "";
   return { chat: parts.join(" "), name, score: score.slice(0, 16), smoke, killFx, killSnd, trail: fxColor(r.trailHex), tracer: fxColor(r.tracerHex), mvpSnd: "", // звук MVP убран 25.11.2026
     model: /^[a-z0-9_]{1,16}$/.test(r.model || "") ? r.model : "", // своя модель игрока — ключ из конфига плагина (Models)
-    wmodel: /^[a-z0-9_]{1,16}(,[a-z0-9_]{1,16}){0,3}$/.test(r.wmodel || "") ? r.wmodel : "", // свои модели оружия — ключи из WeaponModels через запятую (нож, пистолет, основное)
+    wmodel: (r.wmodel || "").length <= 255 && /^((ct|t):)?[a-z0-9_]{1,16}(,((ct|t):)?[a-z0-9_]{1,16}){0,15}$/.test(r.wmodel || "") ? r.wmodel : "", // свои модели оружия — ключи из WeaponModels через запятую; нож со стороной: ct:ключ / t:ключ
     // трейл за игроком: купленный, иначе у LEGEND, TITAN и KING — цвета привилегии
     ptrail: r.ptrailHex ? fxColor(r.ptrailHex) : TIER_TRAIL[r.tier] ? fxColor(TIER_TRAIL[r.tier]) : "" };
 }

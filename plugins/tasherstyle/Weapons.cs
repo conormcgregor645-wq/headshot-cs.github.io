@@ -147,8 +147,14 @@ public partial class TasherStyle
         if (p.IsBot || !PrefOn(p.SteamID, OffWModel)) return list;
         var s = StyleOf(p);
         if (s is not { WModel.Length: > 0 }) return list;
-        foreach (var k in s.WModel.Split(',', StringSplitOptions.RemoveEmptyEntries))
+        // нож бывает свой за КТ и за Т: «ct:ключ» / «t:ключ» — берём только за текущую сторону игрока
+        foreach (var e in s.WModel.Split(',', StringSplitOptions.RemoveEmptyEntries))
+        {
+            var k = e;
+            if (k.StartsWith("ct:")) { if (p.TeamNum != 3) continue; k = k[3..]; }
+            else if (k.StartsWith("t:")) { if (p.TeamNum != 2) continue; k = k[2..]; }
             if (Config.WeaponModels.TryGetValue(k, out var w) && IsSafeName(w.Base) && IsSafeName(w.Vdata)) list.Add(w);
+        }
         return list;
     }
 
@@ -205,7 +211,7 @@ public partial class TasherStyle
     {
         _customWeapons.Remove(w.Index);
         Logger.LogInformation("[TASHER Style] оружие: ent {Index} → {Base} (обычная модель)", w.Index, cur.Base);
-        try { w.AcceptInput("ChangeSubclass", value: cur.Base); w.AttributeManager.Item.CustomName = ""; }
+        try { w.AcceptInput("ChangeSubclass", value: cur.Base); w.AttributeManager.Item.CustomNameOverride = ""; }
         catch (Exception ex) { Logger.LogWarning("[TASHER Style] обычная модель {Base}: {Error}", cur.Base, ex.Message); }
     }
 
@@ -238,7 +244,8 @@ public partial class TasherStyle
                 {
                     var id = _wItemId++;
                     it.ItemID = id; it.ItemIDLow = (uint)(id & 0xFFFFFFFF); it.ItemIDHigh = (uint)(id >> 32);
-                    it.CustomName = cfg.Name;
+                    // «AK-47 | Аметистовая Хина»: подмена названия предмета — без кавычек, как у обычного скина
+                    it.CustomNameOverride = cfg.Name;
                 }
                 // раскраска из инвентаря рассчитана на обычную модель — на своей модели она не нужна
                 it.NetworkedDynamicAttributes.Attributes.RemoveAll();
