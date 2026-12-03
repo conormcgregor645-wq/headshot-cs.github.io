@@ -276,6 +276,10 @@ if (-not ($top.ContainsKey('items') -and $top.ContainsKey('prefabs'))) { Say $fa
 $itemsR = $top['items']; $prefR = $top['prefabs']
 $itemEntries = Get-Children $IL ($itemsR[0] + 1) $itemsR[1]
 $prefEntries = Get-Children $IL ($prefR[0] + 1) $prefR[1]
+# диагностика: сколько разобрано и какие ключи — если предметы не найдутся, видно почему
+Write-Host ("items_game: разделов items=" + $itemsR[1] + ", предметов=" + $itemEntries.Count + ", префабов=" + $prefEntries.Count) -ForegroundColor DarkGray
+Write-Host ("  первые ключи предметов: " + (@($itemEntries.Keys | Select-Object -First 8) -join ", ")) -ForegroundColor DarkGray
+Write-Host ("  первые ключи префабов: " + (@($prefEntries.Keys | Select-Object -First 5) -join ", ")) -ForegroundColor DarkGray
 $usedKeys = @{}
 foreach ($k in $itemEntries.Keys) { $usedKeys[$k] = $true }
 $nextKey = 60000
