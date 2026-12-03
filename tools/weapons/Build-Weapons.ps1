@@ -234,125 +234,6 @@ if (-not $src) { Say $false "Source2Viewer не смог достать scripts/
 $text = [IO.File]::ReadAllText($src.FullName, [Text.Encoding]::UTF8) -replace "`r`n", "`n"
 $L = $text -split "`n"
 
-# ---------------------------------------------------------------- 2a. items_game: описания предметов
-# Одной записи в weapons.vdata мало: игра берёт класс оружия из items_game.txt. Для каждого нового оружия
-# копируем блок предмета и его префаб (шаблон — стандартное оружие с тем же именем) под weapon_tasher_<ключ>.
-$igDir = Join-Path $env:TEMP "tasher_items"
-Remove-Item $igDir -Recurse -Force -ErrorAction SilentlyContinue
-New-Item -ItemType Directory -Force -Path $igDir | Out-Null
-$null = Invoke-Native $S2V @("-i", $PAK, "-o", $igDir, "-f", "scripts/items/items_game.txt", "-d")
-$igSrc = Get-ChildItem $igDir -Recurse -Filter items_game.txt -ErrorAction SilentlyContinue | Select-Object -First 1
-if (-not $igSrc) { Say $false "Source2Viewer не смог достать scripts/items/items_game.txt из игры"; exit 1 }
-$IL = ([IO.File]::ReadAllText($igSrc.FullName, [Text.Encoding]::UTF8) -replace "`r`n", "`n") -split "`n"
-
-function Get-Close([string[]]$A, [int]$open) {
-    $d = 0
-    for ($q = $open; $q -lt $A.Count; $q++) {
-        $d += ([regex]::Matches($A[$q], '\{')).Count - ([regex]::Matches($A[$q], '\}')).Count
-        if ($d -eq 0) { return $q }
-    }
-    return -1
-}
-function Get-Children([string[]]$A, [int]$open, [int]$close) {
-    # ключи верхнего уровня внутри блока: имя -> @(строка ключа, строка закрытия); open = строка с «{»
-    $res = @{}; $d = 0; $q = $open + 1
-    while ($q -lt $close) {
-        $t = $A[$q].Trim()
-        if ($d -eq 0 -and $t -match '^"([^"]+)"$' -and ($q + 1) -lt $close -and $A[$q + 1].Trim() -eq '{') {
-            $e = Get-Close $A ($q + 1)
-            $res[$Matches[1]] = @($q, $e)
-            $q = $e + 1; continue
-        }
-        $d += ([regex]::Matches($A[$q], '\{')).Count - ([regex]::Matches($A[$q], '\}')).Count
-        $q++
-    }
-    return $res
-}
-$root = Get-Children $IL -1 $IL.Count
-if (-not $root.ContainsKey('items_game')) { Say $false "в items_game.txt нет блока items_game"; exit 1 }
-$rb = $root['items_game']
-$top = Get-Children $IL ($rb[0] + 1) $rb[1]
-if (-not ($top.ContainsKey('items') -and $top.ContainsKey('prefabs'))) { Say $false "в items_game.txt нет items или prefabs"; exit 1 }
-# В items_game.txt разделы items и prefabs встречаются по нескольку раз (основной и добавки к событиям).
-# Ищем по всем, новые записи вставляем в самый большой раздел.
-function Get-AllBlocks([string[]]$A, [int]$open, [int]$close, [string]$name) {
-    $res = @(); $d = 0; $q = $open + 1
-    while ($q -lt $close) {
-        $t = $A[$q].Trim()
-        if ($d -eq 0 -and $t -match '^"([^"]+)"$' -and ($q + 1) -lt $close -and $A[$q + 1].Trim() -eq '{') {
-            $e = Get-Close $A ($q + 1)
-            if ($Matches[1] -eq $name) { $res += ,@($q, $e) }
-            $q = $e + 1; continue
-        }
-        $d += ([regex]::Matches($A[$q], '\{')).Count - ([regex]::Matches($A[$q], '\}')).Count
-        $q++
-    }
-    return ,$res
-}
-function Merge-Sections([string]$name, [ref]$biggest) {
-    $all = @{}; $best = $null; $bestN = -1
-    foreach ($b in (Get-AllBlocks $IL ($rb[0] + 1) $rb[1] $name)) {
-        $ch = Get-Children $IL ($b[0] + 1) $b[1]
-        foreach ($kv in $ch.GetEnumerator()) { if (-not $all.ContainsKey($kv.Key)) { $all[$kv.Key] = $kv.Value } }
-        if ($ch.Count -gt $bestN) { $bestN = $ch.Count; $best = $b }
-    }
-    $biggest.Value = $best
-    return $all
-}
-$itemsR = $null; $prefR = $null
-$itemEntries = Merge-Sections 'items' ([ref]$itemsR)
-$prefEntries = Merge-Sections 'prefabs' ([ref]$prefR)
-Write-Host ("items_game: предметов " + $itemEntries.Count + ", префабов " + $prefEntries.Count + "; вставка в items " + $itemsR[0] + ".." + $itemsR[1] + ", prefabs " + $prefR[0] + ".." + $prefR[1]) -ForegroundColor DarkGray
-$usedKeys = @{}
-foreach ($k in $itemEntries.Keys) { $usedKeys[$k] = $true }
-$nextKey = 60000
-function Next-ItemKey {
-    while ($usedKeys.ContainsKey("$script:nextKey")) { $script:nextKey++ }
-    $k = $script:nextKey; $usedKeys["$k"] = $true; $script:nextKey++
-    return $k
-}
-function Find-Item([string]$name) {
-    foreach ($kv in $itemEntries.GetEnumerator()) {
-        $r = $kv.Value
-        $t = ($IL[$r[0]..$r[1]] -join "`n")
-        if ($t -match ('"name"\s+"' + [regex]::Escape($name) + '"')) { return ,$r }
-    }
-    return $null
-}
-$newItemLines = New-Object System.Collections.Generic.List[string]
-$newPrefLines = New-Object System.Collections.Generic.List[string]
-$igAdded = 0
-function Add-ItemClone([string]$baseName, [string]$vd, [int]$newKey) {
-    $hit = Find-Item $baseName
-    if (-not $hit) { return $false }
-    $entry = @($IL[$hit[0]..$hit[1]])
-    $pm = [regex]::Match(($entry -join "`n"), '"prefab"\s+"([^"]+)"')
-    if (-not $pm.Success -or -not $prefEntries.ContainsKey($pm.Groups[1].Value)) { return $false }
-    $pr = $prefEntries[$pm.Groups[1].Value]
-    $pref = @($IL[$pr[0]..$pr[1]])
-    # блок предмета: новый номер, имя и префаб; поля стартового слота убираем, чтобы не менять набор оружия по умолчанию
-    $ind = [regex]::Match($entry[0], '^\s*').Value
-    $out = New-Object System.Collections.Generic.List[string]
-    $out.Add($ind + '"' + $newKey + '"')
-    for ($q = 1; $q -lt $entry.Count; $q++) {
-        $x = $entry[$q]
-        if ($x -match '^\s*"flexible_loadout_(slot|default)"') { continue }
-        $x = $x -replace '^(\s*"name"\s+)"[^"]*"', ('${1}"' + $vd + '"')
-        $x = $x -replace '^(\s*"prefab"\s+)"[^"]*"', ('${1}"' + $vd + '_prefab"')
-        $out.Add($x)
-    }
-    # префаб: новое имя и класс оружия
-    $pInd = [regex]::Match($pref[0], '^\s*').Value
-    $pOut = New-Object System.Collections.Generic.List[string]
-    $pOut.Add($pInd + '"' + $vd + '_prefab"')
-    for ($q = 1; $q -lt $pref.Count; $q++) {
-        $pOut.Add(($pref[$q] -replace '^(\s*"item_class"\s+)"[^"]*"', ('${1}"' + $vd + '"')))
-    }
-    foreach ($x in $out) { $newItemLines.Add($x) }
-    foreach ($x in $pOut) { $newPrefLines.Add($x) }
-    return $true
-}
-
 # записи верхнего уровня: имя (в т.ч. в кавычках, "526") -> строки начала и конца
 $blocks = [ordered]@{}
 $depth = 0; $i = 0
@@ -418,33 +299,10 @@ foreach ($m in $models) {
     }
     if (-not $modelSet) { Write-Warning "$($m.Name): в записи $tpl нет поля модели (m_szWorldModel) — формат игры изменился, напиши мне"; continue }
     if (-not $nameSet) { $blk = @($blk[0], $blk[1], "$indent    m_szName = `"$vd`"") + $blk[2..($blk.Count - 1)] }
-    # описание предмета в items_game (без него give не выдаёт оружие)
-    $itemKey = Next-ItemKey
-    if (-not (Add-ItemClone $baseName $vd $itemKey)) { Write-Warning "$($m.Name): в items_game нет предмета '$baseName' или его префаба — пропускаю"; continue }
-    $igAdded++
-    $def = $itemKey
     foreach ($x in $blk) { $newLines.Add($x) }
-    $added += [pscustomobject]@{ Model = $m.Name; Vdata = $vd; Template = "$tpl ($baseName)"; Def = $def; Kind = $kind }
+    $added += [pscustomobject]@{ Model = $m.Name; Vdata = $vd; Template = "$tpl ($baseName)"; Def = $def; Kind = $kind; Base = $baseName }
     $srvBase = $(if ($isKnife) { "weapon_knife" } else { $baseName })
     $cmds += "NORESTART=1 bash /opt/tasher/server/deploy/weapon-model-add.sh $key `"$title`" $kind $srvBase $vd $($m.Path) $def"
-}
-if ($newItemLines.Count) {
-    # вставляем перед закрывающими скобками разделов; начинаем с конца, чтобы номера строк не сдвинулись
-    $ins = @(
-        [pscustomobject]@{ At = $itemsR[1]; Lines = $newItemLines.ToArray() },
-        [pscustomobject]@{ At = $prefR[1]; Lines = $newPrefLines.ToArray() }
-    ) | Sort-Object -Property At -Descending
-    $IL2 = New-Object System.Collections.Generic.List[string]
-    $IL2.AddRange([string[]]$IL)
-    foreach ($op in $ins) { $IL2.InsertRange($op.At, [string[]]$op.Lines) }
-    $igOut = ($IL2 -join "`r`n")
-    $igBal = ([regex]::Matches($igOut, '\{')).Count - ([regex]::Matches($igOut, '\}')).Count
-    if ($igBal -ne 0) { Say $false "items_game: скобки не сходятся ($igBal) — ничего не записал"; exit 1 }
-    foreach ($dir in @("$CONTENT\scripts\items", "$GAME\scripts\items")) {
-        New-Item -ItemType Directory -Force -Path $dir | Out-Null
-        [IO.File]::WriteAllText((Join-Path $dir "items_game.txt"), $igOut, $utf8)
-    }
-    Say $true "items_game.txt: добавлено предметов: $igAdded -> $GAME\scripts\items\items_game.txt"
 }
 if (-not $added.Count) { Say $false "ни одной записи не добавлено"; exit 1 }
 
@@ -478,11 +336,13 @@ Write-Host "`nДобавлено записей: $($added.Count)" -ForegroundCol
 $added | Format-Table Model, Vdata, Template, Def, Kind -AutoSize | Out-Host
 $cmdFile = "$env:USERPROFILE\Desktop\tasher-weapons-commands.txt"
 ($cmds + "systemctl restart cs2") -join "`n" | Set-Content $cmdFile -Encoding UTF8
+$chk = @($added | Where-Object { $_.Kind -ne "knife" })[0]; if (-not $chk) { $chk = $added[0] }
 Write-Host @"
 Дальше:
   1. ПРОВЕРКА У СЕБЯ (обязательно, до сервера): Workshop Tools -> запусти CS2 с аддоном '$Addon',
-     в консоли:  map de_dust2  ->  sv_cheats 1  ->  give $($added[0].Vdata)
-     Должна появиться модель от первого лица и со стороны (thirdperson). Проверь так каждую запись.
+     в консоли:  map de_dust2  ->  sv_cheats 1  ->  give $($chk.Base)  ->  ent_fire $($chk.Base) ChangeSubclass $($chk.Vdata)
+     (give weapon_tasher_... не работает и не должен: плагин на сервере так же переключает обычное оружие на запись)
+     Должна появиться модель от первого лица и со стороны (thirdperson). Проверь так несколько стволов.
      Если игра падает при загрузке карты — НЕ заливай, пришли мне скрин консоли.
   2. Workshop Manager -> аддон -> Update (загрузка должна вырасти на размер моделей).
   3. Команды для сервера сохранены в: $cmdFile

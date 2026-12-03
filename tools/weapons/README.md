@@ -17,7 +17,8 @@ powershell -ExecutionPolicy Bypass -File .\Build-Weapons.ps1 -Source "$env:USERP
 ```
 
 Перед заливкой обязательно проверь у себя: Workshop Tools → CS2 с аддоном → `map de_dust2`,
-`sv_cheats 1`, `give weapon_tasher_<ключ>`.
+`sv_cheats 1`, `give weapon_mp7`, `ent_fire weapon_mp7 ChangeSubclass weapon_tasher_<ключ>` (основа — та, что в таблице).
+`give weapon_tasher_<ключ>` не сработает и не должен: плагин на сервере тоже переключает обычное оружие на запись.
 
 После крупного обновления CS2: `.\Build-Weapons.ps1 -Addon <аддон> -VdataOnly` и перезалить аддон.
 
