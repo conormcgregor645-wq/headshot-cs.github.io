@@ -100,6 +100,40 @@
 @media (prefers-reduced-motion:reduce){.mm{animation:none}}
 @media (max-width:640px){.md-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.md-in{padding:40px 10px 12px}.md-n{font-size:16px}.md-head{flex-wrap:wrap}}
 @media (prefers-reduced-motion:reduce){.md-card,.md-ph img{transition:none}.md-card:hover,.md-card:hover .md-ph img{transform:none}}
+.md-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 14px}
+.md-top .co-bal{display:inline;margin:0;padding:0;color:var(--muted);font-size:14px}
+.md-tabs{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--panel-2)}
+.md-tabs button{border:0;background:transparent;color:var(--muted);font-weight:800;font-size:14px;padding:8px 18px;border-radius:9px;transition:background .15s,color .15s}
+.md-tabs button:hover{color:var(--fg)}
+.md-tabs button[aria-selected="true"]{background:var(--accent);color:var(--on-accent)}
+.md-tabs button:active{transform:scale(.97)}
+.wp-note{margin:0 0 12px;color:var(--muted);font-size:14px}
+.wp-f{display:flex;gap:6px;flex-wrap:wrap}
+.wp-f button{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:7px 14px;font-weight:700;font-size:13px;transition:border-color .15s,color .15s,background .15s}
+.wp-f button:hover{color:var(--fg)}
+.wp-f button[aria-pressed="true"]{border-color:var(--accent);color:var(--fg);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.wp-h{display:flex;align-items:baseline;gap:8px;margin:24px 0 12px;font-size:20px;font-weight:900;font-style:italic}
+.wp-h span{font-size:13px;font-style:normal;font-weight:700;color:var(--muted)}
+.wp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.wp-card{--mc:#9aa3ad;position:relative;display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:#0d0e0b;border:1px solid var(--line);transition:transform .2s var(--ease-out,ease-out),border-color .2s,box-shadow .2s}
+.wp-card.t2{--mc:#4dc3ff}.wp-card.t3{--mc:#b06bff}.wp-card.t4{--mc:#f5c451}
+.wp-card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--mc) 60%,transparent);box-shadow:0 20px 40px -22px color-mix(in srgb,var(--mc) 55%,rgba(0,0,0,.8))}
+.wp-card.eq{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.wp-ph{position:relative;aspect-ratio:16/9;display:grid;place-items:center;overflow:hidden;background:radial-gradient(70% 85% at 50% 58%,color-mix(in srgb,var(--mc) 30%,transparent),transparent 70%),repeating-linear-gradient(135deg,rgba(255,255,255,.022) 0 2px,transparent 2px 10px),linear-gradient(180deg,#161713,#0a0b09)}
+.wp-ph::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--mc)}
+.wp-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .45s var(--ease-out,ease-out)}
+svg.wp-sil{width:80%;height:auto;margin:0;fill:color-mix(in srgb,var(--mc) 18%,transparent);stroke:color-mix(in srgb,var(--mc) 80%,#fff);stroke-width:1;stroke-linejoin:round;stroke-linecap:round;opacity:.9;filter:drop-shadow(0 8px 20px color-mix(in srgb,var(--mc) 45%,transparent));transition:transform .45s var(--ease-out,ease-out)}
+.wp-card:hover .wp-ph img,.wp-card:hover svg.wp-sil{transform:scale(1.05) rotate(-2deg)}
+.wp-in{display:flex;flex-direction:column;gap:6px;padding:14px 14px 16px;flex:1}
+.wp-meta{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.wp-base{font-size:12px;font-weight:700;color:var(--muted);padding:2px 9px;border:1px solid var(--line);border-radius:999px;white-space:nowrap}
+.wp-n{font-size:19px;font-weight:900;font-style:italic;line-height:1.15;text-wrap:balance}
+.wp-lore{margin:0 0 8px;font-size:13px;line-height:1.5;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wp-in .co-b{width:100%}.wp-in>.co-b,.wp-in>.md-btns{margin-top:auto}
+.mm-lore{margin:0 0 4px;font-size:14px;line-height:1.5;color:var(--fg);opacity:.85;font-style:italic;border-left:2px solid var(--mc);padding-left:10px}
+.mm.wp .mm-ph{min-height:300px}
+@media (max-width:640px){.wp-grid{grid-template-columns:1fr}.md-tabs{width:100%}.md-tabs button{flex:1}.mm.wp .mm-ph{min-height:0}}
+@media (prefers-reduced-motion:reduce){.wp-card,.wp-ph img,svg.wp-sil{transition:none}.wp-card:hover,.wp-card:hover .wp-ph img,.wp-card:hover svg.wp-sil{transform:none}}
 </style>
 <style>
 /* Layout: left rail + content; home = live hero (server card + live scoreboard), then daily tasks + map vote, then weekly top */
@@ -4428,6 +4462,7 @@ body{font-family:var(--f-body);-webkit-font-smoothing:antialiased;text-rendering
     <div class="mm-body">
       <button class="x" id="mmClose" aria-label="Закрыть">✕</button>
       <span class="md-rar" id="mmRar"></span><h2 id="mmT"></h2>
+      <p class="mm-lore" id="mmLore" hidden></p>
       <p class="mm-st" id="mmSt"></p>
       <div class="mm-per" id="mmPer" role="radiogroup" aria-label="Срок"></div>
       <p class="mm-end" id="mmEnd"></p>
@@ -6482,7 +6517,7 @@ var COS={own:{},eq:{},tag:""};{const o=lsGet("cos1","obj");if(o){if(isObj(o.own)
   Object.keys(COS.eq).forEach(k=>{if(typeof COS.eq[k]!=="string")delete COS.eq[k]});delete COS.eq.ava;if(COS.eq.bg&&!/^bg_i_/.test(COS.eq.bg))delete COS.eq.bg}
 const cosSave=()=>{if(SRV)return;try{localStorage.setItem("cos1",JSON.stringify(COS))}catch(e){}};
 // на сервере купленное и надетое хранится в аккаунте; эффекты в игре включает плагин TASHER Style
-const COS_SRV=["frame","bg","rbg","rrow","nick","smoke","tag","kill","snd","trail","ptrail","tracer","model"];
+const COS_SRV=["frame","bg","rbg","rrow","nick","smoke","tag","kill","snd","trail","ptrail","tracer","model","wknife","wpistol","wgun"];
 function srvCosSet(c){if(!SRV||!c)return;COS.img=c.img&&typeof c.img==="object"?c.img:{};COS.own=Object.fromEntries((Array.isArray(c.own)?c.own:[]).map(id=>[String(id),1]));COS.until=c.until&&typeof c.until==="object"?c.until:{};COS.em=Array.isArray(c.em)?c.em.map(String):[];COS.eq={};COS.tag=typeof c.tag==="string"?c.tag:"";
   if(c.eq&&typeof c.eq==="object")COS_SRV.forEach(k=>{if(typeof c.eq[k]==="string")COS.eq[k]=c.eq[k]})}
 if(SRV){COS={own:{},eq:{},tag:""};srvCosSet(SRV.cos)}
@@ -6522,6 +6557,7 @@ var CI=[
  ,{id:"em_dancemoves",cat:"emote",n:"Dance Moves",p:79,v:"DanceMoves",k:"d"},{id:"em_electroshuffle",cat:"emote",n:"Electro Shuffle",p:79,v:"ElectroShuffle",k:"d"},{id:"em_aerobicchamp",cat:"emote",n:"Aerobic",p:79,v:"Emote_AerobicChamp",k:"d"},{id:"em_boogiedown",cat:"emote",n:"Boogie Down",p:79,v:"Emote_BoogieDown",k:"d"},{id:"em_capoeira",cat:"emote",n:"Capoeira",p:79,v:"Emote_Capoeira",k:"d"},{id:"em_charleston",cat:"emote",n:"Flapper",p:79,v:"Emote_Charleston",k:"d"},{id:"em_chicken",cat:"emote",n:"Chicken",p:79,v:"Emote_Chicken",k:"d"},{id:"em_breakdance",cat:"emote",n:"Break Dance",p:79,v:"Emote_Dance_Breakdance",k:"d"},{id:"em_disco_t3",cat:"emote",n:"Disco Fever",p:79,v:"Emote_Dance_Disco_T3",k:"d"},{id:"em_nobones",cat:"emote",n:"Boneless",p:79,v:"Emote_Dance_NoBones",k:"d"},{id:"em_pump",cat:"emote",n:"Pump",p:79,v:"Emote_Dance_Pump",k:"d"},{id:"em_ridethepony",cat:"emote",n:"Ride The Pony",p:79,v:"Emote_Dance_RideThePony",k:"d"},{id:"em_shoot",cat:"emote",n:"Hype",p:79,v:"Emote_Dance_Shoot",k:"d"},{id:"em_swipeit",cat:"emote",n:"Shake It Up",p:79,v:"Emote_Dance_SwipeIt",k:"d"},{id:"em_dg_disco",cat:"emote",n:"Disco Fever 2",p:79,v:"Emote_DG_Disco",k:"d"},{id:"em_worm",cat:"emote",n:"The Worm",p:79,v:"Emote_Dance_Worm",k:"d"},{id:"em_easternbloc",cat:"emote",n:"Eastern Bloc",p:79,v:"Emote_EasternBloc",k:"d"},{id:"em_fancyfeet",cat:"emote",n:"Dream Feet",p:79,v:"Emote_FancyFeet",k:"d"},{id:"em_flippnsexy",cat:"emote",n:"Flippn",p:79,v:"Emote_FlippnSexy",k:"d"},{id:"em_flossdance",cat:"emote",n:"Floss",p:79,v:"Emote_FlossDance",k:"d"},{id:"em_fresh",cat:"emote",n:"Fresh",p:79,v:"Emote_Fresh",k:"d"},{id:"em_groovejam",cat:"emote",n:"Groove Jam",p:79,v:"Emote_GrooveJam",k:"d"},{id:"em_guitar",cat:"emote",n:"Guitar",p:79,v:"Emote_guitar",k:"d"},{id:"em_hillbilly_shuffle",cat:"emote",n:"Shuffle",p:79,v:"Emote_Hillbilly_Shuffle",k:"d"},{id:"em_hip_hop",cat:"emote",n:"Hip Hop",p:79,v:"Emote_Hip_Hop",k:"d"},{id:"em_hula",cat:"emote",n:"Hula Hop",p:79,v:"Emote_Hula",k:"d"},{id:"em_hotstuff",cat:"emote",n:"Hot Stuff",p:79,v:"Emote_Hotstuff",k:"d"},{id:"em_infinidab",cat:"emote",n:"Infinite Dab",p:79,v:"Emote_InfiniDab",k:"d"},{id:"em_intensity",cat:"emote",n:"Intensity",p:79,v:"Emote_Intensity",k:"d"},{id:"em_irishjig",cat:"emote",n:"Turkish Dabke",p:79,v:"Emote_IrishJig",k:"d"},{id:"em_koreaneagle",cat:"emote",n:"Eagle",p:79,v:"Emote_KoreanEagle",k:"d"},{id:"em_kpop",cat:"emote",n:"True Heart",p:79,v:"Emote_Kpop",k:"d"},{id:"em_livinglarge",cat:"emote",n:"Living Large",p:79,v:"Emote_LivingLarge",k:"d"},{id:"em_luchador",cat:"emote",n:"Luchador",p:79,v:"Emote_Luchador",k:"d"},{id:"em_maracas",cat:"emote",n:"Maracas",p:79,v:"Emote_Maracas",k:"d"},{id:"em_mask_off",cat:"emote",n:"Orange Justice",p:79,v:"Emote_Mask_Off",k:"d"},{id:"em_poplock",cat:"emote",n:"Pop Lock",p:79,v:"Emote_PopLock",k:"d"},{id:"em_poprock",cat:"emote",n:"Star Power",p:79,v:"Emote_PopRock",k:"d"},{id:"em_robotdance",cat:"emote",n:"Robot",p:79,v:"Emote_RobotDance",k:"d"},{id:"em_smoothdrive",cat:"emote",n:"Drive Car",p:79,v:"Emote_SmoothDrive",k:"d"},{id:"em_technozombie",cat:"emote",n:"Reanimated",p:79,v:"Emote_TechnoZombie",k:"d"},{id:"em_twist",cat:"emote",n:"Twist",p:79,v:"Emote_Twist",k:"d"},{id:"em_warehousedance",cat:"emote",n:"Ware House",p:79,v:"Emote_WarehouseDance",k:"d"},{id:"em_wiggle",cat:"emote",n:"Wiggle",p:79,v:"Emote_Wiggle",k:"d"},{id:"em_zippy_dance",cat:"emote",n:"Rambunctious",p:79,v:"Emote_Zippy_Dance",k:"d"}
 
  ,{id:"md_neptune",cat:"model",n:"Нептуна",p:499,v:"neptune",r:4},{id:"md_kujousara",cat:"model",n:"Кудзё Сара",p:499,v:"kujousara",r:4},{id:"md_nier2b",cat:"model",n:"2B",p:499,v:"nier2b",r:4},{id:"md_violinist",cat:"model",n:"Скрипачка",p:499,v:"violinist",r:4},{id:"md_jokechrist",cat:"model",n:"Джокер (новогодний)",p:399,v:"jokechrist",r:3}
+ ,{id:"wm_sakura",cat:"wknife",n:"Нож «Сакура»",p:449,v:"sakura",r:4,base:"Штык-нож",lore:"Клинок выковали весной, когда на Мираже зацвела сакура. С тех пор лепестки на рукояти не опадают."},{id:"wm_bayonetprs",cat:"wknife",n:"Штык-нож «Сакура»",p:399,v:"bayonetprs",r:4,base:"Штык-нож",lore:"Парный клинок к «Сакуре»: тот же весенний узор, только длиннее и злее."},{id:"wm_karambitmfsn",cat:"wknife",n:"Керамбит «Ночь»",p:449,v:"karambitmfsn",r:4,base:"Керамбит",lore:"Чёрный, как смоук на миде в три часа ночи. Его не видно, пока не станет поздно."},{id:"wm_karambitjade",cat:"wknife",n:"Керамбит «Нефрит»",p:449,v:"karambitjade",r:4,base:"Керамбит",lore:"Говорят, зелёный камень приносит удачу. Владельцу — точно, противникам — не очень."},{id:"wm_butterflyice",cat:"wknife",n:"Бабочка «Лёд»",p:449,v:"butterflyice",r:4,base:"Нож-бабочка",lore:"Крутится в руке, как снежинка на ветру. Красиво и очень опасно."},{id:"wm_m9pink",cat:"wknife",n:"M9 «Розовый»",p:399,v:"m9pink",r:3,base:"M9 Bayonet",lore:"Яркий, как жвачка, и такой же липкий: если он выбрал тебя, уже не отделаешься."},{id:"wm_bayonetice",cat:"wknife",n:"Штык-нож «Лёд»",p:399,v:"bayonetice",r:3,base:"Штык-нож",lore:"Ледяной штык. Холоднее только взгляд владельца после проигранного пистолетного раунда."},{id:"wm_deaglemari",cat:"wpistol",n:"Desert Eagle «Mari»",p:299,v:"deaglemari",r:3,base:"Desert Eagle",lore:"Тихая и вежливая, но её Desert Eagle всегда говорит громко и один раз."},{id:"wm_glockdoro",cat:"wpistol",n:"Glock «Doro»",p:249,v:"glockdoro",r:2,base:"Glock-18",lore:"Розовый пушистый талисман на затворе. Милый ровно до первого хедшота."},{id:"wm_uspmiyu",cat:"wpistol",n:"USP-S «Miyu»",p:249,v:"uspmiyu",r:2,base:"USP-S",lore:"Глушитель здесь не просто так: никто не должен узнать, кто снял тебя с B."},{id:"wm_akhina",cat:"wgun",n:"AK «Hina»",p:399,v:"akhina",r:4,base:"AK-47",lore:"Крылья, нимб и тридцать патронов. Строгая староста не прощает опозданий на плент."},{id:"wm_aklaffey",cat:"wgun",n:"AK «Laffey»",p:349,v:"aklaffey",r:3,base:"AK-47",lore:"Кажется, что она вот-вот уснёт прямо на точке. Но на спуск жмёт без промаха."},{id:"wm_akvodka",cat:"wgun",n:"AK «Vodka»",p:349,v:"akvodka",r:3,base:"AK-47",lore:"Пережил три сибирские зимы и ни разу не заклинил. Холодный металл, тёплый характер."},{id:"wm_m4reimu",cat:"wgun",n:"M4 «Reimu»",p:349,v:"m4reimu",r:3,base:"M4A1-S",lore:"Жрица храма с красно-белой M4. Изгоняет нечисть и кемперов из тёмных углов."},{id:"wm_m4ice",cat:"wgun",n:"M4 «Лёд»",p:299,v:"m4ice",r:3,base:"M4A1-S",lore:"Покрыта инеем даже летом. Отдача такая же холодная и спокойная, как она сама."},{id:"wm_negevexpress",cat:"wgun",n:"Negev «Экспресс»",p:299,v:"negevexpress",r:3,base:"Negev",lore:"Расписание простое: прибывает на точку и не останавливается, пока не кончится лента."},{id:"wm_mp7miku",cat:"wgun",n:"MP7 «Miku»",p:299,v:"mp7miku",r:3,base:"MP7",lore:"Поёт в микрофон и стреляет в такт. Каждая очередь звучит как припев."},{id:"wm_mp9jxl",cat:"wgun",n:"MP9 «Неон»",p:249,v:"mp9jxl",r:2,base:"MP9",lore:"Светится так ярко, что враги замечают его раньше тебя. Только им это уже не поможет."},{id:"wm_mp9ice",cat:"wgun",n:"MP9 «Лёд»",p:249,v:"mp9ice",r:2,base:"MP9",lore:"Из той же ледяной коллекции. Короткая очередь — и раунд заморожен."},{id:"wm_mp5miyu",cat:"wgun",n:"MP5 «Miyu»",p:249,v:"mp5miyu",r:2,base:"MP5-SD",lore:"Скромная, стесняется собственной тени. Но попадает так, что стесняться приходится тебе."}
 ];
 if(typeof drawTiers==="function")drawTiers();
 const CCAT={emote:["Танцы","В игре: !e — твои танцы, !e 3 — включить"],frame:["Рамки аватара","Обводка аватарки в профиле, рейтинге и джекпоте"],bg:["Фоны профиля","Фон твоего профиля — на всю страницу профиля"],rbg:["Фон в рейтинге","Картинка за твоей карточкой на подиуме, когда ты в топ-3 рейтинга месяца"],rrow:["Полоска в рейтинге","Картинка в твоей строке таблицы рейтинга — видна всем, кто смотрит рейтинг"],
@@ -6673,18 +6709,42 @@ function mdlCard(it){const vip=it.vip,own=vip?hasTier(vip):!!COS.own[it.id],eq=C
   const btn=own?`<div class="md-btns"><button type="button" class="${eq?"ghost":"ghost on"} co-b" data-cs="${it.id}">${eq?"Снять":"Надеть"}</button>${till?`<button type="button" class="ghost co-b md-ext" data-mbuy="${it.id}" title="Продлить" aria-label="Продлить ${esc(it.n)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg></button>`:""}</div>`:`<button type="button" class="steam co-b" data-mbuy="${it.id}">от ${fmt(mdlPrice(it,0))} ₽</button>`;
   return`<article class="md-card ${tier}${eq?" eq":""}${ph?"":" noph"}"><div class="md-ph">${ph?`<img src="img/models/${esc(it.v)}.webp?v=3" alt="${esc(it.n)}" loading="lazy" decoding="async">${MDL_ALT[it.v]?`<img class="md-alt" src="img/models/${MDL_ALT[it.v]}.webp?v=3" alt="" loading="lazy" decoding="async">`:""}`:`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.2" r="2.7"/><path d="M8.4 21v-6.3L6.3 10l3.4-1.7h4.6l3.4 1.7-2.1 4.7V21M10.6 21v-4.8h2.8V21"/></svg>`}${eq?`<span class="md-tag">Надето</span>`:own&&!vip?`<span class="md-tag own">${till?"Куплено":"Навсегда"}</span>`:""}${MDL_ALT[it.v]?`<span class="md-sw" title="Наведи — вторая версия">T / CT</span>`:""}</div>
    <div class="md-in"><span class="md-rar">${rar}</span><b class="md-n">${esc(it.n)}</b>${till?`<span class="md-left">${mdlLeft(till)}</span>`:""}${btn}</div></article>`}
+// модели оружия: продаются на срок, как персонажи; по одной на слот — нож, пистолет, основное оружие
+const MDL_CATS=["model","wknife","wpistol","wgun"];
+const WP_IMG=new Set([]); // фото img/weapons/<ключ>.webp, 16:9 — добавим, когда будут
+const WP_CAT=[["wknife","Ножи"],["wpistol","Пистолеты"],["wgun","Винтовки и ПП"]];
+const WP_SIL={
+  knife:'<path d="M6 25 L36 21.5 L41 19.5 C64 12 92 10.5 114 14 C99 19.5 76 24.5 52 26.5 L41 27 L36 29 L8 31.5 C5 31.5 4 27 6 25 Z"/><path d="M36 17.5 L41 17.5 L41 30.5 L36 30.5 Z"/>',
+  pistol:'<path d="M18 10 L100 10 L102 13 L100 19 L64 19 L60 23 L53 23 L45 37 C44 38.5 43 39 41 39 L31 39 C29 39 28 37.5 29 35.5 L37 19 L18 19 L16 14.5 Z"/><path d="M53 23 C55 27 58 28 61 27"/>',
+  rifle:'<path d="M3 18 L14 16.5 L30 15 L34 12 L72 12 L76 14.5 L101 14.5 L101 12.5 L116 12.5 L116 16.5 L101 17.5 L77 18 L73 21 L67 21 C66 26 64 31 61 35 L54 33 C57 29 58 25 58 21 L47 21 L44 29 L37 29 L39 21 L31 20.5 L9 25.5 L3 24 Z"/>',
+  smg:'<path d="M10 14 L80 14 L84 11.5 L102 11.5 L102 17.5 L84 18 L74 20 L67 20 L65 35 L57 35 L58.5 20 L46 20 L44.5 29 L38 29 L39.5 20 L23 20 L12 24 Z"/>'};
+const wpKind=it=>it.cat==="wknife"?"knife":it.cat==="wpistol"?"pistol":/^MP/.test(it.base||"")?"smg":"rifle";
+const wpMedia=it=>WP_IMG.has(it.v)?`<img src="img/weapons/${esc(it.v)}.webp?v=1" alt="${esc(it.n)}" loading="lazy" decoding="async">`:`<svg class="wp-sil" viewBox="0 0 120 44" aria-hidden="true">${WP_SIL[wpKind(it)]}</svg>`;
+let mdlSub="chars",wpFilter="all";try{mdlSub=localStorage.getItem("tasher_mdlsub")==="weap"?"weap":"chars"}catch(_){}
+function wpCard(it){const own=!!COS.own[it.id],eq=COS.eq[it.cat]===it.id,tier=mdlTier(it),till=own&&COS.until&&COS.until[it.id];
+  const btn=own?`<div class="md-btns"><button type="button" class="${eq?"ghost":"ghost on"} co-b" data-cs="${it.id}">${eq?"Снять":"Надеть"}</button>${till?`<button type="button" class="ghost co-b md-ext" data-mbuy="${it.id}" title="Продлить" aria-label="Продлить ${esc(it.n)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg></button>`:""}</div>`:`<button type="button" class="steam co-b" data-mbuy="${it.id}">от ${fmt(mdlPrice(it,0))} ₽</button>`;
+  return`<article class="wp-card ${tier}${eq?" eq":""}"><div class="wp-ph">${wpMedia(it)}${eq?`<span class="md-tag">Надето</span>`:own?`<span class="md-tag own">Куплено</span>`:""}</div>
+   <div class="wp-in"><div class="wp-meta"><span class="md-rar">${mdlRar(it)}</span><span class="wp-base">${esc(it.base||"")}</span></div><b class="wp-n">${esc(it.n)}</b>${it.lore?`<p class="wp-lore">${esc(it.lore)}</p>`:""}${till?`<span class="md-left">${mdlLeft(till)}</span>`:""}${btn}</div></article>`}
+function drawWeapons(){const cats=wpFilter==="all"?WP_CAT:WP_CAT.filter(c=>c[0]===wpFilter);
+  const f=`<div class="wp-f" role="group" aria-label="Тип оружия">${[["all","Все"],...WP_CAT].map(([k,n])=>`<button type="button" data-wf="${k}" aria-pressed="${wpFilter===k}">${n}</button>`).join("")}</div>`;
+  return`<p class="wp-note">Модель появляется, когда берёшь это оружие в руки. Надеть можно по одной: нож, пистолет и основное оружие.</p>${f}${cats.map(([c,n])=>{const L=CI.filter(x=>x.cat===c).sort((a,b)=>(b.r||0)-(a.r||0)||b.p-a.p||a.n.localeCompare(b.n,"ru"));return L.length?`<h3 class="wp-h">${n}<span>${L.length}</span></h3><div class="wp-grid">${L.map(wpCard).join("")}</div>`:""}).join("")}`}
+$("mdlBox").addEventListener("click",e=>{let b;
+  if(b=e.target.closest("[data-msub]")){mdlSub=b.dataset.msub;try{localStorage.setItem("tasher_mdlsub",mdlSub)}catch(_){}drawModels();return}
+  if(b=e.target.closest("[data-wf]")){wpFilter=b.dataset.wf;keepScroll(drawModels)}});
 // окно покупки модели: срок, цена, продление
 let MM=null;
 function mmDraw(){const it=MM.it,till=COS.until&&COS.until[it.id],k=MM.k,pr=mdlPrice(it,k),base=Math.max(Date.now(),till||0),end=new Date(base+MDL_PER[k][0]*864e5);
-  $("mdlModal").querySelector(".mm").className="sheet mm "+mdlTier(it);
-  $("mmPh").innerHTML=MDL_IMG.has(it.v)?`<img src="img/models/${esc(it.v)}.webp?v=3" alt="">`:`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.2" r="2.7"/><path d="M8.4 21v-6.3L6.3 10l3.4-1.7h4.6l3.4 1.7-2.1 4.7V21M10.6 21v-4.8h2.8V21"/></svg>`;
-  $("mmRar").textContent=mdlRar(it);$("mmT").textContent=it.n;
-  $("mmSt").innerHTML=till?`Модель твоя до <b>${new Date(till).toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"})}</b> — продление добавит дни к сроку`:"Модель сразу наденется — меняется со следующего возрождения";
+  const isW=it.cat!=="model";
+  $("mdlModal").querySelector(".mm").className="sheet mm "+mdlTier(it)+(isW?" wp":"");
+  $("mmLore").hidden=!it.lore;$("mmLore").textContent=it.lore||"";
+  $("mmPh").innerHTML=isW?wpMedia(it):MDL_IMG.has(it.v)?`<img src="img/models/${esc(it.v)}.webp?v=3" alt="">`:`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.2" r="2.7"/><path d="M8.4 21v-6.3L6.3 10l3.4-1.7h4.6l3.4 1.7-2.1 4.7V21M10.6 21v-4.8h2.8V21"/></svg>`;
+  $("mmRar").textContent=mdlRar(it)+(isW&&it.base?" · "+it.base:"");$("mmT").textContent=it.n;
+  $("mmSt").innerHTML=till?`Модель твоя до <b>${new Date(till).toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"})}</b> — продление добавит дни к сроку`:isW?`Модель сразу наденется — появится, когда возьмёшь ${esc(it.base||"это оружие")}`:"Модель сразу наденется — меняется со следующего возрождения";
   const mo=mdlPrice(it,1);
   $("mmPer").innerHTML=MDL_PER.map((p,i)=>{const v=mdlPrice(it,i),save=i===2?Math.round((1-v/(mo*12))*100):0;return`<button type="button" role="radio" aria-checked="${i===k}" data-k="${i}"><span>${p[1]}</span><b>${fmt(v)} ₽</b><small>${save>0?`выгода ${save}%`:`${fmt(Math.round(v/p[0]*10)/10)} ₽ в день`}</small></button>`}).join("");
   $("mmEnd").textContent="Будет действовать до "+end.toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"});
   $("mmBuy").textContent=`${till?"Продлить":"Купить"} за ${fmt(pr)} ₽`;$("mmBal").textContent=`Баланс: ${fmt(ME.balance)} ₽`}
-function mdlOpen(id){const it=CI.find(x=>x.id===id&&x.cat==="model");if(!it||it.vip)return;if(!needLogin())return;MM={it,k:1};mmDraw();$("mdlModal").hidden=false;$("mmBuy").focus()}
+function mdlOpen(id){const it=CI.find(x=>x.id===id&&MDL_CATS.includes(x.cat));if(!it||it.vip)return;if(!needLogin())return;MM={it,k:1};mmDraw();$("mdlModal").hidden=false;$("mmBuy").focus()}
 $("mmPer").onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;MM.k=+b.dataset.k;mmDraw()};
 $("mmPer").onkeydown=e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;e.preventDefault();MM.k=(MM.k+(e.key==="ArrowRight"?1:2))%3;mmDraw();$("mmPer").querySelector(`[data-k="${MM.k}"]`).focus()};
 $("mmClose").onclick=()=>$("mdlModal").hidden=true;
@@ -6692,14 +6752,15 @@ $("mdlModal").onclick=e=>{if(e.target.id==="mdlModal")$("mdlModal").hidden=true}
 $("mmBuy").onclick=async()=>{const it=MM.it,k=MM.k,pr=mdlPrice(it,k),days=MDL_PER[k][0];if(ME.balance<pr){toast(`Не хватает ${fmt(pr-ME.balance)} ₽ — пополни баланс`);return}
   const b=$("mmBuy");b.disabled=true;try{
     if(SRV){const r=await api("/api/shop/model",{id:it.id,days});ME.balance=r.balance;srvCosSet(r.cos);srvPurchasesSet(r.purchases)}
-    else{ME.balance-=pr;walletSave();COS.own[it.id]=1;COS.until=COS.until||{};COS.until[it.id]=Math.max(Date.now(),COS.until[it.id]||0)+days*864e5;COS.eq.model=it.id;cosSave()}
+    else{ME.balance-=pr;walletSave();COS.own[it.id]=1;COS.until=COS.until||{};COS.until[it.id]=Math.max(Date.now(),COS.until[it.id]||0)+days*864e5;COS.eq[it.cat]=it.id;cosSave()}
     $("mdlModal").hidden=true;try{drawMe()}catch(_){}cosRefresh();toast(`${it.n}: ${MDL_PER[k][1].toLowerCase()} — модель надета`)}catch(e){toast(e.message)}finally{b.disabled=false}};
 function drawModels(){const box=$("mdlBox");if(!box)return;const L=CI.filter(x=>x.cat==="model"&&!x.vip).sort((a,b)=>(b.vip?100+TIER_ORD.indexOf(b.vip):0)-(a.vip?100+TIER_ORD.indexOf(a.vip):0)||(b.r||0)-(a.r||0)||b.p-a.p||a.n.localeCompare(b.n,"ru"));
-  box.innerHTML=`<div class="md-head"><span>Модель меняется со следующего возрождения</span><span class="co-bal">Баланс <b>${fmt(ME.balance)} ₽</b></span></div><div class="md-grid">${L.map(mdlCard).join("")}</div>`}
+  const tabs=`<div class="md-top"><div class="md-tabs" role="tablist" aria-label="Модели">${[["chars","Персонажи"],["weap","Оружие"]].map(([k,n])=>`<button type="button" role="tab" data-msub="${k}" aria-selected="${mdlSub===k}">${n}</button>`).join("")}</div><span class="co-bal">Баланс <b>${fmt(ME.balance)} ₽</b></span></div>`;
+  box.innerHTML=tabs+(mdlSub==="weap"?drawWeapons():`<div class="md-head"><span>Модель меняется со следующего возрождения</span></div><div class="md-grid">${L.map(mdlCard).join("")}</div>`)}
 function cosRefresh(){try{drawChip()}catch(e){}if(curView==="shop"&&shopTab==="models"){keepScroll(drawModels);return}if(curView==="clan")keepScroll(drawClanPage);else if(curView==="me")keepScroll(drawMe);else keepScroll(drawCos)}
 document.addEventListener("click",e=>{if(!e.target.closest("#cosBox,#mdlBox,#clanBankBox,#meBody .pf-cos"))return;let b;
   if(b=e.target.closest("[data-mbuy]")){mdlOpen(b.dataset.mbuy);return}
-  if((b=e.target.closest("[data-cs]"))&&(()=>{const it=CI.find(x=>x.id===b.dataset.cs);return it&&it.cat==="model"&&!it.vip&&!COS.own[it.id]})()){mdlOpen(b.dataset.cs);return}
+  if((b=e.target.closest("[data-cs]"))&&(()=>{const it=CI.find(x=>x.id===b.dataset.cs);return it&&MDL_CATS.includes(it.cat)&&!it.vip&&!COS.own[it.id]})()){mdlOpen(b.dataset.cs);return}
   if(b=e.target.closest("[data-cmore]")){const c=b.dataset.cmore;COSX[c]=!COSX[c];cosClamp();return}
   if(b=e.target.closest("[data-cst]")){cosTab=b.dataset.cst;drawCos();return}
   if(e.target.closest("[data-tagt]")){if(!COS.tag)return;if(COS.eq.tag)delete COS.eq.tag;else COS.eq.tag="tag";cosSave();cosRefresh();toast(COS.eq.tag?"Тег надет":"Тег снят");return}
