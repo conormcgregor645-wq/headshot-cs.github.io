@@ -509,6 +509,8 @@ const bal = u => db.prepare("SELECT tk, rub FROM users WHERE id=?").get(u.id);
   const cols = WP.stickerCols([{ n: "G2 Esports | Paris 2023", wear: 0.25 }, null, { n: "Неизвестная", wear: 0 }, { n: "Crown (Foil)", wear: 0 }]);
   ok(cols[0] === "6789;0;0;0;0.25;1;0" && cols[1] === "0;0;0;0;0;0;0" && cols[2] === "0;0;0;0;0;0;0" && cols[3] === "76;0;0;0;0;1;0" && cols.length === 5, "слоты наклеек в формате WeaponPaints", cols);
   const sql = WP.sqlFor("76561198000000001", WP.rowsFor([{ team: "ct", it: { w: "AK-47", s: "Vanilla", wear: 0.1, seed: 1, st: false, stk: [{ n: "Crown (Foil)", wear: 0 }] } }]));
+  const kr = WP.rowsFor([{ team: "ct", it: { w: "Нож-бабочка", s: "Vanilla", wear: 0.1, seed: 1, st: false } }, { team: "ct", knifeCls: "weapon_knife_karambit" }, { team: "t", knifeCls: "weapon_knife_karambit" }, { team: "t", knifeCls: "bad; DROP" }]);
+  ok(kr.knife.length === 2 && kr.knife.every(k => k.cls === "weapon_knife_karambit") && !kr.skins.some(s => s.def === 515), "модель ножа: WeaponPaints выдаёт нож её типа, нож из инвентаря не пишется", kr);
   ok(/COLUMN_NAME = 'weapon_sticker_4'/.test(sql) && /weapon_sticker_0='76;0;0;0;0;1;0'/.test(sql) && /weapon_defindex=7"/.test(sql), "наклейки пишутся, только если в базе есть колонки", sql.slice(-600));
 }
 

@@ -230,10 +230,13 @@ function syncGame(u) {
     // своя модель игрока надета — перчатки в игру не отдаём: на чужой модели они ложатся криво (а на моделях
     // привилегий проступали даже после снятия плагином). Снял модель — перчатки вернутся при следующей синхронизации.
     const fu = db.prepare("SELECT * FROM users WHERE id=?").get(u.id) || u;
-    const noGloves = !!cosState(fu).eq.model;
-    return db.prepare("SELECT l.team, i.w, i.s, i.wear, i.seed, i.st, i.stk FROM loadout l JOIN items i ON i.id=l.item_id WHERE l.user_id=? AND i.state='inv'").all(u.id)
+    const eq = cosState(fu).eq, noGloves = !!eq.model;
+    const kn = eq.wknife && COSM.get(eq.wknife), knifeCls = kn && WKNIFE_CLS[kn.v];
+    const out = db.prepare("SELECT l.team, i.w, i.s, i.wear, i.seed, i.st, i.stk FROM loadout l JOIN items i ON i.id=l.item_id WHERE l.user_id=? AND i.state='inv'").all(u.id)
       .filter(r => !(noGloves && W_CAT.get(r.w) === "gloves"))
       .map(r => ({ team: r.team, it: { w: r.w, s: r.s, wear: r.wear, seed: r.seed, st: !!r.st, stk: stkOf(r) } }));
+    if (knifeCls) out.push({ team: "ct", knifeCls }, { team: "t", knifeCls });
+    return out;
   });
 }
 const pubUser = u => ({ id: u.id, steamid: u.steamid, n: u.name || ("Player" + u.id), av: u.avatar, role: u.role, tk: u.tk, balance: u.rub, created: u.created_at, dailyUsed: u.daily_day === mskDay() });
@@ -882,6 +885,8 @@ const COSM = new Map(JSON.parse(fs.readFileSync(path.join(__dirname, "data", "co
 const COS_EQ_CATS = ["frame", "bg", "rbg", "rrow", "nick", "smoke", "tag", "kill", "snd", "trail", "ptrail", "tracer", "model", "wknife", "wpistol", "wgun"]; // что надевается (свой тег покупается отдельно — /api/cos/tag)
 // продаются на срок: модели персонажей и модели оружия (нож, пистолет, основное — по одной на слот)
 const MDL_CATS = ["model", "wknife", "wpistol", "wgun"];
+// под какой нож сделана модель ножа: WeaponPaints выдаёт нож этого типа, плагин меняет на нём модель
+const WKNIFE_CLS = { sakura: "weapon_bayonet", bayonetprs: "weapon_bayonet", bayonetice: "weapon_bayonet", karambitmfsn: "weapon_knife_karambit", karambitjade: "weapon_knife_karambit", m9pink: "weapon_knife_m9_bayonet", butterflyice: "weapon_knife_butterfly" };
 // модели на срок: цена от базовой цены модели (it.p) — неделя 35 %, месяц 70 %, год 5 цен (на 40 % выгоднее помесячно)
 const MDL_DAYS = { 7: 0.35, 30: 0.7, 365: 5 };
 const mdlPrice = (it, days) => Math.max(19, Math.round(it.p * MDL_DAYS[days] / 10) * 10 - 1);
@@ -891,15 +896,18 @@ function expireModels(force, quiet) {
   const t = now(); if (!force && t - MDL_SWEEP < 5000) return; MDL_SWEEP = t;
   const gone = db.prepare("SELECT user_id, item_id FROM cos_own WHERE until IS NOT NULL AND until<=?").all(t);
   if (!gone.length) return;
+  const resync = new Set();
   tx(db, () => {
     for (const r of gone) {
       db.prepare("DELETE FROM cos_own WHERE user_id=? AND item_id=?").run(r.user_id, r.item_id);
       const u = db.prepare("SELECT cos_eq FROM users WHERE id=?").get(r.user_id); let eq = {}; try { eq = JSON.parse(u && u.cos_eq || "{}"); } catch (e) {}
       const slot = MDL_CATS.find(k => eq[k] === r.item_id);
       if (slot) { delete eq[slot]; db.prepare("UPDATE users SET cos_eq=? WHERE id=?").run(JSON.stringify(eq), r.user_id); }
+      if (slot === "model" || slot === "wknife") resync.add(r.user_id); // перчатки и тип ножа в WeaponPaints
     }
   });
   console.log(`[shop] истёк срок моделей: ${gone.length}`);
+  for (const id of resync) { const u = db.prepare("SELECT * FROM users WHERE id=?").get(id); if (u) try { syncGame(u); } catch (e) {} }
   if (!quiet) styleSync();
 }
 if (require.main === module) setInterval(() => expireModels(true), 60e3).unref();
@@ -1099,6 +1107,7 @@ post("/api/shop/model", ctx => {
   });
   console.log(`[shop] ${u.name}(${u.id}) ${what} за ${price} ₽`);
   styleSync();
+  if (it.cat === "model" || it.cat === "wknife") syncGame(u);
   return { ...out, price, what, purchases: userPurchases(u.id) };
 });
 // свой тег в чате: латиница и цифры, до 6 символов; каждая смена платная, снять — бесплатно
@@ -1139,7 +1148,7 @@ function cosEquip(u, catIn, id, game = false) {
   }
   db.prepare("UPDATE users SET cos_eq=? WHERE id=?").run(JSON.stringify(eq), u.id);
   styleSync();
-  if (catIn === "model") syncGame(u); // перчатки: с моделью — без них, без модели — снова в игре
+  if (catIn === "model" || catIn === "wknife") syncGame(u); // перчатки при модели; тип ножа при модели ножа
   return { cos: userCos({ ...u, cos_eq: JSON.stringify(eq) }), eq };
 }
 post("/api/cos/eq", ctx => cosEquip(needUser(ctx), ctx.body.cat, ctx.body.id));

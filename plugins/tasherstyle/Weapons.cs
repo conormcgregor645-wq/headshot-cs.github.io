@@ -82,6 +82,14 @@ public partial class TasherStyle
 
     private static bool IsSafeName(string s) => s.Length is > 3 and < 64 && s.All(c => char.IsAsciiLetterLower(c) || char.IsAsciiDigit(c) || c == '_');
     private static bool IsKnife(string designer) => designer.Contains("knife") || designer.Contains("bayonet");
+    // у части оружия внутреннее имя общее с другим: USP-S — weapon_hkp2000, M4A1-S — weapon_m4a1, MP5-SD — weapon_mp7,
+    // CZ75-Auto — weapon_p250, R8 — weapon_deagle. Различаются только номером предмета
+    private static string WeaponName(CBasePlayerWeapon w)
+    {
+        ushort def = 0;
+        try { def = w.AttributeManager.Item.ItemDefinitionIndex; } catch { }
+        return def switch { 61 => "weapon_usp_silencer", 60 => "weapon_m4a1_silencer", 23 => "weapon_mp5sd", 63 => "weapon_cz75a", 64 => "weapon_revolver", _ => w.DesignerName };
+    }
 
     private List<WeaponModelCfg> MyWeaponModels(CCSPlayerController p)
     {
@@ -125,7 +133,7 @@ public partial class TasherStyle
                 }
                 else
                 {
-                    var baseName = isCustom ? cur!.Base : w.DesignerName;
+                    var baseName = isCustom ? cur!.Base : WeaponName(w);
                     cfg = mine.FirstOrDefault(c => c.Slot != 2 && c.Base == baseName);
                     if (cfg == null)
                     {
