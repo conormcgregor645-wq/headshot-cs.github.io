@@ -371,13 +371,15 @@ const call = async (cookie, p, body, h = {}) => { const r = await fetch(B + p, b
     // модели оружия: на срок, как персонажи; каждая — в свой слот (нож, пистолет, основное), ключ уходит в игру
     { await call(O4, "/api/admin/balance", { user: wid, cur: "rub", delta: 1000, reason: "тест моделей оружия" });
       const b0 = (await call(W, "/api/me")).j.user.balance;
-      r = await call(W, "/api/shop/cos", { id: "wm_m4ice" }); ok(r.s === 409, "модель оружия не купить навсегда — только на срок", r);
-      r = await call(W, "/api/shop/model", { id: "wm_akhina", days: 30 }); ok(r.s === 200 && r.j.price === 279 && r.j.balance === b0 - 279 && r.j.cos.eq.wgun === "wm_akhina" && r.j.until > Date.now(), "AK «Hina» на 30 дней за 279 ₽ — надета в слот основного", r.j);
-      r = await call(W, "/api/shop/model", { id: "wm_sakura", days: 7 }); ok(r.s === 200 && r.j.cos.eq.wknife === "wm_sakura" && r.j.cos.eq.wgun === "wm_akhina", "нож — в свой слот, основное не снимается", r.j);
+      r = await call(W, "/api/shop/cos", { id: "wm_m4ice" }); ok(r.s === 400 || r.s === 409, "модель оружия не купить навсегда — только на срок", r);
+      r = await call(W, "/api/shop/model", { id: "wm_akhina", days: 30 }); ok(r.s === 200 && r.j.price === 279 && r.j.balance === b0 - 279 && r.j.cos.eq.w_ak47 === "wm_akhina" && r.j.until > Date.now(), "AK «Хина» на 30 дней за 279 ₽ — надета в слот AK-47", r.j);
+      r = await call(W, "/api/shop/model", { id: "wm_mp7miku", days: 7 }); ok(r.s === 200 && r.j.cos.eq.w_mp7 === "wm_mp7miku" && r.j.cos.eq.w_ak47 === "wm_akhina", "MP7 — свой слот, AK не снимается", r.j);
+      r = await call(W, "/api/shop/model", { id: "wm_sakura", days: 7 }); ok(r.s === 200 && r.j.cos.eq.w_knife_ct === "wm_sakura" && r.j.cos.eq.w_knife_t === "wm_sakura", "нож при покупке — за обе стороны", r.j);
       r = await call(W, "/api/shop/model", { id: "wm_akhina", days: 7 }); ok(r.s === 200 && r.j.extended, "повторная покупка продлевает срок", r.j);
-      r = await call(W, "/api/cos/eq", { cat: "wknife", id: null }); ok(r.s === 200 && !r.j.cos.eq.wknife, "нож снимается", r.j);
-      r = await call(W, "/api/cos/eq", { cat: "wknife", id: "wm_sakura" }); ok(r.s === 200 && r.j.cos.eq.wknife === "wm_sakura", "и надевается снова", r.j);
-      r = await call(W, "/api/cos/eq", { cat: "wpistol", id: "wm_deaglemari" }); ok(r.s === 409, "некупленную модель оружия не надеть", r); }
+      r = await call(W, "/api/cos/eq", { cat: "w_knife_t", id: null }); ok(r.s === 200 && !r.j.cos.eq.w_knife_t && r.j.cos.eq.w_knife_ct === "wm_sakura", "нож за Т снимается, за КТ остаётся", r.j);
+      r = await call(W, "/api/cos/eq", { cat: "w_knife_t", id: "wm_sakura" }); ok(r.s === 200 && r.j.cos.eq.w_knife_t === "wm_sakura", "и надевается снова", r.j);
+      r = await call(W, "/api/cos/eq", { cat: "w_mp9", id: "wm_akhina" }); ok(r.s === 400, "модель AK в слот MP9 не надеть", r);
+      r = await call(W, "/api/cos/eq", { cat: "w_deagle", id: "wm_deaglemari" }); ok(r.s === 409, "некупленную модель оружия не надеть", r); }
     // задания дня и данные для команд в игре
     r = (await call(W, "/api/me")).j; ok(r.quests && r.quests.list.length === 3 && r.quests.list.every(x => x.goal > 0 && x.reward > 0 && x.have >= 0) && r.quests.bonusTk === 300 * (r.quests.x || 1), "задания дня в профиле", r.quests);
     r = await call("", "/api/quests"); ok(r.s === 200 && r.j.quests.list.length === 3 && r.j.quests.list.every(x => x.have === 0), "гость видит задания", r.j);

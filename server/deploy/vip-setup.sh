@@ -154,7 +154,7 @@ for k in ("VoiceEnabled", "VoiceSounds", "Adverts", "AdvertMinutes", "Models", "
     if k in old: ts[k] = old[k]
 # названия своих моделей оружия — из каталога сайта (в игре их видно в названии оружия)
 try:
-    cat = {x["v"]: x["n"] for x in json.load(open("/opt/tasher/server/data/cosmetics.json", encoding="utf-8")) if x.get("cat") in ("wknife", "wpistol", "wgun")}
+    cat = {x["v"]: (x.get("base", "") + " | " + x["n"]).strip(" |") for x in json.load(open("/opt/tasher/server/data/cosmetics.json", encoding="utf-8")) if x.get("cat") in ("wknife", "wpistol", "wgun")}
     for k, w in (ts.get("WeaponModels") or {}).items():
         if k in cat: w["Name"] = cat[k]
 except Exception as e: print("названия моделей оружия не обновлены:", e)

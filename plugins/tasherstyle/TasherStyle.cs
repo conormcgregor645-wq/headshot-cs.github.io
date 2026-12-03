@@ -207,7 +207,7 @@ public partial class TasherStyle : BasePlugin, IPluginConfig<StyleConfig>
                     tracer VARCHAR(16) NOT NULL DEFAULT '',
                     mvp_snd VARCHAR(16) NOT NULL DEFAULT '',
                     model VARCHAR(16) NOT NULL DEFAULT '',
-                    wmodel VARCHAR(80) NOT NULL DEFAULT '',
+                    wmodel VARCHAR(255) NOT NULL DEFAULT '',
                     ptrail VARCHAR(16) NOT NULL DEFAULT ''
                 ) DEFAULT CHARSET=utf8mb4";
                 await cmd.ExecuteNonQueryAsync();
@@ -222,13 +222,13 @@ public partial class TasherStyle : BasePlugin, IPluginConfig<StyleConfig>
                     try
                     {
                         await using var alter = c.CreateCommand();
-                        alter.CommandText = $"ALTER TABLE tasher_style ADD COLUMN `{col}` VARCHAR({(col == "wmodel" ? 80 : 16)}) NOT NULL DEFAULT ''";
+                        alter.CommandText = $"ALTER TABLE tasher_style ADD COLUMN `{col}` VARCHAR({(col == "wmodel" ? 255 : 16)}) NOT NULL DEFAULT ''";
                         await alter.ExecuteNonQueryAsync();
                     }
                     catch (Exception e) { ok = false; Logger.LogError("[TASHER Style] не удалось добавить колонку {Col}: {Error}", col, e.Message); }
                 }
-                // wmodel теперь — до трёх ключей через запятую (нож, пистолет, основное): расширяем старую колонку
-                try { await using var mod = c.CreateCommand(); mod.CommandText = "ALTER TABLE tasher_style MODIFY wmodel VARCHAR(80) NOT NULL DEFAULT ''"; await mod.ExecuteNonQueryAsync(); }
+                // wmodel — ключи моделей оружия через запятую (своя на каждое оружие, нож за КТ и за Т): расширяем старую колонку
+                try { await using var mod = c.CreateCommand(); mod.CommandText = "ALTER TABLE tasher_style MODIFY wmodel VARCHAR(255) NOT NULL DEFAULT ''"; await mod.ExecuteNonQueryAsync(); }
                 catch (Exception e) { Logger.LogWarning("[TASHER Style] колонка wmodel: {Error}", e.Message); }
                 _fxColumns = ok;
                 await CreateInfoTablesAsync(c);
