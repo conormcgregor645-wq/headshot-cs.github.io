@@ -140,6 +140,7 @@ public partial class TasherStyle
     public override void Unload(bool hotReload)
     {
         RestoreSpecial();
+        UnhookWeaponGive();
         if (_acqHooked) { try { VirtualFunctions.CCSPlayer_ItemServices_CanAcquireFunc.Unhook(OnCanAcquire, HookMode.Pre); } catch { } _acqHooked = false; }
     }
 
