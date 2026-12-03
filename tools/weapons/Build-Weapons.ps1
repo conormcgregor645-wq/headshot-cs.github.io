@@ -280,6 +280,9 @@ $prefEntries = Get-Children $IL ($prefR[0] + 1) $prefR[1]
 Write-Host ("items_game: разделов items=" + $itemsR[1] + ", предметов=" + $itemEntries.Count + ", префабов=" + $prefEntries.Count) -ForegroundColor DarkGray
 Write-Host ("  первые ключи предметов: " + (@($itemEntries.Keys | Select-Object -First 8) -join ", ")) -ForegroundColor DarkGray
 Write-Host ("  первые ключи префабов: " + (@($prefEntries.Keys | Select-Object -First 5) -join ", ")) -ForegroundColor DarkGray
+$akLines = @(for ($q = 0; $q -lt $IL.Count; $q++) { if ($IL[$q] -match '^\s*"name"\s+"weapon_ak47"\s*$') { $q } })
+Write-Host ("  строк в файле: " + $IL.Count + "; items: " + $itemsR[0] + ".." + $itemsR[1] + "; prefabs: " + $prefR[0] + ".." + $prefR[1] + "; строки name=weapon_ak47: " + ($akLines -join ", ")) -ForegroundColor DarkGray
+Write-Host ("  ключи верхнего уровня: " + (@($top.Keys) -join ", ")) -ForegroundColor DarkGray
 $usedKeys = @{}
 foreach ($k in $itemEntries.Keys) { $usedKeys[$k] = $true }
 $nextKey = 60000
