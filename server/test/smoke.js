@@ -372,7 +372,7 @@ const call = async (cookie, p, body, h = {}) => { const r = await fetch(B + p, b
     { await call(O4, "/api/admin/balance", { user: wid, cur: "rub", delta: 1000, reason: "тест моделей оружия" });
       const b0 = (await call(W, "/api/me")).j.user.balance;
       r = await call(W, "/api/shop/cos", { id: "wm_m4ice" }); ok(r.s === 400 || r.s === 409, "модель оружия не купить навсегда — только на срок", r);
-      r = await call(W, "/api/shop/model", { id: "wm_akhina", days: 30 }); ok(r.s === 200 && r.j.price === 279 && r.j.balance === b0 - 279 && r.j.cos.eq.w_ak47 === "wm_akhina" && r.j.until > Date.now(), "AK «Хина» на 30 дней за 279 ₽ — надета в слот AK-47", r.j);
+      r = await call(W, "/api/shop/model", { id: "wm_akhina", days: 30 }); ok(r.s === 200 && r.j.price === 309 && r.j.balance === b0 - 309 && r.j.cos.eq.w_ak47 === "wm_akhina" && r.j.until > Date.now(), "AK «Хина» на 30 дней за 309 ₽ — надета в слот AK-47", r.j);
       r = await call(W, "/api/shop/model", { id: "wm_mp7miku", days: 7 }); ok(r.s === 200 && r.j.cos.eq.w_mp7 === "wm_mp7miku" && r.j.cos.eq.w_ak47 === "wm_akhina", "MP7 — свой слот, AK не снимается", r.j);
       r = await call(W, "/api/shop/model", { id: "wm_sakura", days: 7 }); ok(r.s === 200 && r.j.cos.eq.w_knife_ct === "wm_sakura" && r.j.cos.eq.w_knife_t === "wm_sakura", "нож при покупке — за обе стороны", r.j);
       r = await call(W, "/api/shop/model", { id: "wm_akhina", days: 7 }); ok(r.s === 200 && r.j.extended, "повторная покупка продлевает срок", r.j);
