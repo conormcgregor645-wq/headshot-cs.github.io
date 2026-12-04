@@ -107,33 +107,63 @@
 .md-tabs button:hover{color:var(--fg)}
 .md-tabs button[aria-selected="true"]{background:var(--accent);color:var(--on-accent)}
 .md-tabs button:active{transform:scale(.97)}
-.wp-note{margin:0 0 12px;color:var(--muted);font-size:14px}
+.wp-note{margin:0 0 16px;color:var(--muted);font-size:14px}
+.wr-l{--rc:#f5c451;--rc2:#ff9b2f}.wr-m{--rc:#ff4d6d;--rc2:#d6246e}.wr-e{--rc:#a970ff;--rc2:#6c4cf5}
+.wp-hero{position:relative;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);margin:0 0 24px;border-radius:20px;overflow:hidden;border:1px solid transparent;background:linear-gradient(#0c0d0a,#0c0d0a) padding-box,linear-gradient(135deg,var(--rc),transparent 36%,transparent 64%,var(--rc2)) border-box;box-shadow:0 34px 90px -44px color-mix(in srgb,var(--rc) 60%,transparent)}
+.wp-hero-ph{position:relative;min-height:340px;overflow:hidden;display:grid;place-items:center;background:radial-gradient(70% 85% at 50% 58%,color-mix(in srgb,var(--rc) 26%,transparent),transparent 70%),#0a0b09}
+.wp-hero-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:wpIn .5s cubic-bezier(.23,1,.32,1)}
+.wp-hero-ph::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 60%,#0c0d0a),radial-gradient(120% 70% at 25% 115%,color-mix(in srgb,var(--rc) 28%,transparent),transparent 60%)}
+@keyframes wpIn{from{opacity:0;transform:scale(1.03)}to{opacity:1;transform:none}}
+.wp-hero-in{position:relative;display:flex;flex-direction:column;gap:10px;padding:28px 28px 24px;background:radial-gradient(90% 70% at 100% 0%,color-mix(in srgb,var(--rc) 14%,transparent),transparent 70%)}
+.wp-kick{font-size:13px;font-weight:700;color:var(--muted)}
+.wp-hero .wp-gem{position:static;align-self:flex-start}
+.wp-hero-n{margin:0;font-size:clamp(28px,3.1vw,42px);font-weight:900;font-style:italic;line-height:1.02;text-wrap:balance}
+.wp-hero-base{margin:-4px 0 0;color:var(--muted);font-weight:700;font-size:15px}
+.wp-hero .wp-foot{margin-top:auto;padding:14px 0 0;border-top:1px solid rgba(255,255,255,.07)}
+.wp-hero .wp-cost b{font-size:24px}
+.wp-thumbs{display:flex;gap:8px;flex-wrap:wrap}
+.wp-thumbs button{position:relative;width:68px;aspect-ratio:16/10;border-radius:9px;overflow:hidden;padding:0;border:1px solid var(--line);background:#0a0b09;opacity:.55;transition:opacity .15s,border-color .15s,transform .15s}
+.wp-thumbs button img,.wp-thumbs button svg{width:100%;height:100%;object-fit:cover}
+.wp-thumbs button:hover{opacity:.9}.wp-thumbs button:active{transform:scale(.96)}
+.wp-thumbs button[aria-pressed="true"]{opacity:1;border-color:var(--rc);box-shadow:0 0 0 1px var(--rc)}
+.wp-bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
 .wp-f{display:flex;gap:6px;flex-wrap:wrap}
-.wp-f button{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:7px 14px;font-weight:700;font-size:13px;transition:border-color .15s,color .15s,background .15s}
-.wp-f button:hover{color:var(--fg)}
+.wp-f button{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:7px 14px;font-weight:700;font-size:13px;transition:border-color .15s,color .15s,background .15s}
+.wp-f button:hover{color:var(--fg)}.wp-f button:active{transform:scale(.97)}
 .wp-f button[aria-pressed="true"]{border-color:var(--accent);color:var(--fg);background:color-mix(in srgb,var(--accent) 12%,transparent)}
-.wp-h{display:flex;align-items:baseline;gap:8px;margin:24px 0 12px;font-size:20px;font-weight:900;font-style:italic}
+.wp-f button i{width:8px;height:8px;transform:rotate(45deg);background:linear-gradient(135deg,var(--rc),var(--rc2));box-shadow:0 0 8px var(--rc)}
+.wp-h{display:flex;align-items:baseline;gap:8px;margin:26px 0 12px;font-size:20px;font-weight:900;font-style:italic}
 .wp-h span{font-size:13px;font-style:normal;font-weight:700;color:var(--muted)}
-.wp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
-.wp-card{--mc:#9aa3ad;position:relative;display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:#0d0e0b;border:1px solid var(--line);transition:transform .2s var(--ease-out,ease-out),border-color .2s,box-shadow .2s}
-.wp-card.t2{--mc:#4dc3ff}.wp-card.t3{--mc:#b06bff}.wp-card.t4{--mc:#f5c451}
-.wp-card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--mc) 60%,transparent);box-shadow:0 20px 40px -22px color-mix(in srgb,var(--mc) 55%,rgba(0,0,0,.8))}
-.wp-card.eq{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
-.wp-ph{position:relative;aspect-ratio:16/9;display:grid;place-items:center;overflow:hidden;background:radial-gradient(70% 85% at 50% 58%,color-mix(in srgb,var(--mc) 30%,transparent),transparent 70%),repeating-linear-gradient(135deg,rgba(255,255,255,.022) 0 2px,transparent 2px 10px),linear-gradient(180deg,#161713,#0a0b09)}
-.wp-ph::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--mc)}
-.wp-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .45s var(--ease-out,ease-out)}
-svg.wp-sil{width:80%;height:auto;margin:0;fill:color-mix(in srgb,var(--mc) 18%,transparent);stroke:color-mix(in srgb,var(--mc) 80%,#fff);stroke-width:1;stroke-linejoin:round;stroke-linecap:round;opacity:.9;filter:drop-shadow(0 8px 20px color-mix(in srgb,var(--mc) 45%,transparent));transition:transform .45s var(--ease-out,ease-out)}
-.wp-card:hover .wp-ph img,.wp-card:hover svg.wp-sil{transform:scale(1.05) rotate(-2deg)}
-.wp-in{display:flex;flex-direction:column;gap:6px;padding:14px 14px 16px;flex:1}
-.wp-meta{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.wp-base{font-size:12px;font-weight:700;color:var(--muted);padding:2px 9px;border:1px solid var(--line);border-radius:999px;white-space:nowrap}
-.wp-n{font-size:19px;font-weight:900;font-style:italic;line-height:1.15;text-wrap:balance}
-.wp-lore{margin:0 0 8px;font-size:13px;line-height:1.5;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.wp-in .co-b{width:100%}.wp-side{font-size:12px;padding-left:6px;padding-right:6px}.wp-in>.co-b,.wp-in>.md-btns{margin-top:auto}
-.mm-lore{margin:0 0 4px;font-size:14px;line-height:1.5;color:var(--fg);opacity:.85;font-style:italic;border-left:2px solid var(--mc);padding-left:10px}
+.wp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.wp-card{position:relative;display:flex;flex-direction:column;border-radius:16px;overflow:hidden;border:1px solid transparent;background:linear-gradient(#0d0e0b,#0d0e0b) padding-box,linear-gradient(160deg,color-mix(in srgb,var(--rc) 75%,transparent),rgba(255,255,255,.06) 34%,rgba(255,255,255,.04) 66%,color-mix(in srgb,var(--rc2) 55%,transparent)) border-box;transition:transform .25s cubic-bezier(.23,1,.32,1),box-shadow .25s}
+.wp-card:hover{transform:translateY(-4px);box-shadow:0 26px 54px -26px color-mix(in srgb,var(--rc) 65%,rgba(0,0,0,.9))}
+.wp-card.eq{box-shadow:0 0 0 2px var(--accent)}
+.wp-shot{position:relative;display:block;width:100%;padding:0;border:0;background:#0a0b09;text-align:left;color:inherit;cursor:pointer;overflow:hidden}
+.wp-shot::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.32),transparent 26%,transparent 50%,rgba(6,7,5,.94))}
+.wr-l .wp-shot::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,228,160,.24) 50%,transparent 65%);transform:translateX(-120%);transition:transform .9s cubic-bezier(.23,1,.32,1)}
+.wr-l:hover .wp-shot::before{transform:translateX(120%)}
+.wp-ph{position:relative;aspect-ratio:16/10;overflow:hidden;display:grid;place-items:center;background:radial-gradient(70% 85% at 50% 58%,color-mix(in srgb,var(--rc) 26%,transparent),transparent 70%),linear-gradient(180deg,#161713,#0a0b09)}
+.wp-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.23,1,.32,1)}
+svg.wp-sil{--mc:var(--rc);width:78%;height:auto;margin:0;fill:color-mix(in srgb,var(--rc) 18%,transparent);stroke:color-mix(in srgb,var(--rc) 80%,#fff);stroke-width:1;stroke-linejoin:round;stroke-linecap:round;opacity:.9;filter:drop-shadow(0 8px 20px color-mix(in srgb,var(--rc) 45%,transparent));transition:transform .5s cubic-bezier(.23,1,.32,1)}
+.wp-card:hover .wp-ph img,.wp-card:hover svg.wp-sil{transform:scale(1.05)}
+.wp-gem{position:absolute;z-index:3;top:12px;left:12px;display:inline-flex;align-items:center;gap:7px;padding:4px 11px 4px 9px;border-radius:999px;font-size:12px;font-weight:800;color:#fff;background:rgba(8,9,7,.62);backdrop-filter:blur(6px);border:1px solid color-mix(in srgb,var(--rc) 55%,transparent)}
+.wp-gem::before{content:"";width:8px;height:8px;transform:rotate(45deg);background:linear-gradient(135deg,var(--rc),var(--rc2));box-shadow:0 0 10px var(--rc)}
+.wp-shot .md-tag{z-index:3;left:auto;right:12px}
+.wp-cap{position:absolute;z-index:3;left:14px;right:14px;bottom:12px;display:flex;flex-direction:column;gap:2px}
+.wp-cap .wp-base{font-size:12px;font-weight:700;color:rgba(255,255,255,.72)}
+.wp-n{font-size:20px;font-weight:900;font-style:italic;line-height:1.1;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.65);text-wrap:balance}
+.wp-foot{display:flex;align-items:center;gap:10px;padding:12px 14px 14px}
+.wp-cost{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.wp-cost b{font-size:17px;font-weight:900;white-space:nowrap}
+.wp-cost span{font-size:12px;color:var(--muted);white-space:nowrap}
+.wp-foot>.md-btns,.wp-foot>.co-b{margin-left:auto}
+.wp-foot .co-b{width:auto;padding-left:16px;padding-right:16px}
+.wp-side{font-size:12px;padding-left:10px!important;padding-right:10px!important}
+.mm.wr-l{--mc:#f5c451}.mm.wr-m{--mc:#ff4d6d}.mm.wr-e{--mc:#a970ff}
 .mm.wp .mm-ph{min-height:300px}
-@media (max-width:640px){.wp-grid{grid-template-columns:1fr}.md-tabs{width:100%}.md-tabs button{flex:1}.mm.wp .mm-ph{min-height:0}}
-@media (prefers-reduced-motion:reduce){.wp-card,.wp-ph img,svg.wp-sil{transition:none}.wp-card:hover,.wp-card:hover .wp-ph img,.wp-card:hover svg.wp-sil{transform:none}}
+@media (max-width:900px){.wp-hero{grid-template-columns:1fr}.wp-hero-ph{min-height:0;aspect-ratio:16/9}.wp-hero-ph::after{background:linear-gradient(180deg,transparent 60%,#0c0d0a)}}
+@media (max-width:640px){.wp-grid{grid-template-columns:1fr}.md-tabs{width:100%}.md-tabs button{flex:1}.mm.wp .mm-ph{min-height:0}.wp-hero-in{padding:18px}.wp-foot{flex-wrap:wrap}}
+@media (prefers-reduced-motion:reduce){.wp-card,.wp-ph img,svg.wp-sil,.wr-l .wp-shot::before,.wp-hero-ph img{transition:none;animation:none}.wp-card:hover,.wp-card:hover .wp-ph img,.wp-card:hover svg.wp-sil{transform:none}.wr-l .wp-shot::before{display:none}}
 </style>
 <style>
 /* Layout: left rail + content; home = live hero (server card + live scoreboard), then daily tasks + map vote, then weekly top */
@@ -3761,6 +3791,7 @@ body{font-family:var(--f-body);-webkit-font-smoothing:antialiased;text-rendering
 .pp-it.tkc .pp-nm{display:none}
 .pp-it.tkc .pp-art{padding-top:0}
 .pp-mdl{display:block;width:120px;height:118px;overflow:hidden}
+.pp-wpn{display:block;width:100%;max-width:150px;aspect-ratio:16/10;overflow:hidden;border-radius:8px}.pp-wpn img{width:100%;height:100%;object-fit:cover}.pp-wpn svg.wp-sil{width:90%;margin:8% auto 0;display:block}
 .pp-mdl img{width:100%;height:100%;object-fit:cover;object-position:50% 8%;border-radius:0;filter:drop-shadow(0 10px 16px rgba(0,0,0,.55))}
 .pp-it.mdl .pp-art{padding:6px 0 0}
 .pp-tier svg{width:54px;height:54px;filter:none}
@@ -5883,6 +5914,10 @@ function ppInfo(rw){
   if(rw.t==="status"){const c=PS_TC[rw.tier]||"#f5c451";return{rc:c,n:rw.tier,k:`Статус · ${rw.d} ${plural(rw.d,"день","дня","дней")}`,art:`<span class="pp-tier" style="color:${c}">${PP_CROWN}</span>`,val:0}}
   if(rw.t==="cos"&&cosI(rw.id)&&cosI(rw.id).cat==="model"){const it=cosI(rw.id),d=rw.d?`${rw.d} ${plural(rw.d,"день","дня","дней")}`:"навсегда";
     return{rc:"#eb4b4b",n:it.n,k:`Модель · ${d}`,art:`<span class="pp-mdl"><img src="img/models/${esc(it.v)}.webp?v=3" alt="" loading="lazy" decoding="async"></span>`,val:0,mdl:1}}
+  if(rw.t==="cos"&&cosI(rw.id)&&["wknife","wpistol","wgun"].includes(cosI(rw.id).cat)){const it=cosI(rw.id),d=rw.d?`${rw.d} ${plural(rw.d,"день","дня","дней")}`:"навсегда",rk=wpRk(it);
+    return{rc:{l:"#e4ae39",m:"#eb4b4b",e:"#a970ff"}[rk],n:it.n,k:`${it.base||"Оружие"} · ${d}`,art:`<span class="pp-wpn">${wpMedia(it)}</span>`,val:0}}
+  if(rw.t==="cos"&&cosI(rw.id)&&cosI(rw.id).cat==="emote"){const it=cosI(rw.id);
+    return{rc:"#d32ce6",n:it.n,k:"Танец · навсегда",art:DANCE_VID.has(it.id)?`<span class="pp-wpn"><img src="img/dances/${esc(it.id)}.webp" alt="" loading="lazy" decoding="async"></span>`:`<svg viewBox="0 0 24 24" class="pp-ic">${PS_IC.cos}</svg>`,val:0}}
   if(rw.t==="cos"){const it=cosI(rw.id);const kind=it?(CCAT[it.cat]||["Оформление"])[0]:"Оформление";
     return{rc:it&&it.ex?"#9fdcff":it&&["kill","frame","bg"].includes(it.cat)?"#d32ce6":"#8847ff",n:it?it.n:"Оформление",k:it&&it.ex?`Эксклюзив · ${kind}`:kind,art:it?`<span class="pp-cos">${cosSwatch(it)}</span>`:`<svg viewBox="0 0 24 24" class="pp-ic">${PS_IC.cos}</svg>`,val:0}}
   if(rw.t==="boost"){const b=PS_BK[rw.k]||["Буст",""];return{rc:"#5ef0c8",n:`Буст на ${rw.h} ч`,k:b[1],art:`<span class="pp-boost"><svg viewBox="0 0 24 24">${PS_IC.boost}</svg><b>${b[0]}</b></span>`,val:0}}
@@ -6557,7 +6592,7 @@ var CI=[
  ,{id:"em_dancemoves",cat:"emote",n:"Dance Moves",p:79,v:"DanceMoves",k:"d"},{id:"em_electroshuffle",cat:"emote",n:"Electro Shuffle",p:79,v:"ElectroShuffle",k:"d"},{id:"em_aerobicchamp",cat:"emote",n:"Aerobic",p:79,v:"Emote_AerobicChamp",k:"d"},{id:"em_boogiedown",cat:"emote",n:"Boogie Down",p:79,v:"Emote_BoogieDown",k:"d"},{id:"em_capoeira",cat:"emote",n:"Capoeira",p:79,v:"Emote_Capoeira",k:"d"},{id:"em_charleston",cat:"emote",n:"Flapper",p:79,v:"Emote_Charleston",k:"d"},{id:"em_chicken",cat:"emote",n:"Chicken",p:79,v:"Emote_Chicken",k:"d"},{id:"em_breakdance",cat:"emote",n:"Break Dance",p:79,v:"Emote_Dance_Breakdance",k:"d"},{id:"em_disco_t3",cat:"emote",n:"Disco Fever",p:79,v:"Emote_Dance_Disco_T3",k:"d"},{id:"em_nobones",cat:"emote",n:"Boneless",p:79,v:"Emote_Dance_NoBones",k:"d"},{id:"em_pump",cat:"emote",n:"Pump",p:79,v:"Emote_Dance_Pump",k:"d"},{id:"em_ridethepony",cat:"emote",n:"Ride The Pony",p:79,v:"Emote_Dance_RideThePony",k:"d"},{id:"em_shoot",cat:"emote",n:"Hype",p:79,v:"Emote_Dance_Shoot",k:"d"},{id:"em_swipeit",cat:"emote",n:"Shake It Up",p:79,v:"Emote_Dance_SwipeIt",k:"d"},{id:"em_dg_disco",cat:"emote",n:"Disco Fever 2",p:79,v:"Emote_DG_Disco",k:"d"},{id:"em_worm",cat:"emote",n:"The Worm",p:79,v:"Emote_Dance_Worm",k:"d"},{id:"em_easternbloc",cat:"emote",n:"Eastern Bloc",p:79,v:"Emote_EasternBloc",k:"d"},{id:"em_fancyfeet",cat:"emote",n:"Dream Feet",p:79,v:"Emote_FancyFeet",k:"d"},{id:"em_flippnsexy",cat:"emote",n:"Flippn",p:79,v:"Emote_FlippnSexy",k:"d"},{id:"em_flossdance",cat:"emote",n:"Floss",p:79,v:"Emote_FlossDance",k:"d"},{id:"em_fresh",cat:"emote",n:"Fresh",p:79,v:"Emote_Fresh",k:"d"},{id:"em_groovejam",cat:"emote",n:"Groove Jam",p:79,v:"Emote_GrooveJam",k:"d"},{id:"em_guitar",cat:"emote",n:"Guitar",p:79,v:"Emote_guitar",k:"d"},{id:"em_hillbilly_shuffle",cat:"emote",n:"Shuffle",p:79,v:"Emote_Hillbilly_Shuffle",k:"d"},{id:"em_hip_hop",cat:"emote",n:"Hip Hop",p:79,v:"Emote_Hip_Hop",k:"d"},{id:"em_hula",cat:"emote",n:"Hula Hop",p:79,v:"Emote_Hula",k:"d"},{id:"em_hotstuff",cat:"emote",n:"Hot Stuff",p:79,v:"Emote_Hotstuff",k:"d"},{id:"em_infinidab",cat:"emote",n:"Infinite Dab",p:79,v:"Emote_InfiniDab",k:"d"},{id:"em_intensity",cat:"emote",n:"Intensity",p:79,v:"Emote_Intensity",k:"d"},{id:"em_irishjig",cat:"emote",n:"Turkish Dabke",p:79,v:"Emote_IrishJig",k:"d"},{id:"em_koreaneagle",cat:"emote",n:"Eagle",p:79,v:"Emote_KoreanEagle",k:"d"},{id:"em_kpop",cat:"emote",n:"True Heart",p:79,v:"Emote_Kpop",k:"d"},{id:"em_livinglarge",cat:"emote",n:"Living Large",p:79,v:"Emote_LivingLarge",k:"d"},{id:"em_luchador",cat:"emote",n:"Luchador",p:79,v:"Emote_Luchador",k:"d"},{id:"em_maracas",cat:"emote",n:"Maracas",p:79,v:"Emote_Maracas",k:"d"},{id:"em_mask_off",cat:"emote",n:"Orange Justice",p:79,v:"Emote_Mask_Off",k:"d"},{id:"em_poplock",cat:"emote",n:"Pop Lock",p:79,v:"Emote_PopLock",k:"d"},{id:"em_poprock",cat:"emote",n:"Star Power",p:79,v:"Emote_PopRock",k:"d"},{id:"em_robotdance",cat:"emote",n:"Robot",p:79,v:"Emote_RobotDance",k:"d"},{id:"em_smoothdrive",cat:"emote",n:"Drive Car",p:79,v:"Emote_SmoothDrive",k:"d"},{id:"em_technozombie",cat:"emote",n:"Reanimated",p:79,v:"Emote_TechnoZombie",k:"d"},{id:"em_twist",cat:"emote",n:"Twist",p:79,v:"Emote_Twist",k:"d"},{id:"em_warehousedance",cat:"emote",n:"Ware House",p:79,v:"Emote_WarehouseDance",k:"d"},{id:"em_wiggle",cat:"emote",n:"Wiggle",p:79,v:"Emote_Wiggle",k:"d"},{id:"em_zippy_dance",cat:"emote",n:"Rambunctious",p:79,v:"Emote_Zippy_Dance",k:"d"}
 
  ,{id:"md_neptune",cat:"model",n:"Нептуна",p:499,v:"neptune",r:4},{id:"md_kujousara",cat:"model",n:"Кудзё Сара",p:499,v:"kujousara",r:4},{id:"md_nier2b",cat:"model",n:"2B",p:499,v:"nier2b",r:4},{id:"md_violinist",cat:"model",n:"Скрипачка",p:499,v:"violinist",r:4},{id:"md_jokechrist",cat:"model",n:"Джокер (новогодний)",p:399,v:"jokechrist",r:3}
- ,{id:"wm_sakura",cat:"wknife",n:"Цветущая сакура",p:399,v:"sakura",r:3,base:"Штык-нож",ws:"knife"},{id:"wm_bayonetprs",cat:"wknife",n:"Алая жрица",p:399,v:"bayonetprs",r:3,base:"Штык-нож",ws:"knife"},{id:"wm_m9pink",cat:"wknife",n:"Белый код",p:399,v:"m9pink",r:3,base:"M9 Bayonet",ws:"knife"},{id:"wm_bayonetice",cat:"wknife",n:"Ангельская лапка",p:449,v:"bayonetice",r:4,base:"Штык-нож",ws:"knife"},{id:"wm_deaglemari",cat:"wpistol",n:"Сакура Мари",p:299,v:"deaglemari",r:3,base:"Desert Eagle",ws:"deagle"},{id:"wm_glockdoro",cat:"wpistol",n:"Розовый плеер",p:249,v:"glockdoro",r:3,base:"Glock-18",ws:"glock"},{id:"wm_uspmiyu",cat:"wpistol",n:"Ледяная Мию",p:249,v:"uspmiyu",r:3,base:"USP-S",ws:"usp"},{id:"wm_akhina",cat:"wgun",n:"Аметистовая Хина",p:399,v:"akhina",r:4,base:"AK-47",ws:"ak47"},{id:"wm_aklaffey",cat:"wgun",n:"Сонная Лаффи",p:349,v:"aklaffey",r:3,base:"AK-47",ws:"ak47"},{id:"wm_akvodka",cat:"wgun",n:"Розовая Водка",p:349,v:"akvodka",r:3,base:"AK-47",ws:"ak47"},{id:"wm_m4reimu",cat:"wgun",n:"Храм Рейму",p:299,v:"m4reimu",r:3,base:"M4A1-S",ws:"m4a1s"},{id:"wm_m4ice",cat:"wgun",n:"Голубая Стелла",p:299,v:"m4ice",r:3,base:"M4A1-S",ws:"m4a1s"},{id:"wm_negevexpress",cat:"wgun",n:"Хайлендер-экспресс",p:349,v:"negevexpress",r:4,base:"Negev",ws:"negev"},{id:"wm_mp7miku",cat:"wgun",n:"Мику 01",p:349,v:"mp7miku",r:4,base:"MP7",ws:"mp7"},{id:"wm_mp9jxl",cat:"wgun",n:"Юная сыщица",p:249,v:"mp9jxl",r:3,base:"MP9",ws:"mp9"},{id:"wm_mp9ice",cat:"wgun",n:"Кошка Стелла",p:249,v:"mp9ice",r:2,base:"MP9",ws:"mp9"},{id:"wm_mp5miyu",cat:"wgun",n:"Хрустальная Мию",p:249,v:"mp5miyu",r:2,base:"MP5-SD",ws:"mp5sd"}
+ ,{id:"wm_sakura",cat:"wknife",n:"Цветущая сакура",p:399,v:"sakura",r:3,base:"Штык-нож",ws:"knife"},{id:"wm_bayonetprs",cat:"wknife",n:"Алая жрица",p:399,v:"bayonetprs",r:3,base:"Штык-нож",ws:"knife"},{id:"wm_m9pink",cat:"wknife",n:"Белый код",p:399,v:"m9pink",r:3,base:"M9 Bayonet",ws:"knife"},{id:"wm_bayonetice",cat:"wknife",n:"Ангельская лапка",p:499,v:"bayonetice",r:4,base:"Штык-нож",ws:"knife"},{id:"wm_deaglemari",cat:"wpistol",n:"Сакура Мари",p:299,v:"deaglemari",r:3,base:"Desert Eagle",ws:"deagle"},{id:"wm_glockdoro",cat:"wpistol",n:"Розовый плеер",p:199,v:"glockdoro",r:2,base:"Glock-18",ws:"glock"},{id:"wm_uspmiyu",cat:"wpistol",n:"Ледяная Мию",p:199,v:"uspmiyu",r:2,base:"USP-S",ws:"usp"},{id:"wm_akhina",cat:"wgun",n:"Аметистовая Хина",p:449,v:"akhina",r:4,base:"AK-47",ws:"ak47"},{id:"wm_aklaffey",cat:"wgun",n:"Сонная Лаффи",p:249,v:"aklaffey",r:2,base:"AK-47",ws:"ak47"},{id:"wm_akvodka",cat:"wgun",n:"Розовая Водка",p:349,v:"akvodka",r:3,base:"AK-47",ws:"ak47"},{id:"wm_m4reimu",cat:"wgun",n:"Храм Рейму",p:349,v:"m4reimu",r:3,base:"M4A1-S",ws:"m4a1s"},{id:"wm_m4ice",cat:"wgun",n:"Голубая Стелла",p:349,v:"m4ice",r:3,base:"M4A1-S",ws:"m4a1s"},{id:"wm_negevexpress",cat:"wgun",n:"Хайлендер-экспресс",p:399,v:"negevexpress",r:4,base:"Negev",ws:"negev"},{id:"wm_mp7miku",cat:"wgun",n:"Мику 01",p:399,v:"mp7miku",r:4,base:"MP7",ws:"mp7"},{id:"wm_mp9jxl",cat:"wgun",n:"Юная сыщица",p:299,v:"mp9jxl",r:3,base:"MP9",ws:"mp9"},{id:"wm_mp9ice",cat:"wgun",n:"Кошка Стелла",p:199,v:"mp9ice",r:2,base:"MP9",ws:"mp9"},{id:"wm_mp5miyu",cat:"wgun",n:"Хрустальная Мию",p:199,v:"mp5miyu",r:2,base:"MP5-SD",ws:"mp5sd"}
 ];
 if(typeof drawTiers==="function")drawTiers();
 const CCAT={emote:["Танцы","В игре: !e — твои танцы, !e 3 — включить"],frame:["Рамки аватара","Обводка аватарки в профиле, рейтинге и джекпоте"],bg:["Фоны профиля","Фон твоего профиля — на всю страницу профиля"],rbg:["Фон в рейтинге","Картинка за твоей карточкой на подиуме, когда ты в топ-3 рейтинга месяца"],rrow:["Полоска в рейтинге","Картинка в твоей строке таблицы рейтинга — видна всем, кто смотрит рейтинг"],
@@ -6723,33 +6758,55 @@ const wpMedia=it=>WP_IMG.has(it.v)?`<img src="img/weapons/${esc(it.v)}.webp?v=1"
 let mdlSub="chars",wpFilter="all";try{mdlSub=localStorage.getItem("tasher_mdlsub")==="weap"?"weap":"chars"}catch(_){}
 // слоты моделей оружия: своё у каждого оружия, нож — отдельно за КТ и за Т
 const wpSlots=it=>it.cat==="wknife"?["w_knife_ct","w_knife_t"]:it.ws?["w_"+it.ws]:[];
-function wpCard(it){const own=!!COS.own[it.id],sl=wpSlots(it),on=sl.filter(k=>COS.eq[k]===it.id),eq=on.length>0,tier=mdlTier(it),till=own&&COS.until&&COS.until[it.id];
+// редкость оружия: легендарный (золото), мифический (алый), эпический (фиолетовый)
+const WP_RAR={l:["Легендарный","wr-l","Легендарные"],m:["Мифический","wr-m","Мифические"],e:["Эпический","wr-e","Эпические"]};
+const wpRk=it=>(it.r||0)>=4?"l":it.r===3?"m":"e";
+const wpRar=it=>WP_RAR[wpRk(it)][0];
+const wpSort=(a,b)=>(b.r||0)-(a.r||0)||b.p-a.p||a.n.localeCompare(b.n,"ru");
+let wpRarF="all",wpHero="";
+// цена или срок + кнопки: купить / надеть / за КТ и за Т / продлить
+function wpActs(it){const own=!!COS.own[it.id],till=own&&COS.until&&COS.until[it.id];
+  const cost=!own?`<div class="wp-cost"><b>от ${fmt(mdlPrice(it,0))} ₽</b><span>за ${MDL_PER[0][1]}</span></div>`:`<div class="wp-cost"><b>Твоё</b><span>${till?mdlLeft(till):"навсегда"}</span></div>`;
   const ext=till?`<button type="button" class="ghost co-b md-ext" data-mbuy="${it.id}" title="Продлить" aria-label="Продлить ${esc(it.n)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg></button>`:"";
-  const btn=!own?`<button type="button" class="steam co-b" data-mbuy="${it.id}">от ${fmt(mdlPrice(it,0))} ₽</button>`
-   :it.cat==="wknife"?`<div class="md-btns">${[["w_knife_ct","КТ"],["w_knife_t","Т"]].map(([k,n])=>`<button type="button" class="${COS.eq[k]===it.id?"ghost":"ghost on"} co-b wp-side" data-weq="${it.id}" data-wslot="${k}" aria-pressed="${COS.eq[k]===it.id}">${COS.eq[k]===it.id?`Снять за ${n}`:`Надеть за ${n}`}</button>`).join("")}${ext}</div>`
-   :`<div class="md-btns"><button type="button" class="${eq?"ghost":"ghost on"} co-b" data-weq="${it.id}" data-wslot="${sl[0]||""}">${eq?"Снять":"Надеть"}</button>${ext}</div>`;
-  const tag=eq?`<span class="md-tag">${it.cat==="wknife"&&on.length===1?(on[0]==="w_knife_ct"?"Надето за КТ":"Надето за Т"):"Надето"}</span>`:own?`<span class="md-tag own">Куплено</span>`:"";
-  return`<article class="wp-card ${tier}${eq?" eq":""}"><div class="wp-ph">${wpMedia(it)}${tag}</div>
-   <div class="wp-in"><div class="wp-meta"><span class="md-rar">${mdlRar(it)}</span><span class="wp-base">${esc(it.base||"")}</span></div><b class="wp-n">${esc(it.n)}</b>${till?`<span class="md-left">${mdlLeft(till)}</span>`:""}${btn}</div></article>`}
+  const sl=wpSlots(it),on=sl.some(k=>COS.eq[k]===it.id);
+  const btn=!own?`<button type="button" class="steam co-b" data-mbuy="${it.id}">Купить</button>`
+   :it.cat==="wknife"?`<div class="md-btns">${[["w_knife_ct","КТ"],["w_knife_t","Т"]].map(([k,n])=>`<button type="button" class="${COS.eq[k]===it.id?"ghost":"ghost on"} co-b wp-side" data-weq="${it.id}" data-wslot="${k}" aria-pressed="${COS.eq[k]===it.id}">${COS.eq[k]===it.id?`Снять ${n}`:`Надеть ${n}`}</button>`).join("")}${ext}</div>`
+   :`<div class="md-btns"><button type="button" class="${on?"ghost":"ghost on"} co-b" data-weq="${it.id}" data-wslot="${sl[0]||""}">${on?"Снять":"Надеть"}</button>${ext}</div>`;
+  return`<div class="wp-foot">${cost}${btn}</div>`}
+function wpTag(it){const own=!!COS.own[it.id],on=wpSlots(it).filter(k=>COS.eq[k]===it.id);
+  return on.length?`<span class="md-tag">${it.cat==="wknife"&&on.length===1?(on[0]==="w_knife_ct"?"Надето за КТ":"Надето за Т"):"Надето"}</span>`:own?`<span class="md-tag own">Куплено</span>`:""}
+function wpCard(it){const eq=wpSlots(it).some(k=>COS.eq[k]===it.id);
+  return`<article class="wp-card ${WP_RAR[wpRk(it)][1]}${eq?" eq":""}"><button type="button" class="wp-shot" data-wview="${it.id}" aria-label="${esc(it.base||"")} ${esc(it.n)} — подробнее"><div class="wp-ph">${wpMedia(it)}</div><span class="wp-gem">${wpRar(it)}</span>${wpTag(it)}<span class="wp-cap"><span class="wp-base">${esc(it.base||"")}</span><b class="wp-n">${esc(it.n)}</b></span></button>${wpActs(it)}</article>`}
+// витрина: одна из легендарных моделей крупно, остальные легендарные — превью для переключения
+function wpHeroHtml(){const L=CI.filter(x=>W_CATS_S.includes(x.cat)&&wpRk(x)==="l").sort((a,b)=>(a.cat==="wgun"?0:1)-(b.cat==="wgun"?0:1)||wpSort(a,b));if(!L.length)return"";
+  const it=L.find(x=>x.id===wpHero)||L[0];
+  return`<section class="wp-hero wr-l" aria-label="Витрина"><div class="wp-hero-ph">${wpMedia(it)}</div><div class="wp-hero-in"><span class="wp-kick">Витрина · легендарные модели</span><span class="wp-gem">${wpRar(it)}</span><h2 class="wp-hero-n">${esc(it.n)}</h2><p class="wp-hero-base">${esc(it.base||"")}</p>
+   ${L.length>1?`<div class="wp-thumbs" role="group" aria-label="Другие легендарные">${L.map(x=>`<button type="button" data-whero="${x.id}" aria-pressed="${x.id===it.id}" aria-label="${esc(x.base||"")} ${esc(x.n)}">${wpMedia(x)}</button>`).join("")}</div>`:""}${wpActs(it)}</div></section>`}
+const W_CATS_S=["wknife","wpistol","wgun"];
+function drawWeapons(){const cats=wpFilter==="all"?WP_CAT:WP_CAT.filter(c=>c[0]===wpFilter);
+  const rf=`<div class="wp-f" role="group" aria-label="Редкость">${[["all","Все редкости",""],...Object.entries(WP_RAR).map(([k,v])=>[k,v[2],v[1]])].map(([k,n,c])=>`<button type="button" class="${c}" data-wr="${k}" aria-pressed="${wpRarF===k}">${c?"<i></i>":""}${n}</button>`).join("")}</div>`;
+  const tf=`<div class="wp-f" role="group" aria-label="Тип оружия">${[["all","Всё оружие"],...WP_CAT].map(([k,n])=>`<button type="button" data-wf="${k}" aria-pressed="${wpFilter===k}">${n}</button>`).join("")}</div>`;
+  const body=cats.map(([c,n])=>{const L=CI.filter(x=>x.cat===c&&(wpRarF==="all"||wpRk(x)===wpRarF)).sort(wpSort);return L.length?`<h3 class="wp-h">${n}<span>${L.length}</span></h3><div class="wp-grid">${L.map(wpCard).join("")}</div>`:""}).join("");
+  return`${wpHeroHtml()}<p class="wp-note">У каждого оружия своя модель — надевай сразу на все. Нож можно выбрать отдельно за КТ и за Т.</p><div class="wp-bar">${rf}${tf}</div>${body||`<p class="wp-note" style="margin-top:20px">Здесь пока пусто — выбери другую редкость или тип оружия.</p>`}`}
 async function wpEquip(it,slot){if(!needLogin())return;const on=COS.eq[slot]===it.id;
   if(!SRV){if(on)delete COS.eq[slot];else COS.eq[slot]=it.id;cosSave();keepScroll(drawModels);return}
   try{const r=await api("/api/cos/eq",{cat:slot,id:on?null:it.id});srvCosSet(r.cos);keepScroll(drawModels);
     const side=slot==="w_knife_ct"?" за КТ":slot==="w_knife_t"?" за Т":"";toast(`${it.n}${side}: ${on?"снято":"надето"}`)}catch(e){toast(e.message)}}
-function drawWeapons(){const cats=wpFilter==="all"?WP_CAT:WP_CAT.filter(c=>c[0]===wpFilter);
-  const f=`<div class="wp-f" role="group" aria-label="Тип оружия">${[["all","Все"],...WP_CAT].map(([k,n])=>`<button type="button" data-wf="${k}" aria-pressed="${wpFilter===k}">${n}</button>`).join("")}</div>`;
-  return`<p class="wp-note">У каждого оружия своя модель — надевай сразу на все. Нож можно выбрать отдельно за КТ и за Т.</p>${f}${cats.map(([c,n])=>{const L=CI.filter(x=>x.cat===c).sort((a,b)=>(b.r||0)-(a.r||0)||b.p-a.p||a.n.localeCompare(b.n,"ru"));return L.length?`<h3 class="wp-h">${n}<span>${L.length}</span></h3><div class="wp-grid">${L.map(wpCard).join("")}</div>`:""}).join("")}`}
 $("mdlBox").addEventListener("click",e=>{let b;
   if(b=e.target.closest("[data-msub]")){mdlSub=b.dataset.msub;try{localStorage.setItem("tasher_mdlsub",mdlSub)}catch(_){}drawModels();return}
   if(b=e.target.closest("[data-wf]")){wpFilter=b.dataset.wf;keepScroll(drawModels);return}
+  if(b=e.target.closest("[data-wr]")){wpRarF=b.dataset.wr;keepScroll(drawModels);return}
+  if(b=e.target.closest("[data-whero]")){wpHero=b.dataset.whero;keepScroll(drawModels);return}
+  if(b=e.target.closest("[data-wview]")){mdlOpen(b.dataset.wview);return}
   if(b=e.target.closest("[data-weq]")){const it=CI.find(x=>x.id===b.dataset.weq);if(!it||!b.dataset.wslot)return;if(!COS.own[it.id]){mdlOpen(it.id);return}if(b.disabled)return;b.disabled=true;wpEquip(it,b.dataset.wslot).finally(()=>{b.disabled=false})}});
 // окно покупки модели: срок, цена, продление
 let MM=null;
 function mmDraw(){const it=MM.it,till=COS.until&&COS.until[it.id],k=MM.k,pr=mdlPrice(it,k),base=Math.max(Date.now(),till||0),end=new Date(base+MDL_PER[k][0]*864e5);
   const isW=it.cat!=="model";
-  $("mdlModal").querySelector(".mm").className="sheet mm "+mdlTier(it)+(isW?" wp":"");
+  $("mdlModal").querySelector(".mm").className="sheet mm "+(isW?WP_RAR[wpRk(it)][1]+" wp":mdlTier(it));
   $("mmLore").hidden=!it.lore;$("mmLore").textContent=it.lore||"";
   $("mmPh").innerHTML=isW?wpMedia(it):MDL_IMG.has(it.v)?`<img src="img/models/${esc(it.v)}.webp?v=3" alt="">`:`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.2" r="2.7"/><path d="M8.4 21v-6.3L6.3 10l3.4-1.7h4.6l3.4 1.7-2.1 4.7V21M10.6 21v-4.8h2.8V21"/></svg>`;
-  $("mmRar").textContent=mdlRar(it)+(isW&&it.base?" · "+it.base:"");$("mmT").textContent=it.n;
+  $("mmRar").textContent=isW?wpRar(it)+(it.base?" · "+it.base:""):mdlRar(it);$("mmT").textContent=it.n;
   $("mmSt").innerHTML=till?`Модель твоя до <b>${new Date(till).toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"})}</b> — продление добавит дни к сроку`:isW?`Модель сразу наденется — появится, когда возьмёшь ${esc(it.base||"это оружие")}`:"Модель сразу наденется — меняется со следующего возрождения";
   const mo=mdlPrice(it,1);
   $("mmPer").innerHTML=MDL_PER.map((p,i)=>{const v=mdlPrice(it,i),save=i===2?Math.round((1-v/(mo*12))*100):0;return`<button type="button" role="radio" aria-checked="${i===k}" data-k="${i}"><span>${p[1]}</span><b>${fmt(v)} ₽</b><small>${save>0?`выгода ${save}%`:`${fmt(Math.round(v/p[0]*10)/10)} ₽ в день`}</small></button>`}).join("");

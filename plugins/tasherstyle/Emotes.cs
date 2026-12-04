@@ -216,70 +216,46 @@ public partial class TasherStyle
         Capabilities.RegisterPluginCapability(DanceStopCap, () => stop);
     }
 
-    // ---------- клавиша F (осмотр оружия): зажать — колесо танцев, дважды — меню ----------
+    // ---------- клавиша F (осмотр оружия): зажать — колесо танцев ----------
     // Сервер не может назначить игроку клавишу (bind), поэтому используем ту, что игра и так присылает: осмотр оружия.
-    private readonly Dictionary<int, (float Held, bool Fired, float LastTap)> _inspect = new();
-    // F «взведена»: видели её отпущенной у живого игрока в команде. При заходе (выбор команды, наблюдение)
-    // поле «зажата F» бывает true само по себе — без этого колесо танцев открывалось при входе на сервер
+    // Зажатие видно по кнопке осмотра в нажатых кнопках игрока (PlayerButtons.Inspect). Меню на F больше нет — только !menu и !vip.
+    private readonly Dictionary<int, (float Held, bool Fired)> _inspect = new();
+    // F «взведена»: видели её отпущенной у живого игрока в команде — иначе колесо могло открыться само при входе
     private readonly HashSet<int> _inspArmed = new();
-    private const float HoldToWheel = 0.35f, DoubleTap = 0.45f;
+    private const float HoldToWheel = 0.35f;
 
     private void LoadDanceKeys()
     {
         RegisterDanceCaps();
         RegisterListener<Listeners.OnTick>(InspectTick);
         RegisterListener<Listeners.OnClientDisconnect>(slot => { _inspect.Remove(slot); _inspArmed.Remove(slot); });
-        RegisterEventHandler<EventInspectWeapon>((e, _) =>
-        {
-            if (e.Userid is not { IsValid: true, IsBot: false } p) return HookResult.Continue;
-            // без поля «зажата F» — двойное F открывает колесо танцев; с ним — меню (если включено в настройках)
-            var cmd = _holdUnknown ? (PrefOn(p.SteamID, OffDanceKey) && _emoteBridge != null ? "css_dw" : "")
-                : ItemOn(p.SteamID, SettingsItems.First(i => i.Bit == OnMenuKey)) ? "css_menu" : "";
-            if (cmd.Length == 0) return HookResult.Continue;
-            var now = Server.CurrentTime;
-            var st = _inspect.GetValueOrDefault(p.Slot);
-            if (now - st.LastTap <= DoubleTap) { st.LastTap = 0; _inspect[p.Slot] = st; Server.NextFrame(() => { if (p.IsValid) p.ExecuteClientCommandFromServer(cmd); }); }
-            else { st.LastTap = now; _inspect[p.Slot] = st; }
-            return HookResult.Continue;
-        });
     }
 
-    // зажата ли F: поле m_bIsHoldingLookAtWeapon у WeaponServices (читаем по схеме игры; если его нет — null,
-    // тогда колесо открывается двойным нажатием F, а меню на F отключается)
-    private bool _holdUnknown;
-    private static bool? HoldingInspect(CCSPlayerPawn pawn)
+    private static bool HoldingInspect(CCSPlayerController p)
     {
-        try
-        {
-            var ws = pawn.WeaponServices;
-            if (ws == null || ws.Handle == IntPtr.Zero) return false;
-            return CounterStrikeSharp.API.Modules.Memory.Schema.GetSchemaValue<bool>(ws.Handle, "CCSPlayer_WeaponServices", "m_bIsHoldingLookAtWeapon");
-        }
-        catch { return null; }
+        try { return (p.Buttons & PlayerButtons.Inspect) != 0; } catch { return false; }
     }
 
     private void InspectTick()
     {
-        if (_holdUnknown || Server.TickCount % 4 != 0) return;
+        if (Server.TickCount % 2 != 0) return;
         foreach (var p in Utilities.GetPlayers())
         {
-            if (p is not { IsValid: true, IsBot: false } || p.PlayerPawn.Value is not { IsValid: true } pawn) continue;
+            if (p is not { IsValid: true, IsBot: false } || p.PlayerPawn.Value is not { IsValid: true }) continue;
             var st = _inspect.GetValueOrDefault(p.Slot);
             // выбирает команду, мёртв или наблюдает — колесо не открываем и ждём, пока F снова будет отпущена
             if (p.TeamNum < 2 || !p.PawnIsAlive)
             {
                 _inspArmed.Remove(p.Slot);
-                if (st.Held > 0 || st.Fired) _inspect[p.Slot] = (0, false, st.LastTap);
+                if (st.Held > 0 || st.Fired) _inspect[p.Slot] = (0, false);
                 continue;
             }
-            var held = HoldingInspect(pawn);
-            if (held == null) { _holdUnknown = true; return; }
-            if (held == false) { _inspArmed.Add(p.Slot); if (st.Held > 0 || st.Fired) _inspect[p.Slot] = (0, false, st.LastTap); continue; }
+            if (!HoldingInspect(p)) { _inspArmed.Add(p.Slot); if (st.Held > 0 || st.Fired) _inspect[p.Slot] = (0, false); continue; }
             if (!_inspArmed.Contains(p.Slot)) continue; // «зажата» с самого появления — это не нажатие
             var now = Server.CurrentTime;
-            if (st.Held <= 0) { _inspect[p.Slot] = (now, false, st.LastTap); continue; }
+            if (st.Held <= 0) { _inspect[p.Slot] = (now, false); continue; }
             if (st.Fired || now - st.Held < HoldToWheel || !PrefOn(p.SteamID, OffDanceKey) || _emoteBridge == null) continue;
-            _inspect[p.Slot] = (st.Held, true, 0); // зажатие — не «двойное нажатие» для меню
+            _inspect[p.Slot] = (st.Held, true);
             p.ExecuteClientCommandFromServer("css_dw");
         }
     }

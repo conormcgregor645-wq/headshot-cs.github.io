@@ -46,10 +46,9 @@ public class MenuManager
 
         LoadSortOrder();
 
-        // TASHER: !vip и !menu открывают одно меню с вкладками (как меню закупки): Привилегия · Настройки · Игра
+        // TASHER: меню открывается только командами !vip и !menu — одно меню с вкладками: Привилегия · Настройки · Игра
         plugin.AddCommand("css_vip", "Меню сервера: привилегия, настройки, рейтинг", (player, _) => OpenHub(player, 0));
         plugin.AddCommand("css_menu", "Меню сервера: привилегия, настройки, рейтинг", (player, _) => OpenHub(player, 1));
-        plugin.AddCommand("css_settings", "Меню сервера: настройки", (player, _) => OpenHub(player, 1));
         // колесо танцев (интерфейс с мышью); без аддона меню — список танцев в чат (!e из TASHER Style)
         foreach (var cmd in new[] { "css_dw", "css_dances", "css_dance" })
             plugin.AddCommand(cmd, "Колесо танцев", (player, _) =>
@@ -175,7 +174,7 @@ public class MenuManager
         ["Урон у прицела"] = ("Цифры урона при попадании", "dmg"), ["Своя модель"] = ("Модель персонажа из магазина", "model"),
         ["Эффект убийства"] = ("Вспышка на месте убийства", "boom"), ["Звук убийства"] = ("Звук при каждом убийстве", "note"),
         ["Трейл за игроком"] = ("Цветной след за спиной", "trail"),
-        ["Танцы на F"] = ("Зажми F — откроется колесо танцев", "star"), ["Меню на F дважды"] = ("Нажми F два раза — откроется это меню", "plus"),
+        ["Танцы на F"] = ("Зажми F — откроется колесо танцев", "star"),
     };
 
     private static T? TryCap<T>(PluginCapability<T> cap) where T : class
@@ -281,12 +280,10 @@ public class MenuManager
             {
                 if (!c.IsValid) return;
                 VIPCore.Menus.TasherHud.Close(c);
-                c.PrintToChat($" {ChatColors.Gold}[TASHER]{ChatColors.Default} Открой консоль (~) и вставь, вместо {ChatColors.Lime}g{ChatColors.Default} и {ChatColors.Lime}m{ChatColors.Default} — любые клавиши:");
+                c.PrintToChat($" {ChatColors.Gold}[TASHER]{ChatColors.Default} Открой консоль (~) и вставь, вместо {ChatColors.Lime}g{ChatColors.Default} — любую клавишу:");
                 c.PrintToChat($" {ChatColors.Lime}bind g css_dw{ChatColors.Default} — колесо танцев");
-                c.PrintToChat($" {ChatColors.Lime}bind m css_menu{ChatColors.Default} — меню сервера");
                 c.PrintToConsole("[TASHER] bind g css_dw    // колесо танцев");
-                c.PrintToConsole("[TASHER] bind m css_menu  // меню сервера");
-            }), "Команды bind для колеса танцев и меню", "kit", "Показать");
+            }), "Команда bind для колеса танцев", "kit", "Показать");
         }
 
         // 3. Игра: рейтинг, TasherCoins, задания, пропуск — ответ приходит в чат
