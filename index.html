@@ -121,13 +121,23 @@
 .anim .md-top,.anim .wp-bar,.anim .wp-h{animation:cardIn .45s cubic-bezier(.23,1,.32,1) backwards}
 @media (prefers-reduced-motion:reduce){.anim :is(.md-card,.wp-card,.em-card,.co-it,.cs-card,.t6,.sv,.a3,.pp-it,.iv,.md-top,.wp-bar,.wp-h){animation:none}}
 /* карточки оружия — как у персонажей: вертикальные, фото сверху, снизу редкость, название, кнопки */
-.md-card.wpc .md-ph{background:#0a0b09}
+/* карточка оружия: картинка и текст — отдельными блоками, текст не закрывает скин */
+.md-card.wpc{aspect-ratio:auto}
+.md-card.wpc .md-ph{position:relative;inset:auto;aspect-ratio:1/1;overflow:hidden;background:#0a0b09}
+.md-card.wpc .md-ph img{object-position:50% 0}
 .md-card.wpc .wpc-bg{object-fit:cover;filter:blur(18px) brightness(.45) saturate(1.2);transform:scale(1.2)}
-.md-card.wpc .wpc-fg{object-fit:contain;object-position:50% 34%;padding:0 6px}
+.md-card.wpc .wpc-fg{object-fit:contain;object-position:50% 50%;padding:0 6px}
 .md-card.wpc:hover .wpc-bg{transform:scale(1.2)}
-.md-card.wpc .md-in{padding-top:28px}
-.wpc-base{margin:-4px 0 2px;font-size:12px;font-weight:700;color:var(--muted)}
-.md-card.wpc .wp-side{flex:1;font-size:12px;padding-left:4px!important;padding-right:4px!important}
+.md-card.wpc .md-in{flex:1;margin-top:0;gap:4px;padding:12px 12px 14px;background:#0b0c09;border-top:1px solid rgba(255,255,255,.06)}
+.md-card.wpc .md-in>.co-b,.md-card.wpc .md-in>.md-btns,.md-card.wpc .wpc-hint{margin-top:auto}
+.md-card.wpc .md-n{margin-bottom:4px;font-size:15px}
+.wpc-base{font-size:12px;font-weight:700;color:var(--muted)}
+.wpc-sides{display:flex;gap:6px;width:100%;align-items:stretch}
+.wpc-sides .co-b.wp-side{flex:1;min-width:0;min-height:40px;padding:8px 6px;font-size:13px;font-weight:800;white-space:nowrap;color:var(--fg);border:1px solid var(--line);background:transparent}
+.wpc-sides .co-b.wp-side:hover{border-color:var(--accent)}
+.wpc-sides .co-b.wp-side[aria-pressed="true"]{background:var(--accent)!important;border-color:var(--accent)!important;color:var(--on-accent)!important}
+.wpc-sides .md-ext{flex:0 0 42px}
+.wpc-hint{font-size:11px;color:var(--muted);margin-top:-2px}
 .mm.wp .mm-ph .wpc-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(18px) brightness(.45);transform:scale(1.2)}
 .mm.wp .mm-ph .wpc-fg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .wp-note{margin:0 0 16px;color:var(--muted);font-size:14px}
@@ -6756,7 +6766,7 @@ function wpPortrait(it){if(WPP_IMG.has(it.v))return`<img src="img/weapons/p/${es
 function wpCard(it){const own=!!COS.own[it.id],till=own&&COS.until&&COS.until[it.id],sl=wpSlots(it),on=sl.filter(k=>COS.eq[k]===it.id),eq=on.length>0;
   const ext=till?`<button type="button" class="ghost co-b md-ext" data-mbuy="${it.id}" title="Продлить" aria-label="Продлить ${esc(it.n)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg></button>`:"";
   const btn=!own?`<button type="button" class="steam co-b" data-mbuy="${it.id}">от ${fmt(mdlPrice(it,0))} ₽</button>`
-   :it.cat==="wknife"?`<div class="md-btns">${[["w_knife_ct","КТ"],["w_knife_t","Т"]].map(([k,n])=>`<button type="button" class="${COS.eq[k]===it.id?"ghost":"ghost on"} co-b wp-side" data-weq="${it.id}" data-wslot="${k}" aria-pressed="${COS.eq[k]===it.id}">${COS.eq[k]===it.id?`Снять ${n}`:`Надеть ${n}`}</button>`).join("")}${ext}</div>`
+   :it.cat==="wknife"?`<span class="wpc-hint">За какую сторону</span><div class="wpc-sides">${[["w_knife_ct","КТ","спецназ"],["w_knife_t","Т","террористов"]].map(([k,n,w])=>{const on=COS.eq[k]===it.id;return`<button type="button" class="ghost co-b wp-side" data-weq="${it.id}" data-wslot="${k}" aria-pressed="${on}" title="${on?"Снять":"Надеть"} за ${w}">${on?"✓ ":""}${n}</button>`}).join("")}${ext}</div>`
    :`<div class="md-btns"><button type="button" class="${eq?"ghost":"ghost on"} co-b" data-weq="${it.id}" data-wslot="${sl[0]||""}">${eq?"Снять":"Надеть"}</button>${ext}</div>`;
   return`<article class="md-card wpc ${WP_TIER[wpRk(it)]}${eq?" eq":""}"><div class="md-ph">${wpPortrait(it)}</div>${wpTag(it)}
    <div class="md-in"><span class="md-rar">${wpRar(it)}</span><span class="wpc-base">${esc(it.base||"")}</span><b class="md-n">${esc(it.n)}</b>${till?`<span class="md-left">${mdlLeft(till)}</span>`:""}${btn}</div></article>`}
