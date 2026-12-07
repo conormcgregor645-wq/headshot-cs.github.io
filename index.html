@@ -6771,11 +6771,9 @@ function wpCard(it){const own=!!COS.own[it.id],till=own&&COS.until&&COS.until[it
   return`<article class="md-card wpc ${WP_TIER[wpRk(it)]}${eq?" eq":""}"><div class="md-ph">${wpPortrait(it)}</div>${wpTag(it)}
    <div class="md-in"><span class="md-rar">${wpRar(it)}</span><span class="wpc-base">${esc(it.base||"")}</span><b class="md-n">${esc(it.n)}</b>${till?`<span class="md-left">${mdlLeft(till)}</span>`:""}${btn}</div></article>`}
 const W_CATS_S=["wknife","wpistol","wgun"];
-function drawWeapons(){const cats=wpFilter==="all"?WP_CAT:WP_CAT.filter(c=>c[0]===wpFilter);
-  const rf=`<div class="wp-f" role="group" aria-label="Редкость">${[["all","Все редкости",""],...Object.entries(WP_RAR).map(([k,v])=>[k,v[2],v[1]])].map(([k,n,c])=>`<button type="button" class="${c}" data-wr="${k}" aria-pressed="${wpRarF===k}">${c?"<i></i>":""}${n}</button>`).join("")}</div>`;
-  const tf=`<div class="wp-f" role="group" aria-label="Тип оружия">${[["all","Всё оружие"],...WP_CAT].map(([k,n])=>`<button type="button" data-wf="${k}" aria-pressed="${wpFilter===k}">${n}</button>`).join("")}</div>`;
-  const body=cats.map(([c,n])=>{const L=CI.filter(x=>x.cat===c&&(wpRarF==="all"||wpRk(x)===wpRarF)).sort(wpSort);return L.length?`<h3 class="wp-h">${n}<span>${L.length}</span></h3><div class="md-grid">${L.map(wpCard).join("")}</div>`:""}).join("");
-  return`<p class="wp-note">У каждого оружия своя модель — надевай сразу на все. Нож можно выбрать отдельно за КТ и за Т.</p><div class="wp-bar">${rf}${tf}</div>${body||`<p class="wp-note" style="margin-top:20px">Здесь пока пусто — выбери другую редкость или тип оружия.</p>`}`}
+function drawWeapons(){const cats=WP_CAT;
+  const body=cats.map(([c,n])=>{const L=CI.filter(x=>x.cat===c).sort(wpSort);return L.length?`<h3 class="wp-h">${n}<span>${L.length}</span></h3><div class="md-grid">${L.map(wpCard).join("")}</div>`:""}).join("");
+  return body||`<p class="wp-note">Моделей оружия пока нет.</p>`}
 async function wpEquip(it,slot){if(!needLogin())return;const on=COS.eq[slot]===it.id;
   if(!SRV){if(on)delete COS.eq[slot];else COS.eq[slot]=it.id;cosSave();keepScroll(drawModels);return}
   try{const r=await api("/api/cos/eq",{cat:slot,id:on?null:it.id});srvCosSet(r.cos);keepScroll(drawModels);
