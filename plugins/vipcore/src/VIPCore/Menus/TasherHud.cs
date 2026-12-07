@@ -922,7 +922,21 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
         var play = Cap(DancePlayCap);
         var err = play == null ? "Танцы на сервере пока выключены" : play(p, w.Items[n].Key);
         if (err.Length == 0) { CloseWheel(p); return; }
-        w.Status = err; RenderWheel(ent, w);
+        w.Status = WheelMsg(err); RenderWheel(ent, w);
+    }
+
+    // текст в центре колеса — короткий: длинные ответы плагина эмоций («[CR-Emotes] Вы должны быть живы…») не влезают в круг
+    private static string WheelMsg(string err)
+    {
+        var s = System.Text.RegularExpressions.Regex.Replace(err, @"\[[^\]]*\]|\{[^}]*\}|[\x01-\x1F]", "").Trim();
+        var l = s.ToLowerInvariant();
+        if (l.Contains("жив")) return "Только живым";
+        if (l.Contains("подожд") || l.Contains("секунд") || l.Contains("кд") || l.Contains("cooldown")) return "Подожди немного";
+        if (l.Contains("не куплен") || l.Contains("купи")) return "Танец не куплен";
+        if (l.Contains("выключ") || l.Contains("отключ")) return "Танцы выключены";
+        if (l.Contains("раунд") || l.Contains("разминк")) return "Сейчас нельзя";
+        if (s.Length == 0) return "Не получилось";
+        return s.Length <= 22 ? s : s[..21].TrimEnd() + "…";
     }
 
     // R закрывает колесо; без нажатий 30 секунд — тоже
