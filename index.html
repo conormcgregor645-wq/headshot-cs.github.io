@@ -6749,7 +6749,7 @@ let wpRarF="all";
 function wpTag(it){const own=!!COS.own[it.id],on=wpSlots(it).filter(k=>COS.eq[k]===it.id);
   return on.length?`<span class="md-tag">${it.cat==="wknife"&&on.length===1?(on[0]==="w_knife_ct"?"Надето за КТ":"Надето за Т"):"Надето"}</span>`:own?`<span class="md-tag own">Куплено</span>`:""}
 // вертикальные фото оружия (как у персонажей): img/weapons/p/<ключ>.webp 600×800 — пока их нет, скриншот целиком на размытом фоне
-const WPP_IMG=new Set(["akhina", "aklaffey", "akvodka", "bayonetice", "deaglemari", "glockdoro", "m4ice", "m4reimu", "m9pink", "mp5miyu", "mp7miku", "mp9ice", "mp9jxl", "negevexpress", "sakura", "uspmiyu"]);
+const WPP_IMG=new Set(["akhina", "aklaffey", "akvodka", "bayonetice", "bayonetprs", "deaglemari", "glockdoro", "m4ice", "m4reimu", "m9pink", "mp5miyu", "mp7miku", "mp9ice", "mp9jxl", "negevexpress", "sakura", "uspmiyu"]);
 const WP_TIER={l:"t4",m:"t5",e:"t3"};
 function wpPortrait(it){if(WPP_IMG.has(it.v))return`<img src="img/weapons/p/${esc(it.v)}.webp?v=1" alt="${esc(it.n)}" loading="lazy" decoding="async">`;
   return WP_IMG.has(it.v)?`<img class="wpc-bg" src="img/weapons/${esc(it.v)}.webp?v=1" alt="" loading="lazy" decoding="async"><img class="wpc-fg" src="img/weapons/${esc(it.v)}.webp?v=1" alt="${esc(it.n)}" loading="lazy" decoding="async">`:wpMedia(it)}
