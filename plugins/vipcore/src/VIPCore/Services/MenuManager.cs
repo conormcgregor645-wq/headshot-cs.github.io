@@ -242,11 +242,7 @@ public class MenuManager
                     Meta(o, dead ? "Ты погиб — вернись в бой прямо сейчас" : "Раз за раунд: погиб — открой меню и возродись", "respawn", dead ? "Возродиться" : "Доступно после смерти");
                 }
             }
-            foreach (var (text, icon) in PerksOf(player, vip, all.Where(f => !ActionFeatures.Contains(f.Name))))
-            {
-                if (hud != null) hud.Perk(text, icon);
-                else menu.AddMenuOption("✓ " + text, (_, _) => { }, true);
-            }
+            // список преимуществ привилегии в меню не показываем — только то, чем можно воспользоваться (раунды, возрождение)
         }
         else
         {
@@ -275,15 +271,6 @@ public class MenuManager
                 var (sd, si) = SettingInfo.GetValueOrDefault(it.Name, ("Личная настройка", "plus"));
                 Meta(so, sd, si);
             }
-            // своя клавиша: сервер не может назначить кнопку сам (CS2 не даёт), поэтому — готовые команды в чат и консоль
-            Meta(menu.AddMenuOption("Своя клавиша", (c, _) =>
-            {
-                if (!c.IsValid) return;
-                VIPCore.Menus.TasherHud.Close(c);
-                c.PrintToChat($" {ChatColors.Gold}[TASHER]{ChatColors.Default} Открой консоль (~) и вставь, вместо {ChatColors.Lime}g{ChatColors.Default} — любую клавишу:");
-                c.PrintToChat($" {ChatColors.Lime}bind g css_dw{ChatColors.Default} — колесо танцев");
-                c.PrintToConsole("[TASHER] bind g css_dw    // колесо танцев");
-            }), "Команда bind для колеса танцев", "kit", "Показать");
         }
 
         // 3. Игра: рейтинг, TasherCoins, задания, пропуск — ответ приходит в чат
