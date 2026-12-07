@@ -107,25 +107,31 @@
 .md-tabs button:hover{color:var(--fg)}
 .md-tabs button[aria-selected="true"]{background:var(--accent);color:var(--on-accent)}
 .md-tabs button:active{transform:scale(.97)}
+/* появление карточек: волной при открытии раздела, вкладки или смене фильтра (не при каждом клике «Надеть») */
+@keyframes cardIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+.anim :is(.md-card,.wp-card,.em-card,.co-it,.cs-card,.t6,.sv,.a3,.pp-it,.iv){animation:cardIn .55s cubic-bezier(.23,1,.32,1) backwards}
+.anim :is(.md-card,.em-card,.co-it,.cs-card,.t6,.sv,.a3,.pp-it,.iv):nth-child(2){animation-delay:.04s}
+.anim :is(.md-card,.em-card,.co-it,.cs-card,.t6,.sv,.a3,.pp-it,.iv):nth-child(3){animation-delay:.08s}
+.anim :is(.md-card,.em-card,.co-it,.cs-card,.t6,.sv,.a3,.pp-it,.iv):nth-child(4){animation-delay:.12s}
+.anim :is(.md-card,.em-card,.co-it,.cs-card,.t6,.sv,.a3,.pp-it,.iv):nth-child(5){animation-delay:.16s}
+.anim :is(.md-card,.em-card,.co-it,.cs-card,.t6,.sv,.a3,.pp-it,.iv):nth-child(6){animation-delay:.2s}
+.anim :is(.md-card,.em-card,.co-it,.cs-card,.t6,.sv,.a3,.pp-it,.iv):nth-child(7){animation-delay:.24s}
+.anim :is(.md-card,.em-card,.co-it,.cs-card,.t6,.sv,.a3,.pp-it,.iv):nth-child(8){animation-delay:.28s}
+.anim :is(.md-card,.em-card,.co-it,.cs-card,.t6,.sv,.a3,.pp-it,.iv):nth-child(n+9){animation-delay:.32s}
+.anim .md-top,.anim .wp-bar,.anim .wp-h{animation:cardIn .45s cubic-bezier(.23,1,.32,1) backwards}
+@media (prefers-reduced-motion:reduce){.anim :is(.md-card,.wp-card,.em-card,.co-it,.cs-card,.t6,.sv,.a3,.pp-it,.iv,.md-top,.wp-bar,.wp-h){animation:none}}
+/* карточки оружия — как у персонажей: вертикальные, фото сверху, снизу редкость, название, кнопки */
+.md-card.wpc .md-ph{background:#0a0b09}
+.md-card.wpc .wpc-bg{object-fit:cover;filter:blur(18px) brightness(.45) saturate(1.2);transform:scale(1.2)}
+.md-card.wpc .wpc-fg{object-fit:contain;object-position:50% 34%;padding:0 6px}
+.md-card.wpc:hover .wpc-bg{transform:scale(1.2)}
+.md-card.wpc .md-in{padding-top:28px}
+.wpc-base{margin:-4px 0 2px;font-size:12px;font-weight:700;color:var(--muted)}
+.md-card.wpc .wp-side{flex:1;font-size:12px;padding-left:4px!important;padding-right:4px!important}
+.mm.wp .mm-ph .wpc-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(18px) brightness(.45);transform:scale(1.2)}
+.mm.wp .mm-ph .wpc-fg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .wp-note{margin:0 0 16px;color:var(--muted);font-size:14px}
 .wr-l{--rc:#f5c451;--rc2:#ff9b2f}.wr-m{--rc:#ff4d6d;--rc2:#d6246e}.wr-e{--rc:#a970ff;--rc2:#6c4cf5}
-.wp-hero{position:relative;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);margin:0 0 24px;border-radius:20px;overflow:hidden;border:1px solid transparent;background:linear-gradient(#0c0d0a,#0c0d0a) padding-box,linear-gradient(135deg,var(--rc),transparent 36%,transparent 64%,var(--rc2)) border-box;box-shadow:0 34px 90px -44px color-mix(in srgb,var(--rc) 60%,transparent)}
-.wp-hero-ph{position:relative;min-height:340px;overflow:hidden;display:grid;place-items:center;background:radial-gradient(70% 85% at 50% 58%,color-mix(in srgb,var(--rc) 26%,transparent),transparent 70%),#0a0b09}
-.wp-hero-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:wpIn .5s cubic-bezier(.23,1,.32,1)}
-.wp-hero-ph::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 60%,#0c0d0a),radial-gradient(120% 70% at 25% 115%,color-mix(in srgb,var(--rc) 28%,transparent),transparent 60%)}
-@keyframes wpIn{from{opacity:0;transform:scale(1.03)}to{opacity:1;transform:none}}
-.wp-hero-in{position:relative;display:flex;flex-direction:column;gap:10px;padding:28px 28px 24px;background:radial-gradient(90% 70% at 100% 0%,color-mix(in srgb,var(--rc) 14%,transparent),transparent 70%)}
-.wp-kick{font-size:13px;font-weight:700;color:var(--muted)}
-.wp-hero .wp-gem{position:static;align-self:flex-start}
-.wp-hero-n{margin:0;font-size:clamp(28px,3.1vw,42px);font-weight:900;font-style:italic;line-height:1.02;text-wrap:balance}
-.wp-hero-base{margin:-4px 0 0;color:var(--muted);font-weight:700;font-size:15px}
-.wp-hero .wp-foot{margin-top:auto;padding:14px 0 0;border-top:1px solid rgba(255,255,255,.07)}
-.wp-hero .wp-cost b{font-size:24px}
-.wp-thumbs{display:flex;gap:8px;flex-wrap:wrap}
-.wp-thumbs button{position:relative;width:68px;aspect-ratio:16/10;border-radius:9px;overflow:hidden;padding:0;border:1px solid var(--line);background:#0a0b09;opacity:.55;transition:opacity .15s,border-color .15s,transform .15s}
-.wp-thumbs button img,.wp-thumbs button svg{width:100%;height:100%;object-fit:cover}
-.wp-thumbs button:hover{opacity:.9}.wp-thumbs button:active{transform:scale(.96)}
-.wp-thumbs button[aria-pressed="true"]{opacity:1;border-color:var(--rc);box-shadow:0 0 0 1px var(--rc)}
 .wp-bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
 .wp-f{display:flex;gap:6px;flex-wrap:wrap}
 .wp-f button{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:7px 14px;font-weight:700;font-size:13px;transition:border-color .15s,color .15s,background .15s}
@@ -134,36 +140,12 @@
 .wp-f button i{width:8px;height:8px;transform:rotate(45deg);background:linear-gradient(135deg,var(--rc),var(--rc2));box-shadow:0 0 8px var(--rc)}
 .wp-h{display:flex;align-items:baseline;gap:8px;margin:26px 0 12px;font-size:20px;font-weight:900;font-style:italic}
 .wp-h span{font-size:13px;font-style:normal;font-weight:700;color:var(--muted)}
-.wp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
-.wp-card{position:relative;display:flex;flex-direction:column;border-radius:16px;overflow:hidden;border:1px solid transparent;background:linear-gradient(#0d0e0b,#0d0e0b) padding-box,linear-gradient(160deg,color-mix(in srgb,var(--rc) 75%,transparent),rgba(255,255,255,.06) 34%,rgba(255,255,255,.04) 66%,color-mix(in srgb,var(--rc2) 55%,transparent)) border-box;transition:transform .25s cubic-bezier(.23,1,.32,1),box-shadow .25s}
-.wp-card:hover{transform:translateY(-4px);box-shadow:0 26px 54px -26px color-mix(in srgb,var(--rc) 65%,rgba(0,0,0,.9))}
-.wp-card.eq{box-shadow:0 0 0 2px var(--accent)}
-.wp-shot{position:relative;display:block;width:100%;padding:0;border:0;background:#0a0b09;text-align:left;color:inherit;cursor:pointer;overflow:hidden}
-.wp-shot::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.32),transparent 26%,transparent 50%,rgba(6,7,5,.94))}
-.wr-l .wp-shot::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,228,160,.24) 50%,transparent 65%);transform:translateX(-120%);transition:transform .9s cubic-bezier(.23,1,.32,1)}
-.wr-l:hover .wp-shot::before{transform:translateX(120%)}
-.wp-ph{position:relative;aspect-ratio:16/10;overflow:hidden;display:grid;place-items:center;background:radial-gradient(70% 85% at 50% 58%,color-mix(in srgb,var(--rc) 26%,transparent),transparent 70%),linear-gradient(180deg,#161713,#0a0b09)}
-.wp-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.23,1,.32,1)}
-svg.wp-sil{--mc:var(--rc);width:78%;height:auto;margin:0;fill:color-mix(in srgb,var(--rc) 18%,transparent);stroke:color-mix(in srgb,var(--rc) 80%,#fff);stroke-width:1;stroke-linejoin:round;stroke-linecap:round;opacity:.9;filter:drop-shadow(0 8px 20px color-mix(in srgb,var(--rc) 45%,transparent));transition:transform .5s cubic-bezier(.23,1,.32,1)}
-.wp-card:hover .wp-ph img,.wp-card:hover svg.wp-sil{transform:scale(1.05)}
-.wp-gem{position:absolute;z-index:3;top:12px;left:12px;display:inline-flex;align-items:center;gap:7px;padding:4px 11px 4px 9px;border-radius:999px;font-size:12px;font-weight:800;color:#fff;background:rgba(8,9,7,.62);backdrop-filter:blur(6px);border:1px solid color-mix(in srgb,var(--rc) 55%,transparent)}
-.wp-gem::before{content:"";width:8px;height:8px;transform:rotate(45deg);background:linear-gradient(135deg,var(--rc),var(--rc2));box-shadow:0 0 10px var(--rc)}
-.wp-shot .md-tag{z-index:3;left:auto;right:12px}
-.wp-cap{position:absolute;z-index:3;left:14px;right:14px;bottom:12px;display:flex;flex-direction:column;gap:2px}
-.wp-cap .wp-base{font-size:12px;font-weight:700;color:rgba(255,255,255,.72)}
-.wp-n{font-size:20px;font-weight:900;font-style:italic;line-height:1.1;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.65);text-wrap:balance}
-.wp-foot{display:flex;align-items:center;gap:10px;padding:12px 14px 14px}
-.wp-cost{display:flex;flex-direction:column;line-height:1.15;min-width:0}
-.wp-cost b{font-size:17px;font-weight:900;white-space:nowrap}
-.wp-cost span{font-size:12px;color:var(--muted);white-space:nowrap}
-.wp-foot>.md-btns,.wp-foot>.co-b{margin-left:auto}
-.wp-foot .co-b{width:auto;padding-left:16px;padding-right:16px}
+svg.wp-sil{--rc:var(--mc);width:78%;height:auto;margin:0;fill:color-mix(in srgb,var(--rc) 18%,transparent);stroke:color-mix(in srgb,var(--rc) 80%,#fff);stroke-width:1;stroke-linejoin:round;stroke-linecap:round;opacity:.9;filter:drop-shadow(0 8px 20px color-mix(in srgb,var(--rc) 45%,transparent));transition:transform .5s cubic-bezier(.23,1,.32,1)}
 .wp-side{font-size:12px;padding-left:10px!important;padding-right:10px!important}
-.mm.wr-l{--mc:#f5c451}.mm.wr-m{--mc:#ff4d6d}.mm.wr-e{--mc:#a970ff}
+.mm.wr-l{--mc:#f5c451}.mm.wr-m{--mc:#ff4d6d}.mm.wr-e{--mc:#b06bff}
 .mm.wp .mm-ph{min-height:300px}
-@media (max-width:900px){.wp-hero{grid-template-columns:1fr}.wp-hero-ph{min-height:0;aspect-ratio:16/9}.wp-hero-ph::after{background:linear-gradient(180deg,transparent 60%,#0c0d0a)}}
-@media (max-width:640px){.wp-grid{grid-template-columns:1fr}.md-tabs{width:100%}.md-tabs button{flex:1}.mm.wp .mm-ph{min-height:0}.wp-hero-in{padding:18px}.wp-foot{flex-wrap:wrap}}
-@media (prefers-reduced-motion:reduce){.wp-card,.wp-ph img,svg.wp-sil,.wr-l .wp-shot::before,.wp-hero-ph img{transition:none;animation:none}.wp-card:hover,.wp-card:hover .wp-ph img,.wp-card:hover svg.wp-sil{transform:none}.wr-l .wp-shot::before{display:none}}
+@media (max-width:640px){.md-tabs{width:100%}.md-tabs button{flex:1}.mm.wp .mm-ph{min-height:0}}
+@media (prefers-reduced-motion:reduce){svg.wp-sil{transition:none}}
 </style>
 <style>
 /* Layout: left rail + content; home = live hero (server card + live scoreboard), then daily tasks + map vote, then weekly top */
@@ -6763,41 +6745,35 @@ const WP_RAR={l:["Легендарный","wr-l","Легендарные"],m:["�
 const wpRk=it=>(it.r||0)>=4?"l":it.r===3?"m":"e";
 const wpRar=it=>WP_RAR[wpRk(it)][0];
 const wpSort=(a,b)=>(b.r||0)-(a.r||0)||b.p-a.p||a.n.localeCompare(b.n,"ru");
-let wpRarF="all",wpHero="";
-// цена или срок + кнопки: купить / надеть / за КТ и за Т / продлить
-function wpActs(it){const own=!!COS.own[it.id],till=own&&COS.until&&COS.until[it.id];
-  const cost=!own?`<div class="wp-cost"><b>от ${fmt(mdlPrice(it,0))} ₽</b><span>за ${MDL_PER[0][1]}</span></div>`:`<div class="wp-cost"><b>Твоё</b><span>${till?mdlLeft(till):"навсегда"}</span></div>`;
-  const ext=till?`<button type="button" class="ghost co-b md-ext" data-mbuy="${it.id}" title="Продлить" aria-label="Продлить ${esc(it.n)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg></button>`:"";
-  const sl=wpSlots(it),on=sl.some(k=>COS.eq[k]===it.id);
-  const btn=!own?`<button type="button" class="steam co-b" data-mbuy="${it.id}">Купить</button>`
-   :it.cat==="wknife"?`<div class="md-btns">${[["w_knife_ct","КТ"],["w_knife_t","Т"]].map(([k,n])=>`<button type="button" class="${COS.eq[k]===it.id?"ghost":"ghost on"} co-b wp-side" data-weq="${it.id}" data-wslot="${k}" aria-pressed="${COS.eq[k]===it.id}">${COS.eq[k]===it.id?`Снять ${n}`:`Надеть ${n}`}</button>`).join("")}${ext}</div>`
-   :`<div class="md-btns"><button type="button" class="${on?"ghost":"ghost on"} co-b" data-weq="${it.id}" data-wslot="${sl[0]||""}">${on?"Снять":"Надеть"}</button>${ext}</div>`;
-  return`<div class="wp-foot">${cost}${btn}</div>`}
+let wpRarF="all";
 function wpTag(it){const own=!!COS.own[it.id],on=wpSlots(it).filter(k=>COS.eq[k]===it.id);
   return on.length?`<span class="md-tag">${it.cat==="wknife"&&on.length===1?(on[0]==="w_knife_ct"?"Надето за КТ":"Надето за Т"):"Надето"}</span>`:own?`<span class="md-tag own">Куплено</span>`:""}
-function wpCard(it){const eq=wpSlots(it).some(k=>COS.eq[k]===it.id);
-  return`<article class="wp-card ${WP_RAR[wpRk(it)][1]}${eq?" eq":""}"><button type="button" class="wp-shot" data-wview="${it.id}" aria-label="${esc(it.base||"")} ${esc(it.n)} — подробнее"><div class="wp-ph">${wpMedia(it)}</div><span class="wp-gem">${wpRar(it)}</span>${wpTag(it)}<span class="wp-cap"><span class="wp-base">${esc(it.base||"")}</span><b class="wp-n">${esc(it.n)}</b></span></button>${wpActs(it)}</article>`}
-// витрина: одна из легендарных моделей крупно, остальные легендарные — превью для переключения
-function wpHeroHtml(){const L=CI.filter(x=>W_CATS_S.includes(x.cat)&&wpRk(x)==="l").sort((a,b)=>(a.cat==="wgun"?0:1)-(b.cat==="wgun"?0:1)||wpSort(a,b));if(!L.length)return"";
-  const it=L.find(x=>x.id===wpHero)||L[0];
-  return`<section class="wp-hero wr-l" aria-label="Витрина"><div class="wp-hero-ph">${wpMedia(it)}</div><div class="wp-hero-in"><span class="wp-kick">Витрина · легендарные модели</span><span class="wp-gem">${wpRar(it)}</span><h2 class="wp-hero-n">${esc(it.n)}</h2><p class="wp-hero-base">${esc(it.base||"")}</p>
-   ${L.length>1?`<div class="wp-thumbs" role="group" aria-label="Другие легендарные">${L.map(x=>`<button type="button" data-whero="${x.id}" aria-pressed="${x.id===it.id}" aria-label="${esc(x.base||"")} ${esc(x.n)}">${wpMedia(x)}</button>`).join("")}</div>`:""}${wpActs(it)}</div></section>`}
+// вертикальные фото оружия (как у персонажей): img/weapons/p/<ключ>.webp 600×800 — пока их нет, скриншот целиком на размытом фоне
+const WPP_IMG=new Set([]);
+const WP_TIER={l:"t4",m:"t5",e:"t3"};
+function wpPortrait(it){if(WPP_IMG.has(it.v))return`<img src="img/weapons/p/${esc(it.v)}.webp?v=1" alt="${esc(it.n)}" loading="lazy" decoding="async">`;
+  return WP_IMG.has(it.v)?`<img class="wpc-bg" src="img/weapons/${esc(it.v)}.webp?v=1" alt="" loading="lazy" decoding="async"><img class="wpc-fg" src="img/weapons/${esc(it.v)}.webp?v=1" alt="${esc(it.n)}" loading="lazy" decoding="async">`:wpMedia(it)}
+function wpCard(it){const own=!!COS.own[it.id],till=own&&COS.until&&COS.until[it.id],sl=wpSlots(it),on=sl.filter(k=>COS.eq[k]===it.id),eq=on.length>0;
+  const ext=till?`<button type="button" class="ghost co-b md-ext" data-mbuy="${it.id}" title="Продлить" aria-label="Продлить ${esc(it.n)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg></button>`:"";
+  const btn=!own?`<button type="button" class="steam co-b" data-mbuy="${it.id}">от ${fmt(mdlPrice(it,0))} ₽</button>`
+   :it.cat==="wknife"?`<div class="md-btns">${[["w_knife_ct","КТ"],["w_knife_t","Т"]].map(([k,n])=>`<button type="button" class="${COS.eq[k]===it.id?"ghost":"ghost on"} co-b wp-side" data-weq="${it.id}" data-wslot="${k}" aria-pressed="${COS.eq[k]===it.id}">${COS.eq[k]===it.id?`Снять ${n}`:`Надеть ${n}`}</button>`).join("")}${ext}</div>`
+   :`<div class="md-btns"><button type="button" class="${eq?"ghost":"ghost on"} co-b" data-weq="${it.id}" data-wslot="${sl[0]||""}">${eq?"Снять":"Надеть"}</button>${ext}</div>`;
+  return`<article class="md-card wpc ${WP_TIER[wpRk(it)]}${eq?" eq":""}"><div class="md-ph">${wpPortrait(it)}</div>${wpTag(it)}
+   <div class="md-in"><span class="md-rar">${wpRar(it)}</span><span class="wpc-base">${esc(it.base||"")}</span><b class="md-n">${esc(it.n)}</b>${till?`<span class="md-left">${mdlLeft(till)}</span>`:""}${btn}</div></article>`}
 const W_CATS_S=["wknife","wpistol","wgun"];
 function drawWeapons(){const cats=wpFilter==="all"?WP_CAT:WP_CAT.filter(c=>c[0]===wpFilter);
   const rf=`<div class="wp-f" role="group" aria-label="Редкость">${[["all","Все редкости",""],...Object.entries(WP_RAR).map(([k,v])=>[k,v[2],v[1]])].map(([k,n,c])=>`<button type="button" class="${c}" data-wr="${k}" aria-pressed="${wpRarF===k}">${c?"<i></i>":""}${n}</button>`).join("")}</div>`;
   const tf=`<div class="wp-f" role="group" aria-label="Тип оружия">${[["all","Всё оружие"],...WP_CAT].map(([k,n])=>`<button type="button" data-wf="${k}" aria-pressed="${wpFilter===k}">${n}</button>`).join("")}</div>`;
-  const body=cats.map(([c,n])=>{const L=CI.filter(x=>x.cat===c&&(wpRarF==="all"||wpRk(x)===wpRarF)).sort(wpSort);return L.length?`<h3 class="wp-h">${n}<span>${L.length}</span></h3><div class="wp-grid">${L.map(wpCard).join("")}</div>`:""}).join("");
-  return`${wpHeroHtml()}<p class="wp-note">У каждого оружия своя модель — надевай сразу на все. Нож можно выбрать отдельно за КТ и за Т.</p><div class="wp-bar">${rf}${tf}</div>${body||`<p class="wp-note" style="margin-top:20px">Здесь пока пусто — выбери другую редкость или тип оружия.</p>`}`}
+  const body=cats.map(([c,n])=>{const L=CI.filter(x=>x.cat===c&&(wpRarF==="all"||wpRk(x)===wpRarF)).sort(wpSort);return L.length?`<h3 class="wp-h">${n}<span>${L.length}</span></h3><div class="md-grid">${L.map(wpCard).join("")}</div>`:""}).join("");
+  return`<p class="wp-note">У каждого оружия своя модель — надевай сразу на все. Нож можно выбрать отдельно за КТ и за Т.</p><div class="wp-bar">${rf}${tf}</div>${body||`<p class="wp-note" style="margin-top:20px">Здесь пока пусто — выбери другую редкость или тип оружия.</p>`}`}
 async function wpEquip(it,slot){if(!needLogin())return;const on=COS.eq[slot]===it.id;
   if(!SRV){if(on)delete COS.eq[slot];else COS.eq[slot]=it.id;cosSave();keepScroll(drawModels);return}
   try{const r=await api("/api/cos/eq",{cat:slot,id:on?null:it.id});srvCosSet(r.cos);keepScroll(drawModels);
     const side=slot==="w_knife_ct"?" за КТ":slot==="w_knife_t"?" за Т":"";toast(`${it.n}${side}: ${on?"снято":"надето"}`)}catch(e){toast(e.message)}}
 $("mdlBox").addEventListener("click",e=>{let b;
-  if(b=e.target.closest("[data-msub]")){mdlSub=b.dataset.msub;try{localStorage.setItem("tasher_mdlsub",mdlSub)}catch(_){}drawModels();return}
-  if(b=e.target.closest("[data-wf]")){wpFilter=b.dataset.wf;keepScroll(drawModels);return}
-  if(b=e.target.closest("[data-wr]")){wpRarF=b.dataset.wr;keepScroll(drawModels);return}
-  if(b=e.target.closest("[data-whero]")){wpHero=b.dataset.whero;keepScroll(drawModels);return}
-  if(b=e.target.closest("[data-wview]")){mdlOpen(b.dataset.wview);return}
+  if(b=e.target.closest("[data-msub]")){mdlSub=b.dataset.msub;try{localStorage.setItem("tasher_mdlsub",mdlSub)}catch(_){}drawModels();animIn($("mdlBox"));return}
+  if(b=e.target.closest("[data-wf]")){wpFilter=b.dataset.wf;keepScroll(drawModels);animIn($("mdlBox"));return}
+  if(b=e.target.closest("[data-wr]")){wpRarF=b.dataset.wr;keepScroll(drawModels);animIn($("mdlBox"));return}
   if(b=e.target.closest("[data-weq]")){const it=CI.find(x=>x.id===b.dataset.weq);if(!it||!b.dataset.wslot)return;if(!COS.own[it.id]){mdlOpen(it.id);return}if(b.disabled)return;b.disabled=true;wpEquip(it,b.dataset.wslot).finally(()=>{b.disabled=false})}});
 // окно покупки модели: срок, цена, продление
 let MM=null;
@@ -6805,7 +6781,7 @@ function mmDraw(){const it=MM.it,till=COS.until&&COS.until[it.id],k=MM.k,pr=mdlP
   const isW=it.cat!=="model";
   $("mdlModal").querySelector(".mm").className="sheet mm "+(isW?WP_RAR[wpRk(it)][1]+" wp":mdlTier(it));
   $("mmLore").hidden=!it.lore;$("mmLore").textContent=it.lore||"";
-  $("mmPh").innerHTML=isW?wpMedia(it):MDL_IMG.has(it.v)?`<img src="img/models/${esc(it.v)}.webp?v=3" alt="">`:`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.2" r="2.7"/><path d="M8.4 21v-6.3L6.3 10l3.4-1.7h4.6l3.4 1.7-2.1 4.7V21M10.6 21v-4.8h2.8V21"/></svg>`;
+  $("mmPh").innerHTML=isW?wpPortrait(it):MDL_IMG.has(it.v)?`<img src="img/models/${esc(it.v)}.webp?v=3" alt="">`:`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.2" r="2.7"/><path d="M8.4 21v-6.3L6.3 10l3.4-1.7h4.6l3.4 1.7-2.1 4.7V21M10.6 21v-4.8h2.8V21"/></svg>`;
   $("mmRar").textContent=isW?wpRar(it)+(it.base?" · "+it.base:""):mdlRar(it);$("mmT").textContent=it.n;
   $("mmSt").innerHTML=till?`Модель твоя до <b>${new Date(till).toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"})}</b> — продление добавит дни к сроку`:isW?`Модель сразу наденется — появится, когда возьмёшь ${esc(it.base||"это оружие")}`:"Модель сразу наденется — меняется со следующего возрождения";
   const mo=mdlPrice(it,1);
@@ -6892,8 +6868,10 @@ document.addEventListener("click",async e=>{if(!e.target.closest("#emoBox"))retu
     if(ME.balance<it.p){toast(`Не хватает ${fmt(it.p-ME.balance)} ₽ — пополни баланс`);return}if(!armed(b,`Купить за ${fmt(it.p)} ₽?`))return;b.disabled=true;
     try{const r=await api("/api/shop/emote",{id:it.id});ME.balance=r.balance;srvCosSet(r.cos);srvPurchasesSet(r.purchases);drawChip();keepScroll(drawEmotes);const n=(COS.em||[]).indexOf(it.id)+1;toast(`«${it.n}» твой — в игре !e ${n}`)}catch(err){toast(err.message);if(b.isConnected)b.disabled=false}}});
 let shopTab="tiers";
+// волна появления карточек в контейнере (класс снимается, чтобы перерисовка при «Надеть» не мигала)
+function animIn(el){if(!el)return;el.classList.remove("anim");void el.offsetWidth;el.classList.add("anim");clearTimeout(el._anT);el._anT=setTimeout(()=>el.classList.remove("anim"),1600)}
 function setShopTab(t){shopTab=t;document.querySelectorAll("[data-shopt]").forEach(b=>b.setAttribute("aria-selected",b.dataset.shopt===t));document.querySelectorAll('#v-shop .shop-pane').forEach(p=>p.hidden=p.dataset.pane!==t);if(t==="style")drawCos();if(t==="models")drawModels();if(t==="emotes")drawEmotes()}
-document.addEventListener("click",e=>{const b=e.target.closest("[data-shopt]");if(b)setShopTab(b.dataset.shopt)});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-shopt]");if(b){setShopTab(b.dataset.shopt);animIn(document.querySelector(`#v-shop .shop-pane[data-pane="${b.dataset.shopt}"]`))}});
 
 const VIEWS=["play","public","me","player","clan","case","wheel","quests","pass","market","upgrade","inventory","jackpot","support","tickets","shop","skins","stats","clans","ach","bans","rules","admin","offer","privacy","consent","404"];
 let curView="play";
@@ -6904,7 +6882,7 @@ function route(forced){try{closeProfile()}catch(e){}["modal","srvModal","cmdModa
   if(SRV&&h==="admin"&&!isStaff())h="play";
   if(h==="style"){h="shop";shopTab="style"}
   let v=viewFrom(h);if(v==="player"&&!PFN)v="stats";if(v==="clan"&&CLN==null)v="clans";if(v==="case"&&CZ==null)v="skins";if(v==="tickets"&&!isOwner())v="404";curView=v;
-  VIEWS.forEach(x=>$("v-"+x).hidden=x!==v);
+  VIEWS.forEach(x=>$("v-"+x).hidden=x!==v);animIn($("v-"+v));
   {const el=$("v-"+v);el.classList.remove("enter");void el.offsetWidth;el.classList.add("enter");setTimeout(()=>el.classList.remove("enter"),900);let k=0;el.querySelectorAll(".t6,.srv,.a3,.tc,.ccard,.wcard,.hn,.nw,.mode-card,.pm").forEach(c=>{c.style.setProperty("--i",Math.min(k++,14))})}
   document.querySelectorAll("#mainnav a,.adm-link,.tb-ic[data-v]").forEach(a=>a.classList.toggle("on",a.dataset.v===(v==="public"?"play":v==="case"?"skins":v)));
   try{closeUm()}catch(e){}

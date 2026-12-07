@@ -6,7 +6,7 @@
 //    без удаления и повторной выдачи (это роняло игру и сервер). Если оружие в руках — переключаем на прошлое
 //    и обратно, чтобы обновилась модель от первого лица. Нож — через 1,5 с после возрождения (после WeaponPaints),
 //    пистолет/автомат — когда у игрока появляется оружие класса Base; первые 1,5 с раунда ничего не трогаем.
-//    Если оружие со своей моделью поднял игрок без неё — возвращаем обычную запись (Base).
+//    Поднятое оружие сохраняет модель того, чьё оно было (как скин в CS): своё оружие других игроков не трогаем.
 //  • запись в vdata — копия записи того оружия, под чей скелет сделана модель (кукри — "526", Desert Eagle — "1"…),
 //    иначе анимации не совпадут и игра может упасть. Это делает tools/weapons/Build-Weapons.ps1, он же печатает
 //    готовые команды weapon-model-add.sh с правильными Base и Def.
@@ -189,15 +189,11 @@ public partial class TasherStyle
                 }
                 else
                 {
-                    var baseName = isCustom ? cur!.Base : WeaponName(w);
-                    cfg = mine.FirstOrDefault(c => c.Slot != 2 && c.Base == baseName);
-                    if (cfg == null)
-                    {
-                        // оружие со своей моделью поднял игрок без неё — возвращаем обычную запись
-                        if (isCustom) { Revert(w, cur!); if (active != null && active.Index == w.Index) activeChanged = true; }
-                        continue;
-                    }
-                    if (isCustom && cur!.Vdata == cfg.Vdata) continue;
+                    // оружие уже со своей моделью (своё или поднятое у другого) не трогаем — как скин в CS:
+                    // поднял чужой ствол — у тебя и у всех он остаётся с моделью того, кто его купил
+                    if (isCustom) continue;
+                    cfg = mine.FirstOrDefault(c => c.Slot != 2 && c.Base == WeaponName(w));
+                    if (cfg == null) continue;
                 }
                 Fresh(w, cfg);
                 if (active != null && active.Index == w.Index) activeChanged = true;
@@ -205,14 +201,6 @@ public partial class TasherStyle
             if (activeChanged) Redeploy(p);
         }
         catch (Exception ex) { Logger.LogWarning("[TASHER Style] модели оружия: {Error}", ex.Message); }
-    }
-
-    private void Revert(CBasePlayerWeapon w, WeaponModelCfg cur)
-    {
-        _customWeapons.Remove(w.Index);
-        Logger.LogInformation("[TASHER Style] оружие: ent {Index} → {Base} (обычная модель)", w.Index, cur.Base);
-        try { w.AcceptInput("ChangeSubclass", value: cur.Base); w.AttributeManager.Item.CustomNameOverride = ""; }
-        catch (Exception ex) { Logger.LogWarning("[TASHER Style] обычная модель {Base}: {Error}", cur.Base, ex.Message); }
     }
 
     // модель в руках обновляется, когда оружие заново берут в руки: переключаем на прошлое оружие и обратно
