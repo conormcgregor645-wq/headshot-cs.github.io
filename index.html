@@ -3688,7 +3688,10 @@ body{font-variant-numeric:tabular-nums}
 .hm-m:hover .hm-qp:disabled{opacity:.6}
 .hm-m.soon .hm-art{filter:grayscale(.65) brightness(.55)}
 .hm-m.soon .hm-sel{cursor:default}.hm-m.soon .hm-sel b{color:#c9cec1}.hm-m.soon .hm-on{color:#b9bdb2}
-.hb-s.wide::before{background-color:#060805;background-size:auto 100%;background-position:right center;transform-origin:80% 50%}
+.now[hidden]{display:none!important}
+/* широкие баннеры: картинка целиком по высоте справа, левый край картинки мягко растворяется в фоне */
+.hb-s.wide{background-color:#060805}
+.hb-s.wide::before{left:auto;right:0;width:auto;height:100%;aspect-ratio:8/3;min-width:100%;background-size:cover;background-position:right center;transform-origin:80% 50%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%);mask-image:linear-gradient(90deg,transparent 0,#000 22%)}
 .hb-s.wide{--hg:linear-gradient(90deg,rgba(7,8,6,.96) 0%,rgba(7,8,6,.85) 32%,rgba(7,8,6,.25) 52%,rgba(7,8,6,0) 64%)}
 .hm-mid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:12px;margin-top:12px}
 .hm-ban{position:relative;height:300px;border-radius:16px;overflow:hidden;background:#0c0d0a;border:1px solid rgba(238,240,234,.08)}
@@ -3701,7 +3704,7 @@ body{font-variant-numeric:tabular-nums}
 .hb-s.prev .hb-tx{opacity:0;transform:translateY(-10px);transition:opacity .35s var(--ease-io),transform .45s var(--ease-io)}
 .hb-s .hb-art{z-index:-1}.hb-s.on .hb-art{animation:hbArt 1.1s var(--ease-out) .15s both}
 @keyframes hbArt{from{opacity:0;transform:translateX(40px) rotate(4deg)}}
-.hb-s.on{opacity:1;visibility:visible;z-index:2;transition:opacity .9s var(--ease-io),visibility 0s}
+.hb-s.on{opacity:1;visibility:visible;z-index:2;transition:opacity 1.2s cubic-bezier(.4,0,.2,1),visibility 0s}
 .hb-art{position:absolute;right:6%;top:-28%;bottom:-34%;aspect-ratio:3/4;filter:brightness(1.2) saturate(1.15);background:center/contain no-repeat;mix-blend-mode:lighten;-webkit-mask-image:radial-gradient(60% 55% at 50% 45%,#000 55%,transparent 100%);mask-image:radial-gradient(60% 55% at 50% 45%,#000 55%,transparent 100%)}
 .hb-tx{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:12px;max-width:520px}
 .hb-tx h2{margin:0;font:italic 900 clamp(44px,5.4vw,78px)/.88 var(--f-display);letter-spacing:-.03em;color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.35),0 10px 40px rgba(0,0,0,.55)}
@@ -3987,7 +3990,7 @@ body{font-family:var(--f-body);-webkit-font-smoothing:antialiased;text-rendering
   <main id="main" tabindex="-1">
     <div class="ny-garland" id="nyGarland" aria-hidden="true"></div>
     <header class="top">
-      <div class="now"><div class="pulse" aria-hidden="true"></div><span>Сейчас играют</span><b id="online">0</b></div>
+      <div class="now" hidden><div class="pulse" aria-hidden="true"></div><span>Сейчас играют</span><b id="online">0</b></div>
       <div class="spacer"></div>
       <div class="tb-acts"><a class="tb-ic tb-wh" href="#wheel" data-v="wheel" title="Фортуна" aria-label="Фортуна"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.2"/><path d="M12 3v6.8M12 14.2V21M3 12h6.8M14.2 12H21M5.6 5.6l4.8 4.8M13.6 13.6l4.8 4.8M18.4 5.6l-4.8 4.8M10.4 13.6l-4.8 4.8"/></svg></a>
         <div class="tb-nw"><button class="tb-ic" id="ntfBtn" type="button" title="Уведомления" aria-label="Уведомления" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.6 2H4.4z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg><i class="tb-dot" id="ntfCnt" hidden></i></button><div class="ntf" id="ntf" hidden></div></div></div>
@@ -4836,9 +4839,9 @@ function drawLobby(){const box=$("hmModes");if(!box)return;
 }
 // ---------- главная: баннер-карусель и топ игроков ----------
 const HM_SL=[
-  {t:"Зимний<br>пропуск",d:"Новогодние модели, ножи и танцы за уровни. Каждый матч приближает награду.",b:"Открыть пропуск",h:"pass",img:"img/home/pass.webp?v=3",wide:1},
+  {t:"Зимний<br>пропуск",d:"Новогодние модели, ножи и танцы за уровни. Каждый матч приближает награду.",b:"Открыть пропуск",h:"pass",img:"img/home/pass.webp?v=4",wide:1},
   {t:"Модели<br>оружия",d:"Аниме-скины на калаш, пистолеты и ножи. Видно всем на сервере.",b:"В магазин",h:"shop",tab:"models",img:"img/home/models.webp?v=1",wide:1},
-  {t:"Кейсы",d:"Скины за TasherCoins: открывай, апгрейдь, продавай на площадке.",b:"К кейсам",h:"skins",img:"img/home/cases.webp?v=1",wide:1},
+  {t:"Кейсы",d:"Скины за TasherCoins: открывай, апгрейдь, продавай на площадке.",b:"К кейсам",h:"skins",img:"img/home/cases.webp?v=2",wide:1},
   {t:"Рейтинг<br>месяца",d:"Топ-3 месяца забирают призы. Очки за фраги, помощь и хедшоты.",b:"Смотреть рейтинг",h:"stats",img:"img/home/rating.webp?v=1",wide:1}
 ]
 let hmI=0,hmT=0;
@@ -4851,7 +4854,7 @@ function hmGo(d){const old=hmI;hmI=(hmI+d+HM_SL.length)%HM_SL.length;const el=$(
   clearTimeout(hmPrevT);el.querySelectorAll(".hb-s.prev").forEach(x=>x.classList.remove("prev"));
   el.querySelectorAll(".hb-s").forEach((x,i)=>{const on=i===hmI;if(i===old)x.classList.add("prev");x.classList.toggle("on",on);on?x.removeAttribute("aria-hidden"):x.setAttribute("aria-hidden","true");const a=x.querySelector(".hb-go");if(a)on?a.removeAttribute("tabindex"):a.setAttribute("tabindex","-1")});
   el.querySelectorAll(".hb-dots i").forEach((x,i)=>x.classList.toggle("on",i===hmI));
-  hmPrevT=setTimeout(()=>el.querySelectorAll(".hb-s.prev").forEach(x=>x.classList.remove("prev")),950)}
+  hmPrevT=setTimeout(()=>el.querySelectorAll(".hb-s.prev").forEach(x=>x.classList.remove("prev")),1250)}
 // автопрокрутка: слайд меняется, когда дорисуется полоска на точке (пауза при наведении — та же, что у полоски)
 function hmAuto(){if(hmT)return;hmT=1;const el=$("hmBan");if(!el)return;el.addEventListener("animationend",e=>{if(e.animationName==="hbProg")hmGo(1)});
   // без анимаций (настройка системы) полоски нет — листаем по таймеру
