@@ -26,7 +26,7 @@ function rewards() {
   // Обычная ветка: в основном TasherCoins, редкие недорогие кейсы и оформление, VIP на 3 дня в конце.
   const FREE = {
     3: O("nk_2"), 5: C("pistol"), 6: B("xp2", 24), 10: O("sm_0"), 12: C("cblackandwhite"), 15: C("cgreen"), 16: B("tk2", 24), 20: C("pistol"), 23: O("tc_1"),
-    25: B("tk2", 48), 28: C("cblue"), 30: O("tr_4"), 35: C("cblue"), 38: O("pt_lime"), 40: C("pistol"), 42: B("xp2", 24), 45: C("cgreen"), 48: C("forb"), 49: S("VIP", 3),
+    25: B("tk2", 48), 28: C("cblue"), 30: O("tr_4"), 35: C("cblue"), 38: O("pt_lime"), 40: C("pistol"), 42: B("xp2", 24), 45: C("cgreen"), 48: C("forb"), 49: S("ELITE", 3),
     // оружие и танцы: эпический AK на 7 дней и два танца
     33: O("wm_aklaffey", 7), 18: O("em_chicken"), 37: O("em_worm"),
   };

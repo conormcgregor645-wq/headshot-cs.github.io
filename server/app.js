@@ -829,12 +829,13 @@ styleSync = STYLE.makeStyleSync({ cnf: CFG.wpCnf, bin: CFG.mysqlBin, collect: st
 if (CFG.wpCnf && require.main === module) { setTimeout(() => styleSync(), 4000).unref(); setInterval(() => styleSync(), 60e3).unref(); }
 
 // ---------- магазин: статусы и оформление профиля за рубли с баланса ----------
-const TIER_P = { VIP: 99, PREMIUM: 199, ELITE: 349, LEGEND: 549, TITAN: 699, KING: 999 };
+// 08.12.2026: VIP и PREMIUM больше не продаются (у кого уже есть — работают до конца срока)
+const TIER_P = { ELITE: 349, LEGEND: 499, TITAN: 649, KING: 799 };
 // модели привилегий (it.vip): не продаются и не видны на сайте; модель доступна только при этой самой активной привилегии
 // (активен KING — только Бэтмен, не модель TITAN) и надевается вручную в игре: !menu → Игра → Модели (cosState)
 const TIER_ORD = Object.keys(TIER_P);
 const vipModelOk = (sid, tier) => { const s = sid && CTL.statuses().find(x => x.sid === sid); return !!s && s.t === tier; };
-const PERIODS = { 30: 0, 90: 0.1, 180: 0.2 };
+const PERIODS = { 30: 0, 90: 0.1, 180: 0.2, 365: 0.3 };
 const tierPrice = (tier, days) => Math.round(TIER_P[tier] * days / 30 * (1 - PERIODS[days]) / 10) * 10 - 1;
 // предметы, убранные из магазина: один раз возвращаем деньги за купленные (₽ на баланс), за полученные из пропуска — 500 TasherCoins
 function retireItems(key, ids, why, { freeTk = 500 } = {}) {
@@ -1036,7 +1037,7 @@ function userPurchases(uid) {
 post("/api/shop/tier", ctx => {
   const u = needUser(ctx); rateLimit("shop:" + u.id, 10, 60e3);
   const tier = Object.hasOwn(TIER_P, ctx.body.tier) ? ctx.body.tier : bad("Неизвестный статус");
-  const days = Number(ctx.body.days); if (!Object.hasOwn(PERIODS, days)) bad("Срок: 30, 90 или 180 дней");
+  const days = Number(ctx.body.days); if (!Object.hasOwn(PERIODS, days)) bad("Срок: 30, 90, 180 или 365 дней");
   let sid = u.steamid, gname = "";
   if (ctx.body.gift != null && String(ctx.body.gift).trim()) {
     const r = CTL.resolve(ctx.body.gift); if (r.error) bad(r.error);
