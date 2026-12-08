@@ -3738,7 +3738,7 @@ body{font-variant-numeric:tabular-nums}
 .hs-t:first-child{border-color:rgba(181,232,83,.55);box-shadow:inset 0 0 0 1px rgba(181,232,83,.25)}
 #v-play .lb{margin-top:12px}#v-play .lb-hero{min-height:0;padding:26px 28px}#v-play .lb-hero h1{font-size:clamp(40px,4.4vw,64px)}
 @media (max-width:1180px){.hm-mid{grid-template-columns:minmax(0,1fr)}.hm-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:640px){.hm-modes{grid-template-columns:repeat(3,78%);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px}.hm-modes::-webkit-scrollbar{display:none}.hm-m{height:240px;scroll-snap-align:start}.hm-ban{height:330px}.hb-tx h2{font-size:40px}.hb-tx p{font-size:14px}.hb-s{padding:20px 18px 70px;--hg:linear-gradient(0deg,rgba(7,8,6,.92) 0%,rgba(7,8,6,.55) 60%,rgba(7,8,6,.1) 100%)}.hb-s::before{background-position:70% center}.hb-s.wide{--hg:linear-gradient(0deg,rgba(7,8,6,.95) 0%,rgba(7,8,6,.6) 55%,rgba(7,8,6,.1) 100%)}.hb-s.wide::before{background-position:62% center}.hb-art{right:-12%;opacity:.55}.hb-nav{left:16px;right:auto}.hm-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.hs-t{padding:12px 14px}.hs-t:last-child{grid-column:1/-1}.hs-t b{font-size:20px}.hs-t svg{width:22px;height:22px}}
+@media (max-width:640px){.hm-modes{grid-template-columns:repeat(3,78%);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px}.hm-modes::-webkit-scrollbar{display:none}.hm-m{height:240px;scroll-snap-align:start}.hm-ban{height:330px}.hb-tx h2{font-size:40px}.hb-tx p{font-size:14px}.hb-s{padding:20px 18px 70px;--hg:linear-gradient(0deg,rgba(7,8,6,.92) 0%,rgba(7,8,6,.55) 60%,rgba(7,8,6,.1) 100%)}.hb-s::before{background-position:70% center}.hb-s.wide{--hg:linear-gradient(0deg,rgba(7,8,6,.95) 0%,rgba(7,8,6,.6) 55%,rgba(7,8,6,.1) 100%)}.hb-s.wide::before{background-position:78% center}.hb-art{right:-12%;opacity:.55}.hb-nav{left:16px;right:auto}.hm-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.hs-t{padding:12px 14px}.hs-t:last-child{grid-column:1/-1}.hs-t b{font-size:20px}.hs-t svg{width:22px;height:22px}}
 @media (hover:none){.hm-qp{opacity:1;transform:none}.hm-m::before{opacity:.7}}
 /* вход на главную: одна последовательность — карточки режимов, баннер с топом, цифры */
 @keyframes hmUp{from{opacity:0;transform:translateY(18px) scale(.98)}}
@@ -4833,11 +4833,11 @@ function drawLobby(){const box=$("hmModes");if(!box)return;
 }
 // ---------- главная: баннер-карусель и топ игроков ----------
 const HM_SL=[
-  {t:"Зимний<br>пропуск",d:"Санта, Мику и Джокер, ножи и танцы за уровни. Каждый матч приближает награду.",b:"Открыть пропуск",h:"pass",img:"img/home/pass.webp?v=1",wide:1},
-  {t:"Модели<br>оружия",d:"Аниме-скины на калаш, M4, AWP и ножи. Видно всем на сервере.",b:"В магазин",h:"shop",tab:"models",img:"img/pbg/neoncity.jpg",art:"img/weapons/p/akhina.webp"},
-  {t:"Кейсы",d:"Скины за TasherCoins: открывай, апгрейдь, продавай на площадке.",b:"К кейсам",h:"skins",img:"img/pbg/nyknife.jpg"},
-  {t:"Рейтинг<br>месяца",d:"Топ-3 месяца забирают призы. Очки за фраги, помощь и хедшоты.",b:"Смотреть рейтинг",h:"stats",img:"img/banner-rating.jpg"}
-];
+  {t:"Зимний<br>пропуск",d:"Новогодние модели, ножи и танцы за уровни. Каждый матч приближает награду.",b:"Открыть пропуск",h:"pass",img:"img/home/pass.webp?v=2",wide:1},
+  {t:"Модели<br>оружия",d:"Аниме-скины на калаш, пистолеты и ножи. Видно всем на сервере.",b:"В магазин",h:"shop",tab:"models",img:"img/home/models.webp?v=1",wide:1},
+  {t:"Кейсы",d:"Скины за TasherCoins: открывай, апгрейдь, продавай на площадке.",b:"К кейсам",h:"skins",img:"img/home/cases.webp?v=1",wide:1},
+  {t:"Рейтинг<br>месяца",d:"Топ-3 месяца забирают призы. Очки за фраги, помощь и хедшоты.",b:"Смотреть рейтинг",h:"stats",img:"img/home/rating.webp?v=1",wide:1}
+]
 let hmI=0,hmT=0;
 const hmRM=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
 function hmBanDraw(){const el=$("hmBan");if(!el)return;
