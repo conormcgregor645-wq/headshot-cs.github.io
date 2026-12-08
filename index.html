@@ -3728,13 +3728,17 @@ body{font-variant-numeric:tabular-nums}
 .ht-tabs button{padding:8px 4px;border:1px solid rgba(238,240,234,.1);border-radius:9px;background:none;color:#c9cec1;font:800 12px/1 var(--f-body);cursor:pointer;transition:background .15s,color .15s,border-color .15s}
 .ht-tabs button:hover{border-color:rgba(238,240,234,.25);color:var(--fg)}
 .ht-tabs button[aria-selected=true]{background:var(--fg);border-color:var(--fg);color:#0b0c09}
-.ht-list{display:flex;flex-direction:column;gap:6px}
+.ht-list{flex:1;display:grid;grid-template-rows:repeat(5,minmax(0,1fr));gap:6px;min-height:0}
+.ht-list:has(.ht-e){display:flex}
 .ht-r{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;gap:11px;padding:8px 10px;border:1px solid rgba(238,240,234,.06);border-radius:11px;background:rgba(238,240,234,.03);color:var(--fg);font:inherit;text-align:left;cursor:pointer;overflow:hidden;transition:background .15s,border-color .15s}
 .ht-r:hover{background:rgba(238,240,234,.07);border-color:rgba(238,240,234,.14)}
 .ht-r .av{width:40px;height:40px;border-radius:9px;display:grid;place-items:center;font-style:normal;font-weight:900;color:var(--on-accent);overflow:hidden}
 .ht-r .av img{width:100%;height:100%;object-fit:cover}
 .ht-r span{min-width:0;position:relative;z-index:1}.ht-r b{display:block;font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:40px}.ht-r small{font-size:12px;color:var(--muted);font-weight:700}
 .ht-r em{position:absolute;right:10px;top:50%;transform:translateY(-50%);font:italic 900 30px/1 var(--f-display);color:rgba(238,240,234,.09)}
+.ht-r{min-height:0;padding-block:4px}.ht-r .av{width:clamp(30px,4.2vh,40px);height:clamp(30px,4.2vh,40px)}.ht-r.p4 em,.ht-r.p5 em{font-size:24px}
+/* топ-5 ровно по высоте баннера: панель не растягивает ряд, строки делят высоту поровну */
+@media (min-width:1181px){.hm-top{contain:size;overflow:hidden}.ht-r{grid-template-columns:30px minmax(0,1fr);gap:10px;padding:4px 10px}.ht-r .av{width:30px!important;height:30px!important;border-radius:8px}.ht-r span{display:flex;align-items:center;justify-content:space-between;gap:8px}.ht-r b{font-size:13px;padding-right:0}.ht-r small{flex:none;font-size:12px}.ht-r em{display:none}}
 .ht-r.p1 b{color:#ffcf40}.ht-r.p1 em{color:rgba(255,207,64,.22)}.ht-r.p2 b{color:#dfe3e8}.ht-r.p3 b{color:#e0a26a}
 .ht-e{margin:auto 0;padding:18px 4px;text-align:center;color:var(--muted);font-size:13px}
 .hm-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:12px}
@@ -3755,7 +3759,7 @@ body{font-variant-numeric:tabular-nums}
 #v-play.enter .hm-top{animation:hmUp .6s var(--ease-out) .2s both}
 #v-play.enter .hs-t{animation:hmUp .5s var(--ease-out) both;animation-delay:calc(260ms + var(--k,0)*45ms)}
 #v-play.enter .hs-t:nth-child(2){--k:1}#v-play.enter .hs-t:nth-child(3){--k:2}#v-play.enter .hs-t:nth-child(4){--k:3}#v-play.enter .hs-t:nth-child(5){--k:4}
-.ht-r{animation:hmUp .4s var(--ease-out) both}.ht-r.p2{animation-delay:50ms}.ht-r.p3{animation-delay:100ms}
+.ht-r{animation:hmUp .4s var(--ease-out) both}.ht-r.p2{animation-delay:50ms}.ht-r.p3{animation-delay:100ms}.ht-r.p4{animation-delay:150ms}.ht-r.p5{animation-delay:200ms}
 .hm-m:not(.soon) .hm-on i{animation:hmPulse 2s ease-out infinite}
 @keyframes hmPulse{0%{box-shadow:0 0 0 0 rgba(61,220,151,.5)}70%,100%{box-shadow:0 0 0 7px rgba(61,220,151,0)}}
 .hs-t{transition:border-color .2s,transform .25s var(--ease-out)}.hs-t:hover{transform:translateY(-2px);border-color:rgba(181,232,83,.35)}
@@ -3800,6 +3804,23 @@ body{font-variant-numeric:tabular-nums}
 .tc4-f li{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;background:rgba(238,240,234,.035);font-size:13px;font-weight:700;line-height:1.3}
 .tc4-f li svg{flex:none;width:20px;height:20px;padding:3px;border-radius:50%;background:rgba(238,240,234,.07);fill:none;stroke:var(--tc);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .tc4-f li b{color:var(--tc)}
+.tcs{display:flex;flex-direction:column;align-items:center;gap:16px}
+.tcs-pills{position:relative;isolation:isolate;display:flex;gap:6px;padding:5px;border-radius:14px;background:#121410;border:1px solid rgba(238,240,234,.07)}
+.tcs-pills button{position:relative;padding:10px 18px;border:0;border-radius:10px;background:none;color:var(--muted);font:italic 900 15px/1 var(--f-display);cursor:pointer;transition:color .35s cubic-bezier(.32,.72,0,1)}
+/* плашка выбранной привилегии переезжает под кнопками, а не перекрашивает их */
+.tcs-ind{position:absolute;z-index:-1;top:5px;bottom:5px;left:0;width:0;border-radius:10px;background:var(--tc,#b5e853);transition:transform .5s cubic-bezier(.32,.72,0,1),width .5s cubic-bezier(.32,.72,0,1),background-color .5s cubic-bezier(.32,.72,0,1)}
+.tcs-pills button:hover{color:var(--fg)}
+.tcs-pills button[aria-selected="true"]{color:#0b0c09}
+.tcs-row{display:flex;align-items:center;gap:14px;width:100%;max-width:860px}
+.tcs-vp{flex:1;min-width:0;overflow:hidden;border-radius:18px;transition:height .5s cubic-bezier(.32,.72,0,1)}
+.tcs-track{display:flex;align-items:flex-start;gap:24px;transition:transform .5s cubic-bezier(.32,.72,0,1);will-change:transform}
+.tcs-slide{flex:0 0 100%;min-width:0;transition:opacity .5s cubic-bezier(.32,.72,0,1)}
+.tcs-slide[aria-hidden="true"]{opacity:0}
+.tcs-ar{flex:none;width:46px;height:46px;display:grid;place-items:center;border:1px solid rgba(238,240,234,.1);border-radius:50%;background:#121410;color:var(--fg);cursor:pointer;transition:background .2s,border-color .2s,transform .1s}
+.tcs-ar:hover{background:#1c1f19;border-color:rgba(238,240,234,.25)}.tcs-ar:active{transform:scale(.94)}
+.tcs-ar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:640px){.tcs-row{gap:0}.tcs-ar{display:none}.tcs-pills{width:100%}.tcs-pills button{flex:1;padding:10px 4px;font-size:13px}}
+@media (prefers-reduced-motion:reduce){.tcs-track,.tcs-vp,.tcs-slide,.tcs-ind,.tcs-pills button{transition:none}}
 @media (max-width:1100px){.tiers4{grid-template-columns:minmax(0,1fr)}.stabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.stc{min-height:78px}.stc-tx{padding:12px}.stc-tx b{font-size:18px}.stc-tx small{display:none}.tc4{padding:16px}.tc4-h h3{font-size:28px}.tc4-per button b{font-size:12px}.tc4-f{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.stc,.stc::after,.stc-art,.tc4-per button,.tc4-buy{transition:none}}
@@ -4916,7 +4937,7 @@ function hmTopDraw(){const el=$("hmTop");if(!el)return;let l=[],val;
   if(hmTopM==="month"){l=board().filter(p=>monthPts(p)>0);val=p=>monthPts(p)}
   else if(hmTopM==="all"){if(REAL_STATS){rtLoad("all");l=(RT_ALL||[]).filter(p=>p.allPts>0)}else l=board().slice().sort((a,b)=>b.pts-a.pts).map(p=>(p.allPts=p.pts,p));val=p=>p.allPts|0}
   else{if(REAL_STATS){rtLoad("tk");l=RT_TK||[]}else l=board().map(p=>(p.tkb=p.tkb||Math.round(p.pts*1.7+40),p)).sort((a,b)=>b.tkb-a.tkb);val=p=>p.tkb|0}
-  l=l.slice(0,3);const unit=hmTopM==="tk"?"ТК":"очк.";
+  l=l.slice(0,5);const unit=hmTopM==="tk"?"ТК":"очк.";
   setHTML(el,`<div class="ht-h"><b>Топ игроков</b><a href="#stats" data-hgo="stats">Весь рейтинг</a></div>
     <div class="ht-tabs" role="tablist">${[["month","Месяц"],["all","Всё время"],["tk","TasherCoins"]].map(([k,n])=>`<button type="button" role="tab" data-htm="${k}" aria-selected="${k===hmTopM}">${n}</button>`).join("")}</div>
     <div class="ht-list">${l.length?l.map((p,i)=>`<button type="button" class="ht-r p${i+1}" data-p="${esc(p.n)}">${hmAv(p)}<span><b>${esc(p.n)}</b><small>${fmt(val(p))} ${unit}</small></span><em aria-hidden="true">#${i+1}</em></button>`).join("")
@@ -6407,16 +6428,41 @@ function tcCard(t,i){const k=TPER[i]||0,p=priceOf(t.p,k),full=fullOf(t.p,k),mine
     <div class="tc4-pr"><b>${fmt(p)}</b><span>₽</span>${full>p?`<s>${fmt(full)} ₽</s>`:""}<small>· ${fmt(day)} ₽ в день</small></div>
     <div class="tc4-act"><button type="button" class="tc4-buy" data-tcbuy="${i}">${mine?"Продлить":"Купить"} ${t.n} на ${PER[k][1]}</button><button type="button" class="tc4-gift" data-tcgift="${i}" title="Подарить другу" aria-label="Подарить ${t.n} другу">${ICO_GIFT}</button></div>
     <ul class="tc4-f">${feats.map(f=>`<li>${ICO_OK}<span>${f}</span></li>`).join("")}</ul></article>`}
-function drawTiers(){const box=$("tiers6");if(!box)return;box.className="tiers4";
-  box.innerHTML=T6.map((t,i)=>t.off?"":tcCard(t,i)).join("");
+// одна карточка по центру, остальные — листаются стрелками, кнопками сверху, клавишами ← → и свайпом
+let TCI=0;
+const tcList=()=>T6.map((t,i)=>t.off?-1:i).filter(i=>i>=0);
+// высота окна — по активной карточке (пересчёт и когда вкладка становится видимой)
+function tcFit(){const vp=document.querySelector("#tiers6 .tcs-vp"),tr=vp&&vp.firstElementChild,cur=tr&&tr.children[TCI];if(!cur)return;const h=cur.firstElementChild.offsetHeight;vp.style.height=h>0?h+"px":""}
+const tcRO=typeof ResizeObserver==="function"?new ResizeObserver(()=>tcFit()):null;
+function tcGo(n,focus){const L=tcList();TCI=(n+L.length)%L.length;const tr=document.querySelector("#tiers6 .tcs-track");if(!tr)return;
+  tr.style.transform=`translateX(calc(${-TCI*100}% - ${TCI*24}px))`;
+  tr.querySelectorAll(".tcs-slide").forEach((x,k)=>{const on=k===TCI;x.toggleAttribute("inert",!on);x.setAttribute("aria-hidden",on?"false":"true")});
+  document.querySelectorAll("#tiers6 [data-tcgo]").forEach((x,k)=>x.setAttribute("aria-selected",String(k===TCI)));
+  const ind=document.querySelector("#tiers6 .tcs-ind"),pb=document.querySelector(`#tiers6 [data-tcgo="${TCI}"]`);if(ind&&pb){ind.style.width=pb.offsetWidth+"px";ind.style.transform=`translateX(${pb.offsetLeft}px)`;ind.style.backgroundColor=T6[tcList()[TCI]].c}
+  tcFit();
+  if(focus){const p=document.querySelector(`#tiers6 [data-tcgo="${TCI}"]`);if(p)p.focus()}}
+function drawTiers(){const box=$("tiers6");if(!box)return;box.className="tcs";const L=tcList();
+  if(!L.length){box.innerHTML="";return}
+  if(logged&&ME.vip){const k=L.findIndex(i=>T6[i].n===ME.vip.tier);if(k>=0&&!drawTiers.done)TCI=k}drawTiers.done=1;
+  box.innerHTML=`<div class="tcs-pills" role="tablist" aria-label="Привилегии"><i class="tcs-ind" aria-hidden="true"></i>${L.map((i,k)=>`<button type="button" role="tab" data-tcgo="${k}" aria-selected="${k===TCI}" style="--tc:${T6[i].c}">${T6[i].n}</button>`).join("")}</div>
+    <div class="tcs-row"><button type="button" class="tcs-ar" data-tcstep="-1" aria-label="Предыдущая привилегия"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <div class="tcs-vp"><div class="tcs-track">${L.map(i=>`<div class="tcs-slide">${tcCard(T6[i],i)}</div>`).join("")}</div></div>
+    <button type="button" class="tcs-ar" data-tcstep="1" aria-label="Следующая привилегия"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>`;
+  if(tcRO){tcRO.disconnect();box.querySelectorAll(".tc4").forEach(c=>tcRO.observe(c))}
+  requestAnimationFrame(()=>tcGo(TCI));
   try{const n=(c)=>CI.filter(x=>c.includes(x.cat)&&!x.vip).length,set=(id,v)=>{const e=$(id);if(e)e.textContent=v};
     const tn=T6.filter(t=>!t.off).length;set("stcTiers",`${tn} ${plural(tn,"привилегия","привилегии","привилегий")}`);
     const m=n(["model","wknife","wpistol","wgun"]);set("stcModels",`${m} ${plural(m,"модель","модели","моделей")}`);
     const e=n(["emote"]);set("stcEmotes",`${e} ${plural(e,"танец","танца","танцев")}`);
     const st=CI.filter(x=>!MDL_CATS.includes(x.cat)&&x.cat!=="emote"&&!x.ex).length;set("stcStyle",`${st} ${plural(st,"предмет","предмета","предметов")}`)}catch(_){}}
 document.addEventListener("click",e=>{const c=e.target.closest("[data-tci]");if(!c||!e.target.closest("#tiers6"))return;const i=+c.dataset.tci;let b;
-  if(b=e.target.closest("[data-tcp]")){TPER[i]=+b.dataset.tcp;const n=document.createElement("div");n.innerHTML=tcCard(T6[i],i);c.replaceWith(n.firstElementChild);const nb=document.querySelector(`[data-tci="${i}"] [data-tcp="${TPER[i]}"]`);if(nb)nb.focus();return}
+  if(b=e.target.closest("[data-tcp]")){TPER[i]=+b.dataset.tcp;const n=document.createElement("div");n.innerHTML=tcCard(T6[i],i);const nc=n.firstElementChild;c.replaceWith(nc);if(tcRO)tcRO.observe(nc);const nb=document.querySelector(`[data-tci="${i}"] [data-tcp="${TPER[i]}"]`);if(nb)nb.focus();tcGo(TCI);return}
   if(b=e.target.closest("[data-tcbuy],[data-tcgift]")){tmI=i;tmPer=TPER[i]||0;buyTier(!!b.dataset.tcgift)}});
+document.addEventListener("click",e=>{if(!e.target.closest("#tiers6"))return;const g=e.target.closest("[data-tcgo]");if(g){tcGo(+g.dataset.tcgo);return}const st=e.target.closest("[data-tcstep]");if(st)tcGo(TCI+ +st.dataset.tcstep)});
+document.addEventListener("keydown",e=>{if(!e.target.closest||!e.target.closest("#tiers6 .tcs-pills"))return;if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();tcGo(TCI+(e.key==="ArrowRight"?1:-1),true)}});
+(function(){let x0=null,y0=0;document.addEventListener("touchstart",e=>{const v=e.target.closest&&e.target.closest("#tiers6 .tcs-vp");x0=v?e.touches[0].clientX:null;y0=v?e.touches[0].clientY:0},{passive:true});
+  document.addEventListener("touchend",e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)tcGo(TCI+(dx<0?1:-1))},{passive:true})})();
+addEventListener("resize",()=>{if(document.querySelector("#tiers6 .tcs-track"))tcGo(TCI)});
 // окно привилегии
 let tmI=0,tmPer=0;
 function tierPerks(i){const out=[];let cur=null;CMP.forEach(r=>{if(r.length===1){cur={h:r[0].replace(/ \(.*\)/,""),l:[]};out.push(cur);return}const v=r[1][i];if(v===0||["обычный","x1","$800"].includes(v))return;cur.l.push(v===1?r[0]:`${r[0]}: <b>${v}</b>`)});return out.filter(g=>g.l.length)}
