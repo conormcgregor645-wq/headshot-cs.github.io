@@ -4006,6 +4006,38 @@ body{font-family:var(--f-body);-webkit-font-smoothing:antialiased;text-rendering
 @media (max-width:900px){.pp-show{grid-template-columns:1fr 1fr;grid-row:auto;border-top:0;padding-top:0}}
 @media (max-width:600px){.pp-st2 b,.pp-st2 small{white-space:normal;overflow-wrap:anywhere}}
 @media (max-width:420px){.pp-show li{padding:8px}.pp-sa,.pp-sa img,.pp-sa .pp-mdl{width:48px;height:48px}}
+/* ===== пропуск v4: премиум-витрина и монеты ===== */
+.ppo{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(250px,320px) minmax(0,1fr);gap:24px;padding:24px;margin-bottom:34px;border-radius:18px;background:#121310;border:1px solid rgba(245,196,81,.24)}
+.ppo::before{content:"";position:absolute;z-index:-1;left:-120px;top:-160px;width:460px;height:420px;border-radius:50%;background:#f5c451;opacity:.08;filter:blur(70px)}
+.ppo-l{display:flex;flex-direction:column;gap:12px;min-width:0}
+.ppo-tag{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;padding:6px 10px 6px 8px;border-radius:9px;background:rgba(245,196,81,.12);color:#f5c451;font-size:13px;font-weight:800}
+.ppo-tag svg{width:18px;height:18px}
+.ppo-l h2{margin:2px 0 0;font:italic 900 32px/1 var(--f-display);letter-spacing:-.01em;color:#fff}
+.ppo-l p{margin:0;font-size:14px;line-height:1.5;color:#b3ab98}
+.ppo-buy{margin-top:auto;padding-top:8px;display:flex;align-items:center;gap:14px}
+.ppo-buy b{font:italic 900 36px/1 var(--f-display);color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ppo-btn{flex:1;padding:16px 18px;border:0;border-radius:14px;background:linear-gradient(180deg,#ffe07a,#f0aa22);color:#1a1205;font:900 15px/1 var(--f-display);cursor:pointer;white-space:nowrap;transition:filter .2s,transform .12s}
+.ppo-btn:hover{filter:brightness(1.06)}.ppo-btn:active{transform:scale(.98)}.ppo-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.ppo-items{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.ppo-items li{position:relative;isolation:isolate;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:radial-gradient(120% 60% at 50% 100%,color-mix(in srgb,var(--rc) 28%,transparent),transparent 70%),#16171a;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.ppo-items li::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:var(--rc)}
+.ppo-img{position:absolute;inset:0;z-index:-1;display:grid;place-items:center}
+.ppo-img img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.ppo-img.em img{object-position:50% 50%}
+.ppo-items li:hover .ppo-img img{transform:scale(1.04)}
+.ppo-img::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(12,13,11,.95) 0%,rgba(12,13,11,.55) 28%,transparent 55%)}
+.ppo-lv{position:absolute;top:10px;left:10px;padding:4px 8px;border-radius:7px;background:rgba(10,10,8,.72);backdrop-filter:blur(4px);font:700 12px/1 var(--f-display);color:#f5c451}
+.ppo-tx{position:absolute;left:12px;right:12px;bottom:12px;display:grid;gap:3px}
+.ppo-tx b{font-size:14px;font-weight:800;color:#fff;line-height:1.2;overflow-wrap:anywhere}
+.ppo-tx small{font-size:12px;color:#b3ab98}
+@media (max-width:1100px){.ppo{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.ppo{padding:18px}.ppo-items{grid-template-columns:repeat(2,minmax(0,1fr))}.ppo-l h2{font-size:26px}.ppo-buy b{font-size:30px}}
+@media (prefers-reduced-motion:reduce){.ppo-img img{transition:none}}
+.pp-coins{position:relative;display:block;width:86px;height:86px}
+.pp-coins svg{position:absolute;width:62px;height:62px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+.pp-coins.n1 svg{left:12px;top:12px;width:64px;height:64px}
+.pp-coins.n2 svg:nth-child(1){left:4px;top:20px}.pp-coins.n2 svg:nth-child(2){left:22px;top:6px}
+.pp-coins.n3 svg:nth-child(1){left:0;top:24px}.pp-coins.n3 svg:nth-child(2){left:24px;top:24px}.pp-coins.n3 svg:nth-child(3){left:12px;top:2px}
 
 /* ===== эмоции и танцы ===== */
 .em-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 14px}
@@ -6136,9 +6168,12 @@ function psRw(rw){if(rw.t==="tk")return{ic:"tk",c:"#f5c451",n:`${fmt(rw.v)} ТК
 // ===== пропуск: предметы наград в стиле инвентаря CS2 =====
 const PP_RAR=p=>p<1000?"#4b69ff":p<3000?"#8847ff":p<8000?"#d32ce6":p<20000?"#eb4b4b":"#e4ae39";
 const PP_CROWN='<svg class="pp-crown" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 46 6 20l15 12 11-20 11 20 15-12-4 26z" fill="currentColor"/><rect x="10" y="49" width="44" height="6" rx="2" fill="currentColor" opacity=".8"/><circle cx="32" cy="12" r="3.5" fill="currentColor"/></svg>';
+// монеты TasherCoins: чем больше сумма, тем выше стопка (1–3 монеты)
+const PP_COIN='<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="34" r="27" fill="#9a6414"/><circle cx="32" cy="31" r="27" fill="url(#ppcg)"/><circle cx="32" cy="31" r="20" fill="none" stroke="#8a5a12" stroke-opacity=".45" stroke-width="2.5"/><path d="M23 23h18v6h-6v14h-6V29h-6z" fill="#7a4d0e" fill-opacity=".85"/><path d="M14 22a20 20 0 0 1 14-12" stroke="#fff6cf" stroke-opacity=".7" stroke-width="3" fill="none" stroke-linecap="round"/></svg>';
+function ppCoins(v){const n=v>=600?3:v>=300?2:1;return`<span class="pp-coins n${n}">${PP_COIN.repeat(n)}</span>`}
 function ppInfo(rw){
   if(rw.t==="case"){const c=CASES.find(x=>x.k===rw.k),pr=c?c.p:0;return{rc:PP_RAR(pr),n:c?c.n:"Кейс",k:"Кейс",art:CASEIMG[rw.k]?`<img src="${CASEIMG[rw.k]}" alt="" loading="lazy" decoding="async">`:`<svg viewBox="0 0 24 24" class="pp-ic">${PS_IC.case}</svg>`,val:pr}}
-  if(rw.t==="tk")return{rc:"#8a94a3",n:`${fmt(rw.v)} ТК`,k:"TasherCoins",art:`<span class="pp-tk"><b>${fmt(rw.v)}</b><small>ТК</small></span>`,val:rw.v,tk:1};
+  if(rw.t==="tk")return{rc:"#f5c451",n:`${fmt(rw.v)} ТК`,k:"TasherCoins",art:ppCoins(rw.v),val:rw.v};
   if(rw.t==="status"){const c=PS_TC[rw.tier]||"#f5c451";return{rc:c,n:rw.tier,k:`Статус · ${rw.d} ${plural(rw.d,"день","дня","дней")}`,art:`<span class="pp-tier" style="color:${c}">${PP_CROWN}</span>`,val:0}}
   if(rw.t==="cos"&&cosI(rw.id)&&cosI(rw.id).cat==="model"){const it=cosI(rw.id),d=rw.d?`${rw.d} ${plural(rw.d,"день","дня","дней")}`:"навсегда";
     return{rc:"#eb4b4b",n:it.n,k:`Модель · ${d}`,art:`<span class="pp-mdl"><img src="img/models/${esc(it.v)}.webp?v=3" alt="" loading="lazy" decoding="async"></span>`,val:0,mdl:1}}
@@ -6155,10 +6190,11 @@ function psCell(tr,lv,list,me){const done=me&&me.claimed.includes(tr+lv),reached
   const st=done?" done":ready?" ready":plock?" plock":reached?"":" lock";
   const tag=ready?`button type="button" data-psclaim="${tr}${lv}" aria-label="Забрать: ${esc(a.n)}"`:"div";
   return`<${tag} class="pp-it ${tr==="p"?"pr":"fr"}${st}${big?" big":""}${a.tk?" tkc":""}${a.mdl?" mdl":""}" style="--rc:${a.rc}"><span class="pp-art">${a.art}</span>${more?`<span class="pp-more">+${more}</span>`:""}<span class="pp-nm"><b>${esc(a.n)}</b><small>${esc(a.k)}</small></span>${done?'<span class="pp-st ok" aria-label="Получено"></span>':plock?'<span class="pp-st lk" aria-hidden="true"></span>':""}${ready?'<span class="pp-get">Забрать</span>':""}</${ready?"button":"div"}>`}
-// витрина премиума: модели, ножи, перчатки — по уровням из наград
-function ppShow(p){const L=[];p.rewards.prem.forEach((l,i)=>l.forEach(r=>{const it=r.t==="cos"?cosI(r.id):null;
-    if((it&&it.cat==="model")||(r.t==="case"&&/^(knife|gloves)$/.test(r.k)))L.push([i+1,r])}));
-  return L.slice(0,4).map(([lv,r])=>{const a=ppInfo(r);return`<li style="--rc:${a.rc}"><span class="pp-sa">${a.art}</span><span class="pp-st2"><em>ур. ${lv}</em><b>${esc(a.n)}</b><small>${esc(a.k)}</small></span></li>`}).join("")}
+// витрина премиума: только самые дорогие донатные предметы (модели, оружие, танцы) — по цене в магазине
+function ppShow(p){const L=[];p.rewards.prem.forEach((l,i)=>l.forEach(r=>{const it=r.t==="cos"?cosI(r.id):null;if(it&&it.p&&!it.ex&&["model","wknife","wpistol","wgun","emote"].includes(it.cat))L.push([i+1,r,it])}));
+  L.sort((a,b)=>b[2].p-a[2].p||a[0]-b[0]);
+  return L.slice(0,4).map(([lv,r,it])=>{const a=ppInfo(r),src=it.cat==="model"?`img/models/${esc(it.v)}.webp?v=3`:it.cat==="emote"?`img/dances/${esc(it.id)}.webp`:WPP_IMG.has(it.v)?`img/weapons/p/${esc(it.v)}.webp?v=2`:"";
+    return`<li style="--rc:${a.rc}"><span class="ppo-img${it.cat==="emote"?" em":""}">${src?`<img src="${src}" alt="" loading="lazy" decoding="async">`:a.art}</span><span class="ppo-lv">ур. ${lv}</span><span class="ppo-tx"><b>${esc(a.n)}</b><small>${esc(a.k)}</small></span></li>`}).join("")}
 // шестигранник уровня с кольцом прогресса
 function ppHex(lv,pct){const P="M60 6 107 33v54L60 114 13 87V33z",L=330;return`<svg class="pp-hex" viewBox="0 0 120 120" aria-hidden="true"><path d="${P}" class="bg"/><path d="${P}" class="fg" style="stroke-dasharray:${L};stroke-dashoffset:${(L*(1-pct/100)).toFixed(1)}"/><text x="60" y="74" text-anchor="middle">${lv}</text></svg>`}
 function drawPass(scroll){const box=$("psBody");if(!box)return;if(!PS&&SRV&&SRV.pass)PS=SRV.pass;const p=PS;
@@ -6171,14 +6207,15 @@ function drawPass(scroll){const box=$("psBody");if(!box)return;if(!PS&&SRV&&SRV.
   const exN=pc.filter(r=>r.t==="cos"&&(cosI(r.id)||{}).ex).length;
   const cols=Array.from({length:p.levels},(_,i)=>{const l=i+1;return`<div class="pp-col${lv===l?" cur":""}${lv>=l?" got":""}${l%5===0?" big":""}" data-pslv="${l}">${psCell("f",l,p.rewards.free[i],me)}<span class="pp-node"><i>${l}</i></span>${psCell("p",l,p.rewards.prem[i],me)}</div>`}).join("");
   const xpLine=me?(max?"Все уровни пройдены":`${fmt(me.into)} / ${fmt(p.xpLevel)} XP`):"";
-  box.innerHTML=`<section class="pp-hero${isWinter?" img":""}"${isWinter?' style="--ppimg:url(/assets/pass-hero.jpg?v=7e596ea2)"':""}>
+  box.innerHTML=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="ppcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".45" stop-color="#f5c451"/><stop offset="1" stop-color="#c98a1f"/></linearGradient></defs></svg><section class="pp-hero${isWinter?" img":""}"${isWinter?' style="--ppimg:url(/assets/pass-hero.jpg?v=7e596ea2)"':""}>
      <div class="pp-hc"><div class="pp-top"><span class="pp-sn">${esc(s.n)}</span><span class="pp-tm">${days} д ${hrs} ч до конца</span></div>
        <h1>${isWinter?"Winter<br>Ops":esc(s.n)}</h1>
        <div class="pp-lvl">${ppHex(lv,pct)}<div class="pp-lvt"><b>${me?(max?"Максимальный уровень":`Уровень ${lv}`):"Войди, чтобы качать пропуск"}</b>${me?`<div class="pp-xp"><i style="--p:${pct}%"></i></div><span>${xpLine}<em>Сегодня за игру ${fmt(me.today)} / ${fmt(p.dayCap)}</em></span>${psBoosts(me)}`:`<button class="steam" type="button" data-login>Войти через Steam</button>`}</div></div></div></section>
    ${me&&me.prem?`<div class="pp-on"><span class="pp-tier" style="color:#f5c451">${PP_CROWN}</span><b>Премиум активен</b><span>Обе ветки открыты на всех ${p.levels} уровнях</span></div>`
-     :`<section class="pp-offer"><div class="pp-oh"><span class="pp-tier">${PP_CROWN}</span><div><h2>Премиум-пропуск</h2><p>Модель, ножи, перчатки и ${exN} эксклюзивов сезона</p></div></div>
-       <ul class="pp-show">${ppShow(p)}</ul>
-       <div class="pp-buy"><b>${fmt(p.price)} ₽</b>${me?`<button class="pp-btn" type="button" id="psBuy">Купить</button>`:`<button class="pp-btn" type="button" data-login>Войти через Steam</button>`}</div></section>`}
+     :`<section class="ppo"><div class="ppo-l"><span class="ppo-tag">${PP_CROWN}Премиум-пропуск</span><h2>Вторая ветка наград</h2>
+         <p>${p.levels} уровней сверху: модели, легендарное оружие, танцы, сильные кейсы и ${exN} ${plural(exN,"эксклюзив","эксклюзива","эксклюзивов")} сезона.</p>
+         <div class="ppo-buy"><b>${fmt(p.price)} ₽</b>${me?`<button class="ppo-btn" type="button" id="psBuy">Купить премиум</button>`:`<button class="ppo-btn" type="button" data-login>Войти через Steam</button>`}</div></div>
+       <ul class="ppo-items" aria-label="Самое ценное в премиуме">${ppShow(p)}</ul></section>`}
    <section class="pp-road"><div class="pp-rh"><h2>Награды</h2><div class="pp-rt">${me&&me.unclaimed?`<button class="pp-all" type="button" id="psAll">Забрать всё · ${me.unclaimed}</button>`:""}<button class="pp-nav" type="button" data-psnav="-1" aria-label="Назад по уровням">‹</button><button class="pp-nav" type="button" data-psnav="1" aria-label="Вперёд по уровням">›</button></div></div>
      <div class="pp-wrap"><div class="pp-side"><span>Бесплатно</span><span class="pr">${PP_CROWN}Премиум</span></div>
        <div class="pp-track" id="psTrack"><div class="pp-cols" style="--fill:${fill}%"><i class="pp-rail" aria-hidden="true"><b></b></i>${cols}</div></div></div></section>
