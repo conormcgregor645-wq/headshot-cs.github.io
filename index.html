@@ -3662,7 +3662,7 @@ body{font-variant-numeric:tabular-nums}
 .hm-m{position:relative;height:260px;border-radius:16px;overflow:hidden;isolation:isolate;background:#0c0d0a;border:1px solid rgba(238,240,234,.08);transition:border-color .2s}
 .hm-art{position:absolute;inset:0;z-index:-3;background:no-repeat 50% 24%/cover}
 .hm-m::after{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(7,8,6,.85) 0%,rgba(7,8,6,.2) 30%,rgba(7,8,6,0) 55%,rgba(7,8,6,.35) 100%);pointer-events:none}
-.hm-m::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(7,8,6,.94) 0%,rgba(7,8,6,.72) 38%,rgba(7,8,6,0) 72%);opacity:0;transition:opacity .25s var(--ease-out);pointer-events:none}
+.hm-m::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(7,8,6,.94) 0%,rgba(7,8,6,.72) 38%,rgba(7,8,6,0) 72%);opacity:0;transition:opacity .5s cubic-bezier(.4,0,.2,1);pointer-events:none}
 .hm-m:hover{border-color:rgba(238,240,234,.2)}
 .hm-m:hover::before,.hm-m:focus-within::before{opacity:1}
 .hm-sel{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding:16px 18px;color:var(--fg);text-decoration:none;border-radius:inherit}
@@ -3675,22 +3675,25 @@ body{font-variant-numeric:tabular-nums}
 .hm-cnt{position:absolute;z-index:2;top:16px;right:18px;display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:800;color:#c9cec1;pointer-events:none}
 .hm-cnt svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2}
 .hm-ft{position:absolute;z-index:2;left:12px;right:12px;bottom:12px;display:flex;flex-direction:column;gap:12px;pointer-events:none}
-.hm-ft p{margin:0 6px;font-size:13px;line-height:1.45;color:#e3e6dc;opacity:0;transform:translateY(10px);transition:opacity .22s var(--ease-out),transform .3s var(--ease-out)}
-.hm-qp{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:11px;border:0;border-radius:10px;background:rgba(238,240,234,.94);color:#0b0c09;font:800 13px/1 var(--f-body);cursor:pointer;pointer-events:auto;opacity:0;transform:translateY(14px);transition:opacity .22s var(--ease-out) .03s,transform .3s var(--ease-out) .03s,background .15s}
+.hm-ft p{margin:0 6px;font-size:13px;line-height:1.45;color:#e3e6dc;opacity:0;transform:translateY(18px);transition:opacity .35s cubic-bezier(.4,0,.2,1),transform .35s cubic-bezier(.4,0,.2,1)}
+.hm-qp{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:11px;border:0;border-radius:10px;background:rgba(238,240,234,.94);color:#0b0c09;font:800 13px/1 var(--f-body);cursor:pointer;pointer-events:auto;opacity:0;transform:translateY(22px);transition:opacity .35s cubic-bezier(.4,0,.2,1),transform .35s cubic-bezier(.4,0,.2,1),background .2s}
 .hm-qp svg{width:12px;height:12px;fill:currentColor}
 .hm-qp:hover:not(:disabled){background:var(--accent)}.hm-qp:active:not(:disabled){transform:scale(.97)}
 .hm-qp:disabled{cursor:default;opacity:.6}
 .hm-qp.off{background:rgba(238,240,234,.12);color:#c9cec1;cursor:default;backdrop-filter:blur(6px)}
-.hm-m:hover .hm-ft>*,.hm-m:focus-within .hm-ft>*{opacity:1;transform:none}
+/* появление описания и кнопки: плавно, с небольшой задержкой между ними; уход — быстрее и без задержки */
+.hm-m:hover .hm-ft>*,.hm-m:focus-within .hm-ft>*{opacity:1;transform:none;transition-duration:.6s,.7s,.2s;transition-timing-function:cubic-bezier(.22,1,.36,1)}
+.hm-m:hover .hm-ft p,.hm-m:focus-within .hm-ft p{transition-delay:.05s}
+.hm-m:hover .hm-qp,.hm-m:focus-within .hm-qp{transition-delay:.12s,.12s,0s}
 .hm-m:hover .hm-qp:disabled{opacity:.6}
 .hm-m.soon .hm-art{filter:grayscale(.65) brightness(.55)}
 .hm-m.soon .hm-sel{cursor:default}.hm-m.soon .hm-sel b{color:#c9cec1}.hm-m.soon .hm-on{color:#b9bdb2}
-.hb-s.wide::before{background-position:right center}
+.hb-s.wide::before{background-color:#060805;background-size:auto 100%;background-position:right center;transform-origin:80% 50%}
 .hb-s.wide{--hg:linear-gradient(90deg,rgba(7,8,6,.96) 0%,rgba(7,8,6,.85) 32%,rgba(7,8,6,.25) 52%,rgba(7,8,6,0) 64%)}
 .hm-mid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:12px;margin-top:12px}
 .hm-ban{position:relative;height:300px;border-radius:16px;overflow:hidden;background:#0c0d0a;border:1px solid rgba(238,240,234,.08)}
 .hb-s{position:absolute;inset:0;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;padding:28px 30px;--hg:linear-gradient(90deg,rgba(7,8,6,.92) 0%,rgba(7,8,6,.6) 40%,rgba(7,8,6,0) 75%);opacity:0;visibility:hidden;z-index:0;transition:opacity .9s var(--ease-io),visibility 0s linear .9s}
-.hb-s::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--bi) center/cover no-repeat;transform:scale(1.1);transition:transform 9s cubic-bezier(.25,.1,.25,1);will-change:transform}
+.hb-s::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--bi) center/cover no-repeat;transform:scale(1.06);transition:transform 9s cubic-bezier(.25,.1,.25,1);will-change:transform}
 .hb-s::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--hg);pointer-events:none}
 .hb-s.on::before{transform:scale(1)}
 /* смена слайда: новый плавно проявляется поверх старого, старый уходит только после */
@@ -3708,7 +3711,7 @@ body{font-variant-numeric:tabular-nums}
 .hb-go{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:10px;background:var(--accent);color:var(--on-accent);font-weight:900;font-size:14px;text-decoration:none;transition:background .15s,transform .1s}
 .hb-go:hover{background:#c2ef68;color:var(--on-accent)}.hb-go:active{transform:scale(.97)}
 .hb-go svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.hb-nav{position:absolute;right:16px;bottom:16px;display:flex;align-items:center;gap:8px;padding:5px;border-radius:12px;background:rgba(7,8,6,.7);backdrop-filter:blur(6px)}
+.hb-nav{position:absolute;z-index:5;right:16px;bottom:16px;display:flex;align-items:center;gap:8px;padding:5px;border-radius:12px;background:rgba(7,8,6,.7);backdrop-filter:blur(6px)}
 .hb-ar{width:34px;height:34px;display:grid;place-items:center;border:0;border-radius:8px;background:none;color:var(--fg);cursor:pointer}
 .hb-ar:hover{background:rgba(238,240,234,.1)}
 .hb-ar svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -4833,7 +4836,7 @@ function drawLobby(){const box=$("hmModes");if(!box)return;
 }
 // ---------- главная: баннер-карусель и топ игроков ----------
 const HM_SL=[
-  {t:"Зимний<br>пропуск",d:"Новогодние модели, ножи и танцы за уровни. Каждый матч приближает награду.",b:"Открыть пропуск",h:"pass",img:"img/home/pass.webp?v=2",wide:1},
+  {t:"Зимний<br>пропуск",d:"Новогодние модели, ножи и танцы за уровни. Каждый матч приближает награду.",b:"Открыть пропуск",h:"pass",img:"img/home/pass.webp?v=3",wide:1},
   {t:"Модели<br>оружия",d:"Аниме-скины на калаш, пистолеты и ножи. Видно всем на сервере.",b:"В магазин",h:"shop",tab:"models",img:"img/home/models.webp?v=1",wide:1},
   {t:"Кейсы",d:"Скины за TasherCoins: открывай, апгрейдь, продавай на площадке.",b:"К кейсам",h:"skins",img:"img/home/cases.webp?v=1",wide:1},
   {t:"Рейтинг<br>месяца",d:"Топ-3 месяца забирают призы. Очки за фраги, помощь и хедшоты.",b:"Смотреть рейтинг",h:"stats",img:"img/home/rating.webp?v=1",wide:1}
@@ -4850,7 +4853,9 @@ function hmGo(d){const old=hmI;hmI=(hmI+d+HM_SL.length)%HM_SL.length;const el=$(
   el.querySelectorAll(".hb-dots i").forEach((x,i)=>x.classList.toggle("on",i===hmI));
   hmPrevT=setTimeout(()=>el.querySelectorAll(".hb-s.prev").forEach(x=>x.classList.remove("prev")),950)}
 // автопрокрутка: слайд меняется, когда дорисуется полоска на точке (пауза при наведении — та же, что у полоски)
-function hmAuto(){if(hmT)return;hmT=1;const el=$("hmBan");if(el)el.addEventListener("animationend",e=>{if(e.animationName==="hbProg")hmGo(1)})}
+function hmAuto(){if(hmT)return;hmT=1;const el=$("hmBan");if(!el)return;el.addEventListener("animationend",e=>{if(e.animationName==="hbProg")hmGo(1)});
+  // без анимаций (настройка системы) полоски нет — листаем по таймеру
+  setInterval(()=>{if(!hmRM()||document.hidden||curView!=="play"||el.matches(":hover,:focus-within"))return;hmGo(1)},7000)}
 document.addEventListener("click",e=>{if(e.target.closest(".hm-sel[aria-disabled]")){e.preventDefault();return}const a=e.target.closest("[data-hb]");if(a){hmGo(+a.dataset.hb);return}
   const g=e.target.closest("[data-hgo]");if(g){e.preventDefault();if(g.dataset.tab)shopTab=g.dataset.tab;go(g.dataset.hgo)}});
 let hmTopM="month";
