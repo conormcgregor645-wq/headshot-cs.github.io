@@ -306,15 +306,15 @@ const call = async (cookie, p, body, h = {}) => { const r = await fetch(B + p, b
     r = await call(B6, "/api/shop/tier", { tier: "VIP", days: 30 }); ok(r.s === 400, "VIP и PREMIUM больше не продаются", r.s);
     r = await call(B6, "/api/shop/tier", { tier: "GOD", days: 30 }); ok(r.s === 400, "неизвестный статус", r.s);
     r = await call(B6, "/api/shop/tier", { tier: "ELITE", days: 45 }); ok(r.s === 400, "неверный срок", r.s);
-    await call(O3, "/api/admin/balance", { user: me6.id, cur: "rub", delta: 1800, reason: "тест магазина" });
+    await call(O3, "/api/admin/balance", { user: me6.id, cur: "rub", delta: 1100, reason: "тест магазина" });
     fs.writeFileSync(SQLLOG, ""); RCMDS.length = 0;
     r = await call(B6, "/api/shop/tier", { tier: "ELITE", days: 90 });
-    ok(r.s === 200 && r.j.price === 939 && r.j.balance === 861 && r.j.statuses.some(x => x.sid === "76561198000000006" && x.t === "ELITE") && r.j.purchases[0].what === "Статус ELITE на 90 дней" && r.j.purchases[0].p === 939, "статус куплен: цена со скидкой 10% за 90 дней", r.j);
+    ok(r.s === 200 && r.j.price === 539 && r.j.balance === 561 && r.j.statuses.some(x => x.sid === "76561198000000006" && x.t === "ELITE") && r.j.purchases[0].what === "Статус ELITE на 90 дней" && r.j.purchases[0].p === 539, "статус куплен: цена со скидкой 10% за 90 дней", r.j);
     await new Promise(z => setTimeout(z, 700));
     const sql = fs.readFileSync(SQLLOG, "utf8");
     ok(/INSERT INTO vip_users .*\(\d+,'[^']*',UNIX_TIMESTAMP\(\),0,'ELITE',\d{10}\)/.test(sql) && sql.includes(String(76561198000000006n - 76561197960265728n)), "статус записан в базу VIP-плагина", sql.slice(-600));
     ok(RCMDS.includes("css_reload_vip_player 76561198000000006"), "игроку на сервере статус применяется сразу", RCMDS);
-    r = await call(B6, "/api/shop/tier", { tier: "ELITE", days: 30 }); ok(r.s === 200 && r.j.extended && r.j.balance === 512, "повторная покупка продлевает статус", r.j);
+    r = await call(B6, "/api/shop/tier", { tier: "ELITE", days: 30 }); ok(r.s === 200 && r.j.extended && r.j.balance === 362, "повторная покупка продлевает статус", r.j);
     const st = r.j.statuses.find(x => x.sid === "76561198000000006"); ok(st && Math.round((st.u - st.f) / 864e5) === 120, "срок: 90 + 30 дней", st);
     r = await call(B6, "/api/shop/tier", { tier: "ELITE", days: 30, gift: "76561199579039737" }); ok(r.s === 200 && r.j.balance === 163 && r.j.statuses.some(x => x.sid === "76561199579039737" && x.t === "ELITE") && /в подарок -NaiFF1337/.test(r.j.what), "подарок другому игроку", r.j);
     r = await call(B6, "/api/shop/tier", { tier: "ELITE", days: 30, gift: "76561198000000006" }); ok(r.s === 400, "подарок самому себе отклонён", r);
