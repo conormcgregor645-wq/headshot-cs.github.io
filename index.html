@@ -3658,31 +3658,35 @@ body{font-variant-numeric:tabular-nums}
 @media (max-width:760px){.lb-hero{order:-1;padding:22px 18px;min-height:0;background:linear-gradient(0deg,rgba(7,8,6,.96) 0%,rgba(7,8,6,.78) 55%,rgba(7,8,6,.35) 100%),var(--lbimg) 70% 22%/cover no-repeat,#0c0d0a}.lb-modes{flex:1 1 100%;flex-direction:row;overflow-x:auto;padding:8px;scrollbar-width:none}.lb-h{display:none}.lb-m{flex:0 0 auto;grid-template-columns:40px auto auto}.lb-m i{width:40px;height:40px}.lb-s{grid-template-columns:minmax(0,1fr) 56px auto}.lb-s .lb-map,.lb-s .lb-fill{display:none}.lb-go{flex:1 1 100%;margin-left:0}}
 @media (prefers-reduced-motion:reduce){.lb-m,.lb-go,.lb-in{transition:none}}
 /* ===== главная (декабрь 2026): карточки режимов, баннер, топ, цифры ===== */
-.hm-modes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:6px}
-.hm-m{position:relative;height:216px;border-radius:16px;overflow:hidden;isolation:isolate;background:#0c0d0a;border:1px solid rgba(238,240,234,.08);transition:border-color .2s,transform .25s var(--ease-out)}
-.hm-m::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(7,8,6,.9) 0%,rgba(7,8,6,.15) 42%,rgba(7,8,6,0) 70%,rgba(7,8,6,.55) 100%);pointer-events:none}
-.hm-art{position:absolute;inset:0;z-index:-2;background:no-repeat 50% 30px/200% auto;transition:transform .45s var(--ease-out),filter .3s}
-.hm-m:hover:not(.soon){transform:translateY(-3px);border-color:rgba(181,232,83,.45)}
-.hm-m:hover:not(.soon) .hm-art{transform:scale(1.05)}
-.hm-m.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 16px 40px rgba(181,232,83,.12)}
-.hm-sel{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px 16px;border:0;background:none;color:var(--fg);font:inherit;text-align:left;cursor:pointer;border-radius:inherit}
+.hm-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:6px}
+.hm-m{position:relative;height:260px;border-radius:16px;overflow:hidden;isolation:isolate;background:#0c0d0a;border:1px solid rgba(238,240,234,.08);transition:border-color .2s}
+.hm-art{position:absolute;inset:0;z-index:-3;background:no-repeat 50% 24%/cover}
+.hm-m::after{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(7,8,6,.85) 0%,rgba(7,8,6,.2) 30%,rgba(7,8,6,0) 55%,rgba(7,8,6,.35) 100%);pointer-events:none}
+.hm-m::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(7,8,6,.94) 0%,rgba(7,8,6,.72) 38%,rgba(7,8,6,0) 72%);opacity:0;transition:opacity .25s var(--ease-out);pointer-events:none}
+.hm-m:hover{border-color:rgba(238,240,234,.2)}
+.hm-m:hover::before,.hm-m:focus-within::before{opacity:1}
+.hm-sel{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding:16px 18px;color:var(--fg);text-decoration:none;border-radius:inherit}
+.hm-sel:hover{color:var(--fg)}
 .hm-sel:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
-.hm-sel b{font:italic 900 17px/1.1 var(--f-display);letter-spacing:-.01em;padding-right:44px;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.hm-sel b{font:italic 900 20px/1.1 var(--f-display);letter-spacing:-.01em;padding-right:52px;text-shadow:0 2px 10px rgba(0,0,0,.6)}
 .hm-on{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:800;color:var(--live)}
 .hm-on i{width:7px;height:7px;border-radius:50%;background:var(--live);box-shadow:0 0 0 4px rgba(61,220,151,.2)}
-.hm-cnt{position:absolute;z-index:2;top:13px;right:14px;display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:800;color:#c9cec1;pointer-events:none}
+.hm-on svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.hm-cnt{position:absolute;z-index:2;top:16px;right:18px;display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:800;color:#c9cec1;pointer-events:none}
 .hm-cnt svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2}
-.hm-qp{position:absolute;z-index:2;left:10px;right:10px;bottom:10px;display:flex;align-items:center;justify-content:center;gap:7px;padding:10px;border:0;border-radius:10px;background:rgba(238,240,234,.92);color:#0b0c09;font:800 13px/1 var(--f-body);cursor:pointer;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .25s var(--ease-out),background .15s}
-.hm-qp svg{width:13px;height:13px;fill:currentColor}
-.hm-m:hover .hm-qp,.hm-m:focus-within .hm-qp{opacity:1;transform:none}
-.hm-qp:hover{background:var(--accent)}.hm-qp:active{transform:scale(.97)}
-.hm-m.soon .hm-art{filter:grayscale(.8) brightness(.45)}
-.hm-art.cov{background-size:100% auto;background-position:50% 34px;background-color:#080a06}
-.hm-soon{position:absolute;z-index:2;left:50%;bottom:16px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;background:rgba(7,8,6,.78);border:1px solid rgba(238,240,234,.18);backdrop-filter:blur(4px);font:italic 900 13px/1 var(--f-display);letter-spacing:.04em;text-transform:uppercase;color:#dfe3d8;pointer-events:none}
-.hm-soon svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.hm-ft{position:absolute;z-index:2;left:12px;right:12px;bottom:12px;display:flex;flex-direction:column;gap:12px;pointer-events:none}
+.hm-ft p{margin:0 6px;font-size:13px;line-height:1.45;color:#e3e6dc;opacity:0;transform:translateY(10px);transition:opacity .22s var(--ease-out),transform .3s var(--ease-out)}
+.hm-qp{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:11px;border:0;border-radius:10px;background:rgba(238,240,234,.94);color:#0b0c09;font:800 13px/1 var(--f-body);cursor:pointer;pointer-events:auto;opacity:0;transform:translateY(14px);transition:opacity .22s var(--ease-out) .03s,transform .3s var(--ease-out) .03s,background .15s}
+.hm-qp svg{width:12px;height:12px;fill:currentColor}
+.hm-qp:hover:not(:disabled){background:var(--accent)}.hm-qp:active:not(:disabled){transform:scale(.97)}
+.hm-qp:disabled{cursor:default;opacity:.6}
+.hm-qp.off{background:rgba(238,240,234,.12);color:#c9cec1;cursor:default;backdrop-filter:blur(6px)}
+.hm-m:hover .hm-ft>*,.hm-m:focus-within .hm-ft>*{opacity:1;transform:none}
+.hm-m:hover .hm-qp:disabled{opacity:.6}
+.hm-m.soon .hm-art{filter:grayscale(.65) brightness(.55)}
+.hm-m.soon .hm-sel{cursor:default}.hm-m.soon .hm-sel b{color:#c9cec1}.hm-m.soon .hm-on{color:#b9bdb2}
 .hb-s.wide::before{background-position:right center}
 .hb-s.wide{--hg:linear-gradient(90deg,rgba(7,8,6,.96) 0%,rgba(7,8,6,.85) 32%,rgba(7,8,6,.25) 52%,rgba(7,8,6,0) 64%)}
-.hm-m.soon .hm-on{display:none}.hm-m.soon .hm-sel{cursor:default}.hm-m.soon .hm-sel b{color:#9a9d95}.hm-m.soon .hm-on{color:#7d8376}
 .hm-mid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:12px;margin-top:12px}
 .hm-ban{position:relative;height:300px;border-radius:16px;overflow:hidden;background:#0c0d0a;border:1px solid rgba(238,240,234,.08)}
 .hb-s{position:absolute;inset:0;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;padding:28px 30px;--hg:linear-gradient(90deg,rgba(7,8,6,.92) 0%,rgba(7,8,6,.6) 40%,rgba(7,8,6,0) 75%);opacity:0;visibility:hidden;transition:opacity .7s var(--ease-io),visibility .7s}
@@ -3731,9 +3735,9 @@ body{font-variant-numeric:tabular-nums}
 .hs-t svg{width:28px;height:28px;flex:none;fill:none;stroke:var(--accent);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
 .hs-t:first-child{border-color:rgba(181,232,83,.55);box-shadow:inset 0 0 0 1px rgba(181,232,83,.25)}
 #v-play .lb{margin-top:12px}#v-play .lb-hero{min-height:0;padding:26px 28px}#v-play .lb-hero h1{font-size:clamp(40px,4.4vw,64px)}
-@media (max-width:1180px){.hm-modes{grid-template-columns:repeat(5,minmax(150px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:2px}.hm-modes::-webkit-scrollbar{display:none}.hm-m{scroll-snap-align:start}.hm-mid{grid-template-columns:minmax(0,1fr)}.hm-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:640px){.hm-modes{grid-template-columns:repeat(5,minmax(140px,44%))}.hm-m{height:200px}.hm-art:not(.cov){background-position:50% 62px;background-size:185% auto}.hm-art.cov{background-position:50% 40px}.hm-ban{height:330px}.hb-tx h2{font-size:40px}.hb-tx p{font-size:14px}.hb-s{padding:20px 18px 70px;--hg:linear-gradient(0deg,rgba(7,8,6,.92) 0%,rgba(7,8,6,.55) 60%,rgba(7,8,6,.1) 100%)}.hb-s::before{background-position:70% center}.hb-s.wide{--hg:linear-gradient(0deg,rgba(7,8,6,.95) 0%,rgba(7,8,6,.6) 55%,rgba(7,8,6,.1) 100%)}.hb-s.wide::before{background-position:62% center}.hb-art{right:-12%;opacity:.55}.hb-nav{left:16px;right:auto}.hm-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.hs-t{padding:12px 14px}.hs-t:last-child{grid-column:1/-1}.hs-t b{font-size:20px}.hs-t svg{width:22px;height:22px}}
-@media (hover:none){.hm-qp{opacity:1;transform:none}}
+@media (max-width:1180px){.hm-mid{grid-template-columns:minmax(0,1fr)}.hm-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.hm-modes{grid-template-columns:repeat(3,78%);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px}.hm-modes::-webkit-scrollbar{display:none}.hm-m{height:240px;scroll-snap-align:start}.hm-ban{height:330px}.hb-tx h2{font-size:40px}.hb-tx p{font-size:14px}.hb-s{padding:20px 18px 70px;--hg:linear-gradient(0deg,rgba(7,8,6,.92) 0%,rgba(7,8,6,.55) 60%,rgba(7,8,6,.1) 100%)}.hb-s::before{background-position:70% center}.hb-s.wide{--hg:linear-gradient(0deg,rgba(7,8,6,.95) 0%,rgba(7,8,6,.6) 55%,rgba(7,8,6,.1) 100%)}.hb-s.wide::before{background-position:62% center}.hb-art{right:-12%;opacity:.55}.hb-nav{left:16px;right:auto}.hm-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.hs-t{padding:12px 14px}.hs-t:last-child{grid-column:1/-1}.hs-t b{font-size:20px}.hs-t svg{width:22px;height:22px}}
+@media (hover:none){.hm-qp{opacity:1;transform:none}.hm-m::before{opacity:.7}}
 /* вход на главную: одна последовательность — карточки режимов, баннер с топом, цифры */
 @keyframes hmUp{from{opacity:0;transform:translateY(18px) scale(.98)}}
 #v-play.enter .hm-m{animation:hmUp .55s var(--ease-out) both;animation-delay:calc(var(--k,0)*55ms)}
@@ -3743,13 +3747,10 @@ body{font-variant-numeric:tabular-nums}
 #v-play.enter .hs-t{animation:hmUp .5s var(--ease-out) both;animation-delay:calc(260ms + var(--k,0)*45ms)}
 #v-play.enter .hs-t:nth-child(2){--k:1}#v-play.enter .hs-t:nth-child(3){--k:2}#v-play.enter .hs-t:nth-child(4){--k:3}#v-play.enter .hs-t:nth-child(5){--k:4}
 .ht-r{animation:hmUp .4s var(--ease-out) both}.ht-r.p2{animation-delay:50ms}.ht-r.p3{animation-delay:100ms}
-/* свет под курсором на карточке режима */
-.hm-m::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),rgba(181,232,83,.16),transparent 60%)}
-.hm-m:hover:not(.soon)::before{opacity:1}
-.hm-m.on .hm-on i{animation:hmPulse 2s ease-out infinite}
+.hm-m:not(.soon) .hm-on i{animation:hmPulse 2s ease-out infinite}
 @keyframes hmPulse{0%{box-shadow:0 0 0 0 rgba(61,220,151,.5)}70%,100%{box-shadow:0 0 0 7px rgba(61,220,151,0)}}
 .hs-t{transition:border-color .2s,transform .25s var(--ease-out)}.hs-t:hover{transform:translateY(-2px);border-color:rgba(181,232,83,.35)}
-@media (prefers-reduced-motion:reduce){.hm-m,.hm-art,.hm-qp,.hb-s,.hb-dots i,.hs-t{transition:none}.hb-s.on .hb-tx>*,.hb-s.on::before,.hb-s.on .hb-art,#v-play.enter .hm-m,#v-play.enter .hm-ban,#v-play.enter .hm-top,#v-play.enter .hs-t,.ht-r,.hm-m.on .hm-on i,.hb-dots i.on::after{animation:none}.hb-s::before{transform:none}}
+@media (prefers-reduced-motion:reduce){.hm-m,.hm-m::before,.hm-ft p,.hm-art,.hm-qp,.hb-s,.hb-dots i,.hs-t{transition:none}.hb-s.on .hb-tx>*,.hb-s.on::before,.hb-s.on .hb-art,#v-play.enter .hm-m,#v-play.enter .hm-ban,#v-play.enter .hm-top,#v-play.enter .hs-t,.ht-r,.hm-m .hm-on i,.hb-dots i.on::after{animation:none}.hb-s::before{transform:none}}
 
 
 /* ===== фирменный стиль (декабрь 2026): зелёный акцент как раньше, Tektur для заголовков, Golos Text для текста =====
@@ -4006,10 +4007,6 @@ body{font-family:var(--f-body);-webkit-font-smoothing:antialiased;text-rendering
         <div class="hs-t"><div><small>Онлайн на сайте</small><b id="ssSite">0</b></div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.5 18.5c1.3-2 3.2-3 5.5-3s4.2 1 5.5 3"/></svg></div>
         <div class="hs-t"><div><small>Выдано блокировок</small><b id="ssBans">0</b></div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></div>
       </section>
-      <div class="lb" id="lobby">
-        <section class="lb-hero" id="lbHero" aria-live="polite"></section>
-      </div>
-      <div class="lb-bar" id="lbBar"></div>
     </div>
 
     <!-- PUBLIC -->
@@ -4814,39 +4811,23 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches(".s
 // Режим сервера определяется по его названию: «AWP #1» — AWP, «Duels #2» — дуэли; всё остальное — Public.
 // Новый режим: строка в MODES (обложка — картинка из img/). Режим без серверов показан как «скоро».
 const MODES=[
-  {k:"public",n:"PUBLIC 5×5",d:"Классика с рейтингом месяца: очки за фраги, задания дня, призы топ-3.",img:"img/card-public.jpg",art:"img/home/public.webp?v=1",cov:1},
-  {k:"awp",n:"AWP",d:"Только снайперские винтовки: один выстрел решает всё.",img:"img/pbg/wops.jpg",art:"img/home/awp.webp?v=1",cov:1,re:/\bawp\b/i},
-  {k:"duels",n:"DUELS 1×1",d:"Арены один на один: кто быстрее стреляет.",img:"img/pbg/nyknife.jpg",art:"img/models/nier2b.webp",re:/duel|дуэл|1v1|1x1|1×1/i},
-  {k:"dm",n:"DEATHMATCH",d:"Разминка без раундов: возрождение сразу после смерти.",img:"img/pbg/hellfire.jpg",art:"img/home/dm.webp?v=1",cov:1,re:/\bdm\b|deathmatch/i},
-  {k:"retake",n:"RETAKE",d:"Команда отбивает заложенную бомбу.",img:"img/pbg/nynuke.jpg",art:"img/home/retake.webp?v=1",cov:1,re:/retake/i}
+  {k:"public",n:"PUBLIC 5×5",d:"Классика 5×5 с рейтингом месяца: очки за фраги, задания дня и призы топ-3.",img:"img/card-public.jpg",art:"img/home/public.webp?v=1"},
+  {k:"fun",n:"FUN",d:"Развлекательный режим с необычными правилами. Сервер готовим, открытие скоро.",img:"img/pbg/hellfire.jpg",art:"img/home/dm.webp?v=1",re:/\bfun\b/i},
+  {k:"war",n:"WAR",d:"Режим для больших командных сражений. Сервер готовим, открытие скоро.",img:"img/pbg/wops.jpg",art:"img/home/awp.webp?v=1",re:/\bwar\b/i}
 ];
 const modeOf=s=>MODES.find(m=>m.re&&m.re.test(s.name))||MODES[0];
 let lbSel="public";
 const lbOn=l=>l.reduce((a,s)=>a+(s.on===false?0:s.cur),0);
 const lbBest=l=>l.filter(s=>s.on!==false&&s.cur<s.max-1).sort((a,b)=>b.cur-a.cur)[0];
-function drawLobby(){const box=$("hmModes"),hero=$("lbHero"),bar=$("lbBar");if(!box||!hero||!bar)return;
+function drawLobby(){const box=$("hmModes");if(!box)return;
   const by=k=>SERVERS.filter(s=>modeOf(s).k===k);
-  if(!by(lbSel).length)lbSel="public";
-  setHTML(box,MODES.map(m=>{const l=by(m.k),live=l.length>0,on=m.k===lbSel,n=lbOn(l),best=lbBest(l);
-    return`<div class="hm-m${on?" on":""}${live?"":" soon"}"><i class="hm-art${m.cov?" cov":""}" style="background-image:url(${m.art})" aria-hidden="true"></i>${live?"":`<span class="hm-soon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Скоро</span>`}
-      <button type="button" class="hm-sel" data-lbm="${m.k}" aria-pressed="${on}"${live?"":" disabled"}><b>${m.n}</b><span class="hm-on">${live?`<i></i>${fmt(n)} в игре`:"скоро"}</span></button>
+  setHTML(box,MODES.map(m=>{const l=by(m.k),live=l.length>0,n=lbOn(l),best=lbBest(l);
+    return`<div class="hm-m${live?"":" soon"}"><i class="hm-art" style="background-image:url(${m.art})" aria-hidden="true"></i>
+      <a class="hm-sel" href="#public"${live?"":` aria-disabled="true" tabindex="-1"`}><b>${m.n}</b><span class="hm-on">${live?`<i></i>${fmt(n)} в игре`:`<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>скоро`}</span></a>
       ${live?`<span class="hm-cnt" title="${l.length} ${plural(l.length,"сервер","сервера","серверов")}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/></svg>${l.length}</span>`:""}
-      ${live&&best?`<button type="button" class="hm-qp" data-lbq="${m.k}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Быстрая игра</button>`:""}</div>`}).join(""));
+      <div class="hm-ft"><p>${esc(m.d)}</p>${live?`<button type="button" class="hm-qp" data-lbq="${m.k}"${best?"":" disabled"}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>${best?"Быстрая игра":"Все сервера заняты"}</button>`:`<span class="hm-qp off">Скоро открытие</span>`}</div></div>`}).join(""));
   {const live=SERVERS.filter(s=>s.on!==false);const a=$("ssNow"),b=$("ssSrv");if(a)a.textContent=fmt(lbOn(live));if(b)b.textContent=fmt(live.length)}
   try{hmTopDraw()}catch(e){}
-  const m=MODES.find(x=>x.k===lbSel),l=by(m.k).slice().sort((a,b)=>(b.on===false?-1:b.cur)-(a.on===false?-1:a.cur)),on=lbOn(l);
-  const maps=[...new Set(l.filter(s=>s.on!==false).map(s=>s.map))].filter(x=>x&&x!=="Офлайн").slice(0,6);
-  hero.style.setProperty("--lbimg",`url(${m.img})`);
-  hero.innerHTML=`<div class="lb-live"><i></i>${fmt(on)} ${plural(on,"игрок","игрока","игроков")} · ${l.length} ${plural(l.length,"сервер","сервера","серверов")}</div>
-    <h1>${esc(m.n).replace(" ","<br>")}</h1><p>${esc(m.d)}</p>
-    ${maps.length?`<div class="lb-maps">${maps.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:""}
-    <div class="lb-srv">${l.slice(0,5).map(s=>{const i=SERVERS.indexOf(s),off=s.on===false,pct=off?0:Math.min(100,s.cur/s.max*100);
-      return`<button type="button" class="lb-s" data-lbc="${i}"${off?" disabled":""}><b>${esc(s.name)}</b><span class="lb-map">${esc(s.map)}</span><span class="lb-fill" aria-hidden="true"><i style="width:${pct}%"></i></span><span class="lb-n">${off?"офлайн":s.cur+"/"+s.max}</span><span class="lb-in">${off?"—":"Войти"}</span></button>`}).join("")}
-    ${l.length>5?`<a class="lb-all" href="#public">Все ${l.length} ${plural(l.length,"сервер","сервера","серверов")}</a>`:""}</div>`;
-  const best=lbBest(l),st=logged?(SRV?srvStatusOf(ME):(ME.vip?{t:ME.vip.tier}:null)):null,TN={GOD:"KING"};
-  bar.innerHTML=(logged?`<span class="lb-av" style="background:${ME.c||"var(--accent)"}">${esc((ME.n||"?")[0].toUpperCase())}</span><span class="lb-me"><b>${esc(ME.n)}</b><small>${st?`<em class="lb-t">${esc(TN[st.t]||st.t)}</em> · `:""}${fmt(ME.tk||0)} ТК</small></span><a class="lb-l" href="#quests">Задания</a><a class="lb-l" href="#pass">Пропуск</a>`
-    :`<span class="lb-me"><b>Войди через Steam</b><small>рейтинг, задания и скины в игре</small></span><button type="button" class="ghost lb-l" data-login>Войти</button>`)
-    +`<button type="button" class="lb-go" data-lbgo${best?"":" disabled"}>${best?"Найти игру":"Все сервера заняты"}</button>`;
 }
 // ---------- главная: баннер-карусель и топ игроков ----------
 const HM_SL=[
@@ -4865,10 +4846,10 @@ function hmGo(d){hmI=(hmI+d+HM_SL.length)%HM_SL.length;const el=$("hmBan");if(!e
   el.querySelectorAll(".hb-dots i").forEach((x,i)=>x.classList.toggle("on",i===hmI))}
 // автопрокрутка: слайд меняется, когда дорисуется полоска на точке (пауза при наведении — та же, что у полоски)
 function hmAuto(){if(hmT)return;hmT=1;const el=$("hmBan");if(el)el.addEventListener("animationend",e=>{if(e.animationName==="hbProg")hmGo(1)})}
-document.addEventListener("pointermove",e=>{const m=e.target.closest&&e.target.closest(".hm-m");if(!m)return;const r=m.getBoundingClientRect();m.style.setProperty("--mx",e.clientX-r.left+"px");m.style.setProperty("--my",e.clientY-r.top+"px")},{passive:true});
-document.addEventListener("click",e=>{const a=e.target.closest("[data-hb]");if(a){hmGo(+a.dataset.hb);return}
+document.addEventListener("click",e=>{if(e.target.closest(".hm-sel[aria-disabled]")){e.preventDefault();return}const a=e.target.closest("[data-hb]");if(a){hmGo(+a.dataset.hb);return}
   const g=e.target.closest("[data-hgo]");if(g){e.preventDefault();if(g.dataset.tab)shopTab=g.dataset.tab;go(g.dataset.hgo)}});
 let hmTopM="month";
+const hmAv=p=>{const a=cosAvInner(p.n)||(/^https:\/\//.test(p.av||"")?`<img src="${esc(p.av)}" alt="" referrerpolicy="no-referrer" loading="lazy" data-i="${ini(p.n)}" onerror="this.replaceWith(this.dataset.i)">`:"");return`<i class="av${a?" hasav":""}" style="background:${p.c}">${a||ini(p.n)}</i>`};
 function hmTopDraw(){const el=$("hmTop");if(!el)return;let l=[],val;
   if(hmTopM==="month"){l=board().filter(p=>monthPts(p)>0);val=p=>monthPts(p)}
   else if(hmTopM==="all"){if(REAL_STATS){rtLoad("all");l=(RT_ALL||[]).filter(p=>p.allPts>0)}else l=board().slice().sort((a,b)=>b.pts-a.pts).map(p=>(p.allPts=p.pts,p));val=p=>p.allPts|0}
@@ -4876,13 +4857,12 @@ function hmTopDraw(){const el=$("hmTop");if(!el)return;let l=[],val;
   l=l.slice(0,3);const unit=hmTopM==="tk"?"ТК":"очк.";
   setHTML(el,`<div class="ht-h"><b>Топ игроков</b><a href="#stats" data-hgo="stats">Весь рейтинг</a></div>
     <div class="ht-tabs" role="tablist">${[["month","Месяц"],["all","Всё время"],["tk","TasherCoins"]].map(([k,n])=>`<button type="button" role="tab" data-htm="${k}" aria-selected="${k===hmTopM}">${n}</button>`).join("")}</div>
-    <div class="ht-list">${l.length?l.map((p,i)=>`<button type="button" class="ht-r p${i+1}" data-p="${esc(p.n)}"><i class="av${cosAvInner(p.n)?" hasav":""}" style="background:${p.c}">${cosAvInner(p.n)||ini(p.n)}</i><span><b>${esc(p.n)}</b><small>${fmt(val(p))} ${unit}</small></span><em aria-hidden="true">#${i+1}</em></button>`).join("")
+    <div class="ht-list">${l.length?l.map((p,i)=>`<button type="button" class="ht-r p${i+1}" data-p="${esc(p.n)}">${hmAv(p)}<span><b>${esc(p.n)}</b><small>${fmt(val(p))} ${unit}</small></span><em aria-hidden="true">#${i+1}</em></button>`).join("")
       :`<p class="ht-e">${REAL_STATS&&hmTopM!=="month"&&!(hmTopM==="all"?RT_ALL:RT_TK)?"Загружаем…":"Пока пусто. Сыграй матч и займи первое место."}</p>`}</div>`)}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-htm]");if(!b||b.dataset.htm===hmTopM)return;hmTopM=b.dataset.htm;hmTopDraw()});
 try{hmBanDraw();hmAuto()}catch(e){console.error(e)}
 var LB_READY=1; // код лобби готов — srvCounts может его перерисовывать (раньше падал при первой загрузке)
 document.addEventListener("click",e=>{const t=e.target.closest("[data-lbm],[data-lbq],[data-lbc],[data-lbgo]");if(!t||t.disabled)return;
-  if(t.dataset.lbm){lbSel=t.dataset.lbm;drawLobby();const h=$("lbHero");if(h&&h.getBoundingClientRect().top>innerHeight-120)h.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});return}
   if(t.dataset.lbq){const b=lbBest(SERVERS.filter(s=>modeOf(s).k===t.dataset.lbq));if(b)connect(SERVERS.indexOf(b));return}
   if(t.dataset.lbc!=null){connect(+t.dataset.lbc);return}
   const best=lbBest(SERVERS.filter(s=>modeOf(s).k===lbSel));if(best)connect(SERVERS.indexOf(best))});
@@ -5161,7 +5141,8 @@ function srvStatsApply(st,my){if(!st||!Array.isArray(st.players))return;
   st.players.forEach((x,i)=>{const p=statP(x,i);if(SRV.user&&p.sid===ME.steamid){Object.assign(ME,p,{id:ME.id,n:ME.n,c:ME.c,av:ME.av||p.av});players.push(ME)}else players.push(p)});
   if(SRV.user&&my&&!players.includes(ME))Object.assign(ME,statP(my,999),{id:ME.id,n:ME.n,c:ME.c,m:0,av:ME.av})}
 if(REAL_STATS){srvStatsApply(SRV.stats,SRV.myStats);
-  setInterval(()=>{if(document.hidden||curView!=="stats")return;fetch("/api/stats",{credentials:"same-origin"}).then(r=>r.json()).then(d=>{if(!Array.isArray(d.players))return;srvStatsApply(d,null);try{srvMedals()}catch(e){}try{if(CLS)srvClansApply(CLS)}catch(e){}drawStats()}).catch(()=>{})},30e3)}
+  const rtPull=()=>fetch("/api/stats",{credentials:"same-origin"}).then(r=>r.json()).then(d=>{if(!Array.isArray(d.players))return;srvStatsApply(d,null);try{srvMedals()}catch(e){}try{if(CLS)srvClansApply(CLS)}catch(e){}if(curView==="stats")drawStats();if(curView==="play")try{hmTopDraw()}catch(e){}}).catch(()=>{});
+  setTimeout(rtPull,8e3);setInterval(()=>{if(document.hidden||(curView!=="stats"&&curView!=="play"))return;rtPull()},30e3)}
 const ptStr=s=>{s=s|0;const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?`${h} ч ${m} мин`:`${m} мин`};
 function srvPurchasesSet(list){PURCHASES.length=0;(Array.isArray(list)?list:[]).forEach(x=>PURCHASES.push([new Date(+x.t),String(x.what||"Покупка"),x.p|0]))}
 const PURCHASES=[[new Date(today.getFullYear(),today.getMonth(),1),`Приз: 7 место в рейтинге за ${LAST_MONTH.split(" ")[0]} · LEGEND на 30 дней`,0],[daysAgo(12),"PREMIUM на 30 дней",199],[daysAgo(43),"VIP на 30 дней",99],[daysAgo(74),"VIP на 30 дней",99]].sort((a,b)=>b[0]-a[0]);
