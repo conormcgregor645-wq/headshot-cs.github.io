@@ -3763,7 +3763,7 @@ body{font-variant-numeric:tabular-nums}
 .hm-m:not(.soon) .hm-on i{animation:hmPulse 2s ease-out infinite}
 @keyframes hmPulse{0%{box-shadow:0 0 0 0 rgba(61,220,151,.5)}70%,100%{box-shadow:0 0 0 7px rgba(61,220,151,0)}}
 .hs-t{transition:border-color .2s,transform .25s var(--ease-out)}.hs-t:hover{transform:translateY(-2px);border-color:rgba(181,232,83,.35)}
-@media (prefers-reduced-motion:reduce){.hm-m,.hm-m::before,.hm-ft p,.hm-art,.hm-qp,.hb-s,.hb-s.on,.hb-s::before,.hb-s.prev .hb-tx,.hb-dots i,.hs-t{transition:none}.hb-s.on .hb-tx>*,.hb-s.on .hb-art,#v-play.enter .hm-m,#v-play.enter .hm-ban,#v-play.enter .hm-top,#v-play.enter .hs-t,.ht-r,.hm-m .hm-on i,.hb-dots i.on::after{animation:none}.hb-s::before{transform:none}}
+@media (prefers-reduced-motion:reduce){.hm-m,.hm-art,.hb-s::before,.hb-dots i,.hs-t{transition:none}.hm-ft>*,.hb-s.prev .hb-tx{transform:none!important}.hb-s.on .hb-tx>*,.hb-s.on .hb-art,#v-play.enter .hm-m,#v-play.enter .hm-ban,#v-play.enter .hm-top,#v-play.enter .hs-t,.ht-r,.hm-m .hm-on i,.hb-dots i.on::after{animation:none}.hb-s::before{transform:none}}
 /* ===== магазин: вкладки карточками и привилегии (декабрь 2026) ===== */
 .stabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:4px 0 20px}
 .stc{position:relative;display:flex;align-items:stretch;min-height:96px;padding:0;border:1px solid rgba(238,240,234,.08);border-radius:14px;background:#11130f;color:var(--fg);font:inherit;text-align:left;cursor:pointer;overflow:hidden;isolation:isolate;transition:border-color .25s,background .25s}
@@ -3778,51 +3778,85 @@ body{font-variant-numeric:tabular-nums}
 .stc[aria-selected="true"] .stc-tx em{background:var(--accent);color:var(--on-accent)}
 .stc:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .tiers4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
-.tc4{display:flex;flex-direction:column;gap:14px;padding:20px;border-radius:18px;background:#121410;border:1px solid rgba(238,240,234,.07)}
-.tc4.hot{border-color:color-mix(in srgb,var(--tc) 55%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--tc) 25%,transparent),0 20px 50px rgba(0,0,0,.35)}
-.tc4.mine{border-color:var(--accent)}
-.tc4-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.tc4-h h3{margin:0;font:italic 900 34px/1 var(--f-display);letter-spacing:-.02em;color:var(--tc)}
-.tc4-h p{margin:5px 0 0;font-size:13px;color:var(--muted)}
-.tc4-b{flex:none;padding:5px 10px;border-radius:7px;background:rgba(238,240,234,.08);font-size:12px;font-weight:800;color:#dfe3d8}
-.tc4.hot .tc4-b{background:var(--tc);color:#0b0c09}.tc4.mine .tc4-b{background:var(--accent);color:var(--on-accent)}
-.tc4-per{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.tc4-per button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 4px;border:1px solid transparent;border-radius:10px;background:rgba(238,240,234,.05);color:#dfe3d8;font:inherit;cursor:pointer;transition:background .2s,border-color .2s}
-.tc4-per button b{font-size:14px;font-weight:800}.tc4-per button small{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
-.tc4-per button:hover{background:rgba(238,240,234,.09)}
-.tc4-per button[aria-checked="true"]{border-color:color-mix(in srgb,var(--tc) 70%,#fff 10%);background:color-mix(in srgb,var(--tc) 10%,transparent)}
-.tc4-pr{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.tc4-pr b{font:italic 900 40px/1 var(--f-display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.tc4-pr span{font-weight:900;font-size:18px}.tc4-pr s{color:var(--muted);font-size:14px}.tc4-pr small{color:var(--muted);font-size:13px}
-.tc4-act{display:flex;gap:8px}
-.tc4-buy{flex:1;padding:15px;border:0;border-radius:14px;background:#22251f;color:var(--fg);font:800 15px/1 var(--f-body);cursor:pointer;transition:background .2s,transform .1s}
-.tc4-buy:hover{background:#2c3027}.tc4-buy:active,.tc4-gift:active{transform:scale(.98)}
-.tc4.hot .tc4-buy{background:var(--tc);color:#0b0c09}.tc4.hot .tc4-buy:hover{filter:brightness(1.08)}
-.tc4-gift{flex:none;width:50px;display:grid;place-items:center;border:0;border-radius:14px;background:#22251f;color:#dfe3d8;cursor:pointer;transition:background .2s}
-.tc4-gift:hover{background:#2c3027}.tc4-gift svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.tc4-f{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-.tc4-f li{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;background:rgba(238,240,234,.035);font-size:13px;font-weight:700;line-height:1.3}
-.tc4-f li svg{flex:none;width:20px;height:20px;padding:3px;border-radius:50%;background:rgba(238,240,234,.07);fill:none;stroke:var(--tc);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.tc4-f li b{color:var(--tc)}
-.tcs{display:flex;flex-direction:column;align-items:center;gap:16px}
-.tcs-pills{position:relative;isolation:isolate;display:flex;gap:6px;padding:5px;border-radius:14px;background:#121410;border:1px solid rgba(238,240,234,.07)}
-.tcs-pills button{position:relative;padding:10px 18px;border:0;border-radius:10px;background:none;color:var(--muted);font:italic 900 15px/1 var(--f-display);cursor:pointer;transition:color .35s cubic-bezier(.32,.72,0,1)}
-/* плашка выбранной привилегии переезжает под кнопками, а не перекрашивает их */
-.tcs-ind{position:absolute;z-index:-1;top:5px;bottom:5px;left:0;width:0;border-radius:10px;background:var(--tc,#b5e853);transition:transform .5s cubic-bezier(.32,.72,0,1),width .5s cubic-bezier(.32,.72,0,1),background-color .5s cubic-bezier(.32,.72,0,1)}
+/* ===== привилегии: одна карточка, карусель ===== */
+.tcs{--ez:cubic-bezier(.22,1,.36,1);--d:56px;position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;gap:18px}
+/* мягкое свечение цвета привилегии за карточкой — меняет цвет вместе с ней */
+.tcs::before{content:"";position:absolute;z-index:-1;left:50%;top:120px;width:min(760px,90%);height:420px;transform:translateX(-50%);border-radius:50%;background:var(--glow,#b5e853);opacity:.07;filter:blur(90px);transition:background-color .8s var(--ez);pointer-events:none}
+.tcs-pills{position:relative;isolation:isolate;display:flex;gap:4px;padding:5px;border-radius:14px;background:#121410;border:1px solid rgba(238,240,234,.07)}
+.tcs-pills button{position:relative;padding:10px 20px;border:0;border-radius:10px;background:none;color:var(--muted);font:italic 900 15px/1 var(--f-display);cursor:pointer;transition:color .4s var(--ez)}
 .tcs-pills button:hover{color:var(--fg)}
 .tcs-pills button[aria-selected="true"]{color:#0b0c09}
-.tcs-row{display:flex;align-items:center;gap:14px;width:100%;max-width:860px}
-.tcs-vp{flex:1;min-width:0;overflow:hidden;border-radius:18px;transition:height .5s cubic-bezier(.32,.72,0,1)}
-.tcs-track{display:flex;align-items:flex-start;gap:24px;transition:transform .5s cubic-bezier(.32,.72,0,1);will-change:transform}
-.tcs-slide{flex:0 0 100%;min-width:0;transition:opacity .5s cubic-bezier(.32,.72,0,1)}
-.tcs-slide[aria-hidden="true"]{opacity:0}
-.tcs-ar{flex:none;width:46px;height:46px;display:grid;place-items:center;border:1px solid rgba(238,240,234,.1);border-radius:50%;background:#121410;color:var(--fg);cursor:pointer;transition:background .2s,border-color .2s,transform .1s}
-.tcs-ar:hover{background:#1c1f19;border-color:rgba(238,240,234,.25)}.tcs-ar:active{transform:scale(.94)}
+.tcs-pills button:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.tcs-ind{position:absolute;z-index:-1;top:5px;bottom:5px;left:0;width:0;border-radius:10px;background:#b5e853;transition:transform .55s var(--ez),width .55s var(--ez),background-color .55s var(--ez)}
+.tcs-row{position:relative;width:100%;max-width:1040px;padding-inline:64px}
+.tcs-vp{position:relative;transition:height .55s var(--ez)}
+.tcs-slide{position:absolute;inset:0 0 auto 0;opacity:0;visibility:hidden;transform:translateX(calc(var(--dir,1) * -1 * var(--d))) scale(.985);transition:opacity .3s cubic-bezier(.4,0,1,1),transform .4s cubic-bezier(.4,0,1,1),visibility 0s linear .4s;pointer-events:none}
+.tcs-slide.on{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition:opacity .55s var(--ez) .06s,transform .7s var(--ez) .06s,visibility 0s}
+/* стрелки всегда на одной высоте — по центру шапки карточки */
+.tcs-ar{position:absolute;top:96px;z-index:2;width:48px;height:48px;display:grid;place-items:center;border:1px solid rgba(238,240,234,.1);border-radius:50%;background:rgba(18,20,16,.9);color:var(--fg);cursor:pointer;transition:background .2s,border-color .2s,transform .15s var(--ez)}
+.tcs-ar.l{left:0}.tcs-ar.r{right:0}
+.tcs-ar:hover{background:#1c1f19;border-color:rgba(238,240,234,.28)}.tcs-ar.l:hover{transform:translateX(-2px)}.tcs-ar.r:hover{transform:translateX(2px)}.tcs-ar:active{transform:scale(.94)}
 .tcs-ar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-@media (max-width:640px){.tcs-row{gap:0}.tcs-ar{display:none}.tcs-pills{width:100%}.tcs-pills button{flex:1;padding:10px 4px;font-size:13px}}
-@media (prefers-reduced-motion:reduce){.tcs-track,.tcs-vp,.tcs-slide,.tcs-ind,.tcs-pills button{transition:none}}
+.tcs-ar:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.tc5{overflow:hidden;border-radius:22px;background:#111310;border:1px solid rgba(238,240,234,.08)}
+.tc5.hot{border-color:color-mix(in srgb,var(--tc) 45%,transparent)}
+.tc5.mine{border-color:var(--accent)}
+.tc5-hero{position:relative;isolation:isolate;min-height:200px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:24px 28px 20px}
+.tc5-art{position:absolute;inset:0 0 0 auto;width:62%;z-index:-1;background:center 22%/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%),linear-gradient(0deg,transparent,#000 40%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 45%),linear-gradient(0deg,transparent,#000 40%);mask-composite:intersect}
+.tcs-slide.on .tc5-art{animation:tcArt 1.1s var(--ez) both}
+@keyframes tcArt{from{transform:scale(1.06);opacity:.4}}
+.tc5-hero::after{content:"";position:absolute;inset:auto 0 0 0;height:1px;background:linear-gradient(90deg,color-mix(in srgb,var(--tc) 50%,transparent),transparent 70%)}
+.tc5-ht{display:flex;flex-direction:column;gap:6px;max-width:440px}
+.tc5-lv{align-self:flex-start;font-size:12px;font-weight:800;color:var(--tc);padding:4px 9px;border-radius:7px;background:color-mix(in srgb,var(--tc) 14%,transparent)}
+.tc5-ht h3{margin:2px 0 0;font:italic 900 60px/.9 var(--f-display);letter-spacing:-.03em;color:var(--tc);text-shadow:0 6px 30px rgba(0,0,0,.5)}
+.tc5-ht p{margin:0;font-size:14px;color:#c9cec1}
+.tc5-b{position:absolute;top:20px;right:22px;padding:6px 11px;border-radius:8px;background:rgba(7,8,6,.72);backdrop-filter:blur(6px);font-size:12px;font-weight:800;color:#dfe3d8}
+.tc5.hot .tc5-b{background:var(--tc);color:#0b0c09}.tc5.mine .tc5-b{background:var(--accent);color:var(--on-accent)}
+.tc5-body{display:flex;flex-direction:column;gap:16px;padding:18px 28px 28px}
+.tc5-per{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.tc5-per button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px;border:1px solid transparent;border-radius:11px;background:rgba(238,240,234,.05);color:#dfe3d8;font:inherit;cursor:pointer;transition:background .25s,border-color .25s}
+.tc5-per button b{font-size:14px;font-weight:800}.tc5-per button small{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.tc5-per button:hover{background:rgba(238,240,234,.09)}
+.tc5-per button[aria-checked="true"]{border-color:color-mix(in srgb,var(--tc) 70%,transparent);background:color-mix(in srgb,var(--tc) 11%,transparent)}
+.tc5-per button:focus-visible{outline:2px solid var(--tc);outline-offset:2px}
+.tc5-pay{display:flex;align-items:center;gap:20px}
+.tc5-pr{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;min-width:210px}
+.tc5-pr b{font:italic 900 44px/1 var(--f-display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.tc5-pr span{font-weight:900;font-size:18px}.tc5-pr s{color:var(--muted);font-size:14px}.tc5-pr small{width:100%;color:var(--muted);font-size:13px}
+.tc5.upd .tc5-pr b{animation:tcNum .45s var(--ez)}
+@keyframes tcNum{from{opacity:0;transform:translateY(8px)}}
+.tc5-act{flex:1;display:flex;gap:8px}
+.tc5-buy{flex:1;padding:16px;border:0;border-radius:14px;background:#22251f;color:var(--fg);font:800 15px/1 var(--f-body);cursor:pointer;transition:background .2s,filter .2s,transform .12s}
+.tc5-buy:hover{background:#2c3027}
+.tc5.hot .tc5-buy,.tc5.mine .tc5-buy{background:var(--tc);color:#0b0c09}.tc5.hot .tc5-buy:hover,.tc5.mine .tc5-buy:hover{filter:brightness(1.08)}
+.tc5-buy:active,.tc5-gift:active{transform:scale(.98)}
+.tc5-gift{flex:none;width:54px;display:grid;place-items:center;border:0;border-radius:14px;background:#22251f;color:#dfe3d8;cursor:pointer;transition:background .2s}
+.tc5-gift:hover{background:#2c3027}.tc5-gift svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tc5-buy:focus-visible,.tc5-gift:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.tc5-cols{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:14px;align-items:start}
+.tc5-cols h4{display:flex;align-items:center;gap:8px;margin:0 0 10px;font:italic 900 14px/1 var(--f-display);letter-spacing:.02em;color:#c9cec1}
+.tc5-cols h4 em{font-style:normal;font-size:11px;padding:3px 7px;border-radius:6px;background:var(--tc);color:#0b0c09}
+.tc5-base ul,.tc5-top ul{list-style:none;margin:0;padding:0}
+.tc5-base ul{display:flex;flex-direction:column;gap:4px}
+.tc5-base li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:9px;background:rgba(238,240,234,.03);font-size:13px;font-weight:700;line-height:1.3}
+.tc5-base li svg{flex:none;width:18px;height:18px;padding:3px;border-radius:50%;background:rgba(238,240,234,.07);fill:none;stroke:#c9cec1;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.tc5-base li b{color:var(--tc)}
+.tc5-top{padding:14px;border-radius:16px;background:color-mix(in srgb,var(--tc) 6%,#121410);border:1px solid color-mix(in srgb,var(--tc) 22%,transparent)}
+.tc5-top ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tc5-top li{display:flex;align-items:flex-start;gap:10px;padding:11px;border-radius:12px;background:rgba(7,8,6,.45);border:1px solid rgba(238,240,234,.05)}
+.tc5-top li svg{flex:none;width:34px;height:34px;padding:7px;border-radius:10px;background:color-mix(in srgb,var(--tc) 18%,transparent);fill:none;stroke:var(--tc);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tc5-top li span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.tc5-top li b{font-size:13px;font-weight:800;line-height:1.25}
+.tc5-top li small{font-size:12px;line-height:1.35;color:var(--muted)}
+.tc5-top.locked{background:#121410;border-color:rgba(238,240,234,.07)}
+.tc5-top li.off{opacity:.55}.tc5-top li.off svg{background:rgba(238,240,234,.06);stroke:#9a9d95}
+.tc5-lock{margin:-2px 0 10px;font-size:12px;color:var(--muted)}
+@media (max-width:900px){.tcs-row{padding-inline:0}.tcs-ar{display:none}.tc5-pay{flex-direction:column;align-items:stretch;gap:12px}.tc5-cols{grid-template-columns:minmax(0,1fr)}.tc5-top{order:-1}.tc5-top.locked{order:0}}
+@media (max-width:560px){.tcs-pills{width:100%}.tcs-pills button{flex:1;padding:10px 4px;font-size:13px}.tc5-hero{min-height:170px;padding:18px}.tc5-ht h3{font-size:44px}.tc5-art{width:80%}.tc5-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(17,19,16,.92) 15%,rgba(17,19,16,.3) 75%)}.tc5-body{padding:14px 16px 18px}.tc5-per button b{font-size:12px}.tc5-top ul{grid-template-columns:minmax(0,1fr)}}
+/* без анимаций в системе: без сдвигов, но с мягким наплывом, чтобы не мигало */
+@media (prefers-reduced-motion:reduce){.tcs{--d:0px}.tcs-slide,.tcs-slide.on{transform:none!important}.tcs-slide.on .tc5-art,.tc5.upd .tc5-pr b{animation:none}.tcs-ar,.tcs-ind{transition-property:background,border-color,background-color}}
 @media (max-width:1100px){.tiers4{grid-template-columns:minmax(0,1fr)}.stabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.stc{min-height:78px}.stc-tx{padding:12px}.stc-tx b{font-size:18px}.stc-tx small{display:none}.tc4{padding:16px}.tc4-h h3{font-size:28px}.tc4-per button b{font-size:12px}.tc4-f{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.stc{min-height:78px}.stc-tx{padding:12px}.stc-tx b{font-size:18px}.stc-tx small{display:none}}
 @media (prefers-reduced-motion:reduce){.stc,.stc::after,.stc-art,.tc4-per button,.tc4-buy{transition:none}}
 
 
@@ -4114,7 +4148,6 @@ body{font-family:var(--f-body);-webkit-font-smoothing:antialiased;text-rendering
       </div>
       <section class="shop-pane" data-pane="tiers">
         <div class="ladder6" id="tiers6"></div>
-        <p class="note">Бонусы работают сами, с первого раунда: здоровье, броня и гранаты — при каждом возрождении. Только деньги начисляются со второго раунда каждой половины. Меню в игре: <b>!menu</b> или <b>!vip</b> — выбор мышью, <b>R</b> закрыть. Там же — что входит в привилегию, модели, скины и особые раунды KING.</p>
       </section>
       <section class="shop-pane" data-pane="models" hidden><div id="mdlBox"></div></section>
       <section class="shop-pane" data-pane="emotes" hidden><div id="emoBox"></div></section>
@@ -6420,48 +6453,80 @@ const ICO_GIFT='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="8.5
 // короткие подписи возможностей для карточек: [начало строки CMP, подпись; {v} — значение]
 const TCH=[["Здоровье","Здоровье: <b>{v}</b>"],["Броня","Броня и шлем"],["Гранаты","Гранаты: <b>{v}</b>"],["Набор","Набор сапёра за CT"],["Шприц","Шприцы: <b>{v}</b>"],["Регенерация","Регенерация HP"],["Вампиризм","Вампиризм: <b>{v}</b>"],["Скорость","Скорость бега <b>{v}</b>"],["Флешки","Флешки союзников не слепят"],["Без урона","Без урона от падения"],["Возрождение","Возрождение раз за раунд"],["Паутинка","Паутинка после раунда"],["Распрыжка","Распрыжка"],["Особые","Особые раунды по заказу"],["Деньги","Деньги в раунд: <b>{v}</b>"],["Скидка","Скидка на наклейки: <b>{v}</b>"],["Тег","Тег <b>{v}</b> в чате"],["Трейл","Трейл: <b>{v}</b>"],["Цветной","Цветной дым"],["Модель","Модель <b>{v}</b> в игре"],["Отметка","Отметка KING на сайте"]];
 function tierChips(i){const out=[];CMP.forEach(r=>{if(r.length===1)return;const v=r[1][i];if(v===0)return;const m=TCH.find(x=>r[0].startsWith(x[0]));out.push(m?m[1].replace("{v}",v===1?"":esc(String(v))):(v===1?r[0]:`${r[0]}: <b>${v}</b>`))});return out}
+// топ-способности (справа, крупно) — остальное базовое (слева, списком)
+const TC_TOP=[["Флешки","Антифлеш","Флешки союзников не слепят","M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM4 4l16 16"],
+  ["Без урона","Без урона от падения","Прыгай с любой высоты","M12 3v13M7 11l5 5 5-5M4 21h16"],
+  ["Регенерация","Регенерация HP","Здоровье восстанавливается вне боя","M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10zM12 9v5M9.5 11.5h5"],
+  ["Вампиризм","Вампиризм {v}","Часть урона возвращается здоровьем","M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"],
+  ["Скорость","Скорость {v}","Бегаешь быстрее остальных","M13 2L4 14h7l-1 8 9-12h-7z"],
+  ["Возрождение","Второй шанс","Возрождение раз за раунд через !menu","M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4"],
+  ["Паутинка","Паутинка","После раунда: зажми E и лети","M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"],
+  ["Распрыжка","Распрыжка","Зажми пробел и прыгай без пауз","M12 19V6M6.5 11.5L12 6l5.5 5.5M5 21h14"],
+  ["Особые","Особые раунды","ВХ, скауты в невесомости, невидимки","M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6l-5.4 2.9 1.2-6-4.5-4.2 6.1-.7z"],
+  ["Трейл","Трейл: {v}","Светящийся след за игроком","M3 16c3 0 3-4 6-4s3 4 6 4 3-4 6-4M3 10c3 0 3-4 6-4s3 4 6 4 3-4 6-4"],
+  ["Цветной","Цветной дым","Дымовые гранаты твоего цвета","M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"],
+  ["Модель","Модель: {v}","Надевается в !menu → Модели","M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.6-7 8-7s8 3 8 7"],
+  ["Отметка","Отметка KING","Рядом с ником в рейтинге и на сайте","M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"]];
+const TC_ART={ELITE:"elite",LEGEND:"legend",TITAN:"titan",GOD:"god"};
+const tcIco=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+function tierSplit(i){const base=[],top=[];CMP.forEach(r=>{if(r.length===1)return;const v=r[1][i];if(v===0)return;
+    const t=TC_TOP.find(x=>r[0].startsWith(x[0]));
+    if(t){top.push({n:t[1].replace("{v}",v===1?"":esc(String(v))).replace(/: $/,""),d:t[2],ic:t[3]});return}
+    const m=TCH.find(x=>r[0].startsWith(x[0]));base.push(m?m[1].replace("{v}",v===1?"":esc(String(v))):(v===1?r[0]:`${r[0]}: <b>${v}</b>`))});
+  return{base,top}}
 function tcCard(t,i){const k=TPER[i]||0,p=priceOf(t.p,k),full=fullOf(t.p,k),mine=logged&&ME.vip&&ME.vip.tier===t.n,day=Math.round(p/PER[k][0]);
-  const feats=tierChips(i);
-  return`<article class="tc4${t.hot?" hot":""}${mine?" mine":""}" style="--tc:${t.c}" data-tci="${i}">
-    <header class="tc4-h"><div><h3>${t.n}</h3><p>${esc(t.d||"")}</p></div><span class="tc4-b">${mine?"Твоя":esc(t.b||"")}</span></header>
-    <div class="tc4-per" role="radiogroup" aria-label="Срок ${t.n}">${PER.map((x,j)=>`<button type="button" role="radio" aria-checked="${j===k}" data-tcp="${j}"><b>${x[1]}</b><small>${fmt(priceOf(t.p,j))} ₽</small></button>`).join("")}</div>
-    <div class="tc4-pr"><b>${fmt(p)}</b><span>₽</span>${full>p?`<s>${fmt(full)} ₽</s>`:""}<small>· ${fmt(day)} ₽ в день</small></div>
-    <div class="tc4-act"><button type="button" class="tc4-buy" data-tcbuy="${i}">${mine?"Продлить":"Купить"} ${t.n} на ${PER[k][1]}</button><button type="button" class="tc4-gift" data-tcgift="${i}" title="Подарить другу" aria-label="Подарить ${t.n} другу">${ICO_GIFT}</button></div>
-    <ul class="tc4-f">${feats.map(f=>`<li>${ICO_OK}<span>${f}</span></li>`).join("")}</ul></article>`}
-// одна карточка по центру, остальные — листаются стрелками, кнопками сверху, клавишами ← → и свайпом
+  const L=tcList(),lv=L.indexOf(i)+1,sp=tierSplit(i);
+  let top=sp.top.map(x=>`<li>${tcIco(x.ic)}<span><b>${x.n}</b><small>${x.d}</small></span></li>`).join(""),lock="";
+  if(!sp.top.length){const nx=L.find(j=>tierSplit(j).top.length);if(nx!=null){lock=`<p class="tc5-lock">Открываются с <b style="color:${T6[nx].c}">${T6[nx].n}</b></p>`;top=tierSplit(nx).top.map(x=>`<li class="off">${tcIco("M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3")}<span><b>${x.n}</b><small>${x.d}</small></span></li>`).join("")}}
+  return`<article class="tc5${t.hot?" hot":""}${mine?" mine":""}" style="--tc:${t.c}" data-tci="${i}">
+    <header class="tc5-hero"><i class="tc5-art" style="background-image:url(img/tier/${TC_ART[t.k]||"elite"}.jpg)" aria-hidden="true"></i>
+      <div class="tc5-ht"><span class="tc5-lv">Уровень ${lv} из ${L.length}</span><h3>${t.n}</h3><p>${esc(t.d||"")}</p></div>
+      <span class="tc5-b">${mine?"Твоя":esc(t.b||"")}</span></header>
+    <div class="tc5-body">
+      <div class="tc5-per" role="radiogroup" aria-label="Срок ${t.n}">${PER.map((x,j)=>`<button type="button" role="radio" aria-checked="${j===k}" data-tcp="${j}"><b>${x[1]}</b><small>${fmt(priceOf(t.p,j))} ₽</small></button>`).join("")}</div>
+      <div class="tc5-pay"><div class="tc5-pr"><b>${fmt(p)}</b><span>₽</span>${full>p?`<s>${fmt(full)} ₽</s>`:""}<small>${fmt(day)} ₽ в день</small></div>
+        <div class="tc5-act"><button type="button" class="tc5-buy" data-tcbuy="${i}">${mine?"Продлить":"Купить"} ${t.n} на ${PER[k][1]}</button><button type="button" class="tc5-gift" data-tcgift="${i}" title="Подарить другу" aria-label="Подарить ${t.n} другу">${ICO_GIFT}</button></div></div>
+      <div class="tc5-cols">
+        <section class="tc5-base"><h4>Базовые</h4><ul>${sp.base.map(f=>`<li>${ICO_OK}<span>${f}</span></li>`).join("")}</ul></section>
+        <section class="tc5-top${sp.top.length?"":" locked"}"><h4>Топ-способности${sp.top.length?`<em>${sp.top.length}</em>`:""}</h4>${lock}<ul>${top}</ul></section>
+      </div></div></article>`}
+// одна карточка по центру; смена — новая въезжает с той стороны, куда листаешь, старая уходит в другую
 let TCI=0;
 const tcList=()=>T6.map((t,i)=>t.off?-1:i).filter(i=>i>=0);
-// высота окна — по активной карточке (пересчёт и когда вкладка становится видимой)
-function tcFit(){const vp=document.querySelector("#tiers6 .tcs-vp"),tr=vp&&vp.firstElementChild,cur=tr&&tr.children[TCI];if(!cur)return;const h=cur.firstElementChild.offsetHeight;vp.style.height=h>0?h+"px":""}
+function tcFit(){const vp=document.querySelector("#tiers6 .tcs-vp"),cur=vp&&vp.children[TCI];if(!cur)return;const h=cur.firstElementChild.offsetHeight;vp.style.height=h>0?h+"px":""}
 const tcRO=typeof ResizeObserver==="function"?new ResizeObserver(()=>tcFit()):null;
-function tcGo(n,focus){const L=tcList();TCI=(n+L.length)%L.length;const tr=document.querySelector("#tiers6 .tcs-track");if(!tr)return;
-  tr.style.transform=`translateX(calc(${-TCI*100}% - ${TCI*24}px))`;
-  tr.querySelectorAll(".tcs-slide").forEach((x,k)=>{const on=k===TCI;x.toggleAttribute("inert",!on);x.setAttribute("aria-hidden",on?"false":"true")});
+function tcMark(){const L=tcList();
   document.querySelectorAll("#tiers6 [data-tcgo]").forEach((x,k)=>x.setAttribute("aria-selected",String(k===TCI)));
-  const ind=document.querySelector("#tiers6 .tcs-ind"),pb=document.querySelector(`#tiers6 [data-tcgo="${TCI}"]`);if(ind&&pb){ind.style.width=pb.offsetWidth+"px";ind.style.transform=`translateX(${pb.offsetLeft}px)`;ind.style.backgroundColor=T6[tcList()[TCI]].c}
-  tcFit();
-  if(focus){const p=document.querySelector(`#tiers6 [data-tcgo="${TCI}"]`);if(p)p.focus()}}
+  const ind=document.querySelector("#tiers6 .tcs-ind"),pb=document.querySelector(`#tiers6 [data-tcgo="${TCI}"]`),box=$("tiers6");
+  if(ind&&pb){ind.style.width=pb.offsetWidth+"px";ind.style.transform=`translateX(${pb.offsetLeft}px)`;ind.style.backgroundColor=T6[L[TCI]].c}
+  if(box)box.style.setProperty("--glow",T6[L[TCI]].c);tcFit()}
+function tcGo(n,focus,dir){const L=tcList(),vp=document.querySelector("#tiers6 .tcs-vp");if(!vp)return;n=(n+L.length)%L.length;
+  if(n!==TCI){const out=vp.children[TCI],inc=vp.children[n];dir=dir||(n>TCI?1:-1);vp.style.setProperty("--dir",dir);
+    inc.style.transition="none";inc.style.transform=`translateX(${dir*56}px) scale(.985)`;inc.style.opacity="0";void inc.offsetWidth;inc.style.transition=inc.style.transform=inc.style.opacity="";
+    out.classList.remove("on");out.setAttribute("aria-hidden","true");out.inert=true;
+    inc.classList.add("on");inc.setAttribute("aria-hidden","false");inc.inert=false;TCI=n}
+  tcMark();if(focus){const p=document.querySelector(`#tiers6 [data-tcgo="${TCI}"]`);if(p)p.focus()}}
 function drawTiers(){const box=$("tiers6");if(!box)return;box.className="tcs";const L=tcList();
   if(!L.length){box.innerHTML="";return}
-  if(logged&&ME.vip){const k=L.findIndex(i=>T6[i].n===ME.vip.tier);if(k>=0&&!drawTiers.done)TCI=k}drawTiers.done=1;
-  box.innerHTML=`<div class="tcs-pills" role="tablist" aria-label="Привилегии"><i class="tcs-ind" aria-hidden="true"></i>${L.map((i,k)=>`<button type="button" role="tab" data-tcgo="${k}" aria-selected="${k===TCI}" style="--tc:${T6[i].c}">${T6[i].n}</button>`).join("")}</div>
-    <div class="tcs-row"><button type="button" class="tcs-ar" data-tcstep="-1" aria-label="Предыдущая привилегия"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
-    <div class="tcs-vp"><div class="tcs-track">${L.map(i=>`<div class="tcs-slide">${tcCard(T6[i],i)}</div>`).join("")}</div></div>
-    <button type="button" class="tcs-ar" data-tcstep="1" aria-label="Следующая привилегия"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>`;
-  if(tcRO){tcRO.disconnect();box.querySelectorAll(".tc4").forEach(c=>tcRO.observe(c))}
-  requestAnimationFrame(()=>tcGo(TCI));
+  if(logged&&ME.vip&&!drawTiers.done){const k=L.findIndex(i=>T6[i].n===ME.vip.tier);if(k>=0)TCI=k}drawTiers.done=1;if(TCI>=L.length)TCI=0;
+  box.innerHTML=`<div class="tcs-pills" role="tablist" aria-label="Привилегии"><i class="tcs-ind" aria-hidden="true"></i>${L.map((i,k)=>`<button type="button" role="tab" data-tcgo="${k}" aria-selected="${k===TCI}">${T6[i].n}</button>`).join("")}</div>
+    <div class="tcs-row"><button type="button" class="tcs-ar l" data-tcstep="-1" aria-label="Предыдущая привилегия"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <div class="tcs-vp">${L.map((i,k)=>`<div class="tcs-slide${k===TCI?" on":""}" aria-hidden="${k!==TCI}"${k!==TCI?" inert":""}>${tcCard(T6[i],i)}</div>`).join("")}</div>
+    <button type="button" class="tcs-ar r" data-tcstep="1" aria-label="Следующая привилегия"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>`;
+  if(tcRO){tcRO.disconnect();box.querySelectorAll(".tc5").forEach(c=>tcRO.observe(c))}
+  requestAnimationFrame(tcMark);
   try{const n=(c)=>CI.filter(x=>c.includes(x.cat)&&!x.vip).length,set=(id,v)=>{const e=$(id);if(e)e.textContent=v};
-    const tn=T6.filter(t=>!t.off).length;set("stcTiers",`${tn} ${plural(tn,"привилегия","привилегии","привилегий")}`);
+    const tn=L.length;set("stcTiers",`${tn} ${plural(tn,"привилегия","привилегии","привилегий")}`);
     const m=n(["model","wknife","wpistol","wgun"]);set("stcModels",`${m} ${plural(m,"модель","модели","моделей")}`);
     const e=n(["emote"]);set("stcEmotes",`${e} ${plural(e,"танец","танца","танцев")}`);
     const st=CI.filter(x=>!MDL_CATS.includes(x.cat)&&x.cat!=="emote"&&!x.ex).length;set("stcStyle",`${st} ${plural(st,"предмет","предмета","предметов")}`)}catch(_){}}
 document.addEventListener("click",e=>{const c=e.target.closest("[data-tci]");if(!c||!e.target.closest("#tiers6"))return;const i=+c.dataset.tci;let b;
-  if(b=e.target.closest("[data-tcp]")){TPER[i]=+b.dataset.tcp;const n=document.createElement("div");n.innerHTML=tcCard(T6[i],i);const nc=n.firstElementChild;c.replaceWith(nc);if(tcRO)tcRO.observe(nc);const nb=document.querySelector(`[data-tci="${i}"] [data-tcp="${TPER[i]}"]`);if(nb)nb.focus();tcGo(TCI);return}
+  if(b=e.target.closest("[data-tcp]")){if(+b.dataset.tcp===(TPER[i]||0))return;TPER[i]=+b.dataset.tcp;const n=document.createElement("div");n.innerHTML=tcCard(T6[i],i);const nc=n.firstElementChild;nc.classList.add("upd");c.replaceWith(nc);if(tcRO)tcRO.observe(nc);const nb=nc.querySelector(`[data-tcp="${TPER[i]}"]`);if(nb)nb.focus();tcFit();return}
   if(b=e.target.closest("[data-tcbuy],[data-tcgift]")){tmI=i;tmPer=TPER[i]||0;buyTier(!!b.dataset.tcgift)}});
-document.addEventListener("click",e=>{if(!e.target.closest("#tiers6"))return;const g=e.target.closest("[data-tcgo]");if(g){tcGo(+g.dataset.tcgo);return}const st=e.target.closest("[data-tcstep]");if(st)tcGo(TCI+ +st.dataset.tcstep)});
-document.addEventListener("keydown",e=>{if(!e.target.closest||!e.target.closest("#tiers6 .tcs-pills"))return;if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();tcGo(TCI+(e.key==="ArrowRight"?1:-1),true)}});
+document.addEventListener("click",e=>{if(!e.target.closest("#tiers6"))return;const g=e.target.closest("[data-tcgo]");if(g){tcGo(+g.dataset.tcgo);return}const st=e.target.closest("[data-tcstep]");if(st)tcGo(TCI+ +st.dataset.tcstep,false,+st.dataset.tcstep)});
+document.addEventListener("keydown",e=>{if(!e.target.closest||!e.target.closest("#tiers6 .tcs-pills"))return;if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();tcGo(TCI+(e.key==="ArrowRight"?1:-1),true,e.key==="ArrowRight"?1:-1)}});
 (function(){let x0=null,y0=0;document.addEventListener("touchstart",e=>{const v=e.target.closest&&e.target.closest("#tiers6 .tcs-vp");x0=v?e.touches[0].clientX:null;y0=v?e.touches[0].clientY:0},{passive:true});
-  document.addEventListener("touchend",e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)tcGo(TCI+(dx<0?1:-1))},{passive:true})})();
+  document.addEventListener("touchend",e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)tcGo(TCI+(dx<0?1:-1),false,dx<0?1:-1)},{passive:true})})();
 addEventListener("resize",()=>{if(document.querySelector("#tiers6 .tcs-track"))tcGo(TCI)});
 // окно привилегии
 let tmI=0,tmPer=0;
