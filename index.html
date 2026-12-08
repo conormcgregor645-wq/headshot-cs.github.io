@@ -3657,6 +3657,100 @@ body{font-variant-numeric:tabular-nums}
 .lb-go:hover{background:#c2ef68}.lb-go:active{transform:scale(.97)}.lb-go:disabled{background:#2a2e25;color:#8d9486;box-shadow:none;cursor:default}
 @media (max-width:760px){.lb-hero{order:-1;padding:22px 18px;min-height:0;background:linear-gradient(0deg,rgba(7,8,6,.96) 0%,rgba(7,8,6,.78) 55%,rgba(7,8,6,.35) 100%),var(--lbimg) 70% 22%/cover no-repeat,#0c0d0a}.lb-modes{flex:1 1 100%;flex-direction:row;overflow-x:auto;padding:8px;scrollbar-width:none}.lb-h{display:none}.lb-m{flex:0 0 auto;grid-template-columns:40px auto auto}.lb-m i{width:40px;height:40px}.lb-s{grid-template-columns:minmax(0,1fr) 56px auto}.lb-s .lb-map,.lb-s .lb-fill{display:none}.lb-go{flex:1 1 100%;margin-left:0}}
 @media (prefers-reduced-motion:reduce){.lb-m,.lb-go,.lb-in{transition:none}}
+/* ===== главная (декабрь 2026): карточки режимов, баннер, топ, цифры ===== */
+.hm-modes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:6px}
+.hm-m{position:relative;height:216px;border-radius:16px;overflow:hidden;isolation:isolate;background:#0c0d0a;border:1px solid rgba(238,240,234,.08);transition:border-color .2s,transform .25s var(--ease-out)}
+.hm-m::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(7,8,6,.9) 0%,rgba(7,8,6,.15) 42%,rgba(7,8,6,0) 70%,rgba(7,8,6,.55) 100%);pointer-events:none}
+.hm-art{position:absolute;inset:0;z-index:-2;background:no-repeat 50% 30px/200% auto;transition:transform .45s var(--ease-out),filter .3s}
+.hm-m:hover:not(.soon){transform:translateY(-3px);border-color:rgba(181,232,83,.45)}
+.hm-m:hover:not(.soon) .hm-art{transform:scale(1.05)}
+.hm-m.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 16px 40px rgba(181,232,83,.12)}
+.hm-sel{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px 16px;border:0;background:none;color:var(--fg);font:inherit;text-align:left;cursor:pointer;border-radius:inherit}
+.hm-sel:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.hm-sel b{font:italic 900 17px/1.1 var(--f-display);letter-spacing:-.01em;padding-right:44px;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.hm-on{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:800;color:var(--live)}
+.hm-on i{width:7px;height:7px;border-radius:50%;background:var(--live);box-shadow:0 0 0 4px rgba(61,220,151,.2)}
+.hm-cnt{position:absolute;z-index:2;top:13px;right:14px;display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:800;color:#c9cec1;pointer-events:none}
+.hm-cnt svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2}
+.hm-qp{position:absolute;z-index:2;left:10px;right:10px;bottom:10px;display:flex;align-items:center;justify-content:center;gap:7px;padding:10px;border:0;border-radius:10px;background:rgba(238,240,234,.92);color:#0b0c09;font:800 13px/1 var(--f-body);cursor:pointer;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .25s var(--ease-out),background .15s}
+.hm-qp svg{width:13px;height:13px;fill:currentColor}
+.hm-m:hover .hm-qp,.hm-m:focus-within .hm-qp{opacity:1;transform:none}
+.hm-qp:hover{background:var(--accent)}.hm-qp:active{transform:scale(.97)}
+.hm-m.soon .hm-art{filter:grayscale(.8) brightness(.45)}
+.hm-art.cov{background-size:100% auto;background-position:50% 34px;background-color:#080a06}
+.hm-soon{position:absolute;z-index:2;left:50%;bottom:16px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;background:rgba(7,8,6,.78);border:1px solid rgba(238,240,234,.18);backdrop-filter:blur(4px);font:italic 900 13px/1 var(--f-display);letter-spacing:.04em;text-transform:uppercase;color:#dfe3d8;pointer-events:none}
+.hm-soon svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.hb-s.wide::before{background-position:right center}
+.hb-s.wide{--hg:linear-gradient(90deg,rgba(7,8,6,.96) 0%,rgba(7,8,6,.85) 32%,rgba(7,8,6,.25) 52%,rgba(7,8,6,0) 64%)}
+.hm-m.soon .hm-on{display:none}.hm-m.soon .hm-sel{cursor:default}.hm-m.soon .hm-sel b{color:#9a9d95}.hm-m.soon .hm-on{color:#7d8376}
+.hm-mid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:12px;margin-top:12px}
+.hm-ban{position:relative;height:300px;border-radius:16px;overflow:hidden;background:#0c0d0a;border:1px solid rgba(238,240,234,.08)}
+.hb-s{position:absolute;inset:0;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;padding:28px 30px;--hg:linear-gradient(90deg,rgba(7,8,6,.92) 0%,rgba(7,8,6,.6) 40%,rgba(7,8,6,0) 75%);opacity:0;visibility:hidden;transition:opacity .7s var(--ease-io),visibility .7s}
+.hb-s::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--bi) center/cover no-repeat;transform:scale(1.08);transition:transform 1.2s var(--ease-out)}
+.hb-s::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--hg);pointer-events:none}
+.hb-s.on::before{animation:hbKen 9s linear both}
+@keyframes hbKen{from{transform:scale(1.08)}to{transform:scale(1)}}
+.hb-s .hb-art{z-index:-1}.hb-s.on .hb-art{animation:hbArt .9s var(--ease-out) both}
+@keyframes hbArt{from{opacity:0;transform:translateX(40px) rotate(4deg)}}
+.hb-s.on{opacity:1;visibility:visible}
+.hb-art{position:absolute;right:6%;top:-28%;bottom:-34%;aspect-ratio:3/4;filter:brightness(1.2) saturate(1.15);background:center/contain no-repeat;mix-blend-mode:lighten;-webkit-mask-image:radial-gradient(60% 55% at 50% 45%,#000 55%,transparent 100%);mask-image:radial-gradient(60% 55% at 50% 45%,#000 55%,transparent 100%)}
+.hb-tx{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:12px;max-width:520px}
+.hb-tx h2{margin:0;font:italic 900 clamp(44px,5.4vw,78px)/.88 var(--f-display);letter-spacing:-.03em;color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.35),0 10px 40px rgba(0,0,0,.55)}
+.hb-tx p{margin:0;max-width:40ch;font-size:15px;line-height:1.45;color:#dfe3d8}
+.hb-s.on .hb-tx>*{animation:hbIn .6s var(--ease-out) both}.hb-s.on .hb-tx p{animation-delay:.06s}.hb-s.on .hb-tx .hb-go{animation-delay:.12s}
+@keyframes hbIn{from{opacity:0;transform:translateY(12px)}}
+.hb-go{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:10px;background:var(--accent);color:var(--on-accent);font-weight:900;font-size:14px;text-decoration:none;transition:background .15s,transform .1s}
+.hb-go:hover{background:#c2ef68;color:var(--on-accent)}.hb-go:active{transform:scale(.97)}
+.hb-go svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.hb-nav{position:absolute;right:16px;bottom:16px;display:flex;align-items:center;gap:8px;padding:5px;border-radius:12px;background:rgba(7,8,6,.7);backdrop-filter:blur(6px)}
+.hb-ar{width:34px;height:34px;display:grid;place-items:center;border:0;border-radius:8px;background:none;color:var(--fg);cursor:pointer}
+.hb-ar:hover{background:rgba(238,240,234,.1)}
+.hb-ar svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.hb-dots{display:flex;gap:5px}.hb-dots i{width:6px;height:6px;border-radius:3px;background:rgba(238,240,234,.3);transition:width .3s var(--ease-out),background .3s}.hb-dots i.on{width:22px;background:rgba(181,232,83,.3);position:relative;overflow:hidden}.hb-dots i.on::after{content:"";position:absolute;inset:0;background:var(--accent);transform-origin:left;animation:hbProg 7s linear both}.hm-ban:hover .hb-dots i.on::after,.hm-ban:focus-within .hb-dots i.on::after{animation-play-state:paused}
+@keyframes hbProg{from{transform:scaleX(0)}}
+.hm-top{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:16px;background:rgba(12,13,10,.9);border:1px solid rgba(238,240,234,.08);min-width:0}
+.ht-h{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ht-h b{font:italic 900 17px/1.1 var(--f-display)}.ht-h a{font-size:12px;font-weight:800;color:var(--muted)}.ht-h a:hover{color:var(--accent)}
+.ht-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.ht-tabs button{padding:8px 4px;border:1px solid rgba(238,240,234,.1);border-radius:9px;background:none;color:#c9cec1;font:800 12px/1 var(--f-body);cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.ht-tabs button:hover{border-color:rgba(238,240,234,.25);color:var(--fg)}
+.ht-tabs button[aria-selected=true]{background:var(--fg);border-color:var(--fg);color:#0b0c09}
+.ht-list{display:flex;flex-direction:column;gap:6px}
+.ht-r{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;gap:11px;padding:8px 10px;border:1px solid rgba(238,240,234,.06);border-radius:11px;background:rgba(238,240,234,.03);color:var(--fg);font:inherit;text-align:left;cursor:pointer;overflow:hidden;transition:background .15s,border-color .15s}
+.ht-r:hover{background:rgba(238,240,234,.07);border-color:rgba(238,240,234,.14)}
+.ht-r .av{width:40px;height:40px;border-radius:9px;display:grid;place-items:center;font-style:normal;font-weight:900;color:var(--on-accent);overflow:hidden}
+.ht-r .av img{width:100%;height:100%;object-fit:cover}
+.ht-r span{min-width:0;position:relative;z-index:1}.ht-r b{display:block;font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:40px}.ht-r small{font-size:12px;color:var(--muted);font-weight:700}
+.ht-r em{position:absolute;right:10px;top:50%;transform:translateY(-50%);font:italic 900 30px/1 var(--f-display);color:rgba(238,240,234,.09)}
+.ht-r.p1 b{color:#ffcf40}.ht-r.p1 em{color:rgba(255,207,64,.22)}.ht-r.p2 b{color:#dfe3e8}.ht-r.p3 b{color:#e0a26a}
+.ht-e{margin:auto 0;padding:18px 4px;text-align:center;color:var(--muted);font-size:13px}
+.hm-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:12px}
+.hs-t{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-radius:14px;background:rgba(12,13,10,.9);border:1px solid rgba(238,240,234,.08);min-width:0}
+.hs-t small{display:block;font-size:12px;color:var(--muted);white-space:nowrap}
+.hs-t b{display:block;font:italic 900 24px/1.15 var(--f-display);font-variant-numeric:tabular-nums;color:var(--accent)}
+.hs-t svg{width:28px;height:28px;flex:none;fill:none;stroke:var(--accent);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.hs-t:first-child{border-color:rgba(181,232,83,.55);box-shadow:inset 0 0 0 1px rgba(181,232,83,.25)}
+#v-play .lb{margin-top:12px}#v-play .lb-hero{min-height:0;padding:26px 28px}#v-play .lb-hero h1{font-size:clamp(40px,4.4vw,64px)}
+@media (max-width:1180px){.hm-modes{grid-template-columns:repeat(5,minmax(150px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:2px}.hm-modes::-webkit-scrollbar{display:none}.hm-m{scroll-snap-align:start}.hm-mid{grid-template-columns:minmax(0,1fr)}.hm-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.hm-modes{grid-template-columns:repeat(5,minmax(140px,44%))}.hm-m{height:200px}.hm-art:not(.cov){background-position:50% 62px;background-size:185% auto}.hm-art.cov{background-position:50% 40px}.hm-ban{height:330px}.hb-tx h2{font-size:40px}.hb-tx p{font-size:14px}.hb-s{padding:20px 18px 70px;--hg:linear-gradient(0deg,rgba(7,8,6,.92) 0%,rgba(7,8,6,.55) 60%,rgba(7,8,6,.1) 100%)}.hb-s::before{background-position:70% center}.hb-s.wide{--hg:linear-gradient(0deg,rgba(7,8,6,.95) 0%,rgba(7,8,6,.6) 55%,rgba(7,8,6,.1) 100%)}.hb-s.wide::before{background-position:62% center}.hb-art{right:-12%;opacity:.55}.hb-nav{left:16px;right:auto}.hm-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.hs-t{padding:12px 14px}.hs-t:last-child{grid-column:1/-1}.hs-t b{font-size:20px}.hs-t svg{width:22px;height:22px}}
+@media (hover:none){.hm-qp{opacity:1;transform:none}}
+/* вход на главную: одна последовательность — карточки режимов, баннер с топом, цифры */
+@keyframes hmUp{from{opacity:0;transform:translateY(18px) scale(.98)}}
+#v-play.enter .hm-m{animation:hmUp .55s var(--ease-out) both;animation-delay:calc(var(--k,0)*55ms)}
+#v-play.enter .hm-m:nth-child(2){--k:1}#v-play.enter .hm-m:nth-child(3){--k:2}#v-play.enter .hm-m:nth-child(4){--k:3}#v-play.enter .hm-m:nth-child(5){--k:4}
+#v-play.enter .hm-ban{animation:hmUp .6s var(--ease-out) .12s both}
+#v-play.enter .hm-top{animation:hmUp .6s var(--ease-out) .2s both}
+#v-play.enter .hs-t{animation:hmUp .5s var(--ease-out) both;animation-delay:calc(260ms + var(--k,0)*45ms)}
+#v-play.enter .hs-t:nth-child(2){--k:1}#v-play.enter .hs-t:nth-child(3){--k:2}#v-play.enter .hs-t:nth-child(4){--k:3}#v-play.enter .hs-t:nth-child(5){--k:4}
+.ht-r{animation:hmUp .4s var(--ease-out) both}.ht-r.p2{animation-delay:50ms}.ht-r.p3{animation-delay:100ms}
+/* свет под курсором на карточке режима */
+.hm-m::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),rgba(181,232,83,.16),transparent 60%)}
+.hm-m:hover:not(.soon)::before{opacity:1}
+.hm-m.on .hm-on i{animation:hmPulse 2s ease-out infinite}
+@keyframes hmPulse{0%{box-shadow:0 0 0 0 rgba(61,220,151,.5)}70%,100%{box-shadow:0 0 0 7px rgba(61,220,151,0)}}
+.hs-t{transition:border-color .2s,transform .25s var(--ease-out)}.hs-t:hover{transform:translateY(-2px);border-color:rgba(181,232,83,.35)}
+@media (prefers-reduced-motion:reduce){.hm-m,.hm-art,.hm-qp,.hb-s,.hb-dots i,.hs-t{transition:none}.hb-s.on .hb-tx>*,.hb-s.on::before,.hb-s.on .hb-art,#v-play.enter .hm-m,#v-play.enter .hm-ban,#v-play.enter .hm-top,#v-play.enter .hs-t,.ht-r,.hm-m.on .hm-on i,.hb-dots i.on::after{animation:none}.hb-s::before{transform:none}}
+
 
 /* ===== фирменный стиль (декабрь 2026): зелёный акцент как раньше, Tektur для заголовков, Golos Text для текста =====
    Спокойнее: без кислотного лайма, без капса в заголовках и подписях, плавные hover и нажатия. */
@@ -3899,16 +3993,23 @@ body{font-family:var(--f-body);-webkit-font-smoothing:antialiased;text-rendering
     <!-- PLAY -->
     <div class="view" id="v-play">
       <!-- лобби: режимы слева (режим сервера — по названию, см. MODES), выбранный режим с картами и серверами, внизу игрок и «Найти игру» -->
+      <!-- главная: режимы карточками, баннер + топ игроков, цифры проекта, затем сервера выбранного режима -->
+      <section class="hm-modes" id="hmModes" aria-label="Режимы"></section>
+      <div class="hm-mid">
+        <section class="hm-ban" id="hmBan" aria-roledescription="карусель" aria-label="Главное на сайте"></section>
+        <aside class="hm-top" id="hmTop" aria-label="Топ игроков"></aside>
+      </div>
+      <section class="hm-stats" aria-label="Цифры проекта">
+        <div class="hs-t"><div><small>Сейчас играют</small><b id="ssNow">0</b></div><svg viewBox="0 0 24 24"><path d="M6 12h4M8 10v4"/><circle cx="15.5" cy="11" r="1"/><circle cx="17.5" cy="13" r="1"/><path d="M7 6h10a5 5 0 0 1 4.6 6.9l-1.3 3.2a2.4 2.4 0 0 1-4 .6L14.6 15H9.4l-1.7 1.7a2.4 2.4 0 0 1-4-.6l-1.3-3.2A5 5 0 0 1 7 6z"/></svg></div>
+        <div class="hs-t"><div><small>Серверов онлайн</small><b id="ssSrv">0</b></div><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></div>
+        <div class="hs-t"><div><small>Всего игроков</small><b id="ssPlayers">0</b></div><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7"/><path d="M16 4a3.5 3.5 0 0 1 0 7M18 14c2.4.7 4 3.2 4 7"/></svg></div>
+        <div class="hs-t"><div><small>Онлайн на сайте</small><b id="ssSite">0</b></div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.5 18.5c1.3-2 3.2-3 5.5-3s4.2 1 5.5 3"/></svg></div>
+        <div class="hs-t"><div><small>Выдано блокировок</small><b id="ssBans">0</b></div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></div>
+      </section>
       <div class="lb" id="lobby">
-        <nav class="lb-modes" id="lbModes" aria-label="Режимы"></nav>
         <section class="lb-hero" id="lbHero" aria-live="polite"></section>
       </div>
       <div class="lb-bar" id="lbBar"></div>
-      <section class="site-stats">
-        <div class="ss"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7"/><path d="M16 4a3.5 3.5 0 0 1 0 7M18 14c2.4.7 4 3.2 4 7"/></svg><div><small>Всего игроков</small><b id="ssPlayers">0</b></div></div>
-        <div class="ss"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><div><small>Выдано блокировок</small><b id="ssBans">0</b></div></div>
-        <div class="ss"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.5 18.5c1.3-2 3.2-3 5.5-3s4.2 1 5.5 3"/></svg><div><small>Онлайн на сайте</small><b id="ssSite">0</b></div></div>
-      </section>
     </div>
 
     <!-- PUBLIC -->
@@ -4713,21 +4814,26 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches(".s
 // Режим сервера определяется по его названию: «AWP #1» — AWP, «Duels #2» — дуэли; всё остальное — Public.
 // Новый режим: строка в MODES (обложка — картинка из img/). Режим без серверов показан как «скоро».
 const MODES=[
-  {k:"public",n:"PUBLIC 5×5",d:"Классика с рейтингом месяца: очки за фраги, задания дня, призы топ-3.",img:"img/card-public.jpg"},
-  {k:"awp",n:"AWP",d:"Только снайперские винтовки: один выстрел решает всё.",img:"img/pbg/wops.jpg",re:/\bawp\b/i},
-  {k:"duels",n:"DUELS 1×1",d:"Арены один на один: кто быстрее стреляет.",img:"img/pbg/nyknife.jpg",re:/duel|дуэл|1v1|1x1|1×1/i},
-  {k:"dm",n:"DEATHMATCH",d:"Разминка без раундов: возрождение сразу после смерти.",img:"img/pbg/hellfire.jpg",re:/\bdm\b|deathmatch/i},
-  {k:"retake",n:"RETAKE",d:"Команда отбивает заложенную бомбу.",img:"img/pbg/nynuke.jpg",re:/retake/i}
+  {k:"public",n:"PUBLIC 5×5",d:"Классика с рейтингом месяца: очки за фраги, задания дня, призы топ-3.",img:"img/card-public.jpg",art:"img/home/public.webp?v=1",cov:1},
+  {k:"awp",n:"AWP",d:"Только снайперские винтовки: один выстрел решает всё.",img:"img/pbg/wops.jpg",art:"img/home/awp.webp?v=1",cov:1,re:/\bawp\b/i},
+  {k:"duels",n:"DUELS 1×1",d:"Арены один на один: кто быстрее стреляет.",img:"img/pbg/nyknife.jpg",art:"img/models/nier2b.webp",re:/duel|дуэл|1v1|1x1|1×1/i},
+  {k:"dm",n:"DEATHMATCH",d:"Разминка без раундов: возрождение сразу после смерти.",img:"img/pbg/hellfire.jpg",art:"img/home/dm.webp?v=1",cov:1,re:/\bdm\b|deathmatch/i},
+  {k:"retake",n:"RETAKE",d:"Команда отбивает заложенную бомбу.",img:"img/pbg/nynuke.jpg",art:"img/home/retake.webp?v=1",cov:1,re:/retake/i}
 ];
 const modeOf=s=>MODES.find(m=>m.re&&m.re.test(s.name))||MODES[0];
 let lbSel="public";
 const lbOn=l=>l.reduce((a,s)=>a+(s.on===false?0:s.cur),0);
 const lbBest=l=>l.filter(s=>s.on!==false&&s.cur<s.max-1).sort((a,b)=>b.cur-a.cur)[0];
-function drawLobby(){const box=$("lbModes"),hero=$("lbHero"),bar=$("lbBar");if(!box||!hero||!bar)return;
+function drawLobby(){const box=$("hmModes"),hero=$("lbHero"),bar=$("lbBar");if(!box||!hero||!bar)return;
   const by=k=>SERVERS.filter(s=>modeOf(s).k===k);
   if(!by(lbSel).length)lbSel="public";
-  box.innerHTML=`<small class="lb-h">Режимы</small>`+MODES.map(m=>{const l=by(m.k),live=l.length>0,on=m.k===lbSel;
-    return`<button type="button" class="lb-m${on?" on":""}${live?"":" soon"}" data-lbm="${m.k}" aria-pressed="${on}"${live?"":" disabled"}><i style="background-image:url(${m.img})" aria-hidden="true"></i><span><b>${m.n}</b><small>${live?l.length+" "+plural(l.length,"сервер","сервера","серверов"):"скоро"}</small></span><em>${live?fmt(lbOn(l)):"—"}</em></button>`}).join("");
+  setHTML(box,MODES.map(m=>{const l=by(m.k),live=l.length>0,on=m.k===lbSel,n=lbOn(l),best=lbBest(l);
+    return`<div class="hm-m${on?" on":""}${live?"":" soon"}"><i class="hm-art${m.cov?" cov":""}" style="background-image:url(${m.art})" aria-hidden="true"></i>${live?"":`<span class="hm-soon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Скоро</span>`}
+      <button type="button" class="hm-sel" data-lbm="${m.k}" aria-pressed="${on}"${live?"":" disabled"}><b>${m.n}</b><span class="hm-on">${live?`<i></i>${fmt(n)} в игре`:"скоро"}</span></button>
+      ${live?`<span class="hm-cnt" title="${l.length} ${plural(l.length,"сервер","сервера","серверов")}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/></svg>${l.length}</span>`:""}
+      ${live&&best?`<button type="button" class="hm-qp" data-lbq="${m.k}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Быстрая игра</button>`:""}</div>`}).join(""));
+  {const live=SERVERS.filter(s=>s.on!==false);const a=$("ssNow"),b=$("ssSrv");if(a)a.textContent=fmt(lbOn(live));if(b)b.textContent=fmt(live.length)}
+  try{hmTopDraw()}catch(e){}
   const m=MODES.find(x=>x.k===lbSel),l=by(m.k).slice().sort((a,b)=>(b.on===false?-1:b.cur)-(a.on===false?-1:a.cur)),on=lbOn(l);
   const maps=[...new Set(l.filter(s=>s.on!==false).map(s=>s.map))].filter(x=>x&&x!=="Офлайн").slice(0,6);
   hero.style.setProperty("--lbimg",`url(${m.img})`);
@@ -4742,9 +4848,42 @@ function drawLobby(){const box=$("lbModes"),hero=$("lbHero"),bar=$("lbBar");if(!
     :`<span class="lb-me"><b>Войди через Steam</b><small>рейтинг, задания и скины в игре</small></span><button type="button" class="ghost lb-l" data-login>Войти</button>`)
     +`<button type="button" class="lb-go" data-lbgo${best?"":" disabled"}>${best?"Найти игру":"Все сервера заняты"}</button>`;
 }
+// ---------- главная: баннер-карусель и топ игроков ----------
+const HM_SL=[
+  {t:"Зимний<br>пропуск",d:"Санта, Мику и Джокер, ножи и танцы за уровни. Каждый матч приближает награду.",b:"Открыть пропуск",h:"pass",img:"img/home/pass.webp?v=1",wide:1},
+  {t:"Модели<br>оружия",d:"Аниме-скины на калаш, M4, AWP и ножи. Видно всем на сервере.",b:"В магазин",h:"shop",tab:"models",img:"img/pbg/neoncity.jpg",art:"img/weapons/p/akhina.webp"},
+  {t:"Кейсы",d:"Скины за TasherCoins: открывай, апгрейдь, продавай на площадке.",b:"К кейсам",h:"skins",img:"img/pbg/nyknife.jpg"},
+  {t:"Рейтинг<br>месяца",d:"Топ-3 месяца забирают призы. Очки за фраги, помощь и хедшоты.",b:"Смотреть рейтинг",h:"stats",img:"img/banner-rating.jpg"}
+];
+let hmI=0,hmT=0;
+const hmRM=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+function hmBanDraw(){const el=$("hmBan");if(!el)return;
+  el.innerHTML=HM_SL.map((x,i)=>`<div class="hb-s${i===hmI?" on":""}${x.wide?" wide":""}" role="group" aria-roledescription="слайд" aria-label="${i+1} из ${HM_SL.length}"${i===hmI?"":" aria-hidden=\"true\""} style="--bi:url(${x.img})">${x.art?`<i class="hb-art" style="background-image:url(${x.art})" aria-hidden="true"></i>`:""}<div class="hb-tx"><h2>${x.t}</h2><p>${x.d}</p><a class="hb-go" href="#${x.h}" data-hgo="${x.h}"${x.tab?` data-tab="${x.tab}"`:""}${i===hmI?"":" tabindex=\"-1\""}>${x.b}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div></div>`).join("")
+    +`<div class="hb-nav"><button type="button" class="hb-ar" data-hb="-1" aria-label="Предыдущий слайд"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><span class="hb-dots">${HM_SL.map((_,i)=>`<i class="${i===hmI?"on":""}"></i>`).join("")}</span><button type="button" class="hb-ar" data-hb="1" aria-label="Следующий слайд"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>`}
+function hmGo(d){hmI=(hmI+d+HM_SL.length)%HM_SL.length;const el=$("hmBan");if(!el)return;
+  el.querySelectorAll(".hb-s").forEach((x,i)=>{const on=i===hmI;x.classList.toggle("on",on);on?x.removeAttribute("aria-hidden"):x.setAttribute("aria-hidden","true");const a=x.querySelector(".hb-go");if(a)on?a.removeAttribute("tabindex"):a.setAttribute("tabindex","-1")});
+  el.querySelectorAll(".hb-dots i").forEach((x,i)=>x.classList.toggle("on",i===hmI))}
+// автопрокрутка: слайд меняется, когда дорисуется полоска на точке (пауза при наведении — та же, что у полоски)
+function hmAuto(){if(hmT)return;hmT=1;const el=$("hmBan");if(el)el.addEventListener("animationend",e=>{if(e.animationName==="hbProg")hmGo(1)})}
+document.addEventListener("pointermove",e=>{const m=e.target.closest&&e.target.closest(".hm-m");if(!m)return;const r=m.getBoundingClientRect();m.style.setProperty("--mx",e.clientX-r.left+"px");m.style.setProperty("--my",e.clientY-r.top+"px")},{passive:true});
+document.addEventListener("click",e=>{const a=e.target.closest("[data-hb]");if(a){hmGo(+a.dataset.hb);return}
+  const g=e.target.closest("[data-hgo]");if(g){e.preventDefault();if(g.dataset.tab)shopTab=g.dataset.tab;go(g.dataset.hgo)}});
+let hmTopM="month";
+function hmTopDraw(){const el=$("hmTop");if(!el)return;let l=[],val;
+  if(hmTopM==="month"){l=board().filter(p=>monthPts(p)>0);val=p=>monthPts(p)}
+  else if(hmTopM==="all"){if(REAL_STATS){rtLoad("all");l=(RT_ALL||[]).filter(p=>p.allPts>0)}else l=board().slice().sort((a,b)=>b.pts-a.pts).map(p=>(p.allPts=p.pts,p));val=p=>p.allPts|0}
+  else{if(REAL_STATS){rtLoad("tk");l=RT_TK||[]}else l=board().map(p=>(p.tkb=p.tkb||Math.round(p.pts*1.7+40),p)).sort((a,b)=>b.tkb-a.tkb);val=p=>p.tkb|0}
+  l=l.slice(0,3);const unit=hmTopM==="tk"?"ТК":"очк.";
+  setHTML(el,`<div class="ht-h"><b>Топ игроков</b><a href="#stats" data-hgo="stats">Весь рейтинг</a></div>
+    <div class="ht-tabs" role="tablist">${[["month","Месяц"],["all","Всё время"],["tk","TasherCoins"]].map(([k,n])=>`<button type="button" role="tab" data-htm="${k}" aria-selected="${k===hmTopM}">${n}</button>`).join("")}</div>
+    <div class="ht-list">${l.length?l.map((p,i)=>`<button type="button" class="ht-r p${i+1}" data-p="${esc(p.n)}"><i class="av${cosAvInner(p.n)?" hasav":""}" style="background:${p.c}">${cosAvInner(p.n)||ini(p.n)}</i><span><b>${esc(p.n)}</b><small>${fmt(val(p))} ${unit}</small></span><em aria-hidden="true">#${i+1}</em></button>`).join("")
+      :`<p class="ht-e">${REAL_STATS&&hmTopM!=="month"&&!(hmTopM==="all"?RT_ALL:RT_TK)?"Загружаем…":"Пока пусто. Сыграй матч и займи первое место."}</p>`}</div>`)}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-htm]");if(!b||b.dataset.htm===hmTopM)return;hmTopM=b.dataset.htm;hmTopDraw()});
+try{hmBanDraw();hmAuto()}catch(e){console.error(e)}
 var LB_READY=1; // код лобби готов — srvCounts может его перерисовывать (раньше падал при первой загрузке)
-document.addEventListener("click",e=>{const t=e.target.closest("[data-lbm],[data-lbc],[data-lbgo]");if(!t||t.disabled)return;
-  if(t.dataset.lbm){lbSel=t.dataset.lbm;drawLobby();return}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-lbm],[data-lbq],[data-lbc],[data-lbgo]");if(!t||t.disabled)return;
+  if(t.dataset.lbm){lbSel=t.dataset.lbm;drawLobby();const h=$("lbHero");if(h&&h.getBoundingClientRect().top>innerHeight-120)h.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});return}
+  if(t.dataset.lbq){const b=lbBest(SERVERS.filter(s=>modeOf(s).k===t.dataset.lbq));if(b)connect(SERVERS.indexOf(b));return}
   if(t.dataset.lbc!=null){connect(+t.dataset.lbc);return}
   const best=lbBest(SERVERS.filter(s=>modeOf(s).k===lbSel));if(best)connect(SERVERS.indexOf(best))});
 $("quickBtn").onclick=()=>{const best=SERVERS.filter(s=>s.cur<s.max-1).sort((a,b)=>b.cur-a.cur)[0];if(best)connect(SERVERS.indexOf(best))};
@@ -6320,7 +6459,7 @@ function rtLoad(mode){if(!REAL_STATS||Date.now()-RT_AT[mode]<60e3)return;RT_AT[m
   fetch(mode==="all"?"/api/stats?period=all":"/api/top/tk",{credentials:"same-origin"}).then(r=>r.json()).then(d=>{if(!Array.isArray(d.players))return;
     if(mode==="all")RT_ALL=d.players.map((x,i)=>{const p=rtPlayer(x,i);p.allPts=x.pts|0;p.kills=x.k|0;p.deaths=x.d|0;p.hsN=x.hs|0;p.as=x.a|0;p.pt=x.pt|0;return p});
     else RT_TK=d.players.map((x,i)=>{const p=rtPlayer(x,i);p.tkb=x.tk|0;if(x.av&&!p.av)p.av=x.av;if(x.on)p.online=true;return p});
-    if(curView==="stats"&&RT_MODE===mode)drawStats()}).catch(()=>{RT_AT[mode]=0})}
+    if(curView==="stats"&&RT_MODE===mode)drawStats();if(curView==="play"&&hmTopM===mode)try{hmTopDraw()}catch(e){}}).catch(()=>{RT_AT[mode]=0})}
 function rtList(){
   if(RT_MODE==="all"){if(REAL_STATS){rtLoad("all");return(RT_ALL||[]).filter(p=>p.allPts>0)}return board().slice().sort((a,b)=>b.pts-a.pts).map(p=>(p.allPts=p.pts,p))}
   if(RT_MODE==="tk"){if(REAL_STATS){rtLoad("tk");return RT_TK||[]}return board().map(p=>(p.tkb=p.tkb||Math.round(p.pts*1.7+40),p)).sort((a,b)=>b.tkb-a.tkb)}
