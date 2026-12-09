@@ -6,7 +6,7 @@ const vm = require("node:vm");
 const assert = require("node:assert/strict");
 
 const html = fs.readFileSync(path.join(__dirname, "../../index.html"), "utf8");
-const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)];
+const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)].filter(m => !/type="application\/ld\+json"/.test(m[0]));
 assert.ok(scripts.length, "В index.html должен быть inline-JavaScript");
 for (const [i, match] of scripts.entries()) {
   new vm.Script(match[1], { filename: `index.html:inline-${i+1}` });
@@ -40,4 +40,15 @@ console.log(`Frontend: ${scripts.length} inline JS block(s) parsed; UPD smoke ch
   const bad = SRVC.filter(x => { const y = site.get(x.id); return !y || y.p !== x.p || y.cat !== x.cat || (y.ex || "") !== (x.ex || "") || (y.lv || 0) !== (x.lv || 0); }).map(x => x.id);
   if (bad.length || CI.length !== SRVC.length) { console.error("Каталог оформления на сайте и сервере расходится:", bad, CI.length, SRVC.length); process.exit(1); }
   console.log("Каталог оформления: сайт и сервер совпадают (" + CI.length + ")");
+}
+
+// данные скинов вынесены в js/data.js: файл разбирается, а ?v= в index.html совпадает с его содержимым
+{
+  const crypto = require("node:crypto");
+  const html = fs.readFileSync(path.join(__dirname, "../../index.html"), "utf8");
+  const data = fs.readFileSync(path.join(__dirname, "../../js/data.js"), "utf8");
+  new vm.Script(data, { filename: "js/data.js" });
+  const v = crypto.createHash("sha256").update(data).digest("hex").slice(0, 8);
+  if (!html.includes(`<script src="js/data.js?v=${v}"></script>`)) { console.error("js/data.js изменён — обнови ?v= в index.html на " + v); process.exit(1); }
+  console.log("Данные скинов: js/data.js?v=" + v);
 }
