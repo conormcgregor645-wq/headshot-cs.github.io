@@ -13,7 +13,9 @@ const hexRgb = h => { const m = /^#([0-9a-f]{6})$/i.exec(h || ""); if (!m) retur
 // цвет для плагина: #rrggbb -> "r,g,b"; легендарные переливающиеся передаются как есть ("anim:rainbow", дым — "random")
 const ANIM = new Set(["rainbow", "neon", "flame", "aurora", "gold"]);
 // цвет трейла за игроком у привилегий без покупки
-const TIER_TRAIL = { LEGEND: "#a78bfa", TITAN: "#ff6b2c", KING: "anim:gold" };
+const TIER_TRAIL = { ELITE: "#3ddc97", LEGEND: "#a78bfa", TITAN: "#ff6b2c", KING: "anim:gold" };
+// цвет дыма у привилегий без покупки (KING — разноцветный)
+const TIER_SMOKE = { ELITE: "#3ddc97", LEGEND: "#a78bfa", TITAN: "#ff6b2c", KING: "random" };
 const fxColor = h => { const a = /^anim:([a-z]+)$/.exec(h || ""); return a && ANIM.has(a[1]) ? h : h === "random" ? "random" : hexRgb(h); };
 // свой тег: буквы, цифры, пробел и простые знаки; фигурные скобки нельзя (это цвета чата)
 const cleanTag = s => String(s || "").replace(/[^0-9A-Za-zА-Яа-яЁё _\-.!?*#]/g, "").replace(/\s+/g, " ").trim().slice(0, 12);
@@ -35,12 +37,12 @@ function compose(r) {
   // В Tab — только название привилегии. Очки месяца хранятся отдельно
   // в tasher_player.pts и никогда не добавляются в клановый тег.
   const score = TIER_COL[r.tier] ? r.tier : "";
-  const smoke = r.smokeHex ? fxColor(r.smokeHex) : r.tier === "KING" ? "random" : "";
+  const smoke = fxColor(r.smokeHex || TIER_SMOKE[r.tier] || "");
   const killFx = KILL_FX.has(r.killFx) ? r.killFx : "", killSnd = KILL_SND.has(r.killSnd) ? r.killSnd : "";
   return { chat: parts.join(" "), name, score: score.slice(0, 16), smoke, killFx, killSnd, trail: fxColor(r.trailHex), tracer: fxColor(r.tracerHex), mvpSnd: "", // звук MVP убран 25.11.2026
     model: /^[a-z0-9_]{1,16}$/.test(r.model || "") ? r.model : "", // своя модель игрока — ключ из конфига плагина (Models)
     wmodel: (r.wmodel || "").length <= 255 && /^((ct|t):)?[a-z0-9_]{1,16}(,((ct|t):)?[a-z0-9_]{1,16}){0,15}$/.test(r.wmodel || "") ? r.wmodel : "", // свои модели оружия — ключи из WeaponModels через запятую; нож со стороной: ct:ключ / t:ключ
-    // трейл за игроком: купленный, иначе у LEGEND, TITAN и KING — цвета привилегии
+    // трейл за игроком: купленный, иначе у ELITE, LEGEND, TITAN и KING — цвета привилегии
     ptrail: r.ptrailHex ? fxColor(r.ptrailHex) : TIER_TRAIL[r.tier] ? fxColor(TIER_TRAIL[r.tier]) : "" };
 }
 const q = s => "'" + String(s).replace(/[\\']/g, "") + "'";
