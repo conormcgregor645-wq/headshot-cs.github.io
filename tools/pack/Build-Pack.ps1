@@ -62,7 +62,8 @@ if (-not $From.Count) {
     $ans = Read-Host "Номера аддонов для пака через запятую (например 2,3)"
     $From = @($ans -split '[,\s]+' | Where-Object { $_ -match '^\d+$' } | ForEach-Object { $all[[int]$_ - 1] } | Where-Object { $_ })
 }
-$From = @($From | Where-Object { $_ -and $_ -ne $Into })
+# при запуске через powershell -File список приходит одной строкой "a,b" — разбиваем сами
+$From = @($From | ForEach-Object { $_ -split '[,;\s]+' } | Where-Object { $_ -and $_ -ne $Into })
 if ($From.Count -lt 2) { Say $false "нужно минимум два аддона"; exit 1 }
 foreach ($a in $From) { if (-not (Test-Path (Join-Path $CROOT $a))) { Say $false "нет аддона '$a' в $CROOT"; exit 1 } }
 if ($From | Where-Object { $_ -match 'menu' }) { Write-Warning "в списке есть меню — каждая правка меню заставит всех качать весь пак заново" }
