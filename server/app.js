@@ -898,7 +898,7 @@ function wNorm(eq) { // старые слоты (один на нож, пист�
   return eq;
 }
 // под какой нож сделана модель ножа: WeaponPaints выдаёт нож этого типа, плагин меняет на нём модель
-const WKNIFE_CLS = { sakura: "weapon_bayonet", bayonetprs: "weapon_bayonet", bayonetice: "weapon_bayonet", m9pink: "weapon_knife_m9_bayonet", butterflyice: "weapon_knife_butterfly" };
+const WKNIFE_CLS = { sakura: "weapon_bayonet", bayonetprs: "weapon_bayonet", bayonetice: "weapon_bayonet", m9pink: "weapon_knife_m9_bayonet" };
 // модели на срок: цена от базовой цены модели (it.p) — неделя 35 %, месяц 70 %, год 5 цен (на 40 % выгоднее помесячно)
 const MDL_DAYS = { 7: 0.35, 30: 0.7, 365: 5 };
 const mdlPrice = (it, days) => Math.max(19, Math.round(it.p * MDL_DAYS[days] / 10) * 10 - 1);
