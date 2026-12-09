@@ -1088,6 +1088,8 @@ post("/api/shop/cos", ctx => {
 // эмоция или танец в игре — навсегда; ничего не надевается: в игре !e — список купленных, !e <номер> — включить
 post("/api/shop/emote", ctx => {
   const u = needUser(ctx); rateLimit("cos:" + u.id, 30, 60e3);
+  // танцы временно выключены на проекте (09.12.2026); включить: TASHER_DANCES=1 в окружении сервера
+  if (process.env.TASHER_DANCES !== "1") bad("Танцы временно недоступны");
   const it = COSM.get(String(ctx.body.id || "")); if (!it || it.cat !== "emote") bad("Такого танца нет");
   const out = tx(db, () => {
     if (db.prepare("SELECT 1 FROM cos_own WHERE user_id=? AND item_id=?").get(u.id, it.id)) bad(`«${it.n}» уже у тебя`, 409);
