@@ -3771,7 +3771,7 @@ body{font-variant-numeric:tabular-nums}
 .stc-tx em{align-self:flex-start;font-style:normal;font-size:11px;font-weight:800;color:#c9cec1;padding:3px 8px;border-radius:6px;background:rgba(238,240,234,.08)}
 .stc-tx b{font:italic 900 22px/1 var(--f-display);letter-spacing:-.01em;text-transform:uppercase}
 .stc-tx small{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.stc-art{position:absolute;inset:0 0 0 auto;width:55%;z-index:-1;background:center 20%/cover no-repeat;opacity:.5;-webkit-mask-image:linear-gradient(90deg,transparent,#000 70%);mask-image:linear-gradient(90deg,transparent,#000 70%);transition:opacity .3s}
+.stc-art{position:absolute;inset:0 0 0 auto;width:62%;z-index:-1;background:right 30%/cover no-repeat;opacity:.6;-webkit-mask-image:linear-gradient(90deg,transparent,#000 70%);mask-image:linear-gradient(90deg,transparent,#000 70%);transition:opacity .3s}
 .stc:hover{border-color:rgba(238,240,234,.2)}.stc:hover .stc-art{opacity:.75}
 .stc::after{content:"";position:absolute;left:16px;right:16px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--accent);transform:scaleX(0);transition:transform .3s cubic-bezier(.22,1,.36,1)}
 .stc[aria-selected="true"]{border-color:rgba(181,232,83,.45);background:#151a10}.stc[aria-selected="true"]::after{transform:scaleX(1)}.stc[aria-selected="true"] .stc-art{opacity:.85}
@@ -4040,6 +4040,7 @@ body{font-family:var(--f-body);-webkit-font-smoothing:antialiased;text-rendering
 @media (max-width:1100px){.ppo{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){.ppo{padding:18px}.ppo-items{grid-template-columns:repeat(2,minmax(0,1fr))}.ppo-l h2{font-size:26px}.ppo-buy b{font-size:30px}}
 @media (prefers-reduced-motion:reduce){.ppo-img img{transition:none}}
+.pp-coinimg{display:grid;place-items:center;width:96px;height:96px}.pp-coinimg img{width:96px!important;height:96px!important;object-fit:contain!important;border-radius:0!important;filter:drop-shadow(0 8px 14px rgba(0,0,0,.5))}
 .pp-coins{position:relative;display:block;width:86px;height:86px}
 .pp-coins svg{position:absolute;width:62px;height:62px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
 .pp-coins.n1 svg{left:12px;top:12px;width:64px;height:64px}
@@ -4180,10 +4181,10 @@ body{font-family:var(--f-body);-webkit-font-smoothing:antialiased;text-rendering
       <div class="page-head"><h1>Магазин</h1></div>
 
       <div class="stabs" role="tablist" aria-label="Разделы магазина">
-        <button type="button" class="stc" role="tab" data-shopt="tiers" aria-selected="true"><span class="stc-tx"><em id="stcTiers">4 привилегии</em><b>Привилегии</b><small>Бонусы в игре и на сайте</small></span><i class="stc-art" style="background-image:url(img/tier/god.jpg)" aria-hidden="true"></i></button>
-        <button type="button" class="stc" role="tab" data-shopt="models" aria-selected="false"><span class="stc-tx"><em id="stcModels"></em><b>Модели</b><small>Персонажи и оружие</small></span><i class="stc-art" style="background-image:url(img/weapons/p/akhina.webp?v=2)" aria-hidden="true"></i></button>
-        <button type="button" class="stc" role="tab" data-shopt="emotes" aria-selected="false"><span class="stc-tx"><em id="stcEmotes"></em><b>Танцы</b><small>В игре: зажми F или !dance</small></span><i class="stc-art" style="background-image:url(img/dances/em_breakdance.webp)" aria-hidden="true"></i></button>
-        <button type="button" class="stc" role="tab" data-shopt="style" aria-selected="false"><span class="stc-tx"><em id="stcStyle"></em><b>Стиль</b><small>Рамки, фоны и эффекты</small></span><i class="stc-art" style="background-image:url(img/pbg/neoncity.jpg)" aria-hidden="true"></i></button>
+        <button type="button" class="stc" role="tab" data-shopt="tiers" aria-selected="true"><span class="stc-tx"><em id="stcTiers">4 привилегии</em><b>Привилегии</b><small>Бонусы в игре и на сайте</small></span><i class="stc-art" style="background-image:url(img/shop/tiers.webp)" aria-hidden="true"></i></button>
+        <button type="button" class="stc" role="tab" data-shopt="models" aria-selected="false"><span class="stc-tx"><em id="stcModels"></em><b>Модели</b><small>Персонажи и оружие</small></span><i class="stc-art" style="background-image:url(img/shop/models.webp)" aria-hidden="true"></i></button>
+        <button type="button" class="stc" role="tab" data-shopt="emotes" aria-selected="false"><span class="stc-tx"><em id="stcEmotes"></em><b>Танцы</b><small>В игре: зажми F или !dance</small></span><i class="stc-art" style="background-image:url(img/shop/dances.webp)" aria-hidden="true"></i></button>
+        <button type="button" class="stc" role="tab" data-shopt="style" aria-selected="false"><span class="stc-tx"><em id="stcStyle"></em><b>Стиль</b><small>Рамки, фоны и эффекты</small></span><i class="stc-art" style="background-image:url(img/shop/style.webp)" aria-hidden="true"></i></button>
       </div>
       <section class="shop-pane" data-pane="tiers">
         <div class="ladder6" id="tiers6"></div>
@@ -6177,7 +6178,7 @@ const PP_RAR=p=>p<1000?"#4b69ff":p<3000?"#8847ff":p<8000?"#d32ce6":p<20000?"#eb4
 const PP_CROWN='<svg class="pp-crown" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 46 6 20l15 12 11-20 11 20 15-12-4 26z" fill="currentColor"/><rect x="10" y="49" width="44" height="6" rx="2" fill="currentColor" opacity=".8"/><circle cx="32" cy="12" r="3.5" fill="currentColor"/></svg>';
 // монеты TasherCoins: чем больше сумма, тем выше стопка (1–3 монеты)
 const PP_COIN='<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="34" r="27" fill="#9a6414"/><circle cx="32" cy="31" r="27" fill="url(#ppcg)"/><circle cx="32" cy="31" r="20" fill="none" stroke="#8a5a12" stroke-opacity=".45" stroke-width="2.5"/><path d="M23 23h18v6h-6v14h-6V29h-6z" fill="#7a4d0e" fill-opacity=".85"/><path d="M14 22a20 20 0 0 1 14-12" stroke="#fff6cf" stroke-opacity=".7" stroke-width="3" fill="none" stroke-linecap="round"/></svg>';
-function ppCoins(v){const n=v>=600?3:v>=300?2:1;return`<span class="pp-coins n${n}">${PP_COIN.repeat(n)}</span>`}
+function ppCoins(v){const n=v>=600?3:v>=300?2:1;return`<span class="pp-coinimg"><img src="img/coin/${n}.webp" alt="" loading="lazy" decoding="async"></span>`}
 function ppInfo(rw){
   if(rw.t==="case"){const c=CASES.find(x=>x.k===rw.k),pr=c?c.p:0;return{rc:PP_RAR(pr),n:c?c.n:"Кейс",k:"Кейс",art:CASEIMG[rw.k]?`<img src="${CASEIMG[rw.k]}" alt="" loading="lazy" decoding="async">`:`<svg viewBox="0 0 24 24" class="pp-ic">${PS_IC.case}</svg>`,val:pr}}
   if(rw.t==="tk")return{rc:"#f5c451",n:`${fmt(rw.v)} ТК`,k:"TasherCoins",art:ppCoins(rw.v),val:rw.v};
