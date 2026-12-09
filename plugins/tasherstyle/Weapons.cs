@@ -24,6 +24,7 @@ namespace TasherStyle;
 public partial class TasherStyle
 {
     private readonly Dictionary<uint, WeaponModelCfg> _customWeapons = new(); // индекс оружия → наша модель
+    private readonly Dictionary<uint, uint> _customOwner = new(); // индекс оружия → индекс владельца, при котором ставили запись
     // начало раунда: игра в это время удаляет и пересоздаёт оружие. Выдача заново в этом окне роняет сервер
     // («WriteEnterPVS: GetEntServerClass failed for ent N»), поэтому замены ждут, пока раунд устоится
     private float _wRoundT = -100f;
@@ -46,13 +47,14 @@ public partial class TasherStyle
             foreach (var w in Config.WeaponModels.Values)
                 if (IsSafeModel(w.Model)) manifest.AddResource(w.Model);
         });
-        RegisterListener<Listeners.OnMapStart>(_ => { _customWeapons.Clear(); _wRoundT = -100f; });
+        RegisterListener<Listeners.OnMapStart>(_ => { _customWeapons.Clear(); _customOwner.Clear(); _wRoundT = -100f; });
         RegisterEventHandler<EventRoundPrestart>((_, _) => { _wRoundT = Server.CurrentTime; return HookResult.Continue; });
         RegisterEventHandler<EventRoundStart>((_, _) => { _wRoundT = Server.CurrentTime; return HookResult.Continue; });
         // удалённое оружие забываем сразу: его номер игра отдаёт следующему предмету (например, автомату бота),
         // и без этого плагин считал бы чужой предмет своим ножом
         RegisterListener<Listeners.OnEntityDeleted>(ent =>
         {
+            if (ent is not null) _customOwner.Remove(ent.Index);
             if (ent is not null && _customWeapons.Count > 0 && _customWeapons.Remove(ent.Index))
                 Logger.LogInformation("[TASHER Style] оружие: ent {Index} удалён игрой", ent.Index);
         });
@@ -189,9 +191,20 @@ public partial class TasherStyle
                 }
                 else
                 {
-                    // оружие уже со своей моделью (своё или поднятое у другого) не трогаем — как скин в CS:
-                    // поднял чужой ствол — у тебя и у всех он остаётся с моделью того, кто его купил
-                    if (isCustom) continue;
+                    // оружие уже со своей моделью (своё или поднятое у другого) остаётся с ней — как скин в CS:
+                    // поднял чужой ствол — у тебя и у всех он с моделью того, кто его купил.
+                    // Но новому владельцу запись надо поставить заново, иначе у него в руках обычная модель
+                    if (isCustom)
+                    {
+                        _customOwner.TryGetValue(w.Index, out var o);
+                        if (o == 0) _customOwner[w.Index] = pawn.Index; // владелец при выдаче ещё не был известен
+                        else if (o != pawn.Index)
+                        {
+                            Fresh(w, cur!);
+                            if (active != null && active.Index == w.Index) activeChanged = true;
+                        }
+                        continue;
+                    }
                     cfg = mine.FirstOrDefault(c => c.Slot != 2 && c.Base == WeaponName(w));
                     if (cfg == null) continue;
                 }
@@ -216,6 +229,7 @@ public partial class TasherStyle
     private void Fresh(CBasePlayerWeapon w, WeaponModelCfg cfg)
     {
         _customWeapons[w.Index] = cfg;
+        try { _customOwner[w.Index] = w.OwnerEntity.Value?.Index ?? 0; } catch { _customOwner[w.Index] = 0; }
         Logger.LogInformation("[TASHER Style] оружие: ent {Index} ({Name}) → {Vdata}, владелец {Owner}", w.Index, w.DesignerName, cfg.Vdata, w.OwnerEntity.Index);
         Apply();
         Server.NextWorldUpdate(() => { if (w.IsValid && _customWeapons.TryGetValue(w.Index, out var c) && c == cfg) Apply(); });
