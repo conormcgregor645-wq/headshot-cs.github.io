@@ -50,11 +50,17 @@ foreach ($n in $Names) {
     foreach ($f in ($files | Where-Object { $_.Extension -in ".vmdl_c", ".vmesh_c", ".vmat_c" })) {
         $b = $f.BaseName + "_" + $f.Extension.TrimStart('.')
         Invoke-Native $S2V @("-i", $f.FullName) | Set-Content "$dir\$b.info.txt" -Encoding UTF8
-        foreach ($blk in @("DATA", "RERL", "CTRL", "MRPH")) {
+        foreach ($blk in @("DATA", "RERL", "CTRL", "MRPH", "MDAT", "ASEQ", "AGRP")) {
             $t = Invoke-Native $S2V @("-i", $f.FullName, "--block", $blk)
             if ($t.Length -gt 400000) { $t = $t.Substring(0, 400000) + "`n...обрезано" }
             if ($t.Trim()) { $t | Set-Content "$dir\$b.$blk.txt" -Encoding UTF8 }
         }
+    }
+    # модель целиком в текстовом виде (vmdl), без сеток
+    foreach ($f in ($files | Where-Object { $_.Extension -eq ".vmdl_c" })) {
+        $t = Join-Path $env:TEMP "tasher_diag_dec"; Remove-Item $t -Recurse -Force -ErrorAction SilentlyContinue; New-Item -ItemType Directory -Force -Path $t | Out-Null
+        $null = Invoke-Native $S2V @("-i", $f.FullName, "-o", $t, "-d")
+        Get-ChildItem $t -Recurse -File -Include *.vmdl, *.vmat | ForEach-Object { Copy-Item $_.FullName "$dir\dec_$($_.Name).txt" -Force }
     }
     # исходник модели в content (если есть) — тоже текст
     Get-ChildItem $CONTENT -Recurse -File -Include *.vmdl, *.vmat -ErrorAction SilentlyContinue | Where-Object { $_.FullName -match "weapons" -and $_.Name -match [regex]::Escape($n) } | ForEach-Object { Copy-Item $_.FullName "$dir\src_$($_.Name).txt" }
