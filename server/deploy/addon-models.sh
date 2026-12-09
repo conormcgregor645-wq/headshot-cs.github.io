@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Какие модели персонажей лежат в аддоне Мастерской на сервере и какие из них уже подключены к TASHER Style.
 # Нужен, чтобы подключить новые модели (model-add.sh), не зная заранее путь к .vmdl внутри аддона.
-# Запуск от root:  bash addon-models.sh [ID аддона]        (по умолчанию 3845716628 — TASHER Sounds)
+# Запуск от root:  bash addon-models.sh [ID аддона]        (по умолчанию — TASHER Pack, если подключён, иначе 3845716628 — TASHER Sounds)
 #   печатает пути characters/…/*.vmdl и отмечает «подключена: ключ» или «НЕ подключена»;
 #   подключить:  bash model-add.sh <ключ> "<название>" <путь .vmdl>   (ключ — как у модели на сайте, например neptune)
 set -euo pipefail
-ID=${1:-3845716628}
+ID=${1:-$(cat /etc/tasher/pack-addon.id 2>/dev/null || echo 3845716628)}
 TS=/home/cs2/server/game/csgo/addons/counterstrikesharp/configs/plugins/TasherStyle/TasherStyle.json
 [ "$(id -u)" = 0 ] || { echo "запусти от root"; exit 1; }
 [[ "$ID" =~ ^[0-9]{6,12}$ ]] || { echo "ID аддона — только цифры"; exit 1; }
