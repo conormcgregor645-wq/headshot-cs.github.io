@@ -30,6 +30,18 @@ function Invoke-Native([string]$Exe, [string[]]$Arguments) {
     } finally { Remove-Item $o, $e -Force -ErrorAction SilentlyContinue }
 }
 
+# CS2 не в стандартной папке — ищем по библиотекам Steam (реестр + libraryfolders.vdf) и по корням дисков
+if (-not (Test-Path "$CS2Path\content\csgo_addons")) {
+    $cands = @()
+    try { $sp = (Get-ItemProperty "HKCU:\Software\Valve\Steam" -ErrorAction Stop).SteamPath -replace '/', '\'; $cands += $sp
+        $lf = Join-Path $sp "steamapps\libraryfolders.vdf"
+        if (Test-Path $lf) { foreach ($m in [regex]::Matches((Get-Content $lf -Raw), '"path"\s+"([^"]+)"')) { $cands += ($m.Groups[1].Value -replace '\\\\', '\') } } } catch {}
+    foreach ($d in (Get-PSDrive -PSProvider FileSystem -ErrorAction SilentlyContinue)) { $cands += @("$($d.Root)Steam", "$($d.Root)SteamLibrary", "$($d.Root)Program Files (x86)\Steam", "$($d.Root)Program Files\Steam", "$($d.Root)Games\Steam") }
+    foreach ($c in ($cands | Select-Object -Unique)) {
+        $t = Join-Path $c "steamapps\common\Counter-Strike Global Offensive"
+        if (Test-Path "$t\content\csgo_addons") { $CS2Path = $t; Write-Host "CS2 найдена: $CS2Path" -ForegroundColor DarkGray; break }
+    }
+}
 $RC = "$CS2Path\game\bin\win64\resourcecompiler.exe"
 $CROOT = "$CS2Path\content\csgo_addons"
 $GROOT = "$CS2Path\game\csgo_addons"
