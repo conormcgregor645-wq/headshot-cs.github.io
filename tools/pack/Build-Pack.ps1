@@ -140,6 +140,23 @@ foreach ($rel in $sndev.Keys) {
     }
 }
 
+# ---------------------------------------------------------------- gameinfo.gi
+# Workshop Manager пакует только папки из строк "include" в gameinfo.gi (обновление CS2 их стирает).
+# Без них в пак не попадут звуки/оружие — пак выйдет в разы меньше папки.
+$GI = "$CS2Path\game\csgo\gameinfo.gi"
+if (Test-Path $GI) {
+    foreach ($dir in (Get-ChildItem $GDST -Directory | Select-Object -ExpandProperty Name)) {
+        $l = @(Get-Content $GI)
+        if ($l -match ('"include"\s+"' + [regex]::Escape($dir) + '"')) { continue }
+        $i = ($l | Select-String '"include"\s+"maps"\s*$' | Select-Object -First 1)
+        if (-not $i) { Write-Warning "gameinfo.gi: не нашёл строку `"include`" `"maps`" — добавь `"include`" `"$dir`" сам"; continue }
+        if (-not (Test-Path "$GI.tasher.bak")) { Copy-Item $GI "$GI.tasher.bak" }
+        $n = $i.LineNumber - 1; $ind = $l[$n] -replace '"include".*$', ''
+        [IO.File]::WriteAllLines($GI, [string[]](@($l[0..$n]) + "$ind`"include`"       `"$dir`"" + @($l[($n + 1)..($l.Count - 1)])), $utf8)
+        Say $true "gameinfo.gi: добавил `"include`" `"$dir`""
+    }
+}
+
 # ---------------------------------------------------------------- итог
 if ($conflicts.Count) {
     Write-Warning ("одинаковые файлы с разным содержимым — взят более свежий: ")
