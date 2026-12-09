@@ -239,6 +239,9 @@ public partial class TasherStyle
                 it.NetworkedDynamicAttributes.Attributes.RemoveAll();
                 it.AttributeList.Attributes.RemoveAll();
                 w.FallbackPaintKit = 0; w.FallbackSeed = 0; w.FallbackWear = 0;
+                // без этого игрок не получает новый номер предмета: руки держат керамбит/штык как обычный нож
+                // (анимации рук в CS2 выбираются по номеру предмета, а не по модели)
+                Utilities.SetStateChanged(w, "CEconEntity", "m_AttributeManager");
             }
             catch (Exception ex) { Logger.LogWarning("[TASHER Style] модель оружия {Vdata}: {Error}", cfg.Vdata, ex.Message); }
         }
