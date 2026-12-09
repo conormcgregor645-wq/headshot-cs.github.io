@@ -1,7 +1,7 @@
 // Свои модели игроков. Модели лежат в аддоне Мастерской (его скачивают игроки через MultiAddonManager, как озвучку),
 // список моделей — в конфиге (Models: ключ → путь .vmdl для CT и T). Игрок покупает и надевает модель на сайте,
-// сайт пишет её ключ в tasher_style.model. При возрождении ставим модель на персонажа; в !menu её можно выключить —
-// тогда остаётся стандартный агент (или агент из инвентаря). Перчатки с кастомной моделью не надеваются.
+// сайт пишет её ключ в tasher_style.model. При возрождении ставим модель на персонажа; снять её можно на сайте —
+// тогда при возрождении остаётся стандартный агент (или агент из инвентаря). Перчатки с кастомной моделью не надеваются.
 using CounterStrikeSharp.API;
 using CounterStrikeSharp.API.Core;
 using CounterStrikeSharp.API.Modules.Timers;
@@ -49,7 +49,8 @@ public partial class TasherStyle
     {
         if (!p.IsValid || !p.PawnIsAlive || p.PlayerPawn.Value is not { IsValid: true } pawn) return;
         var s = StyleOf(p);
-        if (s is not { Model.Length: > 0 } || !PrefOn(p.SteamID, OffModel)) return;
+        // выключателя в !menu больше нет: модель снимают на сайте — тогда при возрождении игра ставит обычного агента CS2
+        if (s is not { Model.Length: > 0 }) return;
         if (!Config.Models.TryGetValue(s.Model, out var m)) return;
         var path = p.TeamNum == 2 ? (m.T.Length > 0 ? m.T : m.Ct) : (m.Ct.Length > 0 ? m.Ct : m.T);
         if (!IsSafeModel(path)) return;

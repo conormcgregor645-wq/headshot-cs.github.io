@@ -34,11 +34,9 @@ public partial class TasherStyle
         new(OffTracer, "Трассеры пуль", "", _ => true),
         new(OffTrail, "След гранат", "", _ => true),
         new(OffDamage, "Урон у прицела", "", _ => true),
-        new(OffModel, "Своя модель", "своей модели игрока", s => s is { Model.Length: > 0 }),
         new(OffKillFx, "Эффект убийства", "эффекты убийства", s => s is { KillFx.Length: > 0 }),
         new(OffKillSnd, "Звук убийства", "звуки убийства", s => s is { KillSnd.Length: > 0 }),
         new(OffPTrail, "Трейл за игроком", "трейла за игроком", s => s is { PTrail.Length: > 0 }),
-        new(OffDanceKey, "Танцы на F", "", _ => true),
     };
 
     private bool PrefOn(ulong sid, int bit) => !(_prefs.TryGetValue(sid, out var f) && (f & bit) != 0);
