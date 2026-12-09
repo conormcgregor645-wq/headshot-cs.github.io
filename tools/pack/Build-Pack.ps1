@@ -4,7 +4,7 @@
 #   1. Показывает аддоны из csgo_addons и спрашивает, какие объединить (меню не бери — оно остаётся отдельным).
 #   2. Копирует их исходники (content\csgo_addons\...) и уже собранные файлы (game\csgo_addons\...) в новый аддон.
 #   3. Файлы звуковых событий (*.vsndevts) с одинаковым именем объединяет в один и компилирует заново.
-#      Остальные совпадения по имени — пишет списком (берётся файл из первого аддона).
+#      Остальные совпадения по имени: берётся более свежий файл, список пишется в конце.
 #
 # Запуск (PowerShell, из папки со скриптом):
 #   powershell -ExecutionPolicy Bypass -File .\Build-Pack.ps1
@@ -77,6 +77,7 @@ $conflicts = New-Object System.Collections.Generic.List[string]
 $sndev = @{}   # относительный путь .vsndevts -> список исходных файлов
 function Copy-Tree([string]$src, [string]$dst, [bool]$isContent) {
     if (-not (Test-Path $src)) { return 0 }
+    $src_name = Split-Path $src -Leaf
     $n = 0
     foreach ($f in Get-ChildItem $src -Recurse -File) {
         $rel = $f.FullName.Substring($src.Length + 1)
@@ -85,7 +86,11 @@ function Copy-Tree([string]$src, [string]$dst, [bool]$isContent) {
         $to = Join-Path $dst $rel
         if ($isContent -and $f.Extension -eq '.vsndevts') { if (-not $sndev[$rel]) { $sndev[$rel] = @() }; $sndev[$rel] += $f.FullName }
         if (Test-Path $to) {
-            if ((Get-FileHash $to).Hash -ne (Get-FileHash $f.FullName).Hash -and $f.Extension -notin @('.vsndevts', '.vsndevts_c')) { $conflicts.Add($rel) }
+            # одинаковый путь: берём более свежий файл (последняя сборка модели/материала/weapons.vdata)
+            if ($f.Extension -notin @('.vsndevts', '.vsndevts_c') -and (Get-FileHash $to).Hash -ne (Get-FileHash $f.FullName).Hash) {
+                if ($f.LastWriteTime -gt (Get-Item $to).LastWriteTime) { Copy-Item $f.FullName $to -Force; $conflicts.Add("$rel  <- $src_name (новее)") }
+                else { $conflicts.Add("$rel  (оставлен прежний, он новее)") }
+            }
             continue
         }
         New-Item -ItemType Directory -Force -Path (Split-Path $to) | Out-Null
@@ -136,7 +141,7 @@ foreach ($rel in $sndev.Keys) {
 
 # ---------------------------------------------------------------- итог
 if ($conflicts.Count) {
-    Write-Warning ("одинаковые файлы с разным содержимым — взят из первого аддона ($($From[0])): ")
+    Write-Warning ("одинаковые файлы с разным содержимым — взят более свежий: ")
     $conflicts | Select-Object -First 30 | ForEach-Object { Write-Host "     $_" }
 }
 $mb = [math]::Round(((Get-ChildItem $GDST -Recurse -File | Measure-Object Length -Sum).Sum) / 1MB)
