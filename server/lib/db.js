@@ -261,6 +261,13 @@ function open(file) {
      CREATE INDEX farm_gpu_sid ON farm_gpu(sid);`,
     // 29: Крипторынок — разгон фермы до этого времени
     `ALTER TABLE farm ADD COLUMN boost_until INTEGER NOT NULL DEFAULT 0;`,
+    // 30: ферма — стартовая карта, всего намайнено, учёт за месяц (топ майнеров), журнал покупок, выданные награды месяца
+    `ALTER TABLE farm ADD COLUMN starter INTEGER NOT NULL DEFAULT 0;
+     ALTER TABLE farm ADD COLUMN total_h REAL NOT NULL DEFAULT 0;
+     CREATE TABLE farm_month(sid TEXT NOT NULL, month TEXT NOT NULL, h REAL NOT NULL DEFAULT 0, PRIMARY KEY(sid, month));
+     CREATE TABLE farm_log(id INTEGER PRIMARY KEY AUTOINCREMENT, sid TEXT NOT NULL, kind TEXT NOT NULL, k TEXT NOT NULL DEFAULT '', h REAL NOT NULL DEFAULT 0, tk INTEGER NOT NULL DEFAULT 0, t INTEGER NOT NULL);
+     CREATE INDEX farm_log_t ON farm_log(t);
+     CREATE TABLE farm_award(month TEXT PRIMARY KEY, t INTEGER NOT NULL);`,
   ];
   for (let v = ver; v < MIG.length; v++) {
     db.exec("BEGIN");

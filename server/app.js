@@ -622,7 +622,7 @@ if (CFG.gameLogUnit && require.main === module) {
 }
 
 // итоги месяца (игроки и кланы): проверяем при запуске и каждые 10 минут (сработает один раз после конца месяца)
-const runAllAwards = () => { try { CTL.runAwards(); } catch (e) { console.error("[awards]", e); } try { if (CLANS.runAwards()) styleSync(); } catch (e) { console.error("[clan awards]", e); } };
+const runAllAwards = () => { try { CTL.runAwards(); } catch (e) { console.error("[awards]", e); } try { FARM.runAwards(); } catch (e) { console.error("[farm awards]", e); } try { if (CLANS.runAwards()) styleSync(); } catch (e) { console.error("[clan awards]", e); } };
 if (CFG.gameLogUnit && require.main === module) { setTimeout(runAllAwards, 15e3).unref(); setInterval(runAllAwards, 600e3).unref(); }
 
 // ---------- TasherCoins за игру ----------
@@ -658,6 +658,9 @@ post("/api/farm/slot", ctx => { const u = needUser(ctx); rateLimit("farm:" + u.i
 post("/api/farm/cool", ctx => { const u = needUser(ctx); rateLimit("farm:" + u.id, 30, 60e3); FARM.cool(u); return farmOut(u); });
 post("/api/farm/repair", ctx => { const u = needUser(ctx); rateLimit("farm:" + u.id, 30, 60e3); const r = FARM.repair(u, (ctx.body || {}).id); return { ...farmOut(u), cost: r.cost }; });
 post("/api/farm/market", ctx => { const u = needUser(ctx); rateLimit("farm:" + u.id, 30, 60e3); const r = FARM.market(u, String((ctx.body || {}).k || "")); infoSoon(); const fresh = db.prepare("SELECT * FROM users WHERE id=?").get(u.id); return { ...farmOut(u), n: r.n, cos: userCos(fresh), statuses: CTL.statuses() }; });
+post("/api/farm/starter", ctx => { const u = needUser(ctx); rateLimit("farm:" + u.id, 30, 60e3); FARM.starter(u); return farmOut(u); });
+get("/api/farm/top", () => { const nm = db.prepare("SELECT name FROM users WHERE steamid=?"); const nameOf = sid => { const p = STATS.player(sid); return (p && p.n) || ((nm.get(sid) || {}).name) || "Игрок"; }; return { list: FARM.top(undefined, 20, nameOf), awards: require("./lib/farm").AWARDS }; });
+get("/api/admin/farm", ctx => { needAdmin(ctx); return FARM.adminStats(); });
 post("/api/farm/sell", ctx => { const u = needUser(ctx); rateLimit("farm:" + u.id, 30, 60e3); const r = FARM.sell(u, (ctx.body || {}).id); return { ...farmOut(u), got: r.got }; });
 
 const passCall = f => { try { return f(); } catch (e) { if (!(e instanceof HttpError) && Number.isInteger(e.code)) bad(e.message, e.code); throw e; } };
@@ -738,7 +741,7 @@ function infoRows() {
   const players = [...sids].map(sid => {
     const p = STATS.player(sid) || {}, u = user.get(sid), on = STATS.state.uid.get(sid);
     return { sid, n: (on && on.n) || p.n || (u && u.name) || "", tier: st.get(sid) || "", place: place.get(sid) || 0, pts: monthRating.get(sid) || 0, k: p.mk || 0, d: p.md || 0, hs: p.mhs || 0,
-      tk: u ? u.tk : null, pending: Math.floor((pend.get(sid) || {}).tk || 0), earn: EARN.today(sid), quests: QUESTS.state(sid), ...leagueFor(sid), pass: PASS.brief(sid) };
+      tk: u ? u.tk : null, pending: Math.floor((pend.get(sid) || {}).tk || 0), earn: EARN.today(sid), quests: QUESTS.state(sid), ...leagueFor(sid), pass: PASS.brief(sid), farm: FARM.brief(sid) };
   });
   return { players, top: top.slice(0, 10).map(p => ({ sid: p.sid, n: p.n, pts: p.pts, k: p.mk, d: p.md })), sanctions: CTL.activeSanctions() };
 }

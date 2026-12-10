@@ -2769,6 +2769,29 @@ select#invSort:focus{outline:none;border-color:#b5e853}
 .fmk-slot{display:grid;place-items:center;width:58px;height:58px;border-radius:12px;border:2px dashed rgba(61,224,255,.6);font-size:28px}
 .fmk-tier{color:#3ddc97;text-shadow:0 0 18px rgba(61,220,151,.5)}
 @media (max-width:560px){.fmk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fmk-pv{height:88px}}
+/* ферма: стартовая карта, топ майнеров, сводка */
+.fm-start{display:flex;align-items:center;gap:16px;padding:12px 16px 12px 12px;margin-bottom:14px;border-radius:14px;border:1px solid rgba(181,232,83,.45);background:radial-gradient(90% 140% at 0% 50%,rgba(181,232,83,.16),transparent 60%),var(--panel)}
+.fm-start img{width:120px;height:80px;object-fit:cover;border-radius:10px;flex:none}
+.fm-start div{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.fm-start b{font-family:var(--f-display);font-style:italic;font-weight:900;font-size:20px}
+.fm-start span{color:var(--muted);font-size:14px}
+.fm-start .fm-buy{margin:0;flex:none;padding:11px 22px;background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.fmt-aw b{color:var(--fg)}
+.fmt-list{display:flex;flex-direction:column;gap:6px;margin-top:12px;max-width:720px}
+.fmt-r{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:12px;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel)}
+.fmt-r b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fmt-pl{font-family:var(--f-display);font-style:italic;font-weight:900;font-size:20px;color:var(--muted)}
+.fmt-r.p1 .fmt-pl{color:#f5c451}.fmt-r.p2 .fmt-pl{color:#c9d1d9}.fmt-r.p3 .fmt-pl{color:#ff8a3d}
+.fmt-r.p1{border-color:rgba(245,196,81,.45);background:radial-gradient(100% 160% at 0% 50%,rgba(245,196,81,.12),transparent 60%),var(--panel)}
+.fmt-r.me{outline:2px solid rgba(61,224,255,.5)}
+.fmt-h{display:inline-flex;align-items:baseline;font-weight:900;color:#e9fbff;font-variant-numeric:tabular-nums}
+.fm-adm{margin-top:18px;border:1px dashed var(--line);border-radius:12px;padding:10px 14px}
+.fm-adm summary{cursor:pointer;font-weight:800;color:var(--muted)}
+.fma-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:12px 0}
+.fma-g div{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-radius:10px;background:var(--panel-2)}
+.fma-g small{font-size:12px;color:var(--muted)}.fma-g b{font-weight:900;font-size:18px;display:inline-flex;align-items:baseline}
+.fma-l{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fma-l div{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--muted)}.fma-l b{color:var(--fg)}
+@media (max-width:560px){.fm-start{flex-wrap:wrap}.fm-start img{width:96px;height:64px}.fm-start .fm-buy{width:100%}.fm-tabs{display:flex;overflow-x:auto}.fm-tabs button{white-space:nowrap;padding:9px 12px}.fma-l{grid-template-columns:1fr}}
 /* чьи достижения */
 .ach-who{display:grid;grid-template-columns:auto minmax(180px,1fr) auto auto;align-items:center;gap:16px;margin-bottom:12px;padding:14px 16px;border-radius:14px;background:radial-gradient(120% 160% at 0% 0%,rgba(181,232,83,0.140),transparent 55%),var(--panel);border:1px solid rgba(181,232,83,0.300)}
 .aw-l{display:flex;align-items:center;gap:12px;min-width:0}
@@ -6307,12 +6330,19 @@ const PS_BK={tk2:["×2 ТК","TasherCoins за игру"],xp2:["×2 опыт","�
 // активные бусты: «×2 TasherCoins ещё 18 ч»
 function psBoosts(me){const b=me&&me.boosts||{},L=Object.keys(PS_BK).filter(k=>b[k]>Date.now());return L.length?`<div class="pp-bst">${L.map(k=>{const h=Math.max(1,Math.ceil((b[k]-Date.now())/36e5));return`<span><svg viewBox="0 0 24 24">${PS_IC.boost}</svg><b>${PS_BK[k][0]}</b>ещё ${h>=48?Math.floor(h/24)+" "+plural(Math.floor(h/24),"день","дня","дней"):h+" ч"}</span>`}).join("")}</div>`:""}
 // ===== ферма: видеокарты майнят Хэши за активную игру на сервере (сервер: lib/farm.js) =====
-let FM=null,fmT=0,fmTab="farm";
+let FM=null,fmT=0,fmTab="farm",FMTOP=null,FMADM=null;
 const HSI='<i class="hsi" role="img" aria-label="Хэш"><svg viewBox="0 0 24 24"><path d="M12 2 20.7 7v10L12 22 3.3 17V7z"/><path d="M9.5 7.5 8 16.5M16 7.5l-1.5 9M7 10.5h10.5M6.5 13.5H17"/></svg></i>';
 const FM_C={gt1030:"#9aa3ad",gtx1660:"#4dc3ff",rtx3060:"#3ddc97",rtx3080:"#b06bff",rtx4090:"#f5c451",rtx5090:"#ff4d6d"};
 const fmH=n=>(Math.floor(n*10)/10).toLocaleString("ru-RU");
 const fmCat=k=>FM&&FM.catalog.find(g=>g.k===k);
 function fmGpu(k){const c=fmCat(k);return`<div class="fm-gpu" style="--gc:${FM_C[k]}"><img src="img/farm/${k}.webp?v=1" alt="${c?c.n:""}" loading="lazy" decoding="async" width="768" height="512"></div>`}
+function fmTop(f){const L=FMTOP?FMTOP.list:null,aw=FMTOP?FMTOP.awards:[500,300,150];
+  return`<div class="fmk-top"><small>Ты в этом месяце</small><b>${fmH(f.month||0)}${HSI}</b></div>
+   <p class="fm-note fmt-aw">Топ-3 месяца получают ${aw.map((a,i)=>`<b>${i+1} место — ${fmt(a)}${HSI}</b>`).join(", ")} 1-го числа.</p>
+   <section class="fmt-list">${!L?'<div class="fm-note">Загружаю…</div>':L.length?L.map(r=>`<div class="fmt-r p${r.place}${logged&&r.sid===ME.steamid?" me":""}"><span class="fmt-pl">${r.place}</span><b>${esc(r.n)}</b><span class="fmt-h">${fmH(r.h)}${HSI}</span></div>`).join(""):'<div class="fm-note">В этом месяце ещё никто не майнил — стань первым.</div>'}</section>`}
+function fmAdmHtml(){const a=FMADM;if(!a)return'<div class="fm-note">Открой, чтобы загрузить…</div>';const n=k=>(fmCat(k)||{n:k}).n;
+  return`<div class="fma-g"><div><small>Ферм</small><b>${fmt(a.farms)}</b></div><div><small>Майнили за неделю</small><b>${fmt(a.activeWeek)}</b></div><div><small>Стартовых карт</small><b>${fmt(a.starters)}</b></div><div><small>Намайнено всего</small><b>${fmt(a.minedTotal)}${HSI}</b></div><div><small>За месяц</small><b>${fmt(a.minedMonth)}${HSI}</b></div><div><small>Лежит на балансах</small><b>${fmt(a.onBalances)}${HSI}</b></div><div><small>Потрачено Хэшей</small><b>${fmt(a.hashSpent)}${HSI}</b></div><div><small>ТК на ферму всего</small><b>${fmt(a.tkSpent)}${TKI}</b></div><div><small>ТК за неделю</small><b>${fmt(a.tkWeek)}${TKI}</b></div></div>
+   <div class="fma-l"><div><b>Карты</b>${a.gpus.map(g=>`<span>${n(g.k)}: ${g.n}${g.broken?` (сломано ${g.broken})`:""}</span>`).join("")||"<span>нет</span>"}</div><div><b>Крипторынок</b>${a.market.map(m=>`<span>${esc(((FM&&FM.shop||[]).find(s=>s.k===m.k)||{n:m.k}).n)}: ${m.n}</span>`).join("")||"<span>покупок нет</span>"}</div></div>`}
 function fmMarket(f){const me=logged?ME.n:"Player";
   const pv={bd_miner:'<span class="mb-miner">⛏ Майнер</span>',nk_hash:`<b class="fmk-nk">${esc(me)}</b>`,fr_chip:`<i class="av fr fr-chip fmk-av">${esc(ini(me))}</i>`,pt_hash:'<span class="fmk-trl"><i></i></span>',
     boost:'<b class="fmk-big">×1,5</b>',slot7:'<b class="fmk-slot">7</b>',elite3:'<b class="fmk-tier">ELITE</b>'};
@@ -6342,11 +6372,12 @@ function drawFarm(first){const el=$("fmBody");if(!el)return;
     if(i===f.slots)return`<button type="button" class="fm-slot lock" data-fmslot><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><b>Слот ${i+1}</b><span>${fmt(f.slotPrice)}${TKI}</span></button>`;
     return""};
   const dayPct=f.cap?Math.min(100,f.dayH/f.cap*100):0;
-  const tabs=`<div class="fm-tabs" role="tablist"><button type="button" role="tab" data-fmtab="farm" aria-selected="${fmTab==="farm"}">Ферма</button><button type="button" role="tab" data-fmtab="market" aria-selected="${fmTab==="market"}">Крипторынок</button></div>`;
+  const tabs=`<div class="fm-tabs" role="tablist"><button type="button" role="tab" data-fmtab="farm" aria-selected="${fmTab==="farm"}">Ферма</button><button type="button" role="tab" data-fmtab="market" aria-selected="${fmTab==="market"}">Крипторынок</button><button type="button" role="tab" data-fmtab="top" aria-selected="${fmTab==="top"}">Топ майнеров</button></div>`;
   const head=`<header class="fm-head">
-    <div class="page-head"><h1>${fmTab==="market"?"Крипторынок":"Ферма"}</h1><p>${fmTab==="market"?"Всё здесь — только за Хэши.":"Карты майнят Хэши, пока ты играешь на сервере."}</p></div>
+    <div class="page-head"><h1>${fmTab==="market"?"Крипторынок":fmTab==="top"?"Топ майнеров":"Ферма"}</h1><p>${fmTab==="market"?"Всё здесь — только за Хэши.":fmTab==="top"?"Кто больше всех намайнил в этом месяце.":"Карты майнят Хэши, пока ты играешь на сервере."}</p></div>
     <div class="fm-st ${f.mining?"live":""}"><i aria-hidden="true"></i>${f.mining?"Майнит":used?"Ждёт игры":"Нет карт"}${f.boostUntil?'<em class="fm-boost">×1,5</em>':""}</div></header>${tabs}`;
   if(fmTab==="market"){el.innerHTML=head+fmMarket(f);if(first)animIn(el);return}
+  if(fmTab==="top"){el.innerHTML=head+fmTop(f);if(first)animIn(el);if(!FMTOP||first)api("/api/farm/top").then(r=>{FMTOP=r;if(curView==="farm"&&fmTab==="top")drawFarm()}).catch(()=>{});return}
   el.innerHTML=head+`
    <section class="fm-top">
     <div class="fm-bal"><small>Баланс</small><b>${fmH(f.hash)}${HSI}</b></div>
@@ -6354,9 +6385,11 @@ function drawFarm(first){const el=$("fmBody");if(!el)return;
     <div class="fm-k fm-day"><small>Сегодня</small><b>${fmH(f.dayH)}${HSI}</b>${f.cap?`<span class="fm-bar"><i style="width:${dayPct}%"></i></span>`:`<span class="fm-sub">${f.boostUntil?`Разгон до ${new Date(f.boostUntil).toLocaleDateString("ru-RU",{day:"2-digit",month:"2-digit"})}`:"без лимита"}</span>`}</div>
     <button type="button" class="fm-k fm-cool${f.cool?" has":""}" ${f.cool?"disabled":"data-fmcool"}><small>Охлаждение</small><b>${f.cool?"Стоит":`${f.coolPrice}${HSI}`}</b><span>${f.cool?"карты служат":"ресурс карт"} ×${String(f.coolMult).replace(".",",")}</span></button>
    </section>
+   ${f.starter?`<section class="fm-start"><img src="img/farm/gt1030.webp?v=1" alt="" width="768" height="512"><div><b>Первая карта — бесплатно</b><span>GT 1030 в подарок: поставь и играй на сервере.</span></div><button type="button" class="fm-buy" data-fmstart${used>=f.slots?" disabled":""}>Забрать</button></section>`:""}
    <section class="fm-rack" aria-label="Стойка">${Array.from({length:Math.min(f.maxSlots,f.slots+1)},(_,i)=>slot(i)).join("")}</section>
    <section class="fm-shop" id="fmShop"><h2>Видеокарты</h2>
     <div class="fm-cat">${f.catalog.map(c=>`<article class="fm-c" style="--gc:${FM_C[c.k]}">${fmGpu(c.k)}<b>${c.n}</b><span class="fm-r">${String(c.rate).replace(".",",")}${HSI}<small>/ ч</small></span><button type="button" class="fm-buy" data-fmbuy="${c.k}"${used>=f.slots?" disabled":""}>${fmt(c.p)}${TKI}</button></article>`).join("")}</div>
+    ${isStaff()?`<details class="fm-adm" id="fmAdm"><summary>Сводка фермы (видно только админам)</summary><div id="fmAdmBody">${fmAdmHtml()}</div></details>`:""}
     <p class="fm-note">Майнят только активные игроки: фраг, помощь или бомба за последние 10 минут. Карта живёт ${life} ч игры.</p>
    </section>`;
   if(first)animIn(el);
@@ -6366,6 +6399,8 @@ document.addEventListener("click",async e=>{const tb=e.target.closest("[data-fmt
     if(m.dataset.fmeq){const it=cosI(m.dataset.fmeq);m.disabled=true;try{const r=await api("/api/cos/eq",{cat:it.cat,id:COS.eq[it.cat]===it.id?null:it.id});srvCosSet(r.cos);try{cosRefresh()}catch(_){}drawFarm();toast(COS.eq[it.cat]===it.id?`${it.n}: надето`:`${it.n}: снято`)}catch(err){toast(err.message);m.disabled=false}return}
     const x=FM.shop.find(s=>s.k===m.dataset.fmmk);if(FM.hash<x.h){toast(`Не хватает ${fmH(x.h-FM.hash)} Хэш`);return}if(!armed(m,`Купить за ${fmt(x.h)} Хэш?`))return;m.disabled=true;
     try{const r=await api("/api/farm/market",{k:x.k});if(r.cos)srvCosSet(r.cos);if(r.user){ME.tk=r.user.tk;ME.balance=r.user.balance;drawChip()}fmSet(r.farm);toast(`${r.n} — твоё`)}catch(err){toast(err.message);if(m.isConnected)m.disabled=false}return}
+  const st=e.target.closest("[data-fmstart]");if(st&&$("v-farm").contains(st)&&!st.disabled){if(!needLogin())return;st.disabled=true;try{const r=await api("/api/farm/starter",{});fmSet(r.farm);toast("GT 1030 в стойке — заходи на сервер")}catch(err){toast(err.message);st.disabled=false}return}
+  const sm=e.target.closest("#fmAdm>summary");if(sm&&!FMADM){api("/api/admin/farm").then(r=>{FMADM=r;const b=$("fmAdmBody");if(b)b.innerHTML=fmAdmHtml()}).catch(err=>toast(err.message))}
   const t=e.target.closest("[data-fmbuy],[data-fmslot],[data-fmcool],[data-fmrep],[data-fmsell],[data-fmgo]");if(!t||!$("v-farm").contains(t)||t.disabled)return;
   if(t.dataset.fmgo){$("fmShop").scrollIntoView({behavior:"smooth",block:"start"});return}
   if(!needLogin())return;

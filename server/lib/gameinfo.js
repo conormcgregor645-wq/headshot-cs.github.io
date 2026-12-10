@@ -17,12 +17,13 @@ const untilSec = x => (x ? (x.until ? Math.floor(x.until / 1000) : 0) : -1); // 
 function sqlFor(players, top, sanctions = null, opt = {}) {
   const out = ["START TRANSACTION;", "DELETE FROM tasher_player;", "DELETE FROM tasher_top;"];
   const rows = players.filter(p => okSid(p.sid));
-  if (rows.length) out.push(`INSERT INTO tasher_player (steamid,name,tier,place,pts,kills,deaths,hs,tk,tk_pending,earn_today,earn_cap,earn_mult,quests${opt.league ? ",league,sr,league_info" : ""}${opt.pass ? ",pass" : ""}) VALUES ` +
+  if (rows.length) out.push(`INSERT INTO tasher_player (steamid,name,tier,place,pts,kills,deaths,hs,tk,tk_pending,earn_today,earn_cap,earn_mult,quests${opt.league ? ",league,sr,league_info" : ""}${opt.pass ? ",pass" : ""}${opt.farm ? ",farm" : ""}) VALUES ` +
     rows.map(p => {
       const qs = p.quests ? JSON.stringify({ l: p.quests.list.map(x => ({ n: x.n, h: x.have, g: x.goal, r: x.reward, d: x.done ? 1 : 0 })), b: p.quests.bonus ? 1 : 0, bt: p.quests.bonusTk }) : "";
       const lg = opt.league ? `,${q(p.league || "")},${int(p.sr)},${q(name(p.leagueInfo || "").slice(0, 120))}` : "";
       const ps = opt.pass ? `,${q(p.pass ? JSON.stringify(p.pass) : "")}` : "";
-      return `(${p.sid},${q(name(p.n))},${q(p.tier || "")},${int(p.place)},${int(p.pts)},${int(p.k)},${int(p.d)},${int(p.hs)},${p.tk == null ? -1 : int(p.tk)},${int(p.pending)},${int(p.earn && p.earn.base)},${int(p.earn && p.earn.cap)},${q(p.earn ? String(p.earn.mult) : "1")},${q(qs)}${lg}${ps})`;
+      const fm = opt.farm ? `,${q(p.farm ? JSON.stringify(p.farm) : "")}` : "";
+      return `(${p.sid},${q(name(p.n))},${q(p.tier || "")},${int(p.place)},${int(p.pts)},${int(p.k)},${int(p.d)},${int(p.hs)},${p.tk == null ? -1 : int(p.tk)},${int(p.pending)},${int(p.earn && p.earn.base)},${int(p.earn && p.earn.cap)},${q(p.earn ? String(p.earn.mult) : "1")},${q(qs)}${lg}${ps}${fm})`;
     }).join(",") + ";");
   const t = top.filter(p => okSid(p.sid)).slice(0, 10);
   if (t.length) out.push("INSERT INTO tasher_top (place,steamid,name,pts,kills,deaths) VALUES " +
@@ -45,11 +46,11 @@ function makeInfoSync({ cnf, bin = "mysql", db = "weaponpaints", collect, reload
     if (input == null) p.stdin.end(); else p.stdin.end(input);
   });
   async function once(force) {
-    const [has, pun, lgc, psc] = (await run(["-e", "SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME IN ('tasher_player','tasher_top'); SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='tasher_punish'; SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='tasher_player' AND COLUMN_NAME IN ('league','sr','league_info'); SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='tasher_player' AND COLUMN_NAME='pass'"])).trim().split(/\s+/);
+    const [has, pun, lgc, psc, fmc] = (await run(["-e", "SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME IN ('tasher_player','tasher_top'); SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='tasher_punish'; SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='tasher_player' AND COLUMN_NAME IN ('league','sr','league_info'); SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='tasher_player' AND COLUMN_NAME='pass'; SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='tasher_player' AND COLUMN_NAME='farm'"])).trim().split(/\s+/);
     if (has !== "2") { if (!warned) { warned = true; log.log("[info] таблиц tasher_player/tasher_top ещё нет — нужен TASHER Style 1.2"); } return { skipped: true }; }
     warned = false;
     const { players, top, sanctions } = collect();
-    const sql = sqlFor(players, top, pun === "1" ? sanctions || [] : null, { league: lgc === "3", pass: psc === "1" });
+    const sql = sqlFor(players, top, pun === "1" ? sanctions || [] : null, { league: lgc === "3", pass: psc === "1", farm: fmc === "1" });
     if (sql === lastSql && !force) return { same: true };
     await run([], sql); lastSql = sql;
     try { await reload(); } catch (e) {}
