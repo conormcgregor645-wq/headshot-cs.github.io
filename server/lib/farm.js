@@ -219,7 +219,14 @@ function makeFarm({ db, tx, addMoney, bad, giveCos = () => {}, ownsCos = () => f
     return { h: Math.floor(f.hash * 10) / 10, r: list.filter(g => g.used < LIFE_H).reduce((s, g) => s + GPU.get(g.model).rate, 0) * boost, d: Math.floor((f.day === mskDay(t) ? f.day_h : 0) * 10) / 10,
       m: f.last_mine && t - f.last_mine < 3 * 60e3 ? 1 : 0, g: list.length, b: list.filter(g => g.used >= LIFE_H).length, x: boost > 1 ? 1 : 0 };
   }
-  return { apply, minute, state, buy, slot, cool, repair, sell, market, starter, top, runAwards, adminStats, brief, _act: act };
+  // админ: выдать или списать Хэши (не ниже нуля); возвращает новый баланс
+  function adminHash(sid, delta, by = "", reason = "") {
+    const f = getF(sid);
+    if (delta < 0 && f.hash + delta < 0) bad(`У игрока только ${ru(f.hash)} Хэш`);
+    f.hash = r2(f.hash + delta); putF(f); log(sid, "admin", String(by).slice(0, 40) + ": " + String(reason).slice(0, 80), -delta);
+    return f.hash;
+  }
+  return { apply, minute, state, buy, adminHash, slot, cool, repair, sell, market, starter, top, runAwards, adminStats, brief, _act: act };
 }
 
 module.exports = { AWARDS, makeFarm, GPUS, SHOP, LIFE_H, DAY_CAP, SLOT_PRICES, COOL_PRICE, REPAIR_H, BASE_SLOTS, TK_SLOTS, MAX_SLOTS, BOOST_MULT };
