@@ -405,7 +405,7 @@ public partial class TasherStyle : BasePlugin, IPluginConfig<StyleConfig>
         }
         var info = InfoOf(player);
         if (info == null) return; // без данных с сайта не подменяем личный рейтинг Steam
-        var pts = Math.Clamp(info.Pts, 0, 39999);
+        var pts = Math.Clamp(info.PtsAll >= 0 ? info.PtsAll : info.Pts, 0, 39999); // TAB — рейтинг за всё время
         var kind = (sbyte)(pts > 0 ? 11 : 0); // 11 — Premier, 0 — без рейтинга
         try
         {

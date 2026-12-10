@@ -55,7 +55,7 @@ public class FarmInfo
 
 public record PlayerInfo(string Name, string Tier, int Place, int Pts, int Kills, int Deaths, int Hs,
     long Tk, int TkPending, int EarnToday, int EarnCap, string EarnMult, QuestDay? Quests,
-    string League = "", int Sr = 0, string LeagueInfo = "", string Pass = "", string Farm = "");
+    string League = "", int Sr = 0, string LeagueInfo = "", string Pass = "", string Farm = "", int PtsAll = -1);
 
 public record TopRow(int Place, string Name, int Pts, int Kills, int Deaths);
 
@@ -121,7 +121,7 @@ public partial class TasherStyle
         await cmd2.ExecuteNonQueryAsync();
         // колонки 1.3: лига и боевой пропуск
         var ok = true;
-        foreach (var (col, def) in new[] { ("league", "VARCHAR(16) NOT NULL DEFAULT ''"), ("sr", "INT NOT NULL DEFAULT 0"), ("league_info", "VARCHAR(160) NOT NULL DEFAULT ''"), ("pass", "TEXT"), ("farm", "TEXT") })
+        foreach (var (col, def) in new[] { ("league", "VARCHAR(16) NOT NULL DEFAULT ''"), ("sr", "INT NOT NULL DEFAULT 0"), ("league_info", "VARCHAR(160) NOT NULL DEFAULT ''"), ("pass", "TEXT"), ("farm", "TEXT"), ("pts_all", "INT NOT NULL DEFAULT -1") })
         {
             await using var chk = c.CreateCommand();
             chk.CommandText = "SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='tasher_player' AND COLUMN_NAME=@c";
@@ -144,7 +144,7 @@ public partial class TasherStyle
         await using (var cmd = c.CreateCommand())
         {
             var ext = _infoExt;
-            cmd.CommandText = "SELECT steamid, name, tier, place, pts, kills, deaths, hs, tk, tk_pending, earn_today, earn_cap, earn_mult, quests" + (ext ? ", league, sr, league_info, pass, farm" : "") + " FROM tasher_player";
+            cmd.CommandText = "SELECT steamid, name, tier, place, pts, kills, deaths, hs, tk, tk_pending, earn_today, earn_cap, earn_mult, quests" + (ext ? ", league, sr, league_info, pass, farm, pts_all" : "") + " FROM tasher_player";
             await using var r = await cmd.ExecuteReaderAsync();
             while (await r.ReadAsync())
             {
@@ -156,7 +156,7 @@ public partial class TasherStyle
                 }
                 map[r.GetUInt64(0)] = new PlayerInfo(r.GetString(1), r.GetString(2), r.GetInt32(3), r.GetInt32(4), r.GetInt32(5), r.GetInt32(6), r.GetInt32(7),
                     r.GetInt64(8), r.GetInt32(9), r.GetInt32(10), r.GetInt32(11), r.GetString(12), q,
-                    ext ? r.GetString(14) : "", ext ? r.GetInt32(15) : 0, ext ? r.GetString(16) : "", ext && !r.IsDBNull(17) ? r.GetString(17) : "", ext && !r.IsDBNull(18) ? r.GetString(18) : "");
+                    ext ? r.GetString(14) : "", ext ? r.GetInt32(15) : 0, ext ? r.GetString(16) : "", ext && !r.IsDBNull(17) ? r.GetString(17) : "", ext && !r.IsDBNull(18) ? r.GetString(18) : "", ext ? r.GetInt32(19) : -1);
             }
         }
         var top = new List<TopRow>();
