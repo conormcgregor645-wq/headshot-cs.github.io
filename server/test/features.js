@@ -427,7 +427,7 @@ const bal = u => db.prepare("SELECT tk, rub FROM users WHERE id=?").get(u.id);
   { const E3 = makeEarn({ db, tx: T, addMoney, statusOf: () => null, boostMult: s => P.boostMult(s, "tk2", T1), now: () => T1 });
     ok(E3.add(sid, 5, T1) === 10 && E3.today(sid, T1).boost === 2, "с бустом ТК за игру ×2"); }
   // эксклюзивы сезона: только из пропуска, уровень и ветка в каталоге совпадают с наградами
-  const EXI = [...COS.values()].filter(x => x.ex);
+  const EXI = [...COS.values()].filter(x => x.ex && x.ex !== "Крипторынок"); // Крипторынок — за Хэши, не пропуск
   ok(EXI.length >= 7 && EXI.every(x => (x.tr === "p" ? PM.REWARDS.prem : PM.REWARDS.free)[x.lv - 1].some(r => r.t === "cos" && r.id === x.id)), "каждый эксклюзив выдаётся на своём уровне пропуска", EXI.map(x => x.id));
   ok(![...COS.values()].some(x => x.cat === "badge") && ![...PM.REWARDS.free, ...PM.REWARDS.prem].flat().some(r => r.t === "cos" && /^bd_/.test(r.id)), "значков больше нет");
   { const v = user(802, 0, 0); ok(P.adminXp(v.steamid, 4500).lv === 2 && P.adminXp(v.steamid, -9999).xp === 0 && P.adminXp(v.steamid, 1e9).lv === 50, "админ выдаёт и снимает опыт пропуска (в пределах 0…50 ур.)"); }
