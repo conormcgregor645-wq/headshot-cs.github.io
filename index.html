@@ -1557,9 +1557,9 @@ button.pf-role{cursor:pointer}button.pf-role:hover{border-color:color-mix(in srg
 #v-stats.rt-nomonth .rt-prizes,#v-stats.rt-nomonth #rtTimer,#v-stats.rt-nomonth #rtNote{display:none}
 .rt-all .rt-row{grid-template-columns:62px minmax(190px,1.7fr) 140px repeat(6,minmax(78px,.75fr))}
 .rt.rt-tkl{min-width:0}
-.rt-tkl .rt-row{grid-template-columns:62px minmax(180px,1fr) 200px 120px}
-.rt-tkl .rt-row>span:nth-child(n+3){justify-content:flex-start}
-.rt-tkl .rt-h span:nth-child(n+3){text-align:left}
+.rt-tkl .rt-row{grid-template-columns:62px minmax(180px,1fr) 200px}
+.rt-tkl .rt-row>span:nth-child(n+3){display:flex;justify-content:flex-end;text-align:right}
+.rt-tkl .rt-h span:nth-child(n+3){text-align:right}
 .rt-tkv{display:inline-flex;align-items:center;gap:7px;font-weight:900;font-size:16px;color:#d4f58a;font-variant-numeric:tabular-nums}
 .rt-tkv svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .rt-tkv.big b{font-size:22px;font-style:italic}.rt-tkv.big svg{width:22px;height:22px}
@@ -7031,7 +7031,7 @@ function drawStats(){const all=rtList(),q=$("q-stats").value.trim().toLowerCase(
   const row=(p,i,cells)=>{const w=who(p),bg=w.bg;return`<div class="rt-row ${i<3?"top t"+(i+1):""} ${logged&&p===ME?"me":""}${bg?" has-bg"+cosBgCls(bg):""}" data-p="${esc(p.n)}" tabindex="0" role="button"${bg&&cosBg(bg)?` style="${cosBg(bg)}"`:""}><span class="rt-pl">${i+1}</span>${w.html}${cells}${bg?cosLayer(bg)+'<i class="rt-sh" aria-hidden="true"></i>':""}</div>`};
   const none=q?`<div class="rt-empty">Игрок «${esc(q)}» не найден</div>`:"";
   if(mode==="all"){setHTML($("rtList"),rtHead(["Место","Игрок","Рейтинг","Убийств","Смертей","Помощи","Хедшотов","K/D",REAL_STATS?"В игре":"Часов"])+(rows.length?rows.map(({p,i})=>row(p,i,`<span>${rtPts(p.allPts|0)}</span>${rc("kill",fmt(p.kills|0))}${rc("skull",fmt(p.deaths|0))}${rc("as",fmt(p.real?p.as|0:stAs(p)))}${rc("hs",fmt(p.real?p.hsN|0:stHs(p)))}${rc("kd",(p.deaths?p.kills/p.deaths:p.kills).toFixed(2))}${rc("acc",p.real?ptStr(p.pt):fmt(p.hrs|0)+" ч")}`)).join(""):none));return}
-  if(mode==="tk"){setHTML($("rtList"),rtHead(["Место","Игрок","TasherCoins","Статус"])+(rows.length?rows.map(({p,i})=>{const st=statusOf(p);return row(p,i,`<span>${tkChip(p.tkb|0)}</span><span class="rt-c">${st?`<b style="color:${TCOL(st.t)}">${esc(st.t)}</b>`:`<span class="muted">—</span>`}</span>`)}).join(""):none));return}
+  if(mode==="tk"){setHTML($("rtList"),rtHead(["Место","Игрок","TasherCoins"])+(rows.length?rows.map(({p,i})=>row(p,i,`<span>${tkChip(p.tkb|0)}</span>`)).join(""):none));return}
   const mk=p=>p.real?p.mk:p.kills,md=p=>p.real?p.md:p.deaths;
   setHTML($("rtList"),rtHead(["Место","Игрок","Рейтинг","Убийств","Смертей","Помощи","Хедшотов","K/D",REAL_STATS?"В игре":"Точность","Приз"])+(rows.length?rows.map(({p,i})=>{const bg=rowBg(p);return`<div class="rt-row ${i<3?"top t"+(i+1):""} ${logged&&p===ME?"me":""}${bg?" has-bg"+cosBgCls(bg):""}" data-p="${esc(p.n)}" tabindex="0" role="button"${bg&&cosBg(bg)?` style="${cosBg(bg)}"`:""}><span class="rt-pl">${i+1}</span><span class="rt-who"><i class="av${cosFrame(p.n)}${cosAvInner(p.n)?" hasav":""}" style="background:${p.c}">${cosAvInner(p.n)||ini(p.n)}</i><span class="nm"${cosNick(p.n)}>${esc(p.n)}</span>${cosBadge(p.n)}${kingBadge(p)}${clanTag(p)}</span><span>${rtPts(monthPts(p))}</span>${rc("kill",fmt(mk(p)))}${rc("skull",fmt(md(p)))}${rc("as",fmt(p.real?p.ma:stAs(p)))}${rc("hs",fmt(p.real?p.mhs:stHs(p)))}${rc("kd",(p.real?(md(p)?mk(p)/md(p):mk(p)):p.kd).toFixed(2))}${rc("acc",p.real?ptStr(p.mpt):stAcc(p)+"%")}<span>${rPrizeChip(i)}</span>${bg?cosLayer(bg)+'<i class="rt-sh" aria-hidden="true"></i>':""}</div>`}).join(""):`<div class="rt-empty">Игрок «${esc(q)}» не найден</div>`))}
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches(".rt-row[data-p]"))openProfile(e.target.dataset.p)});
