@@ -41,9 +41,21 @@ public class PassInfo
     [JsonPropertyName("to")] public long To { get; set; }
 }
 
+// ферма: h — Хэши на балансе, r — Хэш в час, d — намайнено сегодня, m — майнит сейчас, g — карт, b — сломано, x — разгон
+public class FarmInfo
+{
+    [JsonPropertyName("h")] public double H { get; set; }
+    [JsonPropertyName("r")] public double R { get; set; }
+    [JsonPropertyName("d")] public double D { get; set; }
+    [JsonPropertyName("m")] public int M { get; set; }
+    [JsonPropertyName("g")] public int G { get; set; }
+    [JsonPropertyName("b")] public int B { get; set; }
+    [JsonPropertyName("x")] public int X { get; set; }
+}
+
 public record PlayerInfo(string Name, string Tier, int Place, int Pts, int Kills, int Deaths, int Hs,
     long Tk, int TkPending, int EarnToday, int EarnCap, string EarnMult, QuestDay? Quests,
-    string League = "", int Sr = 0, string LeagueInfo = "", string Pass = "");
+    string League = "", int Sr = 0, string LeagueInfo = "", string Pass = "", string Farm = "");
 
 public record TopRow(int Place, string Name, int Pts, int Kills, int Deaths);
 
@@ -109,7 +121,7 @@ public partial class TasherStyle
         await cmd2.ExecuteNonQueryAsync();
         // колонки 1.3: лига и боевой пропуск
         var ok = true;
-        foreach (var (col, def) in new[] { ("league", "VARCHAR(16) NOT NULL DEFAULT ''"), ("sr", "INT NOT NULL DEFAULT 0"), ("league_info", "VARCHAR(160) NOT NULL DEFAULT ''"), ("pass", "TEXT") })
+        foreach (var (col, def) in new[] { ("league", "VARCHAR(16) NOT NULL DEFAULT ''"), ("sr", "INT NOT NULL DEFAULT 0"), ("league_info", "VARCHAR(160) NOT NULL DEFAULT ''"), ("pass", "TEXT"), ("farm", "TEXT") })
         {
             await using var chk = c.CreateCommand();
             chk.CommandText = "SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='tasher_player' AND COLUMN_NAME=@c";
@@ -132,7 +144,7 @@ public partial class TasherStyle
         await using (var cmd = c.CreateCommand())
         {
             var ext = _infoExt;
-            cmd.CommandText = "SELECT steamid, name, tier, place, pts, kills, deaths, hs, tk, tk_pending, earn_today, earn_cap, earn_mult, quests" + (ext ? ", league, sr, league_info, pass" : "") + " FROM tasher_player";
+            cmd.CommandText = "SELECT steamid, name, tier, place, pts, kills, deaths, hs, tk, tk_pending, earn_today, earn_cap, earn_mult, quests" + (ext ? ", league, sr, league_info, pass, farm" : "") + " FROM tasher_player";
             await using var r = await cmd.ExecuteReaderAsync();
             while (await r.ReadAsync())
             {
@@ -144,7 +156,7 @@ public partial class TasherStyle
                 }
                 map[r.GetUInt64(0)] = new PlayerInfo(r.GetString(1), r.GetString(2), r.GetInt32(3), r.GetInt32(4), r.GetInt32(5), r.GetInt32(6), r.GetInt32(7),
                     r.GetInt64(8), r.GetInt32(9), r.GetInt32(10), r.GetInt32(11), r.GetString(12), q,
-                    ext ? r.GetString(14) : "", ext ? r.GetInt32(15) : 0, ext ? r.GetString(16) : "", ext && !r.IsDBNull(17) ? r.GetString(17) : "");
+                    ext ? r.GetString(14) : "", ext ? r.GetInt32(15) : 0, ext ? r.GetString(16) : "", ext && !r.IsDBNull(17) ? r.GetString(17) : "", ext && !r.IsDBNull(18) ? r.GetString(18) : "");
             }
         }
         var top = new List<TopRow>();
@@ -162,6 +174,7 @@ public partial class TasherStyle
         {
             foreach (var player in Utilities.GetPlayers()) ApplyPremierRanking(player);
             if (!first) NotifyQuests(old, map);
+            NotifyFarm(map);
         });
     }
 
@@ -309,6 +322,48 @@ public partial class TasherStyle
             (ps.Lv >= ps.Max ? " — максимум!" : $" · {ps.Xp}/{ps.Need} опыта до следующего"));
         player.PrintToChat($"{Prefix}{(ps.Prem == 1 ? $"{ChatColors.Gold}Премиум" : "Бесплатный")}{ChatColors.Default} · до конца сезона {days} дн." +
             (ps.Un > 0 ? $" · ждут наград: {ChatColors.Lime}{ps.Un}{ChatColors.Default} — забери на {Config.Site}" : ""));
+    }
+
+    // ---------- ферма ----------
+    private static FarmInfo? FarmOf(PlayerInfo? i)
+    {
+        if (i == null || i.Farm.Length == 0) return null;
+        try { return JsonSerializer.Deserialize<FarmInfo>(i.Farm); } catch { return null; }
+    }
+    private static string H(double v) => v.ToString("0.#", System.Globalization.CultureInfo.GetCultureInfo("ru-RU"));
+
+    [ConsoleCommand("css_farm", "Твоя ферма")]
+    public void OnFarm(CCSPlayerController? player, CommandInfo cmd)
+    {
+        if (player is not { IsValid: true } || player.IsBot) return;
+        if (!InfoReady(player, out var i)) return;
+        var f = FarmOf(i);
+        if (f == null || f.G == 0)
+        {
+            player.PrintToChat($"{Prefix}У тебя пока нет фермы. Забери {ChatColors.Lime}бесплатную видеокарту{ChatColors.Default} на {ChatColors.Lime}{Config.Site}{ChatColors.Default} → Ферма");
+            return;
+        }
+        player.PrintToChat($"{Prefix}Ферма: {ChatColors.LightBlue}{H(f.H)} Хэш{ChatColors.Default} · {H(f.R)} в час{(f.X == 1 ? " (разгон ×1,5)" : "")} · сегодня {ChatColors.LightBlue}+{H(f.D)}");
+        player.PrintToChat(f.M == 1
+            ? $" {ChatColors.Lime}Майнит{ChatColors.Default} — карт: {f.G}{(f.B > 0 ? $", {ChatColors.Red}сломано {f.B}{ChatColors.Default} — почини на сайте" : "")}"
+            : $" Стоит: делай фраги, помогай или ставь бомбу — ферма майнит только у активных");
+    }
+
+    // раз в 15 минут — сколько намайнила ферма
+    private readonly Dictionary<ulong, (double D, DateTime T)> _farmSeen = new();
+    private void NotifyFarm(Dictionary<ulong, PlayerInfo> map)
+    {
+        var now = DateTime.UtcNow;
+        foreach (var p in Utilities.GetPlayers())
+        {
+            if (p is not { IsValid: true, IsBot: false } || !map.TryGetValue(p.SteamID, out var i)) continue;
+            var f = FarmOf(i); if (f == null || f.G == 0) continue;
+            if (!_farmSeen.TryGetValue(p.SteamID, out var s) || f.D < s.D) { _farmSeen[p.SteamID] = (f.D, now); continue; }
+            if (now - s.T < TimeSpan.FromMinutes(15)) continue;
+            var got = f.D - s.D;
+            _farmSeen[p.SteamID] = (f.D, now);
+            if (got >= 0.1) p.PrintToChat($"{Prefix}Ферма намайнила {ChatColors.LightBlue}+{H(got)} Хэш{ChatColors.Default} · баланс {H(f.H)} · !farm");
+        }
     }
 
     [ConsoleCommand("css_daily", "Задания дня")]
