@@ -533,8 +533,8 @@ function statsTop(period) {
   if (TOP_CACHE.v && TOP_CACHE.period === period && now() - TOP_CACHE.t < 5000) return TOP_CACHE.v;
   const online = new Set((GS || []).flatMap(s => s.list.filter(p => !p.bot).map(p => p.n)));
   // надетое оформление для рейтинга: bg — фон профиля (виден в профиле), rbg — фон на подиуме, rrow — полоска в строке таблицы
-  const look = new Map(); for (const r of db.prepare("SELECT steamid, cos_eq FROM users WHERE cos_eq LIKE '%\"bg\"%' OR cos_eq LIKE '%\"rbg\"%' OR cos_eq LIKE '%\"rrow\"%'").all()) {
-    try { const e = JSON.parse(r.cos_eq), o = {}; for (const k of ["bg", "rbg", "rrow"]) if (typeof e[k] === "string") o[k] = e[k]; look.set(r.steamid, o); } catch (e) {} }
+  const look = new Map(); for (const r of db.prepare("SELECT steamid, cos_eq FROM users WHERE cos_eq LIKE '%\"bg\"%' OR cos_eq LIKE '%\"rbg\"%' OR cos_eq LIKE '%\"rrow\"%' OR cos_eq LIKE '%\"mbadge\"%'").all()) {
+    try { const e = JSON.parse(r.cos_eq), o = {}; for (const k of ["bg", "rbg", "rrow", "mbadge"]) if (typeof e[k] === "string") o[k] = e[k]; look.set(r.steamid, o); } catch (e) {} }
   // свои картинки: видны другим только после проверки (rbgu / rrowu — время загрузки, для адреса картинки)
   for (const r of db.prepare("SELECT sid, cat, at FROM cos_img WHERE status='ok'").all()) { const o = look.get(r.sid); if (o && o[r.cat] === COS_IMG[r.cat].item) o[r.cat + "u"] = r.at; }
   for (const o of look.values()) for (const c of ["rbg", "rrow"]) if (o[c] === COS_IMG[c].item && !o[c + "u"]) delete o[c];
@@ -573,15 +573,17 @@ let TK_TOP = { t: 0, v: null };
 get("/api/top/tk", () => {
   if (!TK_TOP.v || now() - TK_TOP.t > 30e3) {
     const online = new Set((GS || []).flatMap(s => s.list.filter(p => !p.bot).map(p => p.n)));
-    const rows = db.prepare("SELECT steamid sid, name n, avatar av, tk FROM users WHERE tk>0 AND banned=0 ORDER BY tk DESC, last_login DESC LIMIT 100").all();
-    TK_TOP = { t: now(), v: rows.map(r => ({ sid: r.sid, n: r.n || "Игрок", av: /^https:\/\//.test(r.av) ? r.av : "", tk: r.tk, on: online.has(r.n) })) };
+    const rows = db.prepare("SELECT steamid sid, name n, avatar av, tk, cos_eq FROM users WHERE tk>0 AND banned=0 ORDER BY tk DESC, last_login DESC LIMIT 100").all();
+    TK_TOP = { t: now(), v: rows.map(r => ({ sid: r.sid, n: r.n || "Игрок", av: /^https:\/\//.test(r.av) ? r.av : "", tk: r.tk, on: online.has(r.n), ...(m => m ? { mbadge: m } : {})((() => { try { const e = JSON.parse(r.cos_eq || "{}"); return typeof e.mbadge === "string" ? e.mbadge : null; } catch (e) { return null; } })()) })) };
   }
   return { players: TK_TOP.v };
 });
+// значок у ника (Майнер и т. п.) — его видят все
+const badgeOf = sid => { try { const r = db.prepare("SELECT cos_eq FROM users WHERE steamid=?").get(sid); const e = JSON.parse((r && r.cos_eq) || "{}"); return typeof e.mbadge === "string" ? e.mbadge : null; } catch (e) { return null; } };
 get("/api/stats/player", ctx => {
   const sid = String(ctx.query.get("sid") || ""); if (!/^\d{17}$/.test(sid)) bad("Неверный SteamID");
   const p = STATS.player(sid); if (!p) bad("Игрок ещё не играл на сервере", 404);
-  return { player: withSkill(p) };
+  return { player: withSkill({ ...p, ...(badgeOf(sid) ? { mbadge: badgeOf(sid) } : {}) }) };
 });
 // надетые скины другого игрока (вкладка «Скины» в его профиле): только то, что он сам надел на сайте
 get("/api/loadout", ctx => {
