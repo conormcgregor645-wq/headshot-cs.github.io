@@ -12,7 +12,8 @@ const u = { id: 1, steamid: "765" };
 class E extends Error { constructor(c, m) { super(m); this.code = c; } }
 const bad = (m, c = 400) => { throw new E(c, m); };
 const addMoney = (uid, cur, d) => { const v = db.prepare(`SELECT ${cur} v FROM users WHERE id=?`).get(uid).v + d; if (v < 0) bad("мало", 402); db.prepare(`UPDATE users SET ${cur}=? WHERE id=?`).run(v, uid); return v; };
-const F = makeFarm({ db, tx: fn => tx(db, fn), addMoney, bad, now: () => T });
+const owned = new Set(), grants = [];
+const F = makeFarm({ db, tx: fn => tx(db, fn), addMoney, bad, now: () => T, ownsCos: (sid, id) => owned.has(id), giveCos: (u, id) => owned.add(id), addGrant: (...a) => grants.push(a) });
 const tk = () => db.prepare("SELECT tk FROM users WHERE id=1").get().tk;
 const throws = (f, re) => { try { f(); return false; } catch (e) { return re.test(e.message); } };
 
@@ -31,10 +32,8 @@ ok(Math.abs(s1.hash - 4.5) < 0.05, "час игры с RTX 3060 + GT 1030 = 4,5 
 ok(s1.mining, "ферма помечена как работающая");
 ok(Math.abs(s1.gpus[0].used - 1) < 0.01, "износ — час на карту", s1.gpus[0].used);
 
-// дневной лимит
-db.prepare("UPDATE farm SET day_h=? WHERE sid=?").run(DAY_CAP - 0.5, u.steamid);
-for (let i = 0; i < 10; i++) { T += 60e3; F.apply({ e: "assist", t: T, a: { sid: u.steamid }, v: { sid: "x" } }); F.minute([u.steamid], T); }
-ok(Math.abs(F.state(u.steamid).dayH - DAY_CAP) < 0.05, "не больше лимита в сутки", F.state(u.steamid).dayH);
+// лимита в сутки нет
+ok(DAY_CAP === 0, "лимита в сутки нет");
 
 // поломка и ремонт
 db.prepare("UPDATE farm_gpu SET used=? WHERE model='gt1030'").run(LIFE_H);
@@ -51,5 +50,14 @@ const r = F.sell(u, id3060);
 ok(r.got > 0 && r.got < 600 && tk() === before + r.got, "продажа возвращает до 40% цены", r);
 ok(throws(() => F.buy(u, "nope"), /Нет такой/), "неизвестную карту не купить");
 
+// Крипторынок
+db.prepare("UPDATE farm SET hash=2000 WHERE sid=?").run(u.steamid);
+F.market(u, "nk_hash"); ok(owned.has("nk_hash") && F.state(u.steamid).hash === 1800, "цвет ника за 200 Хэш");
+ok(throws(() => F.market(u, "nk_hash"), /Уже есть/), "второй раз не купить");
+ok(throws(() => F.market(u, "slot7"), /слоты 3–6/), "7-й слот — после слотов за ТК");
+F.market(u, "elite3"); ok(grants.length === 1 && grants[0][1] === "ELITE" && grants[0][2] === 3, "ELITE на 3 дня", grants);
+F.market(u, "boost"); const bs = F.state(u.steamid); ok(bs.boostUntil > T, "разгон включён");
+const h0 = bs.hash; for (let i = 0; i < 60; i++) { T += 60e3; if (i % 5 === 0) F.apply({ e: "kill", t: T, a: { sid: u.steamid }, v: { sid: "x" } }); F.minute([u.steamid], T); }
+ok(Math.abs(F.state(u.steamid).hash - h0 - 1.5) < 0.15, "разгон ×1,5 (GT 1030: 1,5 Хэш за час)", F.state(u.steamid).hash - h0);
 console.log(fails ? `\nФерма: ошибок ${fails}` : "\nФерма: майнинг, износ, лимит, ремонт и продажа работают");
 process.exit(fails ? 1 : 0);

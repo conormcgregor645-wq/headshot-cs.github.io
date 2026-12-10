@@ -259,6 +259,8 @@ function open(file) {
        day TEXT NOT NULL DEFAULT '', day_h REAL NOT NULL DEFAULT 0, last_mine INTEGER NOT NULL DEFAULT 0);
      CREATE TABLE farm_gpu(id INTEGER PRIMARY KEY AUTOINCREMENT, sid TEXT NOT NULL, model TEXT NOT NULL, used REAL NOT NULL DEFAULT 0, created_at INTEGER NOT NULL);
      CREATE INDEX farm_gpu_sid ON farm_gpu(sid);`,
+    // 29: Крипторынок — разгон фермы до этого времени
+    `ALTER TABLE farm ADD COLUMN boost_until INTEGER NOT NULL DEFAULT 0;`,
   ];
   for (let v = ver; v < MIG.length; v++) {
     db.exec("BEGIN");

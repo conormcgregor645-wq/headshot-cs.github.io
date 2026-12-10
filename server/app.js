@@ -657,6 +657,7 @@ post("/api/farm/buy", ctx => { const u = needUser(ctx); rateLimit("farm:" + u.id
 post("/api/farm/slot", ctx => { const u = needUser(ctx); rateLimit("farm:" + u.id, 30, 60e3); FARM.slot(u); return farmOut(u); });
 post("/api/farm/cool", ctx => { const u = needUser(ctx); rateLimit("farm:" + u.id, 30, 60e3); FARM.cool(u); return farmOut(u); });
 post("/api/farm/repair", ctx => { const u = needUser(ctx); rateLimit("farm:" + u.id, 30, 60e3); const r = FARM.repair(u, (ctx.body || {}).id); return { ...farmOut(u), cost: r.cost }; });
+post("/api/farm/market", ctx => { const u = needUser(ctx); rateLimit("farm:" + u.id, 30, 60e3); const r = FARM.market(u, String((ctx.body || {}).k || "")); infoSoon(); const fresh = db.prepare("SELECT * FROM users WHERE id=?").get(u.id); return { ...farmOut(u), n: r.n, cos: userCos(fresh), statuses: CTL.statuses() }; });
 post("/api/farm/sell", ctx => { const u = needUser(ctx); rateLimit("farm:" + u.id, 30, 60e3); const r = FARM.sell(u, (ctx.body || {}).id); return { ...farmOut(u), got: r.got }; });
 
 const passCall = f => { try { return f(); } catch (e) { if (!(e instanceof HttpError) && Number.isInteger(e.code)) bad(e.message, e.code); throw e; } };
@@ -697,7 +698,10 @@ async function eventTick() {
 }
 if (require.main === module) { setTimeout(eventTick, 3000).unref(); setInterval(eventTick, 30e3).unref(); }
 const EARN = makeEarn({ db, tx: fn => tx(db, fn), addMoney, statusOf: statusTier, eventMult: t => EVENTS.mult("tk", t), boostMult: (sid, t) => PASS.boostMult(sid, "tk2", t) });
-const FARM = makeFarm({ db, tx: fn => tx(db, fn), addMoney, bad });
+const FARM = makeFarm({ db, tx: fn => tx(db, fn), addMoney, bad,
+  ownsCos: (sid, id) => !!db.prepare("SELECT 1 FROM cos_own o JOIN users u ON u.id=o.user_id WHERE u.steamid=? AND o.item_id=?").get(sid, id),
+  giveCos: (u, id) => { db.prepare("INSERT OR IGNORE INTO cos_own(user_id,item_id,created_at) VALUES(?,?,?)").run(u.id, id, now()); },
+  addGrant: (...a) => { const g = CTL.addGrant(...a); vipSync(); styleSync(); return g; } });
 if (CFG.gameLogUnit && require.main === module) {
   // минута в игре: всем, кто сейчас на сервере (если сервер живой — журнал писался за последние 3 минуты)
   setInterval(() => { try { if (now() - STATS.state.lastT < 180e3) { const on = [...STATS.state.sess.keys()]; EARN.minute(on, now()); FARM.minute(on, now()); QUESTS.minute(on, now()); PASS.minute(on, now()); } } catch (e) { console.error("[earn]", e.message); } }, 60e3).unref();
@@ -898,7 +902,7 @@ retireItems("trail_cleanup_refund", { list: ["tr_3", "tr_7", "sm_9"] }, "ора�
   setTimeout(() => { for (const uid of touched) { const u = db.prepare("SELECT * FROM users WHERE id=?").get(uid); if (u) try { syncGame(u); } catch (e) {} } }, 3000);
 })();
 const COSM = new Map(JSON.parse(fs.readFileSync(path.join(__dirname, "data", "cosmetics.json"), "utf8")).map(x => [x.id, x]));
-const COS_EQ_CATS = ["frame", "bg", "rbg", "rrow", "nick", "smoke", "tag", "kill", "snd", "trail", "ptrail", "tracer", "model"]; // что надевается (свой тег покупается отдельно — /api/cos/tag)
+const COS_EQ_CATS = ["mbadge", "frame", "bg", "rbg", "rrow", "nick", "smoke", "tag", "kill", "snd", "trail", "ptrail", "tracer", "model"]; // что надевается (свой тег покупается отдельно — /api/cos/tag)
 // продаются на срок: модели персонажей и модели оружия (нож, пистолет, основное — по одной на слот)
 const MDL_CATS = ["model", "wknife", "wpistol", "wgun"];
 // модели оружия: свой слот у каждого оружия (w_ak47, w_mp7…), нож — отдельно за КТ и за Т (w_knife_ct, w_knife_t)
@@ -1082,7 +1086,7 @@ post("/api/shop/cos", ctx => {
   if (it.v === "img:custom") bad("Загрузи свою картинку кнопкой на карточке — это и есть покупка", 409);
   if (it.vip) bad(`«${it.n}» не продаётся — это модель привилегии ${it.vip}`, 403);
   if (MDL_CATS.includes(it.cat) && !db.prepare("SELECT 1 FROM cos_own WHERE user_id=? AND item_id=?").get(u.id, it.id)) bad("Модели покупаются на срок — выбери срок на карточке", 409);
-  if (it.ex && !db.prepare("SELECT 1 FROM cos_own WHERE user_id=? AND item_id=?").get(u.id, it.id)) bad(`«${it.n}» не продаётся — это награда пропуска «${it.ex}», уровень ${it.lv}`);
+  if (it.ex && !db.prepare("SELECT 1 FROM cos_own WHERE user_id=? AND item_id=?").get(u.id, it.id)) bad(it.ex === "Крипторынок" ? `«${it.n}» продаётся только на Крипторынке за Хэши` : `«${it.n}» не продаётся — это награда пропуска «${it.ex}», уровень ${it.lv}`);
   return tx(db, () => {
     const fresh = db.prepare("SELECT * FROM users WHERE id=?").get(u.id);
     let balance = fresh.rub;
