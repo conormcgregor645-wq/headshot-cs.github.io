@@ -22,6 +22,7 @@ const { makeControl } = require("./lib/control");
 const { cleanNick } = require("./lib/nick");
 const VIP = require("./lib/vip");
 const { makeEarn } = require("./lib/earn");
+const { makeFarm } = require("./lib/farm");
 const { makeWheel } = require("./lib/wheel");
 const { makeJackpot } = require("./lib/jackpot");
 const { makeClans } = require("./lib/clans");
@@ -252,7 +253,7 @@ get("/api/health", () => ({ ok: true, t: now() }));
 
 get("/api/me", ctx => {
   if (!ctx.user) return { user: null };
-  return { tiers: CTL.tiersOf(ctx.user.steamid), user: pubUser(ctx.user), items: userItems(ctx.user.id), loadout: userLoadout(ctx.user.id), cos: userCos(ctx.user), purchases: userPurchases(ctx.user.id), freeCases: freeCases(ctx.user.id), wheel: WHEEL.state(ctx.user), earn: EARN.today(ctx.user.steamid), quests: QUESTS.state(ctx.user.steamid), achPaid: (ACH.check(ctx.user.steamid), ACH.paid(ctx.user.steamid)), achProg: ACH.progress(ctx.user.steamid), pass: PASS.state(ctx.user.steamid) };
+  return { tiers: CTL.tiersOf(ctx.user.steamid), user: pubUser(ctx.user), items: userItems(ctx.user.id), loadout: userLoadout(ctx.user.id), cos: userCos(ctx.user), purchases: userPurchases(ctx.user.id), freeCases: freeCases(ctx.user.id), wheel: WHEEL.state(ctx.user), earn: EARN.today(ctx.user.steamid), quests: QUESTS.state(ctx.user.steamid), achPaid: (ACH.check(ctx.user.steamid), ACH.paid(ctx.user.steamid)), achProg: ACH.progress(ctx.user.steamid), pass: PASS.state(ctx.user.steamid), farm: FARM.state(ctx.user.steamid) };
 });
 
 // надеть / снять предмет за сторону (ct или t) — с сайта и из меню в игре
@@ -602,6 +603,7 @@ if (CFG.gameLogUnit && require.main === module) {
       // TasherCoins за игру (разминку не считаем)
       try {
         EARN.apply(ev, warm);
+        FARM.apply(ev, warm);
         QUESTS.apply(ev, warm);
         if (LEAGUES_ENABLED) SKILL.apply(ev, warm);
         PASS.apply(ev, warm);
@@ -648,6 +650,15 @@ const gameSay = (() => { let q = Promise.resolve(); return m => {
 const FUN = makeFun({ db, tx: fn => tx(db, fn), addMoney, addXp: (sid, v, t) => PASS.addXp(sid, v, t), eventMult: t => EVENTS.mult("tk", t),
   inGame: () => [...STATS.state.team].filter(([sid, team]) => team && STATS.state.sess.has(sid)), say: gameSay });
 get("/api/fun", () => FUN.info());
+// ---------- ферма ----------
+get("/api/farm", ctx => FARM.state(ctx.user ? ctx.user.steamid : null));
+const farmOut = u => { const fresh = db.prepare("SELECT * FROM users WHERE id=?").get(u.id); return { farm: FARM.state(u.steamid), user: pubUser(fresh) }; };
+post("/api/farm/buy", ctx => { const u = needUser(ctx); rateLimit("farm:" + u.id, 30, 60e3); FARM.buy(u, String((ctx.body || {}).k || "")); return farmOut(u); });
+post("/api/farm/slot", ctx => { const u = needUser(ctx); rateLimit("farm:" + u.id, 30, 60e3); FARM.slot(u); return farmOut(u); });
+post("/api/farm/cool", ctx => { const u = needUser(ctx); rateLimit("farm:" + u.id, 30, 60e3); FARM.cool(u); return farmOut(u); });
+post("/api/farm/repair", ctx => { const u = needUser(ctx); rateLimit("farm:" + u.id, 30, 60e3); const r = FARM.repair(u, (ctx.body || {}).id); return { ...farmOut(u), cost: r.cost }; });
+post("/api/farm/sell", ctx => { const u = needUser(ctx); rateLimit("farm:" + u.id, 30, 60e3); const r = FARM.sell(u, (ctx.body || {}).id); return { ...farmOut(u), got: r.got }; });
+
 const passCall = f => { try { return f(); } catch (e) { if (!(e instanceof HttpError) && Number.isInteger(e.code)) bad(e.message, e.code); throw e; } };
 get("/api/pass", ctx => PASS.state(ctx.user ? ctx.user.steamid : null));
 post("/api/pass/buy", ctx => { const u = needUser(ctx); rateLimit("pass:" + u.id, 10, 60e3); const r = passCall(() => PASS.buyPremium(u)); infoSoon(); return { ...r, pass: PASS.state(u.steamid), purchases: userPurchases(u.id) }; });
@@ -686,9 +697,10 @@ async function eventTick() {
 }
 if (require.main === module) { setTimeout(eventTick, 3000).unref(); setInterval(eventTick, 30e3).unref(); }
 const EARN = makeEarn({ db, tx: fn => tx(db, fn), addMoney, statusOf: statusTier, eventMult: t => EVENTS.mult("tk", t), boostMult: (sid, t) => PASS.boostMult(sid, "tk2", t) });
+const FARM = makeFarm({ db, tx: fn => tx(db, fn), addMoney, bad });
 if (CFG.gameLogUnit && require.main === module) {
   // минута в игре: всем, кто сейчас на сервере (если сервер живой — журнал писался за последние 3 минуты)
-  setInterval(() => { try { if (now() - STATS.state.lastT < 180e3) { const on = [...STATS.state.sess.keys()]; EARN.minute(on, now()); QUESTS.minute(on, now()); PASS.minute(on, now()); } } catch (e) { console.error("[earn]", e.message); } }, 60e3).unref();
+  setInterval(() => { try { if (now() - STATS.state.lastT < 180e3) { const on = [...STATS.state.sess.keys()]; EARN.minute(on, now()); FARM.minute(on, now()); QUESTS.minute(on, now()); PASS.minute(on, now()); } } catch (e) { console.error("[earn]", e.message); } }, 60e3).unref();
   setInterval(() => { try { EARN.flush(); } catch (e) { console.error("[earn]", e.message); } }, 30e3).unref();
 }
 
@@ -1450,7 +1462,7 @@ function serveIndex(req, res) {
     INDEX = { mtime: st.mtimeMs, a: html.slice(0, i), b: html.slice(i), tag: sha(html).slice(0, 16) };
   }
   const u = sessionUser(req);
-  const data = u ? { user: pubUser(u), tiers: CTL.tiersOf(u.steamid), items: userItems(u.id), loadout: userLoadout(u.id), cos: userCos(u), purchases: userPurchases(u.id), freeCases: freeCases(u.id), wheel: WHEEL.state(u), earn: EARN.today(u.steamid), quests: QUESTS.state(u.steamid), achPaid: (ACH.check(u.steamid), ACH.paid(u.steamid)), achProg: ACH.progress(u.steamid), pass: PASS.state(u.steamid) } : { user: null, quests: QUESTS.state(null), pass: PASS.state(null) };
+  const data = u ? { user: pubUser(u), tiers: CTL.tiersOf(u.steamid), items: userItems(u.id), loadout: userLoadout(u.id), cos: userCos(u), purchases: userPurchases(u.id), freeCases: freeCases(u.id), wheel: WHEEL.state(u), earn: EARN.today(u.steamid), quests: QUESTS.state(u.steamid), achPaid: (ACH.check(u.steamid), ACH.paid(u.steamid)), achProg: ACH.progress(u.steamid), pass: PASS.state(u.steamid), farm: FARM.state(u.steamid) } : { user: null, quests: QUESTS.state(null), pass: PASS.state(null), farm: FARM.state(null) };
   // джекпот без отметки времени сервера — иначе страница никогда не отдавалась бы из кэша (время сверит первый опрос)
   data.owner = CFG.owner; data.pdVer = PD_VER; if (u) data.pdOk = hasConsent(u.steamid);
   data.clans = clansOut(u); { const ev = EVENTS.state(); delete ev.now; data.events = ev; } { const v = JP.view(u); delete v.now; data.jackpot = v; }

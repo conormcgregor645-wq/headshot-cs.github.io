@@ -254,6 +254,11 @@ function open(file) {
      INSERT INTO tier_own(sid, tier, active, until, left_ms, since, src, note)
        SELECT sid, tier, 0, 0, MAX(until) - CAST(strftime('%s','now') AS INTEGER) * 1000, MIN(from_at), MAX(src), MAX(note)
        FROM grants WHERE revoked_at IS NULL AND until > CAST(strftime('%s','now') AS INTEGER) * 1000 GROUP BY sid, tier;`,
+    // 28: ферма — видеокарты майнят Хэши за активную игру (lib/farm.js)
+    `CREATE TABLE farm(sid TEXT PRIMARY KEY, hash REAL NOT NULL DEFAULT 0, slots INTEGER NOT NULL DEFAULT 2, cool INTEGER NOT NULL DEFAULT 0,
+       day TEXT NOT NULL DEFAULT '', day_h REAL NOT NULL DEFAULT 0, last_mine INTEGER NOT NULL DEFAULT 0);
+     CREATE TABLE farm_gpu(id INTEGER PRIMARY KEY AUTOINCREMENT, sid TEXT NOT NULL, model TEXT NOT NULL, used REAL NOT NULL DEFAULT 0, created_at INTEGER NOT NULL);
+     CREATE INDEX farm_gpu_sid ON farm_gpu(sid);`,
   ];
   for (let v = ver; v < MIG.length; v++) {
     db.exec("BEGIN");

@@ -1,0 +1,136 @@
+"use strict";
+// Ферма: видеокарты за TasherCoins майнят Хэши (своя валюта фермы, на ТК не меняется).
+// Майнинг идёт только за активную игру на сервере: раз в минуту (вместе с ТК за время в игре) всем, у кого
+// за последние 10 минут был фраг, помощь, закладка или разминирование. Наблюдатели и АФК не майнят.
+// Каждая карта работает LIFE_H часов игры, потом встаёт до ремонта (ремонт — за Хэши). Охлаждение
+// замедляет износ. С фермы — не больше DAY_CAP Хэшей в сутки (по Москве).
+
+const GPUS = [
+  { k: "gt1030", n: "GT 1030", rate: 1, p: 300 },
+  { k: "gtx1660", n: "GTX 1660", rate: 2, p: 800 },
+  { k: "rtx3060", n: "RTX 3060", rate: 3.5, p: 1500 },
+  { k: "rtx3080", n: "RTX 3080", rate: 5.5, p: 3000 },
+  { k: "rtx4090", n: "RTX 4090", rate: 8, p: 5500 },
+  { k: "rtx5090", n: "RTX 5090", rate: 12, p: 9000 },
+];
+const GPU = new Map(GPUS.map(g => [g.k, g]));
+const LIFE_H = 100;            // часов игры до поломки
+const COOL_MULT = 1.5;         // с охлаждением износ в 1,5 раза медленнее
+const COOL_PRICE = 60;         // охлаждение, Хэшей (один раз)
+const REPAIR_H = 15;           // полный ремонт = 15 часов работы карты (в Хэшах)
+const BASE_SLOTS = 2, MAX_SLOTS = 6;
+const SLOT_PRICES = [2000, 4000, 8000, 12000]; // 3-й…6-й слот, TasherCoins
+const SELL_RATIO = 0.4;        // продажа карты: 40% цены с учётом износа
+const DAY_CAP = 80;            // Хэшей в сутки
+const ACTIVE_MS = 10 * 60e3;   // окно активности
+const mskDay = t => new Date(t + 3 * 3600e3).toISOString().slice(0, 10);
+const r2 = x => Math.round(x * 100) / 100;
+const ru = x => String(Math.ceil(x * 10) / 10).replace(".", ",");
+
+function makeFarm({ db, tx, addMoney, bad, now = Date.now }) {
+  const act = new Map(); // sid → время последнего действия в игре
+  const getF = sid => db.prepare("SELECT * FROM farm WHERE sid=?").get(sid) || { sid, hash: 0, slots: BASE_SLOTS, cool: 0, day: "", day_h: 0, last_mine: 0 };
+  const putF = f => db.prepare(`INSERT INTO farm(sid,hash,slots,cool,day,day_h,last_mine) VALUES(?,?,?,?,?,?,?)
+    ON CONFLICT(sid) DO UPDATE SET hash=excluded.hash, slots=excluded.slots, cool=excluded.cool, day=excluded.day, day_h=excluded.day_h, last_mine=excluded.last_mine`)
+    .run(f.sid, f.hash, f.slots, f.cool, f.day, f.day_h, f.last_mine);
+  const gpus = sid => db.prepare("SELECT id, model, used FROM farm_gpu WHERE sid=? ORDER BY id").all(sid);
+
+  // события журнала: кто реально играет
+  function apply(ev, warm) {
+    if (!ev || warm) return;
+    const t = ev.t || now(), human = p => p && p.sid && !p.bot;
+    if ((ev.e === "kill" || ev.e === "assist" || ev.e === "plant" || ev.e === "defuse") && human(ev.a)) act.set(ev.a.sid, t);
+  }
+
+  // раз в минуту: тем, кто сейчас на сервере и активен
+  function minute(sids, t = now()) {
+    for (const sid of sids) {
+      if (!(t - (act.get(sid) || 0) <= ACTIVE_MS)) continue;
+      const list = gpus(sid).filter(g => GPU.has(g.model) && g.used < LIFE_H);
+      if (!list.length) continue;
+      tx(() => {
+        const f = getF(sid), day = mskDay(t);
+        if (f.day !== day) { f.day = day; f.day_h = 0; }
+        const left = DAY_CAP - f.day_h;
+        if (left <= 0) return;
+        const h = Math.min(left, list.reduce((s, g) => s + GPU.get(g.model).rate, 0) / 60);
+        const wear = (1 / 60) / (f.cool ? COOL_MULT : 1);
+        for (const g of list) db.prepare("UPDATE farm_gpu SET used=MIN(?, used+?) WHERE id=?").run(LIFE_H, wear, g.id);
+        f.hash += h; f.day_h += h; f.last_mine = t; // без округления: по 0,075 в минуту набегает ошибка
+        putF(f);
+      });
+    }
+  }
+
+  const repairCost = g => Math.max(1, Math.ceil(GPU.get(g.model).rate * REPAIR_H * (g.used / LIFE_H)));
+  const sellPrice = g => Math.floor(GPU.get(g.model).p * SELL_RATIO * (1 - g.used / LIFE_H));
+
+  function state(sid, t = now()) {
+    const f = sid ? getF(sid) : getF("");
+    const dayH = f.day === mskDay(t) ? f.day_h : 0;
+    const list = sid ? gpus(sid) : [];
+    return {
+      hash: Math.floor(f.hash * 10) / 10, slots: f.slots, maxSlots: MAX_SLOTS, cool: !!f.cool, dayH: Math.floor(dayH * 10) / 10, cap: DAY_CAP,
+      mining: !!f.last_mine && t - f.last_mine < 3 * 60e3,
+      rate: list.filter(g => g.used < LIFE_H && GPU.has(g.model)).reduce((s, g) => s + GPU.get(g.model).rate, 0),
+      gpus: list.filter(g => GPU.has(g.model)).map(g => ({ id: g.id, k: g.model, used: r2(g.used), broken: g.used >= LIFE_H, repair: g.used > 0 ? repairCost(g) : 0, sell: sellPrice(g) })),
+      catalog: GPUS, life: LIFE_H, coolMult: COOL_MULT, coolPrice: COOL_PRICE,
+      slotPrice: f.slots < MAX_SLOTS ? SLOT_PRICES[f.slots - BASE_SLOTS] : 0,
+    };
+  }
+
+  const what = w => ({ what: w });
+  function buy(u, k) {
+    const g = GPU.get(k); if (!g) bad("Нет такой видеокарты");
+    return tx(() => {
+      const f = getF(u.steamid);
+      if (gpus(u.steamid).length >= f.slots) bad("Все слоты заняты — купи новый слот или продай карту");
+      addMoney(u.id, "tk", -g.p, "farm", "gpu:" + k, what("Видеокарта " + g.n));
+      db.prepare("INSERT INTO farm_gpu(sid,model,used,created_at) VALUES(?,?,0,?)").run(u.steamid, k, now());
+      putF(f);
+      return { ok: true };
+    });
+  }
+  function slot(u) {
+    return tx(() => {
+      const f = getF(u.steamid);
+      if (f.slots >= MAX_SLOTS) bad("Больше слотов не бывает");
+      const p = SLOT_PRICES[f.slots - BASE_SLOTS];
+      addMoney(u.id, "tk", -p, "farm", "slot:" + (f.slots + 1), what(`Слот фермы №${f.slots + 1}`));
+      f.slots++; putF(f);
+      return { ok: true };
+    });
+  }
+  function cool(u) {
+    return tx(() => {
+      const f = getF(u.steamid);
+      if (f.cool) bad("Охлаждение уже стоит");
+      if (f.hash < COOL_PRICE) bad(`Не хватает ${ru(COOL_PRICE - f.hash)} Хэш`);
+      f.hash = r2(f.hash - COOL_PRICE); f.cool = 1; putF(f);
+      return { ok: true };
+    });
+  }
+  const own = (u, id) => { const g = db.prepare("SELECT id, model, used FROM farm_gpu WHERE id=? AND sid=?").get(+id || 0, u.steamid); if (!g || !GPU.has(g.model)) bad("Это не твоя видеокарта"); return g; };
+  function repair(u, id) {
+    return tx(() => {
+      const g = own(u, id), f = getF(u.steamid);
+      if (!(g.used > 0)) bad("Карта как новая");
+      const c = repairCost(g);
+      if (f.hash < c) bad(`Не хватает ${ru(c - f.hash)} Хэш`);
+      f.hash = r2(f.hash - c); putF(f);
+      db.prepare("UPDATE farm_gpu SET used=0 WHERE id=?").run(g.id);
+      return { ok: true, cost: c };
+    });
+  }
+  function sell(u, id) {
+    return tx(() => {
+      const g = own(u, id), p = sellPrice(g);
+      if (p > 0) addMoney(u.id, "tk", p, "farm", "sell:" + g.model, what("Продажа видеокарты " + GPU.get(g.model).n));
+      db.prepare("DELETE FROM farm_gpu WHERE id=?").run(g.id);
+      return { ok: true, got: p };
+    });
+  }
+  return { apply, minute, state, buy, slot, cool, repair, sell, _act: act };
+}
+
+module.exports = { makeFarm, GPUS, LIFE_H, DAY_CAP, SLOT_PRICES, COOL_PRICE, REPAIR_H, BASE_SLOTS, MAX_SLOTS };
