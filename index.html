@@ -2676,17 +2676,15 @@ select#invSort:focus{outline:none;border-color:#b5e853}
 .fm-led{position:absolute;top:12px;right:12px;width:7px;height:7px;border-radius:50%;background:#3a3f37}
 .fm-slot.spin .fm-led{background:#3de0ff;box-shadow:0 0 8px #3de0ff}
 .fm-slot.broken .fm-led{background:#ff4d6d;box-shadow:0 0 8px #ff4d6d}
-.fm-gpu{display:flex;gap:8px;align-items:center;justify-content:center;height:78px;padding:0 10px;border-radius:10px;
-  background:linear-gradient(180deg,#2a2d27,#161814);border:1px solid rgba(255,255,255,.06);box-shadow:inset 0 -3px 0 var(--gc),0 10px 24px -14px #000}
-.fm-fan{width:58px;height:58px;flex:none}
-.fm-fan svg{width:100%;height:100%}
-.fm-fan circle:first-child{fill:#0b0c0a;stroke:rgba(255,255,255,.08);stroke-width:1.5}
-.fm-bl path{fill:#3a3e36}
-.fm-hub{fill:var(--gc)}
-.fm-bl{transform-origin:20px 20px}
-.fm-slot.spin .fm-bl{animation:fmSpin .55s linear infinite}
-.fm-c:hover .fm-bl{animation:fmSpin 1.4s linear infinite}
-@keyframes fmSpin{to{transform:rotate(360deg)}}
+.fm-gpu{position:relative;aspect-ratio:3/2;border-radius:10px;overflow:hidden;background:#050605;border:1px solid rgba(255,255,255,.06);box-shadow:inset 0 -3px 0 var(--gc),0 10px 24px -14px #000;isolation:isolate}
+.fm-gpu img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;transition:transform .45s var(--ease-out,ease-out),filter .3s ease}
+.fm-gpu::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.14) 48%,transparent 66%);transform:translateX(-110%);pointer-events:none}
+.fm-c:hover .fm-gpu img,.fm-slot.on:hover .fm-gpu img{transform:scale(1.05)}
+.fm-slot.spin .fm-gpu{animation:fmGlow 2.4s ease-in-out infinite}
+.fm-slot.spin .fm-gpu::after{animation:fmSweep 3.2s ease-in-out infinite}
+@keyframes fmGlow{0%,100%{box-shadow:inset 0 -3px 0 var(--gc),0 0 0 0 transparent}50%{box-shadow:inset 0 -3px 0 var(--gc),0 0 26px -6px var(--gc)}}
+@keyframes fmSweep{0%,40%{transform:translateX(-110%)}80%,100%{transform:translateX(110%)}}
+.fm-slot.broken .fm-gpu img{filter:grayscale(.9) brightness(.55)}
 .fm-info{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
 .fm-info b{font-family:var(--f-display);font-style:italic;font-weight:900;font-size:18px}
 .fm-info span{display:inline-flex;align-items:baseline;font-weight:800;color:#3de0ff;font-variant-numeric:tabular-nums}
@@ -2701,7 +2699,6 @@ select#invSort:focus{outline:none;border-color:#b5e853}
 .fm-b.hot{background:#3de0ff;color:#04161b;border-color:#3de0ff}
 .fm-new{font-size:12px;color:var(--muted);flex:1}
 .fm-tag{position:absolute;top:10px;left:10px;padding:3px 8px;border-radius:6px;background:#ff4d6d;color:#1a0408;font-size:11px;font-weight:900}
-.fm-slot.broken .fm-gpu{filter:grayscale(.85) brightness(.7)}
 .fm-slot.empty,.fm-slot.lock{align-items:center;justify-content:center;gap:8px;border-style:dashed;cursor:pointer;color:var(--muted);transition:border-color .2s ease,color .2s ease,background .2s ease}
 .fm-slot.empty:hover,.fm-slot.lock:not(.off):hover{border-color:rgba(61,224,255,.5);color:var(--fg);background:rgba(61,224,255,.04)}
 .fm-plus{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px dashed currentColor;font-size:26px;font-weight:300}
@@ -2712,8 +2709,6 @@ select#invSort:focus{outline:none;border-color:#b5e853}
 .fm-cat{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
 .fm-c{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);transition:transform .2s var(--ease-out,ease-out),border-color .2s ease}
 .fm-c:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--gc) 55%,var(--line))}
-.fm-c .fm-gpu{height:56px;gap:5px}
-.fm-c .fm-fan{width:40px;height:40px}
 .fm-c b{font-weight:900;font-size:15px}
 .fm-r{display:inline-flex;align-items:baseline;font-weight:800;color:#3de0ff}
 .fm-buy{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel-2);color:var(--fg);font:inherit;font-weight:900;font-size:14px;cursor:pointer;transition:transform .1s ease,filter .15s ease}
@@ -2725,7 +2720,7 @@ select#invSort:focus{outline:none;border-color:#b5e853}
 @media (max-width:1180px){.fm-cat{grid-template-columns:repeat(3,minmax(0,1fr))}.fm-top{grid-template-columns:1fr 1fr}}
 @media (max-width:860px){.fm-rack{grid-template-columns:repeat(2,minmax(0,1fr));padding:10px;gap:10px}}
 @media (max-width:560px){.fm-head{flex-direction:column;align-items:flex-start}.fm-rack{grid-template-columns:1fr}.fm-slot{min-height:0}.fm-slot.empty,.fm-slot.lock{min-height:76px;flex-direction:row;gap:12px}.fm-plus{width:34px;height:34px;font-size:20px}
-  .fm-cat{grid-template-columns:repeat(2,minmax(0,1fr))}.fm-top b{font-size:22px}.fm-bal b{font-size:28px}.fm-fan{width:50px;height:50px}}
+  .fm-cat{grid-template-columns:repeat(2,minmax(0,1fr))}.fm-top b{font-size:22px}.fm-bal b{font-size:28px}}
 /* чьи достижения */
 .ach-who{display:grid;grid-template-columns:auto minmax(180px,1fr) auto auto;align-items:center;gap:16px;margin-bottom:12px;padding:14px 16px;border-radius:14px;background:radial-gradient(120% 160% at 0% 0%,rgba(181,232,83,0.140),transparent 55%),var(--panel);border:1px solid rgba(181,232,83,0.300)}
 .aw-l{display:flex;align-items:center;gap:12px;min-width:0}
@@ -6271,11 +6266,9 @@ function psBoosts(me){const b=me&&me.boosts||{},L=Object.keys(PS_BK).filter(k=>b
 let FM=null,fmT=0;
 const HSI='<i class="hsi" role="img" aria-label="Хэш"><svg viewBox="0 0 24 24"><path d="M12 2 20.7 7v10L12 22 3.3 17V7z"/><path d="M9.5 7.5 8 16.5M16 7.5l-1.5 9M7 10.5h10.5M6.5 13.5H17"/></svg></i>';
 const FM_C={gt1030:"#9aa3ad",gtx1660:"#4dc3ff",rtx3060:"#3ddc97",rtx3080:"#b06bff",rtx4090:"#f5c451",rtx5090:"#ff4d6d"};
-const FM_FANS={gt1030:1,gtx1660:2,rtx3060:2,rtx3080:3,rtx4090:3,rtx5090:3};
 const fmH=n=>(Math.floor(n*10)/10).toLocaleString("ru-RU");
 const fmCat=k=>FM&&FM.catalog.find(g=>g.k===k);
-const fmFan='<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18"/><g class="fm-bl"><path d="M20 20C20 12 24 6 29 6C25 11 24 16 20 20Z"/><path d="M20 20C28 20 34 24 34 29C29 25 24 24 20 20Z"/><path d="M20 20C20 28 16 34 11 34C15 29 16 24 20 20Z"/><path d="M20 20C12 20 6 16 6 11C11 15 16 16 20 20Z"/></g><circle cx="20" cy="20" r="3.5" class="fm-hub"/></svg>';
-function fmGpu(k){return`<div class="fm-gpu" style="--gc:${FM_C[k]}">${Array.from({length:FM_FANS[k]||2},()=>`<span class="fm-fan">${fmFan}</span>`).join("")}</div>`}
+function fmGpu(k){const c=fmCat(k);return`<div class="fm-gpu" style="--gc:${FM_C[k]}"><img src="img/farm/${k}.webp?v=1" alt="${c?c.n:""}" loading="lazy" decoding="async" width="768" height="512"></div>`}
 function fmSet(f){if(f&&f.catalog)FM=f;const d=$("fmDot");if(d)d.hidden=!(FM&&FM.mining);if(curView==="farm")drawFarm()}
 async function fmLoad(){try{fmSet(await api("/api/farm"))}catch(e){}}
 function drawFarm(first){const el=$("fmBody");if(!el)return;
