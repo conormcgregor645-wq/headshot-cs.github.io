@@ -2721,6 +2721,16 @@ select#invSort:focus{outline:none;border-color:#b5e853}
 @media (max-width:860px){.fm-rack{grid-template-columns:repeat(2,minmax(0,1fr));padding:10px;gap:10px}}
 @media (max-width:560px){.fm-head{flex-direction:column;align-items:flex-start}.fm-rack{grid-template-columns:1fr}.fm-slot{min-height:0}.fm-slot.empty,.fm-slot.lock{min-height:76px;flex-direction:row;gap:12px}.fm-plus{width:34px;height:34px;font-size:20px}
   .fm-cat{grid-template-columns:repeat(2,minmax(0,1fr))}.fm-top b{font-size:22px}.fm-bal b{font-size:28px}}
+/* ферма: карта в слоте — картинка слева, данные справа (не на весь экран) */
+.fm-rack{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fm-slot{min-height:0}
+.fm-slot.on{display:grid;grid-template-columns:200px minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:10px 16px;align-items:start}
+.fm-slot.on .fm-gpu{grid-row:1/4;align-self:center}
+.fm-slot.on .fm-acts{margin-top:0;align-self:end}
+.fm-slot.on .fm-info{padding-right:14px}
+.fm-slot.empty,.fm-slot.lock{min-height:154px}
+@media (max-width:860px){.fm-rack{grid-template-columns:1fr}}
+@media (max-width:560px){.fm-slot.on{grid-template-columns:120px minmax(0,1fr);gap:8px 12px}.fm-slot.on .fm-acts{grid-column:1/-1}.fm-slot.on .fm-gpu{grid-row:1/3}.fm-slot.on .fm-info{flex-direction:column;align-items:flex-start;gap:2px;padding-right:10px}.fm-info b{font-size:16px;white-space:nowrap}.fm-slot.empty,.fm-slot.lock{min-height:76px}}
 /* чьи достижения */
 .ach-who{display:grid;grid-template-columns:auto minmax(180px,1fr) auto auto;align-items:center;gap:16px;margin-bottom:12px;padding:14px 16px;border-radius:14px;background:radial-gradient(120% 160% at 0% 0%,rgba(181,232,83,0.140),transparent 55%),var(--panel);border:1px solid rgba(181,232,83,0.300)}
 .aw-l{display:flex;align-items:center;gap:12px;min-width:0}
