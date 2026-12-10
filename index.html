@@ -4321,7 +4321,7 @@ body{font-family:var(--f-body);-webkit-font-smoothing:antialiased;text-rendering
 #v-pass .pp-hero{border-radius:0;background:none!important;min-height:440px;padding:40px 4px 8px;margin:-20px calc(-1*max(28px,env(safe-area-inset-left,0px))) 8px;padding-left:max(28px,env(safe-area-inset-left,0px))}
 #v-pass .pp-hero::after{content:none}
 #v-pass .pp-hero.img::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--ink) 0%,color-mix(in srgb,var(--ink) 70%,transparent) 32%,transparent 62%),var(--ppimg) 78% 22%/cover no-repeat;
-  -webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 90px,#000 55%,transparent),linear-gradient(90deg,#000 80%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent 0,#000 90px,#000 55%,transparent),linear-gradient(90deg,#000 80%,transparent);mask-composite:intersect}
 #v-pass .pp-sn{color:#fff;font-weight:700;font-size:14px}
 #v-pass .pp-tm{background:none;padding:0;color:var(--pm);font-weight:600;font-size:13px}
 #v-pass .pp-tm::before{content:"·";margin-right:10px}
@@ -4366,6 +4366,57 @@ body{font-family:var(--f-body);-webkit-font-smoothing:antialiased;text-rendering
 #v-pass .pp-xpw li{background:none;padding:0;border-radius:0;color:var(--pm);font-weight:600}
 #v-pass .pp-xpw b{font:italic 800 15px/1 var(--f-display)}
 @media (max-width:820px){#v-pass .pp-hero{min-height:380px;margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}#v-pass .ppo{padding:16px}}
+
+/* ===== плоский стиль 2026: Montserrat, ровные карточки, без плашек, свечений и «коробки в коробке» ===== */
+:root{--ink:#0f0f10!important;--panel:#1b1c1f;--panel-2:#232428;--line:rgba(255,255,255,.05);--muted:#8e9096;--fg:#f2f2f3;
+  --f-display:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;--f-body:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;--f-mono:"Montserrat",system-ui,sans-serif}
+body{font-weight:500;letter-spacing:0}
+/* заголовки: жирный курсив; заголовки разделов — капсом, как подпись блока */
+.page-head h1,.view h1{font-family:var(--f-display);font-style:italic;font-weight:900;font-stretch:100%;letter-spacing:-.01em}
+.view :where(h2):not(.pp-hero *){font-family:var(--f-display);font-style:italic;font-weight:800;text-transform:uppercase;letter-spacing:.02em}
+.page-head p{color:var(--muted);font-weight:500}
+/* карточки: один цвет, скругление 16, рамка едва видна, без радиальных подсветок */
+.cs-card{background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:16px}
+.cs-card.king{border-color:rgba(245,196,81,.35)!important}
+.cs-warn{background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:16px}
+#v-stats .pd{background:var(--panel);border:1px solid var(--line);border-radius:16px}
+#v-stats .pd.p1{border-color:color-mix(in srgb,var(--mc) 35%,transparent)}
+.up-card{background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:16px}
+.jp-bet{background:var(--panel);border:1px solid var(--line)}
+.sp-card{background:var(--panel);border:1px solid var(--line);border-radius:16px}
+.fm-rack{background:var(--panel)!important;border-color:var(--line)!important;box-shadow:none!important}
+.fm-start{background:var(--panel);border-color:var(--line)}
+.ach-who{background:var(--panel)!important;border:1px solid var(--line)}
+.hs-t{background:var(--panel);border-color:var(--line)}
+.tc5{background:var(--panel)!important;border-color:var(--line)!important}
+article.a3,.qx-t,.qx-fact,.wf-card,.pf-panel{background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:16px}
+/* «коробка в коробке» — внутренние блоки без своей подложки */
+.pf-panel .pf-tile{background:none!important;border:0!important;border-radius:0;padding-left:0}
+.pf-panel .pf-tiles{gap:4px 28px}
+.pf-rows,#meBody.pfbig .pf-rows>div,#plBody.pfbig .pf-rows>div{background:none!important}
+.pf-rows>div{padding-left:0!important;padding-right:0!important}
+/* плашки над словами → обычный текст */
+.tc5-base ul{gap:6px 18px}
+.tc5-base li{background:none;padding:0;border-radius:0;color:var(--muted);font-weight:600}
+.tc5-base li b{font-weight:800}
+.tc5-top li{background:none;border:0;padding:6px 0}
+.tc5-top li svg{background:none;padding:0;width:22px;height:22px}
+.tc5-lv,.tc5-b{background:none!important;padding:0!important}
+.wf-odds em{background:none;padding:0;border-radius:0;color:var(--fg)}
+.wf-odds .ps{gap:4px 14px}
+.tkr{background:none;padding:0;border-radius:0}
+#v-quests .qx-rw{background:none;padding:0}
+#v-quests .qx-st{background:none;font-style:italic}
+#v-quests .qx-w.done .qx-st{background:none}
+.przc{background:none!important;padding:0;border:0!important;box-shadow:none!important}
+span.przc.przc.god{background:none!important;-webkit-background-clip:initial;background-clip:initial;color:#f5c451!important;animation:none}
+/* очки в рейтинге — цветная цифра без цветной коробки */
+.rt-pts,.rt-pts.big{background:none!important;clip-path:none;padding:0!important;height:auto;min-width:0!important;border:0!important;box-shadow:none!important;border-radius:0!important;justify-content:flex-start!important}
+.rt-pts::before,.rt-pts::after{display:none!important}
+.rt-pts>span{margin:0;font-style:italic;font-weight:800;color:color-mix(in srgb,var(--pc,#fff) 60%,#fff)!important}
+/* картинка сезона: без резкого края сверху и справа */
+#v-pass .pp-hero.img::before{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 90px,#000 55%,transparent),linear-gradient(90deg,#000 80%,transparent);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(180deg,transparent 0,#000 90px,#000 55%,transparent),linear-gradient(90deg,#000 80%,transparent);mask-composite:intersect}
 </style>
 </head>
 <body>
