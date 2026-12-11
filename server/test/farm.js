@@ -97,21 +97,14 @@ const play = (sid, min) => { for (let i = 0; i < min; i++) { T += 60e3; if (i % 
   // старая ферма с перегрузом: блок ставится сам
   db.prepare("INSERT INTO farm_gpu(sid,model,used,created_at) VALUES('767','rtx5090',0,?)").run(T);
   makeFarm({ db, tx: fn => tx(db, fn), addMoney, bad, now: () => T });
-  ok(F.state(u3.steamid).power.cap >= 1150, "старым фермам с перегрузом блок ставится бесплатно", F.state(u3.steamid).power); }
+  ok(F.state(u3.steamid).power.cap >= 1150, "старым фермам с перегрузом блок ставится бесплатно", F.state(u3.steamid).power);
+  ok(PSU[PSU.length - 1].w >= 7 * Math.round(575 * 1.3), "самый мощный блок тянет 7 RTX 5090 в разгоне"); }
 { // задания фермы
   const day = new Date(T + 3 * 3600e3).toISOString().slice(0, 10), st = F.tasks("767", T);
   ok(st.list.length === 3 && st.list.map(q => q.lv).join() === "easy,medium,hard", "три задания фермы на день", st);
   ok(st.list.every(q => q.id === tasksFor(day)[["easy", "medium", "hard"].indexOf(q.lv)].id), "задания одинаковые для всех и берутся по дню"); }
-{ // сложность сети
-  const wk = weekOf(T), next = T + 7 * 864e5;
-  db.prepare("INSERT INTO farm_week(week,base) VALUES(?,?) ON CONFLICT(week) DO UPDATE SET base=excluded.base").run(wk, 16000);
-  ok(F.net(T).mult === 1, "на этой неделе множитель по прошлой неделе", F.net(T));
-  ok(F.net(next).mult === 0.5 && F.net(next).prev === 16000, "вдвое больше цели — следующая неделя ×0,5", F.net(next));
-  db.prepare("UPDATE farm_week SET base=? WHERE week=?").run(10000, wk);
-  const G = makeFarm({ db, tx: fn => tx(db, fn), addMoney, bad, now: () => T });
-  ok(G.net(next).mult === 0.8, "10 000 при цели 8 000 — ×0,8", G.net(next));
-  db.prepare("UPDATE farm_week SET base=? WHERE week=?").run(1e6, wk);
-  ok(makeFarm({ db, tx: fn => tx(db, fn), addMoney, bad, now: () => T }).net(next).mult === 0.5, "ниже ×0,5 не падает"); }
+{ // нагрузки сети больше нет: неделя только считается для сводки
+  ok(F.adminStats(T).week > 0 && F.state("767").net === undefined, "добыча не режется, неделя видна админу", F.adminStats(T).week); }
 { // клановый пул
   db.prepare("INSERT INTO clans(id,name,tag,color,leader_id,created_at) VALUES(1,'Alpha','ALP','#b5e853',1,?)").run(T);
   for (const id of [1, 2]) db.prepare("INSERT INTO clan_members(clan_id,user_id,joined_at) VALUES(1,?,?)").run(id, T);
