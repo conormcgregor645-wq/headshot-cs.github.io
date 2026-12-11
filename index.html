@@ -4625,6 +4625,35 @@ button.sm-p{cursor:pointer}button.sm-p:hover{background:rgba(255,255,255,.04)}
 .fmk-wr{margin:0 16px;font-size:12px;font-weight:700;color:var(--muted)}
 .fmk-wm .fmk-wr{color:var(--kc)}
 .wpc-ex{display:flex;justify-content:center;text-align:center;font-size:13px}
+
+/* ===== Крипторынок: ровные карточки без подсветок ===== */
+.fmk-grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))!important;gap:14px!important}
+.fmk-it{display:flex!important;flex-direction:column;gap:0!important;padding:0!important;border:1px solid var(--line)!important;border-radius:16px!important;background:var(--panel)!important;box-shadow:none!important;overflow:hidden;transition:border-color .2s ease,transform .2s cubic-bezier(.23,1,.32,1)!important}
+.fmk-it:hover{transform:translateY(-2px)!important;border-color:rgba(255,255,255,.14)!important;box-shadow:none!important}
+.fmk-it .fmk-pv{position:relative;display:grid;place-items:center;height:130px!important;margin:0!important;border-radius:0!important;background:#0b0c0a!important;border-bottom:1px solid var(--line)}
+.fmk-it.own .fmk-pv::after{content:none!important}
+.fmk-wm .fmk-pv{height:220px!important}
+.fmk-tx{display:flex;flex-direction:column;gap:4px;padding:14px 16px 0;flex:1}
+.fmk-cat{font-size:12px;font-weight:700;color:var(--muted)}
+.fmk-wm .fmk-cat{color:var(--kc)}
+.fmk-tx b{font-family:var(--f-display);font-style:italic;font-weight:900;font-size:18px;line-height:1.15}
+.fmk-tx small{font-size:13px;color:var(--muted);line-height:1.4;min-height:0!important}
+.fmk-ft{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 16px 16px;padding-top:12px;border-top:1px solid var(--line);min-height:46px}
+.fmk-pr{display:inline-flex;align-items:baseline;gap:3px;font-weight:900;font-size:17px;font-variant-numeric:tabular-nums}
+.fmk-st{font-size:13px;font-weight:700;color:var(--muted);display:inline-flex;align-items:baseline;gap:3px;white-space:nowrap}
+.fmk-pv .fmk-trl{width:160px}.fmk-pv .fmk-trl i{animation:none!important;inset:0!important;opacity:1!important;transform:none!important}
+.fmk-st.on{color:#3de0ff}
+.fmk-it .fmk-b{margin:0!important;padding:8px 14px!important;border-radius:10px!important;border:1px solid rgba(255,255,255,.12)!important;background:none!important;color:var(--fg)!important;font-size:13px;font-weight:800;white-space:nowrap;transition:background .15s ease,border-color .15s ease}
+.fmk-it .fmk-b:hover{background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.22)!important}
+.fmk-it .fmk-b.ghost{color:var(--muted)!important;border-color:transparent!important}
+.fmk-it .fmk-b[data-fmmk]:not([data-poor]),.fmk-it .fmk-b[data-fmwm]{background:#3de0ff!important;border-color:#3de0ff!important;color:#04161b!important}
+.fmk-it .fmk-b[data-fmmk]:not([data-poor]):hover,.fmk-it .fmk-b[data-fmwm]:hover{background:#7aeaff!important}
+.fmk-it .fmk-b[data-poor]{opacity:1}
+.fmk-tier{text-shadow:none!important}
+.fmk-slot{border-width:2px}
+.fmk-nk{animation:none!important}
+.fmk-trl i{box-shadow:0 0 8px rgba(61,224,255,.6)!important}
+@media (max-width:560px){.fmk-it .fmk-pv{height:96px!important}.fmk-wm .fmk-pv{height:160px!important}.fmk-tx{padding:12px 12px 0}.fmk-tx b{font-size:15px}.fmk-ft{margin:12px;flex-wrap:wrap}.fmk-it .fmk-b{flex:1}}
 </style>
 </head>
 <body>
@@ -6772,15 +6801,23 @@ function fmMarket(f){const me=logged?ME.n:"Player";
   const pv={bd_miner:'<span class="mb-miner">⛏ Майнер</span>',nk_hash:`<b class="fmk-nk">${esc(me)}</b>`,fr_chip:`<i class="av fr fr-chip fmk-av">${esc(ini(me))}</i>`,pt_hash:'<span class="fmk-trl"><i></i></span>',
     boost:'<b class="fmk-big">×1,5</b>',slot7:'<b class="fmk-slot">7</b>',slot8:'<b class="fmk-slot">8</b>',elite3:'<b class="fmk-tier">ELITE</b>'};
   const sub={bd_miner:"Значок у ника на сайте",nk_hash:"Цвет ника на сайте",fr_chip:"Рамка аватара",pt_hash:"Трейл за игроком в игре",boost:"Вся ферма майнит в 1,5 раза больше 7 дней",slot7:"Ещё одна карта в стойке",slot8:"Восьмая карта, после 7-го слота",elite3:"Привилегия на 3 дня"};
-  const card=x=>{const it=x.t==="cos"?cosI(x.k):null,eq=it&&COS.eq[it.cat]===it.id;
-    let btn;
-    if(x.t==="cos"&&x.own)btn=`<button type="button" class="fmk-b ${eq?"ghost":"on"}" data-fmeq="${x.k}">${eq?"Снять":"Надеть"}</button>`;
-    else if(x.t==="slot"&&x.own)btn='<button type="button" class="fmk-b ghost" disabled>Открыт</button>';
-    else if(x.t==="wmodel")btn=`<button type="button" class="fmk-b" data-fmwm="${x.k}">${COS.until&&COS.until[x.k]?"Продлить":`от ${fmt(wmH(x.h,0))}${HSI}`}</button>`;
-    else btn=`<button type="button" class="fmk-b" data-fmmk="${x.k}"${f.hash<x.h?" data-poor":""}>${fmt(x.h)}${HSI}</button>`;
+  const CAT={bd_miner:"Значок у ника",nk_hash:"Цвет ника",fr_chip:"Рамка аватара",pt_hash:"Трейл в игре",boost:"Бонус фермы",slot7:"Слот фермы",slot8:"Слот фермы",elite3:"Привилегия"};
+  const TTL={boost:"Турбо ×1,5",slot7:"7-й слот",slot8:"8-й слот",elite3:"ELITE на 3 дня"};
+  const DSC={bd_miner:"Виден всем в рейтинге и профиле",nk_hash:"Ник на сайте этим цветом",fr_chip:"Неоновая рамка вокруг аватара",pt_hash:"След за тобой на сервере",boost:"Вся ферма майнит в 1,5 раза больше 7 дней",slot7:"Ещё одна карта в стойке",slot8:"Открывается после 7-го слота",elite3:"Привилегия ELITE на сервере"};
+  const ttl=x=>TTL[x.k]||((x.n.match(/«(.+)»/)||[])[1])||x.n;
+  const price=h=>`<span class="fmk-pr">${fmt(h)}${HSI}</span>`;
+  const card=x=>{const it=x.t==="cos"?cosI(x.k):null,eq=it&&COS.eq[it.cat]===it.id,dd=d=>new Date(d).toLocaleDateString("ru-RU",{day:"2-digit",month:"2-digit"});
     if(x.t==="wmodel"){const w=cosI(x.k),till=COS.until&&COS.until[x.k];
-      return`<article class="fmk-it fmk-wm wr-${w?wpRk(w):"e"}"><div class="fmk-pv">${w?wpPortrait(w):""}</div><span class="fmk-wr">${w?wpRar(w)+" · "+esc(w.base||""):""}</span><b>${esc(x.n)}</b><small>${till?mdlLeft(till):"7 дней, 30 дней или год"}</small>${btn}</article>`}
-    return`<article class="fmk-it k-${x.k}${x.own?" own":""}"><div class="fmk-pv">${pv[x.k]||""}</div><b>${esc(x.n)}</b><small>${x.t==="boost"&&f.boostUntil?`Включено до ${new Date(f.boostUntil).toLocaleDateString("ru-RU",{day:"2-digit",month:"2-digit"})} · купи ещё, чтобы продлить`:sub[x.k]||""}</small>${btn}</article>`};
+      return`<article class="fmk-it fmk-wm wr-${w?wpRk(w):"e"}"><div class="fmk-pv">${w?wpPortrait(w):""}</div>
+        <div class="fmk-tx"><span class="fmk-cat">${w?wpRar(w)+" · "+esc(w.base||""):"Модель оружия"}</span><b>${esc(x.n)}</b><small>${till?mdlLeft(till):"Модель на 7 дней, 30 дней или год"}</small></div>
+        <div class="fmk-ft">${till?'<span class="fmk-st on">Твоя</span>':`<span class="fmk-st">от ${fmt(wmH(x.h,0))}${HSI}</span>`}<button type="button" class="fmk-b" data-fmwm="${x.k}">${till?"Продлить":"Купить"}</button></div></article>`}
+    let st,btn="";
+    if(x.t==="cos"&&x.own){st=eq?'<span class="fmk-st on">Надето</span>':'<span class="fmk-st">Куплено</span>';btn=`<button type="button" class="fmk-b${eq?" ghost":""}" data-fmeq="${x.k}">${eq?"Снять":"Надеть"}</button>`}
+    else if(x.t==="slot"&&x.own){st='<span class="fmk-st on">Открыт</span>'}
+    else{st=x.t==="boost"&&f.boostUntil?`<span class="fmk-st on">до ${dd(f.boostUntil)}</span>`:price(x.h);btn=`<button type="button" class="fmk-b" data-fmmk="${x.k}"${f.hash<x.h?" data-poor":""} title="${fmt(x.h)} Хэш">${x.t==="boost"&&f.boostUntil?"Продлить":"Купить"}</button>`}
+    return`<article class="fmk-it k-${x.k}${x.own?" own":""}"><div class="fmk-pv">${pv[x.k]||""}</div>
+      <div class="fmk-tx"><span class="fmk-cat">${CAT[x.k]||""}</span><b>${esc(ttl(x))}</b><small>${DSC[x.k]||""}</small></div>
+      <div class="fmk-ft">${st}${btn}</div></article>`};
   return`<h2 class="fmk-h">Оформление</h2><section class="fmk-grid">${f.shop.filter(x=>x.t==="cos").map(card).join("")}</section>
    <h2 class="fmk-h">Модели оружия</h2><section class="fmk-grid">${f.shop.filter(x=>x.t==="wmodel").map(card).join("")}</section>
    <h2 class="fmk-h">Бонусы</h2><section class="fmk-grid">${f.shop.filter(x=>x.t!=="cos"&&x.t!=="wmodel").map(card).join("")}</section>
