@@ -116,5 +116,13 @@ const play = (sid, min) => { for (let i = 0; i < min; i++) { T += 60e3; if (i % 
   ok(F.runAwards(MAR) >= 1, "итоги пула месяца");
   ok(tk() - tk1 === CLAN_AWARDS[0] / 2 && db.prepare("SELECT tk FROM users WHERE id=2").get().tk - tk2 === CLAN_AWARDS[0] / 2, "приз клана делится поровну между майнившими");
   ok(F.runAwards(MAR) === 0, "пул выдаётся один раз"); }
+{ // модель оружия за Хэши: 7 / 30 / 365 дней
+  const { wmPrice } = require("../lib/farm");
+  ok(wmPrice(1000, 7) === 500 && wmPrice(1000, 30) === 1000 && wmPrice(1000, 365) === 7000, "цены модели: неделя половина, год 7 месяцев");
+  db.prepare("UPDATE farm SET hash=10000 WHERE sid='767'").run();
+  let got = null; const G = makeFarm({ db, tx: fn => tx(db, fn), addMoney, bad, now: () => T, giveModel: (u, id, d) => { got = [id, d]; } });
+  G.market({ id: 3, steamid: "767" }, "wm_aklaffey", 7);
+  ok(got && got[1] === 7 && G.state("767").hash === 10000 - 500, "модель на 7 дней за 500 Хэш", G.state("767").hash);
+  ok(throws(() => G.market({ id: 3, steamid: "767" }, "wm_aklaffey", 14), /Срок/), "срок только 7, 30 или 365"); }
 console.log(fails ? `\nФерма: ошибок ${fails}` : "\nФерма: майнинг, износ, лимит, ремонт и продажа работают");
 process.exit(fails ? 1 : 0);

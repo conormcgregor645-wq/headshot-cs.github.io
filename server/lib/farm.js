@@ -61,6 +61,9 @@ const AWARDS = [500, 300, 150]; // топ-3 майнеров месяца, Хэ�
 const monthOf = t => new Date(t + 3 * 3600e3).toISOString().slice(0, 7);
 const mskDay = t => new Date(t + 3 * 3600e3).toISOString().slice(0, 10);
 const r2 = x => Math.round(x * 100) / 100;
+// модели оружия на срок: цена в Хэшах указана за 30 дней; неделя — половина, год — 7 месячных цен
+const WM_DAYS = [7, 30, 365];
+const wmPrice = (h, days) => days === 7 ? Math.round(h * 0.5 / 10) * 10 : days === 365 ? Math.round(h * 7 / 100) * 100 : h;
 const ru = x => String(Math.ceil(x * 10) / 10).replace(".", ",");
 // неделя по Москве — дата её понедельника
 const weekOf = t => { const d = new Date(t + 3 * 3600e3); d.setUTCDate(d.getUTCDate() - (d.getUTCDay() + 6) % 7); return d.toISOString().slice(0, 10); };
@@ -225,8 +228,10 @@ function makeFarm({ db, tx, addMoney, bad, giveCos = () => {}, ownsCos = () => f
     });
   }
   // Крипторынок
-  function market(u, k) {
-    const x = SHOP_BY.get(k); if (!x) bad("Нет такого товара");
+  function market(u, k, days) {
+    const x0 = SHOP_BY.get(k); if (!x0) bad("Нет такого товара");
+    let x = x0;
+    if (x0.t === "wmodel") { const d = days == null ? x0.days : Number(days); if (!WM_DAYS.includes(d)) bad("Срок: 7 дней, 30 дней или год"); x = { ...x0, days: d, h: wmPrice(x0.h, d) }; }
     return tx(() => {
       const f = getF(u.steamid);
       if (x.t === "cos" && ownsCos(u.steamid, x.k)) bad("Уже есть");
@@ -349,7 +354,8 @@ function makeFarm({ db, tx, addMoney, bad, giveCos = () => {}, ownsCos = () => f
     return f.hash;
   }
   return { apply, minute, state, buy, adminHash, slot, cool, repair, sell, market, starter, top, clanTop, runAwards, adminStats, brief, oc, psu, tasks, _act: act };
+  // (цены моделей на 7/30/365 дней — wmPrice)
 }
 
 module.exports = { AWARDS, CLAN_AWARDS, makeFarm, GPUS, SHOP, LIFE_H, DAY_CAP, SLOT_PRICES, COOL_PRICE, REPAIR_H, BASE_SLOTS, TK_SLOTS, MAX_SLOTS, BOOST_MULT,
-  OC_RATE, OC_WEAR, OC_WATT, PSU, TASKS, TASK_REW, TASK_ALL, weekOf, tasksFor };
+  OC_RATE, OC_WEAR, OC_WATT, PSU, TASKS, WM_DAYS, wmPrice, TASK_REW, TASK_ALL, weekOf, tasksFor };

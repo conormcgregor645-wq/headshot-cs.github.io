@@ -336,7 +336,7 @@ get("/api/game/wallet", ctx => {
   const st = CTL.statuses().find(x => x.sid === sid);
   const pass = ps.season ? { n: ps.season.n, to: ps.season.to, max: ps.levels, need: ps.xpLevel, cap: ps.dayCap,
     lv: ps.me ? ps.me.lv : 0, into: ps.me ? ps.me.into : 0, prem: !!(ps.me && ps.me.prem), today: ps.me ? ps.me.today : 0, un: ps.me ? ps.me.unclaimed : 0 } : null;
-  return { account: !!u, tk: u ? u.tk : 0, rub: u ? u.rub : 0, pending: e.pending, today: e.base, cap: e.cap, mult: e.mult, tier: st ? st.t : "", stkDisc: stkDisc(sid), pass, now: now() };
+  return { account: !!u, tk: u ? u.tk : 0, rub: u ? u.rub : 0, pending: e.pending, today: e.base, cap: e.cap, mult: e.mult, tier: st ? st.t : "", stkDisc: stkDisc(sid), pass, ...(fb => ({ hash: fb.h, hashRate: fb.r }))(FARM.brief(sid) || { h: 0, r: 0 }), now: now() };
 });
 // модели игрока: купленные (со сроком) и модели привилегии; надетая — eq
 get("/api/game/models", ctx => {
@@ -662,7 +662,7 @@ post("/api/farm/buy", ctx => { const u = needUser(ctx); rateLimit("farm:" + u.id
 post("/api/farm/slot", ctx => { const u = needUser(ctx); rateLimit("farm:" + u.id, 30, 60e3); FARM.slot(u); return farmOut(u); });
 post("/api/farm/cool", ctx => { const u = needUser(ctx); rateLimit("farm:" + u.id, 30, 60e3); FARM.cool(u); return farmOut(u); });
 post("/api/farm/repair", ctx => { const u = needUser(ctx); rateLimit("farm:" + u.id, 30, 60e3); const r = FARM.repair(u, (ctx.body || {}).id); return { ...farmOut(u), cost: r.cost }; });
-post("/api/farm/market", ctx => { const u = needUser(ctx); rateLimit("farm:" + u.id, 30, 60e3); const k = String((ctx.body || {}).k || ""), r = FARM.market(u, k); infoSoon(); if (COSM.has(k)) { styleSync(); if (COSM.get(k).cat === "wknife") syncGame(u); } const fresh = db.prepare("SELECT * FROM users WHERE id=?").get(u.id); return { ...farmOut(u), n: r.n, cos: userCos(fresh), statuses: CTL.statuses() }; });
+post("/api/farm/market", ctx => { const u = needUser(ctx); rateLimit("farm:" + u.id, 30, 60e3); const k = String((ctx.body || {}).k || ""), r = FARM.market(u, k, (ctx.body || {}).days); infoSoon(); if (COSM.has(k)) { styleSync(); if (COSM.get(k).cat === "wknife") syncGame(u); } const fresh = db.prepare("SELECT * FROM users WHERE id=?").get(u.id); return { ...farmOut(u), n: r.n, cos: userCos(fresh), statuses: CTL.statuses() }; });
 post("/api/farm/oc", ctx => { const u = needUser(ctx); rateLimit("farm:" + u.id, 30, 60e3); const r = FARM.oc(u, (ctx.body || {}).id); return { ...farmOut(u), on: r.on }; });
 post("/api/farm/psu", ctx => { const u = needUser(ctx); rateLimit("farm:" + u.id, 30, 60e3); const r = FARM.psu(u); return { ...farmOut(u), w: r.w }; });
 post("/api/farm/starter", ctx => { const u = needUser(ctx); rateLimit("farm:" + u.id, 30, 60e3); FARM.starter(u); return farmOut(u); });

@@ -96,6 +96,8 @@ public static class TasherSite
         [JsonPropertyName("mult")] public double Mult { get; set; }
         [JsonPropertyName("tier")] public string Tier { get; set; } = "";
         [JsonPropertyName("stkDisc")] public int StkDisc { get; set; }
+        [JsonPropertyName("hash")] public double Hash { get; set; }
+        [JsonPropertyName("hashRate")] public double HashRate { get; set; }
         [JsonPropertyName("pass")] public PassInfo? Pass { get; set; }
         [JsonPropertyName("now")] public long Now { get; set; }
     }
