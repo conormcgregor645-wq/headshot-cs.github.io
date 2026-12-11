@@ -518,6 +518,9 @@ async function pollServers() {
     // счёт на карте и сторона игрока — из журнала (журнал у нас один: первого сервера)
     for (const s of r) for (const p of s.list) { const x = STATS.liveScore(p.n); if (x) { p.k = x.k; p.d = x.d; } }
     if (r[0] && r[0].online && CFG.gameLogUnit) { for (const p of r[0].list) p.team = STATS.teamOf(p.n); r[0].score = STATS.match(); }
+    // аватарки игроков на сервере (Steam, как в рейтинге)
+    try { const sidOf = new Map(); for (const s of r) for (const p of s.list) if (!p.bot) { const sid = STATS.sidByName(p.n); if (sid) sidOf.set(p, sid); }
+      const av = steamAvatars([...new Set(sidOf.values())]); for (const [p, sid] of sidOf) if (av.get(sid)) p.av = av.get(sid); } catch (e) {}
     GS = r;
   } catch (e) {}
 }

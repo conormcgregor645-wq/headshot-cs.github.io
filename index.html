@@ -4537,6 +4537,87 @@ span.przc.przc.god{background:none!important;-webkit-background-clip:initial;bac
   .fm-specs{grid-column:1/-1}.fm-sb{display:contents}.fm-sh{grid-column:2;flex-direction:column;align-items:flex-start;gap:6px}.fm-slot.on .fm-acts .fm-state{flex-basis:100%;margin:0 0 2px}.fm-slot.empty,.fm-slot.lock{min-height:72px}.fm-specs,.fm-slot.on .fm-wear,.fm-slot.on .fm-acts{grid-column:1/-1}
   .fm-cat{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.fm-c .fm-c-tx{padding:10px 10px 0}.fm-c .fm-c-p{margin:10px}.fm-c-sp{flex-direction:column;gap:2px}}
 @media (prefers-reduced-motion:reduce){.fm-c,.fm-c-img img,.fm-pw i{transition:none!important}}
+
+/* ===== режим Public: шапка, карточки серверов, окно сервера ===== */
+.mh2{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px 40px;padding:26px 0 30px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+.mh2::before{content:"";position:absolute;inset:-20px calc(-1*max(28px,env(safe-area-inset-left,0px))) 0 40%;z-index:-1;background:var(--photo) center 30%/cover;opacity:.5;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 45%),linear-gradient(180deg,#000 60%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 45%),linear-gradient(180deg,#000 60%,transparent);mask-composite:intersect}
+.mh2-back{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700;color:var(--muted)}
+.mh2-back svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}.mh2-back:hover{color:var(--fg)}
+.mh2-tx{display:flex;flex-direction:column;gap:12px;max-width:560px}
+.mh2 h1{margin:0;font-family:var(--f-display);font-style:italic;font-weight:900;font-size:clamp(44px,6vw,72px);line-height:.95;letter-spacing:-.02em}
+.mh2 p{margin:0;color:var(--muted);line-height:1.55}
+.mh2-act{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.mh2-act button{display:inline-flex;align-items:center;gap:8px}
+.mh2-act svg{width:16px;height:16px}
+.mh2-st{display:grid;grid-template-columns:repeat(2,auto);gap:14px 34px;margin:0}
+.mh2-st dt{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:2px}
+.mh2-st dd{margin:0;display:flex;align-items:center;gap:8px;font-family:var(--f-display);font-style:italic;font-weight:900;font-size:28px;font-variant-numeric:tabular-nums}
+#v-public .filters{margin-top:14px}
+.sv2-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
+.sv2{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden;cursor:pointer;transition:border-color .2s ease,transform .2s cubic-bezier(.23,1,.32,1)}
+.sv2:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--mc) 40%,var(--line))}
+.sv2:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sv2-img{position:relative;aspect-ratio:16/8;overflow:hidden;background:#0a0b09}
+.sv2-img img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.23,1,.32,1)}
+.sv2:hover .sv2-img img{transform:scale(1.04)}
+.sv2-noimg{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--f-display);font-style:italic;font-weight:900;font-size:30px;color:var(--mc);opacity:.6}
+.sv2-st{position:absolute;left:12px;top:12px;display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:7px;background:rgba(8,9,7,.78);font-size:12px;font-weight:700}
+.sv2-st::before{content:"";width:6px;height:6px;border-radius:50%;background:#3ddc97}
+.sv-hot .sv2-st::before{background:#f5c451}.sv-full .sv2-st::before{background:#ff4d6d}.sv-off .sv2-st::before{background:#6b7066}
+.sv2-b{display:flex;flex-direction:column;gap:6px;padding:14px 16px 16px}
+.sv2-nm{font-family:var(--f-display);font-style:italic;font-weight:900;font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sv2-map{font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sv2-pl{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
+.sv2-n{font-size:13px;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}.sv2-n b{font-size:20px;color:var(--fg);font-weight:900}
+.sv2-avs{display:flex;align-items:center}.sv2-avs .sm-av{width:24px;height:24px;margin-left:-7px;box-shadow:0 0 0 2px var(--panel)}.sv2-avs .sm-av:first-child{margin-left:0}
+.sv2-avs em{font-style:normal;font-size:12px;font-weight:700;color:var(--muted);margin-left:6px}
+.sv2-bar{display:block;height:3px;border-radius:2px;background:rgba(255,255,255,.07);overflow:hidden}.sv2-bar i{display:block;height:100%;background:var(--accent)}
+.sv-hot .sv2-bar i{background:#f5c451}.sv-full .sv2-bar i{background:#ff4d6d}
+.sv2-btns{display:flex;gap:8px;margin-top:10px}
+.sv2-play{flex:1;display:inline-flex;justify-content:center;align-items:center;gap:8px}.sv2-play svg{width:14px;height:14px;fill:currentColor}
+.sv2-cp,.sm-ic{display:grid;place-items:center;width:42px;border:1px solid rgba(255,255,255,.1);border-radius:10px;background:none;color:var(--fg);cursor:pointer;transition:background .15s ease}
+.sv2-cp:hover,.sm-ic:hover{background:rgba(255,255,255,.06)}.sv2-cp svg,.sm-ic svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8}
+.sm-av{position:relative;flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;overflow:hidden;font-style:normal;font-size:11px;font-weight:800;color:#1a1206}
+.sm-av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* окно сервера */
+#srvModal .srv-sheet{width:min(760px,100%);background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.7)!important}
+#srvModal .srv-top{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;gap:8px;padding:30px 22px 22px!important;background:none!important;border:0!important;text-align:center}
+#srvModal .srv-top::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,9,7,.35),rgba(8,9,7,.7) 60%,var(--panel)),var(--mimg,none) center 40%/cover!important}
+.sm-ttl{margin:0;display:flex;flex-direction:column;gap:2px;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+.sm-ttl b{font-weight:800;font-size:15px}.sm-ttl span{font-size:12px;color:rgba(255,255,255,.65);font-weight:600}
+.sm-score{display:flex;align-items:center;gap:16px;font-family:var(--f-display);font-style:italic;font-weight:900;font-size:54px;line-height:1;font-variant-numeric:tabular-nums;text-shadow:0 4px 20px rgba(0,0,0,.6)}
+.sm-score .t{color:#f5c451}.sm-score .ct{color:#6fb4ff}.sm-score i{font-style:normal;font-size:36px;color:rgba(255,255,255,.4)}
+.sm-map{font-family:var(--f-display);font-style:italic;font-weight:900;font-size:40px}
+.sm-sub{margin:0;font-size:13px;color:rgba(255,255,255,.7);font-weight:600}
+.sm-go{display:flex;align-items:stretch;gap:6px;margin-top:8px;padding:5px;border-radius:13px;background:rgba(8,9,7,.72);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(6px)}
+.sm-go code{display:flex;align-items:center;padding:0 12px;font-family:var(--f-body);font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
+.sm-play{display:inline-flex;align-items:center;gap:8px;padding:10px 18px}.sm-play svg{width:14px;height:14px;fill:currentColor}
+#srvModal .teams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;padding:8px 22px 6px}
+.sm-team{min-width:0}.sm-team.all{grid-column:1/-1}
+.sm-team header,#smSpecs header{display:flex;align-items:center;gap:10px;padding:0 0 10px;margin-bottom:8px;border-bottom:2px solid var(--tc,var(--line))}
+.sm-team.t{--tc:#f5c451}.sm-team.ct{--tc:#6fb4ff}
+.sm-team header b,#smSpecs header b{font-weight:800;font-size:15px}
+.sm-team header small,#smSpecs header small{margin-left:auto;font-size:13px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.sm-em{display:grid;place-items:center;min-width:26px;height:22px;padding:0 5px;border-radius:6px;background:color-mix(in srgb,var(--tc) 18%,transparent);color:var(--tc);font-family:var(--f-display);font-style:italic;font-weight:900;font-size:12px}
+.sm-list{display:flex;flex-direction:column;gap:2px;max-height:360px;overflow-y:auto;scrollbar-width:thin}
+.sm-p{display:grid;grid-template-columns:28px minmax(0,1fr) auto 62px;align-items:center;gap:10px;padding:6px 8px;border:0;border-radius:10px;background:none;color:var(--fg);font:inherit;font-size:14px;text-align:left}
+button.sm-p{cursor:pointer}button.sm-p:hover{background:rgba(255,255,255,.04)}
+.sm-n{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}.sm-n em{font-style:normal;font-size:11px;color:var(--muted);font-weight:600}
+.sm-kd{font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}.sm-kd i{font-style:normal;color:var(--muted);margin:0 2px}
+.sm-tm{font-size:12px;color:var(--muted);font-weight:600;text-align:right;white-space:nowrap}
+.sm-empty,.sm-none{margin:0;padding:12px 8px;color:var(--muted);font-size:14px}.sm-none{grid-column:1/-1;text-align:center;padding:26px}
+#srvModal .specs{margin:14px 22px 20px;padding:0;background:none!important;border:0!important}
+#smSpecs header svg{width:18px;height:18px;fill:none;stroke:var(--muted);stroke-width:1.8}
+#srvModal .srv-x{background:rgba(8,9,7,.6)!important;border:1px solid rgba(255,255,255,.1)!important;border-radius:10px}
+@media (max-width:860px){.mh2{grid-template-columns:1fr}.mh2::before{left:0;opacity:.3}.mh2-st{grid-template-columns:repeat(4,auto);justify-content:start}}
+@media (max-width:640px){.mh2-st{grid-template-columns:repeat(2,auto)}.mh2-st dd{font-size:24px}
+  #srvModal .teams{grid-template-columns:1fr;gap:18px;padding:6px 14px}#srvModal .specs{margin:14px}.sm-score{font-size:44px}.sm-go{width:100%}.sm-go code{flex:1;padding:0 8px;font-size:13px}}
+@media (prefers-reduced-motion:reduce){.sv2,.sv2-img img{transition:none}}
+.mh2-act svg{fill:none;stroke:currentColor;stroke-width:2}.mh2-act .steam svg{fill:currentColor;stroke:none}
+#srvList{margin-top:14px}
+#v-public{overflow-x:clip}
+@media (max-width:640px){.mh2::before{inset:-20px -16px 0 -16px}}
 </style>
 </head>
 <body>
@@ -4609,15 +4690,22 @@ span.przc.przc.god{background:none!important;-webkit-background-clip:initial;bac
 
     <!-- PUBLIC -->
     <div class="view" id="v-public" hidden>
-      <section class="mode-hero" style="--img:var(--photo)">
-        <a class="back" href="#play"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>Все режимы</a>
-        <h1>PUBLIC</h1>
-        <p>Классический режим: террористы закладывают бомбу, спецназ защищает точки и обезвреживает заряд. Рейтинг, очки и TasherCoins работают на всех серверах режима.</p>
-        <div class="actions">
-          <button class="ghost" id="cmdsBtn"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>Команды режима</button>
-          <button class="steam" id="quickBtn"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="7 4 20 12 7 20"/></svg>Быстрая игра</button>
+      <section class="mh2">
+        <a class="mh2-back" href="#play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Все режимы</a>
+        <div class="mh2-tx">
+          <h1>Public</h1>
+          <p>Классика 5×5: террористы закладывают бомбу, спецназ защищает точки. Рейтинг, очки и TasherCoins считаются на всех серверах режима.</p>
+          <div class="mh2-act">
+            <button class="steam" id="quickBtn"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="7 4 20 12 7 20"/></svg>Быстрая игра</button>
+            <button class="ghost" id="cmdsBtn"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>Команды режима</button>
+          </div>
         </div>
-        <div class="hero-meta"><span><i class="live-dot" aria-hidden="true"></i><b id="pmOnline">0</b> играют</span><span><b id="pmServers">0</b> серверов</span><span><b id="pmFree">0</b> свободных мест</span><span><b>128</b> тиков</span></div>
+        <dl class="mh2-st">
+          <div><dt>Играют</dt><dd><i class="live-dot" aria-hidden="true"></i><span id="pmOnline">0</span></dd></div>
+          <div><dt>Серверов</dt><dd id="pmServers">0</dd></div>
+          <div><dt>Свободных мест</dt><dd id="pmFree">0</dd></div>
+          <div><dt>Тикрейт</dt><dd>128</dd></div>
+        </dl>
       </section>
 
       <div class="filters">
@@ -5357,15 +5445,22 @@ $("mapFilter").onclick=e=>{const b=e.target.closest("button");if(!b)return;mapF=
 $("hideFull").onchange=drawServers;
 // карточка сервера: фото карты, статус по заполненности, игроки полосой, «Играть» и копирование адреса
 function svState(s){return s.on===false?["off","Не отвечает"]:s.cur>=s.max?["full","Полный"]:s.cur>=s.max*.8?["hot","Почти полный"]:["ok","Есть места"]}
-function svCard(s){const i=SERVERS.indexOf(s),[st,stT]=svState(s),pct=Math.min(100,s.cur/s.max*100);
-  return`<article class="sv sv-${st}" style="--mc:${MAPC[s.map]||"#9aa3ad"};${mapBg(s.map)}" data-s="${i}" tabindex="0" role="button" aria-label="${esc(s.name)}: ${s.cur} из ${s.max}, ${stT.toLowerCase()}">
-    <div class="sv-top"><span class="sv-st">${stT}</span></div>
-    <div class="sv-body"><b class="sv-nm">${esc(s.name)}</b><span class="sv-map">${esc(s.mapId)}</span>
-      <div class="sv-cnt"><span><b>${s.cur}</b>/${s.max}</span><i class="sv-bar"><i style="width:${pct}%"></i></i></div>
-      <div class="sv-btns"><button class="steam sv-play" data-connect="${i}" type="button"${s.on===false?" disabled":""}>${ICON_PLAY}Играть</button><button class="icon-btn sv-cp" data-copy="${i}" type="button" title="Скопировать команду подключения" aria-label="Скопировать адрес ${esc(s.name)}">${ICON_COPY}</button></div></div></article>`}
+// название сервера без «TASHER» и адреса сайта: «TASHER | Public 5x5 | tashercs.ru» → «Public 5x5»
+const srvTitle=n=>String(n||"").split(/\s*[|•·—–]\s*/).map(x=>x.replace(/\b(tasher\s*cs|tashercs|tasher)(\.ru|\.cs)?\b/ig,"").replace(/\bcs2\b/ig,"").trim()).filter(x=>x&&!/^[\s.\-_:]*$/.test(x)).join(" · ")||"Сервер";
+const mapIdShow=m=>String(m||"").replace(/^workshop\/\d+\//,"");
+const srvAvc=n=>AVC[[...String(n)].reduce((a,c)=>a+c.charCodeAt(0),0)%AVC.length];
+const srvAv=p=>`<i class="sm-av" style="background:${srvAvc(p.n)}">${/^https:\/\//.test(p.av||"")?`<img src="${esc(p.av)}" alt="" referrerpolicy="no-referrer" loading="lazy" onerror="this.remove()">`:""}<span>${esc(ini(p.n))}</span></i>`;
+function svCard(s){const i=SERVERS.indexOf(s),[st,stT]=svState(s),pct=Math.min(100,s.cur/s.max*100),img=MAPIMG[s.map],hum=(s.list||[]).filter(p=>!p.bot);
+  return`<article class="sv2 sv-${st}" style="--mc:${MAPC[s.map]||"#9aa3ad"}" data-s="${i}" tabindex="0" role="button" aria-label="${esc(srvTitle(s.name))}: ${s.cur} из ${s.max}, ${stT.toLowerCase()}">
+    <div class="sv2-img">${img?`<img src="${img}" alt="" loading="lazy" decoding="async">`:`<span class="sv2-noimg">${esc(s.map)}</span>`}<span class="sv2-st">${stT}</span></div>
+    <div class="sv2-b"><b class="sv2-nm">${esc(srvTitle(s.name))}</b><span class="sv2-map">${esc(mapIdShow(s.mapId))}</span>
+      <div class="sv2-pl"><span class="sv2-n"><b>${s.cur}</b> / ${s.max}</span>${hum.length?`<span class="sv2-avs" aria-hidden="true">${hum.slice(0,5).map(srvAv).join("")}${hum.length>5?`<em>+${hum.length-5}</em>`:""}</span>`:""}</div>
+      <i class="sv2-bar"><i style="width:${pct}%"></i></i>
+      <div class="sv2-btns"><button class="steam sv2-play" data-connect="${i}" type="button"${s.on===false?" disabled":""}>${ICON_PLAY}Играть</button><button class="sv2-cp" data-copy="${i}" type="button" title="Скопировать команду подключения" aria-label="Скопировать адрес">${ICON_COPY}</button></div></div></article>`}
 function drawServers(){const hide=$("hideFull").checked;
   const groups=maps.slice(1).filter(m=>mapF==="Все"||m===mapF).map(m=>[m,SERVERS.filter(s=>s.map===m&&!(hide&&s.cur>=s.max)).sort((a,b)=>b.cur-a.cur)]).filter(g=>g[1].length);
-  setHTML($("srvList"),groups.length?groups.map(([m,list])=>`<section class="map-group"><h3>${esc(m)}<small>${list.length} ${plural(list.length,"сервер","сервера","серверов")} · ${fmt(list.reduce((a,s)=>a+s.cur,0))} ${plural(list.reduce((a,s)=>a+s.cur,0),"игрок","игрока","игроков")}</small></h3><div class="sv-grid">${list.map(svCard).join("")}</div></section>`).join(""):`<div class="sv-empty"><b>Свободных серверов нет</b><span>Все серверы заполнены. Выключи «Скрыть заполненные», чтобы встать в очередь на любой из них.</span></div>`)}
+  const all=groups.flatMap(g=>g[1]).sort((a,b)=>(b.on!==false)-(a.on!==false)||b.cur-a.cur);
+  setHTML($("srvList"),all.length?`<div class="sv2-grid">${all.map(svCard).join("")}</div>`:`<div class="sv-empty"><b>Свободных серверов нет</b><span>Все серверы заполнены. Выключи «Скрыть заполненные», чтобы встать в очередь на любой из них.</span></div>`)}
 
 drawServers();
 if(REAL_SRV&&!window.TSRV.servers.length)fetch("/api/servers",{credentials:"same-origin"}).then(r=>r.json()).then(d=>{if(Array.isArray(d.servers)&&d.servers.length){srvServersSet(d.servers);drawServers()}}).catch(()=>{});
@@ -5380,28 +5475,29 @@ function roster(s){const seed=rng(s.port);const pick=[...pool].sort(()=>seed()-.
   const act=pick.slice(0,s.cur-spec),specs=pick.slice(s.cur-spec);const T=act.filter((_,i)=>i%2===0),CT=act.filter((_,i)=>i%2===1);
   const tm=()=>Math.round(1+seed()*80)+" мин",kd=()=>Math.round(seed()*24)+" / "+Math.round(seed()*18);return{T:T.map(p=>({p,tm:tm(),kd:kd()})),CT:CT.map(p=>({p,tm:tm(),kd:kd()})),S:specs.map(p=>({p,tm:tm()}))}}
 const prow=(x,showKd)=>`<button class="prow" data-p="${esc(x.p.n)}">${who(x.p).replace(/(<\/i>)(.*?)(<\/span>)$/,'$1<span>$2</span>$3')}${showKd?ptsChip(x.p):""}<span class="tm">${showKd?x.kd+" · ":""}${x.tm}</span></button>`;
-function openServer(i,keep){const s=SERVERS[i];if(!s)return;const sm=$("srvModal");sm.dataset.i=i;if(s.real)return openRealServer(s,i,keep);const r=roster(s);sm.style.setProperty("--mc",MAPC[s.map]);sm.style.setProperty("--mimg",MAPIMG[s.map]?`url(${MAPIMG[s.map]})`:"none");
-  $("smTop").innerHTML=`<small>${esc(s.mapId)}</small><h3 id="smName">${esc(s.name)}</h3><div class="srv-score"><span class="t">${s.t}</span><i>:</i><span class="ct">${s.ct}</span></div><div class="srv-sub">Раунд ${s.t+s.ct+1} · ${s.cur}/${s.max} игроков</div><div class="ipbar"><code>${esc(s.ip)}</code><button class="icon-btn" data-copy="${i}" title="Скопировать IP" aria-label="Скопировать IP">${ICON_COPY}</button><button class="icon-btn play" data-connect="${i}" title="Подключиться" aria-label="Подключиться">${ICON_PLAY}</button></div>`;
-  const team=(nm,col,list)=>`<div class="team"><div class="team-h"><span><i style="background:var(--${col})"></i>${nm}</span><small>${list.length}/16</small></div><div class="plist">${list.map(x=>prow(x,1)).join("")||'<div class="note">Пусто</div>'}</div></div>`;
-  $("smTeams").innerHTML=team("Террористы","t",r.T)+team("Спецназ","ct",r.CT);
-  $("smSpecs").innerHTML=r.S.length?`<div class="team-h"><span>Наблюдатели</span><small>${r.S.length}</small></div><div class="plist">${r.S.map(x=>prow(x,0)).join("")}</div>`:"";
-  $("smSpecs").hidden=!r.S.length;sm.hidden=false;$("smClose").focus()}
+function openServer(i,keep){const s=SERVERS[i];if(!s)return;const sm=$("srvModal");sm.dataset.i=i;if(s.real)return openRealServer(s,i,keep);
+  const r=roster(s),sec=x=>parseInt(x.tm)*60,kd=x=>x.kd.split(" / ").map(Number);
+  const list=[...r.T.map(x=>({n:x.p.n,team:"t",k:kd(x)[0],d:kd(x)[1],t:sec(x)})),...r.CT.map(x=>({n:x.p.n,team:"ct",k:kd(x)[0],d:kd(x)[1],t:sec(x)})),...r.S.map(x=>({n:x.p.n,team:"",t:sec(x)}))];
+  return openRealServer({...s,list,on:true,score:{t:s.t,ct:s.ct}},i,keep)}
 // настоящий сервер: игроки из опроса RCON, стороны и счёт матча — из журнала сервера
 function openRealServer(s,i,keep){const sm=$("srvModal");sm.style.setProperty("--mc",MAPC[s.map]||"var(--accent)");sm.style.setProperty("--mimg",MAPIMG[s.map]?`url(${MAPIMG[s.map]})`:"none");
-  const sc=s.score,hum=s.list.filter(p=>!p.bot).length,bots=s.list.filter(p=>p.bot).length;
-  const sub=!s.on?"Сервер сейчас не отвечает":[sc?(sc.warm?"Разминка":`Раунд ${sc.ct+sc.t+1}`):"",`${s.cur}/${s.max} игроков`,bots?`${bots} ${plural(bots,"бот","бота","ботов")}`:""].filter(Boolean).join(" · ");
-  $("smTop").innerHTML=`<small>${esc(s.mapId)}</small><h3 id="smName">${esc(s.name)}</h3>${s.on&&sc?`<div class="srv-score" aria-label="Счёт: террористы ${sc.t}, спецназ ${sc.ct}"><span class="t">${sc.t}</span><i>:</i><span class="ct">${sc.ct}</span></div>`:""}<div class="srv-sub">${sub}</div>
-    <div class="srv-go">${s.on?`<button class="steam srv-conn" data-connect="${i}">${ICON_PLAY}<span>Подключиться</span></button>`:""}<div class="ipbar"><code>${esc(s.ip)}</code><button class="icon-btn" data-copy="${i}" title="Скопировать команду подключения" aria-label="Скопировать команду подключения">${ICON_COPY}</button></div></div>`;
+  const sc=s.score,bots=s.list.filter(p=>p.bot).length,half=Math.max(1,Math.round(s.max/2));
+  const sub=!s.on?"Сервер сейчас не отвечает":[sc?(sc.warm?"Разминка":`Раунд ${sc.ct+sc.t+1}`):"",`${s.cur} / ${s.max} игроков`,bots?`${bots} ${plural(bots,"бот","бота","ботов")}`:""].filter(Boolean).join(" · ");
+  $("smTop").innerHTML=`<p class="sm-ttl"><b id="smName">${esc(srvTitle(s.name))}</b><span>${esc(mapIdShow(s.mapId))}</span></p>
+    ${s.on&&sc?`<div class="sm-score" aria-label="Счёт: террористы ${sc.t}, спецназ ${sc.ct}"><span class="t">${sc.t}</span><i>:</i><span class="ct">${sc.ct}</span></div>`:`<div class="sm-map">${esc(s.map)}</div>`}
+    <p class="sm-sub">${sub}</p>
+    <div class="sm-go"><code>${esc(s.ip)}</code><button type="button" class="sm-ic" data-copy="${i}" title="Скопировать команду подключения" aria-label="Скопировать команду подключения">${ICON_COPY}</button>${s.on?`<button type="button" class="steam sm-play" data-connect="${i}">${ICON_PLAY}Играть</button>`:""}</div>`;
   const mins=t=>{const m=Math.floor((t|0)/60);return m<60?m+" мин":Math.floor(m/60)+" ч "+(m%60)+" мин"};
-  const row=p=>{const kd=p.k!=null?`${p.k|0} / ${p.d|0}`:"—",pr=!p.bot&&P(p.n),inner=`<span class="sp-n">${esc(p.n)}${p.bot?' <em class="sp-bot">бот</em>':""}</span><span class="sp-kd" title="Убийства / смерти на этой карте">${kd}</span><span class="tm">${p.bot?"":mins(p.t)}</span>`;
-    return pr?`<button class="prow" data-p="${esc(p.n)}">${inner}</button>`:`<div class="prow">${inner}</div>`};
+  const row=p=>{const pr=!p.bot&&P(p.n),inner=`${srvAv(p)}<span class="sm-n">${esc(p.n)}${p.bot?' <em>бот</em>':""}</span>${p.k!=null?`<span class="sm-kd" title="Убийства / смерти на этой карте">${p.k|0}<i>/</i>${p.d|0}</span>`:"<span></span>"}<span class="sm-tm">${p.bot?"":mins(p.t)}</span>`;
+    return pr?`<button type="button" class="sm-p" data-p="${esc(p.n)}">${inner}</button>`:`<div class="sm-p">${inner}</div>`};
   const sortK=l=>[...l].sort((a,b)=>(b.k|0)-(a.k|0)||(a.d|0)-(b.d|0)||(b.t|0)-(a.t|0));
   const T=sortK(s.list.filter(p=>p.team==="t")),CT=sortK(s.list.filter(p=>p.team==="ct")),N=sortK(s.list.filter(p=>p.team!=="t"&&p.team!=="ct"));
-  const team=(nm,col,l)=>`<div class="team"><div class="team-h"><span><i style="background:var(--${col})"></i>${nm}</span><small>${l.length}</small></div><div class="plist">${l.map(row).join("")||'<div class="note">Пусто</div>'}</div></div>`;
-  if(!s.on||!s.list.length){$("smTeams").innerHTML=`<div class="team" style="grid-column:1/-1"><div class="note">${s.on?"Сейчас никого нет — заходи первым":"Сервер не отвечает, попробуй позже"}</div></div>`;$("smSpecs").hidden=true}
-  else if(!T.length&&!CT.length){$("smTeams").innerHTML=`<div class="team" style="grid-column:1/-1"><div class="team-h"><span>Игроки</span><small>${s.list.length}</small></div><div class="plist">${N.map(row).join("")}</div></div>`;$("smSpecs").hidden=true}
-  else{$("smTeams").innerHTML=team("Террористы","t",T)+team("Спецназ","ct",CT);
-    $("smSpecs").innerHTML=N.length?`<div class="team-h"><span>Без команды</span><small>${N.length}</small></div><div class="plist">${N.map(row).join("")}</div>`:"";$("smSpecs").hidden=!N.length}
+  const team=(k,nm,l)=>`<section class="sm-team ${k}"><header><span class="sm-em" aria-hidden="true">${k==="t"?"T":"CT"}</span><b>${nm}</b><small>${l.length} / ${half}</small></header><div class="sm-list">${l.map(row).join("")||'<p class="sm-empty">Пусто</p>'}</div></section>`;
+  const EYE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+  if(!s.on||!s.list.length){$("smTeams").innerHTML=`<p class="sm-none">${s.on?"Сейчас никого нет — заходи первым":"Сервер не отвечает, попробуй позже"}</p>`;$("smSpecs").hidden=true}
+  else if(!T.length&&!CT.length){$("smTeams").innerHTML=`<section class="sm-team all"><header><b>Игроки</b><small>${s.list.length}</small></header><div class="sm-list">${N.map(row).join("")}</div></section>`;$("smSpecs").hidden=true}
+  else{$("smTeams").innerHTML=team("t","Террористы",T)+team("ct","Спецназ",CT);
+    $("smSpecs").innerHTML=N.length?`<header>${EYE}<b>Наблюдатели</b><small>${N.length}</small></header><div class="sm-list">${N.map(row).join("")}</div>`:"";$("smSpecs").hidden=!N.length}
   sm.hidden=false;if(!keep)$("smClose").focus()}
 $("smClose").onclick=()=>$("srvModal").hidden=true;
 $("srvModal").onclick=e=>{if(e.target.id==="srvModal")$("srvModal").hidden=true};
@@ -5413,8 +5509,8 @@ function connect(i){const s=SERVERS[i];if(!s)return;$("mt").textContent=s.name;c
   modal.hidden=false;$("copy").focus()}
 document.addEventListener("click",e=>{const c=e.target.closest("[data-connect]");if(c){e.stopPropagation();connect(+c.dataset.connect);return}
   const cp=e.target.closest("[data-copy]");if(cp){e.stopPropagation();const s=SERVERS[+cp.dataset.copy];navigator.clipboard?.writeText("connect "+s.ip).then(()=>{cp.innerHTML="OK";setTimeout(()=>cp.innerHTML=ICON_COPY,1500)}).catch(()=>connect(+cp.dataset.copy));return}
-  const sv=e.target.closest(".srv[data-s],.sv[data-s],.hs[data-s]");if(sv)openServer(+sv.dataset.s)},true);
-document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches(".srv[data-s],.sv[data-s],.hs[data-s]"))openServer(+e.target.dataset.s);if(e.key==="Escape"&&$("drawer").hidden){$("srvModal").hidden=true;$("cmdModal").hidden=true}});
+  const sv=e.target.closest(".srv[data-s],.sv[data-s],.sv2[data-s],.hs[data-s]");if(sv)openServer(+sv.dataset.s)},true);
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches(".srv[data-s],.sv[data-s],.sv2[data-s],.hs[data-s]"))openServer(+e.target.dataset.s);if(e.key==="Escape"&&$("drawer").hidden){$("srvModal").hidden=true;$("cmdModal").hidden=true}});
 // ---------- лобби на главной ----------
 // Режим сервера определяется по его названию: «AWP #1» — AWP, «Duels #2» — дуэли; всё остальное — Public.
 // Новый режим: строка в MODES (обложка — картинка из img/). Режим без серверов показан как «скоро».
