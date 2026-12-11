@@ -5,7 +5,7 @@
 // Каждая карта работает LIFE_H часов игры, потом встаёт до ремонта (ремонт — за Хэши). Охлаждение
 // замедляет износ. Лимита в сутки нет. За Хэши — Крипторынок (SHOP): оформление, турбо, 7-й слот, ELITE.
 // Ферма 2: разгон карты (+30% добычи, износ ×2), блок питания (лимит ватт на стойку; максимальный тянет
-// 7 RTX 5090 в разгоне), задания фермы на день (награда в Хэшах, видны на странице заданий) и клановый пул.
+// 8 RTX 5090 в разгоне), задания фермы на день (награда в Хэшах, видны на странице заданий) и клановый пул.
 // Сколько намайнила вся сеть за неделю, пишется в farm_week — только для сводки админа, на добычу не влияет.
 
 // w — потребление, Вт (как у настоящих карт)
@@ -20,7 +20,7 @@ const GPUS = [
 // разгон одной карты: больше добыча, быстрее износ, больше ватт
 const OC_RATE = 1.3, OC_WEAR = 2, OC_WATT = 1.3;
 // блоки питания: уровень 0 стоит у всех, следующие — за Хэши
-const PSU = [{ w: 600, h: 0 }, { w: 1000, h: 150 }, { w: 1600, h: 400 }, { w: 2500, h: 900 }, { w: 4200, h: 2000 }, { w: 5400, h: 3500 }];
+const PSU = [{ w: 600, h: 0 }, { w: 1000, h: 150 }, { w: 1600, h: 400 }, { w: 2500, h: 900 }, { w: 4200, h: 2000 }, { w: 6000, h: 3500 }]; // 6 000 Вт: 8 × RTX 5090 в разгоне = 5 984 Вт
 // задания фермы: каждый день по одному из каждой группы, одинаковые для всех; награда — Хэши
 const TASKS = {
   easy: [{ id: "m30", n: "Помайни 30 минут", c: "min", goal: 30 }, { id: "rep1", n: "Почини любую видеокарту", c: "rep", goal: 1 }],
@@ -35,7 +35,7 @@ const LIFE_H = 100;            // часов игры до поломки
 const COOL_MULT = 1.5;         // с охлаждением износ в 1,5 раза медленнее
 const COOL_PRICE = 60;         // охлаждение, Хэшей (один раз)
 const REPAIR_H = 15;           // полный ремонт = 15 часов работы карты (в Хэшах)
-const BASE_SLOTS = 2, TK_SLOTS = 6, MAX_SLOTS = 7; // 3–6-й слот за ТК, 7-й — только на Крипторынке
+const BASE_SLOTS = 2, TK_SLOTS = 6, MAX_SLOTS = 8; // 3–6-й слот за ТК, 7-й и 8-й — только на Крипторынке
 const SLOT_PRICES = [2000, 4000, 8000, 12000]; // 3-й…6-й слот, TasherCoins
 const SELL_RATIO = 0.4;        // продажа карты: 40% цены с учётом износа
 const DAY_CAP = 0;             // лимита в сутки нет (0)
@@ -47,7 +47,8 @@ const SHOP = [
   { k: "fr_chip", t: "cos", n: "Рамка «Неон-чип»", h: 250 },
   { k: "pt_hash", t: "cos", n: "Трейл «Цифровой след»", h: 400 },
   { k: "boost", t: "boost", n: "Турбо ×1,5 на 7 дней", h: 300 },
-  { k: "slot7", t: "slot", n: "7-й слот фермы", h: 1500 },
+  { k: "slot7", t: "slot", to: 7, n: "7-й слот фермы", h: 1500 },
+  { k: "slot8", t: "slot", to: 8, n: "8-й слот фермы", h: 3000 },
   { k: "elite3", t: "tier", n: "ELITE на 3 дня", h: 600, tier: "ELITE", d: 3 },
 ];
 const SHOP_BY = new Map(SHOP.map(x => [x.k, x]));
@@ -162,7 +163,7 @@ function makeFarm({ db, tx, addMoney, bad, giveCos = () => {}, ownsCos = () => f
       catalog: GPUS, life: LIFE_H, coolMult: COOL_MULT, coolPrice: COOL_PRICE,
       slotPrice: f.slots < TK_SLOTS ? SLOT_PRICES[f.slots - BASE_SLOTS] : 0,
       starter: !!sid && !f.starter, total: Math.floor((f.total_h || 0) * 10) / 10, month: sid ? Math.floor(((db.prepare("SELECT h FROM farm_month WHERE sid=? AND month=?").get(sid, monthOf(t)) || {}).h || 0) * 10) / 10 : 0,
-      shop: SHOP.map(x => ({ k: x.k, t: x.t, n: x.n, h: x.h, own: x.t === "cos" ? !!(sid && ownsCos(sid, x.k)) : x.t === "slot" ? f.slots >= MAX_SLOTS : false })),
+      shop: SHOP.map(x => ({ k: x.k, t: x.t, n: x.n, h: x.h, own: x.t === "cos" ? !!(sid && ownsCos(sid, x.k)) : x.t === "slot" ? f.slots >= x.to : false })),
     };
   }
 
@@ -183,7 +184,7 @@ function makeFarm({ db, tx, addMoney, bad, giveCos = () => {}, ownsCos = () => f
   function slot(u) {
     return tx(() => {
       const f = getF(u.steamid);
-      if (f.slots >= TK_SLOTS) bad(f.slots >= MAX_SLOTS ? "Больше слотов не бывает" : "7-й слот — только на Крипторынке");
+      if (f.slots >= TK_SLOTS) bad(f.slots >= MAX_SLOTS ? "Больше слотов не бывает" : "7-й и 8-й слоты — только на Крипторынке");
       const p = SLOT_PRICES[f.slots - BASE_SLOTS];
       addMoney(u.id, "tk", -p, "farm", "slot:" + (f.slots + 1), what(`Слот фермы №${f.slots + 1}`));
       f.slots++; putF(f); log(u.steamid, "slot", String(f.slots), 0, p);
@@ -225,13 +226,13 @@ function makeFarm({ db, tx, addMoney, bad, giveCos = () => {}, ownsCos = () => f
     return tx(() => {
       const f = getF(u.steamid);
       if (x.t === "cos" && ownsCos(u.steamid, x.k)) bad("Уже есть");
-      if (x.t === "slot" && f.slots >= MAX_SLOTS) bad("Слот уже открыт");
-      if (x.t === "slot" && f.slots < TK_SLOTS) bad("Сначала открой слоты 3–6 за TasherCoins");
+      if (x.t === "slot" && f.slots >= x.to) bad("Слот уже открыт");
+      if (x.t === "slot" && f.slots < x.to - 1) bad(x.to - 1 > TK_SLOTS ? `Сначала открой ${x.to - 1}-й слот` : "Сначала открой слоты 3–6 за TasherCoins");
       if (f.hash < x.h) bad(`Не хватает ${ru(x.h - f.hash)} Хэш`);
       f.hash = r2(f.hash - x.h);
       if (x.t === "cos") giveCos(u, x.k);
       if (x.t === "boost") f.boost_until = Math.max(f.boost_until || 0, now()) + BOOST_DAYS * 864e5;
-      if (x.t === "slot") f.slots = MAX_SLOTS;
+      if (x.t === "slot") f.slots = x.to;
       if (x.t === "tier") addGrant(u.steamid, x.tier, x.d, "farm", "Крипторынок", "Крипторынок");
       putF(f); log(u.steamid, "market", x.k, x.h);
       return { ok: true, n: x.n };
