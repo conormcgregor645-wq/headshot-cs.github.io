@@ -654,14 +654,17 @@ const FUN = makeFun({ db, tx: fn => tx(db, fn), addMoney, addXp: (sid, v, t) => 
 get("/api/fun", () => FUN.info());
 // ---------- ферма ----------
 get("/api/farm", ctx => FARM.state(ctx.user ? ctx.user.steamid : null));
-const farmOut = u => { const fresh = db.prepare("SELECT * FROM users WHERE id=?").get(u.id); return { farm: FARM.state(u.steamid), user: pubUser(fresh) }; };
+const farmOut = u => { try { ACH.check(u.steamid); } catch (e) {} const fresh = db.prepare("SELECT * FROM users WHERE id=?").get(u.id); return { farm: FARM.state(u.steamid), user: pubUser(fresh) }; };
 post("/api/farm/buy", ctx => { const u = needUser(ctx); rateLimit("farm:" + u.id, 30, 60e3); FARM.buy(u, String((ctx.body || {}).k || "")); return farmOut(u); });
 post("/api/farm/slot", ctx => { const u = needUser(ctx); rateLimit("farm:" + u.id, 30, 60e3); FARM.slot(u); return farmOut(u); });
 post("/api/farm/cool", ctx => { const u = needUser(ctx); rateLimit("farm:" + u.id, 30, 60e3); FARM.cool(u); return farmOut(u); });
 post("/api/farm/repair", ctx => { const u = needUser(ctx); rateLimit("farm:" + u.id, 30, 60e3); const r = FARM.repair(u, (ctx.body || {}).id); return { ...farmOut(u), cost: r.cost }; });
 post("/api/farm/market", ctx => { const u = needUser(ctx); rateLimit("farm:" + u.id, 30, 60e3); const r = FARM.market(u, String((ctx.body || {}).k || "")); infoSoon(); const fresh = db.prepare("SELECT * FROM users WHERE id=?").get(u.id); return { ...farmOut(u), n: r.n, cos: userCos(fresh), statuses: CTL.statuses() }; });
+post("/api/farm/oc", ctx => { const u = needUser(ctx); rateLimit("farm:" + u.id, 30, 60e3); const r = FARM.oc(u, (ctx.body || {}).id); return { ...farmOut(u), on: r.on }; });
+post("/api/farm/psu", ctx => { const u = needUser(ctx); rateLimit("farm:" + u.id, 30, 60e3); const r = FARM.psu(u); return { ...farmOut(u), w: r.w }; });
 post("/api/farm/starter", ctx => { const u = needUser(ctx); rateLimit("farm:" + u.id, 30, 60e3); FARM.starter(u); return farmOut(u); });
-get("/api/farm/top", () => { const nm = db.prepare("SELECT name FROM users WHERE steamid=?"); const nameOf = sid => { const p = STATS.player(sid); return (p && p.n) || ((nm.get(sid) || {}).name) || "Игрок"; }; return { list: FARM.top(undefined, 20, nameOf), awards: require("./lib/farm").AWARDS }; });
+get("/api/farm/top", ctx => { const nm = db.prepare("SELECT name FROM users WHERE steamid=?"); const nameOf = sid => { const p = STATS.player(sid); return (p && p.n) || ((nm.get(sid) || {}).name) || "Игрок"; }; return { list: FARM.top(undefined, 20, nameOf), awards: require("./lib/farm").AWARDS, clans: FARM.clanTop(undefined, 20), clanAwards: require("./lib/farm").CLAN_AWARDS,
+  myClan: ctx.user ? (CLANS.clanOfUser(ctx.user.id) || null) : null }; });
 get("/api/admin/farm", ctx => { needAdmin(ctx); return FARM.adminStats(); });
 post("/api/farm/sell", ctx => { const u = needUser(ctx); rateLimit("farm:" + u.id, 30, 60e3); const r = FARM.sell(u, (ctx.body || {}).id); return { ...farmOut(u), got: r.got }; });
 
@@ -706,7 +709,8 @@ const EARN = makeEarn({ db, tx: fn => tx(db, fn), addMoney, statusOf: statusTier
 const FARM = makeFarm({ db, tx: fn => tx(db, fn), addMoney, bad,
   ownsCos: (sid, id) => !!db.prepare("SELECT 1 FROM cos_own o JOIN users u ON u.id=o.user_id WHERE u.steamid=? AND o.item_id=?").get(sid, id),
   giveCos: (u, id) => { db.prepare("INSERT OR IGNORE INTO cos_own(user_id,item_id,created_at) VALUES(?,?,?)").run(u.id, id, now()); },
-  addGrant: (...a) => { const g = CTL.addGrant(...a); vipSync(); styleSync(); return g; } });
+  addGrant: (...a) => { const g = CTL.addGrant(...a); vipSync(); styleSync(); return g; },
+  netTarget: Math.max(500, +(process.env.FARM_NET_TARGET || 0) || 8000) }); // цель сети, Хэшей в неделю (можно поменять в .env)
 if (CFG.gameLogUnit && require.main === module) {
   // минута в игре: всем, кто сейчас на сервере (если сервер живой — журнал писался за последние 3 минуты)
   setInterval(() => { try { if (now() - STATS.state.lastT < 180e3) { const on = [...STATS.state.sess.keys()]; EARN.minute(on, now()); FARM.minute(on, now()); QUESTS.minute(on, now()); PASS.minute(on, now()); } } catch (e) { console.error("[earn]", e.message); } }, 60e3).unref();

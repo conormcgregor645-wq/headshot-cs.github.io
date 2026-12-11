@@ -3,16 +3,35 @@
 // Майнинг идёт только за активную игру на сервере: раз в минуту (вместе с ТК за время в игре) всем, у кого
 // за последние 10 минут был фраг, помощь, закладка или разминирование. Наблюдатели и АФК не майнят.
 // Каждая карта работает LIFE_H часов игры, потом встаёт до ремонта (ремонт — за Хэши). Охлаждение
-// замедляет износ. Лимита в сутки нет. За Хэши — Крипторынок (SHOP): оформление, разгон, 7-й слот, ELITE.
+// замедляет износ. Лимита в сутки нет. За Хэши — Крипторынок (SHOP): оформление, турбо, 7-й слот, ELITE.
+// Ферма 2: разгон карты (+30% добычи, износ ×2), блок питания (лимит ватт на стойку), сложность сети
+// (если вся сеть за неделю намайнила больше NET_TARGET — на следующей неделе добыча ниже, не меньше ×0,5),
+// задания фермы на день (награда в Хэшах) и клановый пул (топ кланов месяца по Хэшам участников).
 
+// w — потребление, Вт (как у настоящих карт)
 const GPUS = [
-  { k: "gt1030", n: "GT 1030", rate: 1, p: 300 },
-  { k: "gtx1660", n: "GTX 1660", rate: 2, p: 800 },
-  { k: "rtx3060", n: "RTX 3060", rate: 3.5, p: 1500 },
-  { k: "rtx3080", n: "RTX 3080", rate: 5.5, p: 3000 },
-  { k: "rtx4090", n: "RTX 4090", rate: 8, p: 5500 },
-  { k: "rtx5090", n: "RTX 5090", rate: 12, p: 9000 },
+  { k: "gt1030", n: "GT 1030", rate: 1, p: 300, w: 30 },
+  { k: "gtx1660", n: "GTX 1660", rate: 2, p: 800, w: 120 },
+  { k: "rtx3060", n: "RTX 3060", rate: 3.5, p: 1500, w: 170 },
+  { k: "rtx3080", n: "RTX 3080", rate: 5.5, p: 3000, w: 320 },
+  { k: "rtx4090", n: "RTX 4090", rate: 8, p: 5500, w: 450 },
+  { k: "rtx5090", n: "RTX 5090", rate: 12, p: 9000, w: 575 },
 ];
+// разгон одной карты: больше добыча, быстрее износ, больше ватт
+const OC_RATE = 1.3, OC_WEAR = 2, OC_WATT = 1.3;
+// блоки питания: уровень 0 стоит у всех, следующие — за Хэши
+const PSU = [{ w: 600, h: 0 }, { w: 1000, h: 150 }, { w: 1600, h: 400 }, { w: 2500, h: 900 }, { w: 4200, h: 2000 }];
+// сложность сети: цель — столько Хэшей (до множителя) на всю сеть за неделю
+const NET_TARGET = 8000, NET_MIN = 0.5;
+// задания фермы: каждый день по одному из каждой группы, одинаковые для всех; награда — Хэши
+const TASKS = {
+  easy: [{ id: "m30", n: "Помайни 30 минут", c: "min", goal: 30 }, { id: "rep1", n: "Почини любую видеокарту", c: "rep", goal: 1 }],
+  medium: [{ id: "m60", n: "Помайни час", c: "min", goal: 60 }, { id: "oc30", n: "Помайни 30 минут с разгоном", c: "oc", goal: 30 }],
+  hard: [{ id: "m120", n: "Помайни 2 часа", c: "min", goal: 120 }, { id: "oc90", n: "Помайни полтора часа с разгоном", c: "oc", goal: 90 }],
+};
+const TASK_REW = { easy: 5, medium: 10, hard: 20 }, TASK_ALL = 15;
+// клановый пул: топ-3 клана месяца по Хэшам участников; TasherCoins делятся поровну между теми, кто майнил
+const CLAN_AWARDS = [15000, 10000, 5000];
 const GPU = new Map(GPUS.map(g => [g.k, g]));
 const LIFE_H = 100;            // часов игры до поломки
 const COOL_MULT = 1.5;         // с охлаждением износ в 1,5 раза медленнее
@@ -29,7 +48,7 @@ const SHOP = [
   { k: "nk_hash", t: "cos", n: "Цвет ника «Хэш-голубой»", h: 200 },
   { k: "fr_chip", t: "cos", n: "Рамка «Неон-чип»", h: 250 },
   { k: "pt_hash", t: "cos", n: "Трейл «Цифровой след»", h: 400 },
-  { k: "boost", t: "boost", n: "Разгон ×1,5 на 7 дней", h: 300 },
+  { k: "boost", t: "boost", n: "Турбо ×1,5 на 7 дней", h: 300 },
   { k: "slot7", t: "slot", n: "7-й слот фермы", h: 1500 },
   { k: "elite3", t: "tier", n: "ELITE на 3 дня", h: 600, tier: "ELITE", d: 3 },
 ];
@@ -40,15 +59,68 @@ const monthOf = t => new Date(t + 3 * 3600e3).toISOString().slice(0, 7);
 const mskDay = t => new Date(t + 3 * 3600e3).toISOString().slice(0, 10);
 const r2 = x => Math.round(x * 100) / 100;
 const ru = x => String(Math.ceil(x * 10) / 10).replace(".", ",");
+// неделя по Москве — дата её понедельника
+const weekOf = t => { const d = new Date(t + 3 * 3600e3); d.setUTCDate(d.getUTCDate() - (d.getUTCDay() + 6) % 7); return d.toISOString().slice(0, 10); };
+const seedOf = s => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+const tasksFor = day => ["easy", "medium", "hard"].map((lv, i) => { const pool = TASKS[lv]; return { ...pool[(seedOf(day) >> (i * 3)) % pool.length], lv, rew: TASK_REW[lv] }; });
+const cardRate = g => GPU.get(g.model).rate * (g.oc ? OC_RATE : 1);
+const cardWatt = g => Math.round(GPU.get(g.model).w * (g.oc ? OC_WATT : 1));
 
-function makeFarm({ db, tx, addMoney, bad, giveCos = () => {}, ownsCos = () => false, addGrant = () => {}, now = Date.now }) {
+function makeFarm({ db, tx, addMoney, bad, giveCos = () => {}, ownsCos = () => false, addGrant = () => {}, now = Date.now, netTarget = NET_TARGET }) {
   const act = new Map(); // sid → время последнего действия в игре
-  const getF = sid => db.prepare("SELECT * FROM farm WHERE sid=?").get(sid) || { sid, hash: 0, slots: BASE_SLOTS, cool: 0, day: "", day_h: 0, last_mine: 0, boost_until: 0, starter: 0, total_h: 0 };
-  const putF = f => db.prepare(`INSERT INTO farm(sid,hash,slots,cool,day,day_h,last_mine,boost_until,starter,total_h) VALUES(?,?,?,?,?,?,?,?,?,?)
-    ON CONFLICT(sid) DO UPDATE SET hash=excluded.hash, slots=excluded.slots, cool=excluded.cool, day=excluded.day, day_h=excluded.day_h, last_mine=excluded.last_mine, boost_until=excluded.boost_until, starter=excluded.starter, total_h=excluded.total_h`)
-    .run(f.sid, f.hash, f.slots, f.cool, f.day, f.day_h, f.last_mine, f.boost_until || 0, f.starter || 0, f.total_h || 0);
+  const getF = sid => db.prepare("SELECT * FROM farm WHERE sid=?").get(sid) || { sid, hash: 0, slots: BASE_SLOTS, cool: 0, day: "", day_h: 0, last_mine: 0, boost_until: 0, starter: 0, total_h: 0, psu: 0 };
+  const putF = f => db.prepare(`INSERT INTO farm(sid,hash,slots,cool,day,day_h,last_mine,boost_until,starter,total_h,psu) VALUES(?,?,?,?,?,?,?,?,?,?,?)
+    ON CONFLICT(sid) DO UPDATE SET hash=excluded.hash, slots=excluded.slots, cool=excluded.cool, day=excluded.day, day_h=excluded.day_h, last_mine=excluded.last_mine, boost_until=excluded.boost_until, starter=excluded.starter, total_h=excluded.total_h, psu=excluded.psu`)
+    .run(f.sid, f.hash, f.slots, f.cool, f.day, f.day_h, f.last_mine, f.boost_until || 0, f.starter || 0, f.total_h || 0, f.psu || 0);
   const log = (sid, kind, k = "", h = 0, tk = 0) => db.prepare("INSERT INTO farm_log(sid,kind,k,h,tk,t) VALUES(?,?,?,?,?,?)").run(sid, kind, k, h, tk, now());
-  const gpus = sid => db.prepare("SELECT id, model, used FROM farm_gpu WHERE sid=? ORDER BY id").all(sid);
+  const gpus = sid => db.prepare("SELECT id, model, used, oc FROM farm_gpu WHERE sid=? ORDER BY id").all(sid);
+  const load = list => list.filter(g => GPU.has(g.model)).reduce((s, g) => s + cardWatt(g), 0);
+  const cap = f => PSU[Math.min(PSU.length - 1, f.psu || 0)].w;
+
+  // сложность сети на неделю t: по тому, сколько вся сеть намайнила за прошлую неделю (до множителя)
+  const netCache = new Map();
+  function net(t = now()) {
+    const wk = weekOf(t); if (netCache.has(wk)) return netCache.get(wk);
+    const prev = weekOf(t - 7 * 864e5), base = (db.prepare("SELECT base FROM farm_week WHERE week=?").get(prev) || {}).base || 0;
+    const mult = base <= netTarget ? 1 : Math.max(NET_MIN, Math.floor(netTarget / base * 20) / 20);
+    const v = { mult, prev: Math.round(base), target: netTarget, week: wk };
+    netCache.clear(); netCache.set(wk, v); return v;
+  }
+  const netNow = (t = now()) => Math.round(((db.prepare("SELECT base FROM farm_week WHERE week=?").get(weekOf(t)) || {}).base || 0));
+
+  // задания фермы: прибавить прогресс; вернёт, сколько Хэшей начислить (внутри уже открытой транзакции)
+  function bump(sid, c, v, t = now()) {
+    const day = mskDay(t), list = tasksFor(day); let got = 0;
+    const row = db.prepare("SELECT prog, done FROM farm_task WHERE sid=? AND day=? AND id=?");
+    const up = db.prepare("INSERT INTO farm_task(sid,day,id,prog,done) VALUES(?,?,?,?,?) ON CONFLICT(sid,day,id) DO UPDATE SET prog=excluded.prog, done=excluded.done");
+    for (const q of list) {
+      if (q.c !== c) continue;
+      const cur = row.get(sid, day, q.id) || { prog: 0, done: 0 }; if (cur.done) continue;
+      const prog = Math.min(q.goal, cur.prog + v), done = prog >= q.goal ? 1 : 0;
+      up.run(sid, day, q.id, prog, done);
+      if (done) { got += q.rew; log(sid, "task", q.id, -q.rew); }
+    }
+    if (got && !row.get(sid, day, "all") && list.every(q => (row.get(sid, day, q.id) || {}).done)) { up.run(sid, day, "all", 1, 1); got += TASK_ALL; log(sid, "task", "all", -TASK_ALL); }
+    return got;
+  }
+  function tasks(sid, t = now()) {
+    const day = mskDay(t), row = db.prepare("SELECT prog, done FROM farm_task WHERE sid=? AND day=? AND id=?");
+    const list = tasksFor(day).map(q => { const r = (sid && row.get(sid, day, q.id)) || { prog: 0, done: 0 }; return { id: q.id, n: q.n, lv: q.lv, goal: q.goal, prog: Math.floor(r.prog), done: !!r.done, rew: q.rew }; });
+    return { list, all: TASK_ALL, allDone: !!(sid && row.get(sid, day, "all")) };
+  }
+
+  // старые фермы: если карты уже не влезают в блок питания — бесплатно ставим нужный блок, а если и максимального мало — снимаем разгон
+  (function fixPower() {
+    try {
+      for (const r of db.prepare("SELECT DISTINCT sid FROM farm_gpu").all()) {
+        const f = getF(r.sid), list = gpus(r.sid); let l = load(list);
+        if (l <= cap(f)) continue;
+        let lv = PSU.findIndex(p => p.w >= l);
+        if (lv < 0) { db.prepare("UPDATE farm_gpu SET oc=0 WHERE sid=?").run(r.sid); l = load(list.map(g => ({ ...g, oc: 0 }))); lv = PSU.findIndex(p => p.w >= l); if (lv < 0) lv = PSU.length - 1; }
+        f.psu = Math.max(f.psu || 0, lv); putF(f);
+      }
+    } catch (e) { /* таблиц ещё нет — не страшно */ }
+  })();
 
   // события журнала: кто реально играет
   function apply(ev, warm) {
@@ -69,10 +141,13 @@ function makeFarm({ db, tx, addMoney, bad, giveCos = () => {}, ownsCos = () => f
         const left = DAY_CAP > 0 ? DAY_CAP - f.day_h : Infinity;
         if (left <= 0) return;
         const boost = (f.boost_until || 0) > t ? BOOST_MULT : 1;
-        const h = Math.min(left, list.reduce((s, g) => s + GPU.get(g.model).rate, 0) * boost / 60);
+        const base = list.reduce((s, g) => s + cardRate(g), 0) * boost / 60;
+        const h = Math.min(left, base * net(t).mult);
         const wear = (1 / 60) / (f.cool ? COOL_MULT : 1);
-        for (const g of list) db.prepare("UPDATE farm_gpu SET used=MIN(?, used+?) WHERE id=?").run(LIFE_H, wear, g.id);
+        for (const g of list) db.prepare("UPDATE farm_gpu SET used=MIN(?, used+?) WHERE id=?").run(LIFE_H, wear * (g.oc ? OC_WEAR : 1), g.id);
+        db.prepare("INSERT INTO farm_week(week,base) VALUES(?,?) ON CONFLICT(week) DO UPDATE SET base=base+excluded.base").run(weekOf(t), base);
         f.hash += h; f.day_h += h; f.last_mine = t; f.total_h = (f.total_h || 0) + h;
+        f.hash += bump(sid, "min", 1, t) + (list.some(g => g.oc) ? bump(sid, "oc", 1, t) : 0);
         db.prepare("INSERT INTO farm_month(sid,month,h) VALUES(?,?,?) ON CONFLICT(sid,month) DO UPDATE SET h=h+excluded.h").run(sid, monthOf(t), h); // без округления: по 0,075 в минуту набегает ошибка
         putF(f);
       });
@@ -89,9 +164,13 @@ function makeFarm({ db, tx, addMoney, bad, giveCos = () => {}, ownsCos = () => f
     return {
       hash: Math.floor(f.hash * 10) / 10, slots: f.slots, maxSlots: MAX_SLOTS, cool: !!f.cool, dayH: Math.floor(dayH * 10) / 10, cap: DAY_CAP,
       mining: !!f.last_mine && t - f.last_mine < 3 * 60e3,
-      rate: list.filter(g => g.used < LIFE_H && GPU.has(g.model)).reduce((s, g) => s + GPU.get(g.model).rate, 0) * ((f.boost_until || 0) > t ? BOOST_MULT : 1),
+      rate: r2(list.filter(g => g.used < LIFE_H && GPU.has(g.model)).reduce((s, g) => s + cardRate(g), 0) * ((f.boost_until || 0) > t ? BOOST_MULT : 1) * net(t).mult),
       boostUntil: (f.boost_until || 0) > t ? f.boost_until : 0,
-      gpus: list.filter(g => GPU.has(g.model)).map(g => ({ id: g.id, k: g.model, used: r2(g.used), broken: g.used >= LIFE_H, repair: g.used > 0 ? repairCost(g) : 0, sell: sellPrice(g) })),
+      gpus: list.filter(g => GPU.has(g.model)).map(g => ({ id: g.id, k: g.model, used: r2(g.used), broken: g.used >= LIFE_H, repair: g.used > 0 ? repairCost(g) : 0, sell: sellPrice(g), oc: !!g.oc, w: cardWatt(g), rate: r2(cardRate(g)) })),
+      power: { used: load(list), cap: cap(f), lv: f.psu || 0, levels: PSU.map(p => p.w), next: (f.psu || 0) < PSU.length - 1 ? PSU[(f.psu || 0) + 1] : null },
+      oc: { rate: OC_RATE, wear: OC_WEAR, watt: OC_WATT },
+      net: { ...net(t), now: netNow(t), min: NET_MIN },
+      tasks: tasks(sid, t),
       catalog: GPUS, life: LIFE_H, coolMult: COOL_MULT, coolPrice: COOL_PRICE,
       slotPrice: f.slots < TK_SLOTS ? SLOT_PRICES[f.slots - BASE_SLOTS] : 0,
       starter: !!sid && !f.starter, total: Math.floor((f.total_h || 0) * 10) / 10, month: sid ? Math.floor(((db.prepare("SELECT h FROM farm_month WHERE sid=? AND month=?").get(sid, monthOf(t)) || {}).h || 0) * 10) / 10 : 0,
@@ -104,7 +183,9 @@ function makeFarm({ db, tx, addMoney, bad, giveCos = () => {}, ownsCos = () => f
     const g = GPU.get(k); if (!g) bad("Нет такой видеокарты");
     return tx(() => {
       const f = getF(u.steamid);
-      if (gpus(u.steamid).length >= f.slots) bad("Все слоты заняты — купи новый слот или продай карту");
+      const list = gpus(u.steamid);
+      if (list.length >= f.slots) bad("Все слоты заняты — купи новый слот или продай карту");
+      const free = cap(f) - load(list); if (g.w > free) bad(`Не хватит питания: карте нужно ${g.w} Вт, свободно ${free} Вт. Поставь блок помощнее`);
       addMoney(u.id, "tk", -g.p, "farm", "gpu:" + k, what("Видеокарта " + g.n));
       db.prepare("INSERT INTO farm_gpu(sid,model,used,created_at) VALUES(?,?,0,?)").run(u.steamid, k, now());
       putF(f); log(u.steamid, "gpu", k, 0, g.p);
@@ -130,14 +211,14 @@ function makeFarm({ db, tx, addMoney, bad, giveCos = () => {}, ownsCos = () => f
       return { ok: true };
     });
   }
-  const own = (u, id) => { const g = db.prepare("SELECT id, model, used FROM farm_gpu WHERE id=? AND sid=?").get(+id || 0, u.steamid); if (!g || !GPU.has(g.model)) bad("Это не твоя видеокарта"); return g; };
+  const own = (u, id) => { const g = db.prepare("SELECT id, model, used, oc FROM farm_gpu WHERE id=? AND sid=?").get(+id || 0, u.steamid); if (!g || !GPU.has(g.model)) bad("Это не твоя видеокарта"); return g; };
   function repair(u, id) {
     return tx(() => {
       const g = own(u, id), f = getF(u.steamid);
       if (!(g.used > 0)) bad("Карта как новая");
       const c = repairCost(g);
       if (f.hash < c) bad(`Не хватает ${ru(c - f.hash)} Хэш`);
-      f.hash = r2(f.hash - c); putF(f); log(u.steamid, "repair", g.model, c);
+      f.hash = r2(f.hash - c + bump(u.steamid, "rep", 1)); putF(f); log(u.steamid, "repair", g.model, c);
       db.prepare("UPDATE farm_gpu SET used=0 WHERE id=?").run(g.id);
       return { ok: true, cost: c };
     });
@@ -173,10 +254,54 @@ function makeFarm({ db, tx, addMoney, bad, giveCos = () => {}, ownsCos = () => f
     return tx(() => {
       const f = getF(u.steamid);
       if (f.starter) bad("Стартовую карту ты уже забрал");
-      if (gpus(u.steamid).length >= f.slots) bad("Освободи слот");
+      const list = gpus(u.steamid);
+      if (list.length >= f.slots) bad("Освободи слот");
+      if (GPU.get("gt1030").w > cap(f) - load(list)) bad("Не хватит питания — поставь блок помощнее");
       db.prepare("INSERT INTO farm_gpu(sid,model,used,created_at) VALUES(?,'gt1030',0,?)").run(u.steamid, now());
       f.starter = 1; putF(f); log(u.steamid, "starter", "gt1030");
       return { ok: true };
+    });
+  }
+  // разгон одной карты: включить или выключить
+  function oc(u, id) {
+    return tx(() => {
+      const g = own(u, id), f = getF(u.steamid);
+      if (!g.oc) { const extra = cardWatt({ ...g, oc: 1 }) - cardWatt(g), free = cap(f) - load(gpus(u.steamid)); if (extra > free) bad(`Для разгона нужно ещё ${extra} Вт, свободно ${free} Вт. Поставь блок помощнее`); }
+      db.prepare("UPDATE farm_gpu SET oc=? WHERE id=?").run(g.oc ? 0 : 1, g.id); log(u.steamid, g.oc ? "oc_off" : "oc_on", g.model);
+      return { ok: true, on: !g.oc };
+    });
+  }
+  // блок питания: следующий уровень за Хэши
+  function psu(u) {
+    return tx(() => {
+      const f = getF(u.steamid), lv = f.psu || 0;
+      if (lv >= PSU.length - 1) bad("Это самый мощный блок");
+      const x = PSU[lv + 1];
+      if (f.hash < x.h) bad(`Не хватает ${ru(x.h - f.hash)} Хэш`);
+      f.hash = r2(f.hash - x.h); f.psu = lv + 1; putF(f); log(u.steamid, "psu", String(x.w), x.h);
+      return { ok: true, w: x.w };
+    });
+  }
+  // клановый пул: сумма Хэшей участников за месяц (кто сейчас в клане)
+  function clanTop(month = monthOf(now()), n = 10) {
+    try {
+      return db.prepare(`SELECT c.id, c.tag, c.name, c.color, SUM(fm.h) h, COUNT(*) n FROM clans c JOIN clan_members m ON m.clan_id=c.id JOIN users u ON u.id=m.user_id
+        JOIN farm_month fm ON fm.sid=u.steamid AND fm.month=? AND fm.h>0 GROUP BY c.id ORDER BY h DESC LIMIT ?`).all(month, n)
+        .map((r, i) => ({ place: i + 1, id: r.id, tag: r.tag, name: r.name, color: r.color, h: Math.floor(r.h * 10) / 10, n: r.n }));
+    } catch (e) { return []; }
+  }
+  function runClanAwards(t = now()) {
+    const prev = monthOf(new Date(monthOf(t) + "-01T00:00:00Z").getTime() - 24 * 3600e3 - 3 * 3600e3);
+    if (db.prepare("SELECT 1 FROM farm_clan_award WHERE month=? LIMIT 1").get(prev)) return 0;
+    const list = clanTop(prev, CLAN_AWARDS.length); if (!list.length) return 0;
+    return tx(() => {
+      list.forEach((c, i) => {
+        const ms = db.prepare(`SELECT u.id FROM clan_members m JOIN users u ON u.id=m.user_id JOIN farm_month fm ON fm.sid=u.steamid AND fm.month=? AND fm.h>0 WHERE m.clan_id=?`).all(prev, c.id);
+        const each = Math.floor(CLAN_AWARDS[i] / Math.max(1, ms.length));
+        for (const m of ms) addMoney(m.id, "tk", each, "farm_clan", "clan:" + c.id, { what: `Клановый пул фермы: ${i + 1} место [${c.tag}] за ${prev}` });
+        db.prepare("INSERT INTO farm_clan_award(month,place,clan_id,tag,name,h,prize,t) VALUES(?,?,?,?,?,?,?,?)").run(prev, i + 1, c.id, c.tag, c.name, c.h, CLAN_AWARDS[i], t);
+      });
+      return list.length;
     });
   }
   // топ майнеров месяца
@@ -186,13 +311,13 @@ function makeFarm({ db, tx, addMoney, bad, giveCos = () => {}, ownsCos = () => f
   // награды за прошлый месяц: топ-3 получают Хэши (один раз)
   function runAwards(t = now()) {
     const prev = monthOf(new Date(monthOf(t) + "-01T00:00:00Z").getTime() - 24 * 3600e3 - 3 * 3600e3);
-    if (db.prepare("SELECT 1 FROM farm_award WHERE month=?").get(prev)) return 0;
+    if (db.prepare("SELECT 1 FROM farm_award WHERE month=?").get(prev)) return runClanAwards(t);
     return tx(() => {
       const list = top(prev, 3);
       list.forEach((r, i) => { const f = getF(r.sid); f.hash += AWARDS[i]; putF(f); db.prepare("INSERT INTO farm_log(sid,kind,k,h,tk,t) VALUES(?,?,?,?,?,?)").run(r.sid, "award", prev + ":" + (i + 1), -AWARDS[i], 0, t); });
       db.prepare("INSERT INTO farm_award(month,t) VALUES(?,?)").run(prev, t);
       return list.length;
-    });
+    }) + runClanAwards(t);
   }
   // сводка для админа
   function adminStats(t = now()) {
@@ -208,6 +333,9 @@ function makeFarm({ db, tx, addMoney, bad, giveCos = () => {}, ownsCos = () => f
       market: db.prepare("SELECT k, COUNT(*) n FROM farm_log WHERE kind='market' GROUP BY k ORDER BY n DESC").all(),
       starters: one("SELECT COUNT(*) n FROM farm WHERE starter=1").n || 0,
       activeWeek: one("SELECT COUNT(*) n FROM farm WHERE last_mine>=?", since).n || 0,
+      net: { ...net(t), now: netNow(t) }, oc: one("SELECT COUNT(*) n FROM farm_gpu WHERE oc=1").n || 0,
+      psu: db.prepare("SELECT psu lv, COUNT(*) n FROM farm GROUP BY psu ORDER BY psu").all().map(r => ({ w: PSU[Math.min(PSU.length - 1, r.lv)].w, n: r.n })),
+      tasksToday: one("SELECT COUNT(*) n FROM farm_task WHERE day=? AND done=1 AND id<>'all'", mskDay(t)).n || 0,
     };
   }
   // для команды !farm в игре
@@ -216,7 +344,7 @@ function makeFarm({ db, tx, addMoney, bad, giveCos = () => {}, ownsCos = () => f
     const list = gpus(sid).filter(g => GPU.has(g.model));
     if (!list.length && !f.hash) return null;
     const boost = (f.boost_until || 0) > t ? BOOST_MULT : 1;
-    return { h: Math.floor(f.hash * 10) / 10, r: list.filter(g => g.used < LIFE_H).reduce((s, g) => s + GPU.get(g.model).rate, 0) * boost, d: Math.floor((f.day === mskDay(t) ? f.day_h : 0) * 10) / 10,
+    return { h: Math.floor(f.hash * 10) / 10, r: r2(list.filter(g => g.used < LIFE_H).reduce((s, g) => s + cardRate(g), 0) * boost * net(t).mult), d: Math.floor((f.day === mskDay(t) ? f.day_h : 0) * 10) / 10,
       m: f.last_mine && t - f.last_mine < 3 * 60e3 ? 1 : 0, g: list.length, b: list.filter(g => g.used >= LIFE_H).length, x: boost > 1 ? 1 : 0 };
   }
   // админ: выдать или списать Хэши (не ниже нуля); возвращает новый баланс
@@ -226,7 +354,8 @@ function makeFarm({ db, tx, addMoney, bad, giveCos = () => {}, ownsCos = () => f
     f.hash = r2(f.hash + delta); putF(f); log(sid, "admin", String(by).slice(0, 40) + ": " + String(reason).slice(0, 80), -delta);
     return f.hash;
   }
-  return { apply, minute, state, buy, adminHash, slot, cool, repair, sell, market, starter, top, runAwards, adminStats, brief, _act: act };
+  return { apply, minute, state, buy, adminHash, slot, cool, repair, sell, market, starter, top, clanTop, runAwards, adminStats, brief, oc, psu, tasks, net, _act: act };
 }
 
-module.exports = { AWARDS, makeFarm, GPUS, SHOP, LIFE_H, DAY_CAP, SLOT_PRICES, COOL_PRICE, REPAIR_H, BASE_SLOTS, TK_SLOTS, MAX_SLOTS, BOOST_MULT };
+module.exports = { AWARDS, CLAN_AWARDS, makeFarm, GPUS, SHOP, LIFE_H, DAY_CAP, SLOT_PRICES, COOL_PRICE, REPAIR_H, BASE_SLOTS, TK_SLOTS, MAX_SLOTS, BOOST_MULT,
+  OC_RATE, OC_WEAR, OC_WATT, PSU, NET_TARGET, NET_MIN, TASKS, TASK_REW, TASK_ALL, weekOf, tasksFor };

@@ -2,7 +2,7 @@
 // Ферма: покупка карт и слотов, майнинг только за активную игру, износ, лимит в сутки, ремонт и продажа. node test/farm.js
 const os = require("node:os"), path = require("node:path"), fs = require("node:fs");
 const { open, tx } = require("../lib/db");
-const { makeFarm, LIFE_H, DAY_CAP } = require("../lib/farm");
+const { makeFarm, LIFE_H, DAY_CAP, PSU, OC_RATE, TASK_REW, TASK_ALL, CLAN_AWARDS, tasksFor, weekOf } = require("../lib/farm");
 let fails = 0; const ok = (c, n, x) => { if (!c) fails++; console.log((c ? "  ok  " : "FAIL  ") + n + (c ? "" : " " + JSON.stringify(x))); };
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "tasher-farm-")), db = open(path.join(dir, "t.db"));
@@ -28,7 +28,9 @@ ok(F.state(u.steamid).hash === 0, "АФК не майнит");
 // активен: фраг каждые 5 минут
 for (let i = 0; i < 60; i++) { T += 60e3; if (i % 5 === 0) F.apply({ e: "kill", t: T, a: { sid: u.steamid }, v: { sid: "x" } }); F.minute([u.steamid], T); }
 const s1 = F.state(u.steamid);
-ok(Math.abs(s1.hash - 4.5) < 0.05, "час игры с RTX 3060 + GT 1030 = 4,5 Хэш", s1.hash);
+ok(Math.abs(s1.total - 4.5) < 0.05, "час игры с RTX 3060 + GT 1030 = 4,5 Хэш", s1.total);
+// 10.12 задания дня: rep1, m60, m120 — за час майнинга выполнено «Помайни час» (+10)
+ok(tasksFor("2026-12-10").map(q => q.id).join() === "rep1,m60,m120" && Math.abs(s1.hash - 4.5 - TASK_REW.medium) < 0.05, "задание «Помайни час» дало +10 Хэш", s1.hash);
 ok(s1.mining, "ферма помечена как работающая");
 ok(Math.abs(s1.gpus[0].used - 1) < 0.01, "износ — час на карту", s1.gpus[0].used);
 
@@ -40,11 +42,11 @@ db.prepare("UPDATE farm_gpu SET used=? WHERE model='gt1030'").run(LIFE_H);
 const g = F.state(u.steamid).gpus.find(x => x.k === "gt1030");
 ok(g.broken && g.repair === 15, "сломанная GT 1030 чинится за 15 Хэш", g);
 db.prepare("UPDATE farm SET hash=100 WHERE sid=?").run(u.steamid);
-F.repair(u, g.id); ok(!F.state(u.steamid).gpus.find(x => x.k === "gt1030").broken && F.state(u.steamid).hash === 85, "ремонт списывает Хэши");
+F.repair(u, g.id); ok(!F.state(u.steamid).gpus.find(x => x.k === "gt1030").broken && F.state(u.steamid).hash === 100 - 15 + TASK_REW.easy, "ремонт списывает Хэши, задание «Почини карту» даёт +5", F.state(u.steamid).hash);
 ok(throws(() => F.repair({ id: 2, steamid: "999" }, g.id), /не твоя/), "чужую карту не починить");
 
 // охлаждение и продажа
-F.cool(u); ok(F.state(u.steamid).cool && F.state(u.steamid).hash === 25, "охлаждение за 60 Хэш");
+F.cool(u); ok(F.state(u.steamid).cool && F.state(u.steamid).hash === 30, "охлаждение за 60 Хэш", F.state(u.steamid).hash);
 const before = tk(), id3060 = F.state(u.steamid).gpus.find(x => x.k === "rtx3060").id;
 const r = F.sell(u, id3060);
 ok(r.got > 0 && r.got < 600 && tk() === before + r.got, "продажа возвращает до 40% цены", r);
@@ -56,9 +58,9 @@ F.market(u, "nk_hash"); ok(owned.has("nk_hash") && F.state(u.steamid).hash === 1
 ok(throws(() => F.market(u, "nk_hash"), /Уже есть/), "второй раз не купить");
 ok(throws(() => F.market(u, "slot7"), /слоты 3–6/), "7-й слот — после слотов за ТК");
 F.market(u, "elite3"); ok(grants.length === 1 && grants[0][1] === "ELITE" && grants[0][2] === 3, "ELITE на 3 дня", grants);
-F.market(u, "boost"); const bs = F.state(u.steamid); ok(bs.boostUntil > T, "разгон включён");
-const h0 = bs.hash; for (let i = 0; i < 60; i++) { T += 60e3; if (i % 5 === 0) F.apply({ e: "kill", t: T, a: { sid: u.steamid }, v: { sid: "x" } }); F.minute([u.steamid], T); }
-ok(Math.abs(F.state(u.steamid).hash - h0 - 1.5) < 0.15, "разгон ×1,5 (GT 1030: 1,5 Хэш за час)", F.state(u.steamid).hash - h0);
+F.market(u, "boost"); const bs = F.state(u.steamid); ok(bs.boostUntil > T, "турбо включено");
+const h0 = bs.total; for (let i = 0; i < 60; i++) { T += 60e3; if (i % 5 === 0) F.apply({ e: "kill", t: T, a: { sid: u.steamid }, v: { sid: "x" } }); F.minute([u.steamid], T); }
+ok(Math.abs(F.state(u.steamid).total - h0 - 1.5) < 0.15, "турбо ×1,5 (GT 1030: 1,5 Хэш за час)", F.state(u.steamid).total - h0);
 // стартовая карта, топ месяца, награды, сводка, данные для игры
 { db.prepare("INSERT INTO users(id,steamid,name,tk,rub,created_at,last_login) VALUES(2,'766','B',0,0,?,?)").run(T, T);
   const u2 = { id: 2, steamid: "766" };
@@ -73,5 +75,52 @@ ok(Math.abs(F.state(u.steamid).hash - h0 - 1.5) < 0.15, "разгон ×1,5 (GT 
   const h1 = F.state(u.steamid).hash;
   const NEXT = Date.UTC(2027, 0, 1, 12); ok(F.runAwards(NEXT) === 2 && Math.abs(F.state(u.steamid).hash - h1 - 500) < 0.2, "топ-1 месяца получил 500 Хэш");
   ok(F.runAwards(NEXT) === 0, "награды месяца выдаются один раз"); }
+
+// ===== ферма 2 =====
+const play = (sid, min) => { for (let i = 0; i < min; i++) { T += 60e3; if (i % 5 === 0) F.apply({ e: "kill", t: T, a: { sid }, v: { sid: "x" } }); F.minute([sid], T); } };
+{ // блок питания и разгон
+  db.prepare("INSERT INTO users(id,steamid,name,tk,rub,created_at,last_login) VALUES(3,'767','C',100000,0,?,?)").run(T, T);
+  const u3 = { id: 3, steamid: "767" };
+  F.buy(u3, "rtx5090"); ok(F.state(u3.steamid).power.used === 575 && F.state(u3.steamid).power.cap === PSU[0].w, "RTX 5090 ест 575 Вт из 600", F.state(u3.steamid).power);
+  ok(throws(() => F.buy(u3, "rtx3060"), /Не хватит питания/), "вторая мощная карта не влезает в 600 Вт");
+  const gid = F.state(u3.steamid).gpus[0].id;
+  ok(throws(() => F.oc(u3, gid), /разгона нужно ещё 173 Вт/), "разгон тоже упирается в питание");
+  ok(throws(() => F.psu(u3), /Не хватает/), "блок питания — за Хэши");
+  db.prepare("UPDATE farm SET hash=1000 WHERE sid=?").run(u3.steamid);
+  F.psu(u3); ok(F.state(u3.steamid).power.cap === 1000 && F.state(u3.steamid).hash === 850, "блок 1000 Вт за 150 Хэш");
+  F.oc(u3, gid); const so = F.state(u3.steamid); ok(so.gpus[0].oc && so.gpus[0].w === 748 && Math.abs(so.gpus[0].rate - 12 * OC_RATE) < 0.01, "разгон: 748 Вт и 15,6 в час", so.gpus[0]);
+  const tot = so.total, used = so.gpus[0].used; play(u3.steamid, 60);
+  const sa = F.state(u3.steamid);
+  ok(Math.abs(sa.total - tot - 15.6) < 0.1, "час с разгоном = 15,6 Хэш", sa.total - tot);
+  ok(Math.abs(sa.gpus[0].used - used - 2) < 0.02, "разгон изнашивает вдвое быстрее", sa.gpus[0].used - used);
+  F.oc(u3, gid); ok(!F.state(u3.steamid).gpus[0].oc, "разгон выключается");
+  // старая ферма с перегрузом: блок ставится сам
+  db.prepare("INSERT INTO farm_gpu(sid,model,used,created_at) VALUES('767','rtx5090',0,?)").run(T);
+  makeFarm({ db, tx: fn => tx(db, fn), addMoney, bad, now: () => T });
+  ok(F.state(u3.steamid).power.cap >= 1150, "старым фермам с перегрузом блок ставится бесплатно", F.state(u3.steamid).power); }
+{ // задания фермы
+  const day = new Date(T + 3 * 3600e3).toISOString().slice(0, 10), st = F.tasks("767", T);
+  ok(st.list.length === 3 && st.list.map(q => q.lv).join() === "easy,medium,hard", "три задания фермы на день", st);
+  ok(st.list.every(q => q.id === tasksFor(day)[["easy", "medium", "hard"].indexOf(q.lv)].id), "задания одинаковые для всех и берутся по дню"); }
+{ // сложность сети
+  const wk = weekOf(T), next = T + 7 * 864e5;
+  db.prepare("INSERT INTO farm_week(week,base) VALUES(?,?) ON CONFLICT(week) DO UPDATE SET base=excluded.base").run(wk, 16000);
+  ok(F.net(T).mult === 1, "на этой неделе множитель по прошлой неделе", F.net(T));
+  ok(F.net(next).mult === 0.5 && F.net(next).prev === 16000, "вдвое больше цели — следующая неделя ×0,5", F.net(next));
+  db.prepare("UPDATE farm_week SET base=? WHERE week=?").run(10000, wk);
+  const G = makeFarm({ db, tx: fn => tx(db, fn), addMoney, bad, now: () => T });
+  ok(G.net(next).mult === 0.8, "10 000 при цели 8 000 — ×0,8", G.net(next));
+  db.prepare("UPDATE farm_week SET base=? WHERE week=?").run(1e6, wk);
+  ok(makeFarm({ db, tx: fn => tx(db, fn), addMoney, bad, now: () => T }).net(next).mult === 0.5, "ниже ×0,5 не падает"); }
+{ // клановый пул
+  db.prepare("INSERT INTO clans(id,name,tag,color,leader_id,created_at) VALUES(1,'Alpha','ALP','#b5e853',1,?)").run(T);
+  for (const id of [1, 2]) db.prepare("INSERT INTO clan_members(clan_id,user_id,joined_at) VALUES(1,?,?)").run(id, T);
+  const ct = F.clanTop(undefined, 5); ok(ct.length === 1 && ct[0].tag === "ALP" && ct[0].n === 2 && ct[0].h > 0, "клановый пул: сумма Хэшей участников", ct);
+  const tk1 = tk(), tk2 = db.prepare("SELECT tk FROM users WHERE id=2").get().tk;
+  const MAR = Date.UTC(2027, 1, 1, 12); // декабрьский пул уже выдан выше (январь) — проверяем январь
+  db.prepare("INSERT INTO farm_month(sid,month,h) VALUES('765','2027-01',5),('766','2027-01',3)").run();
+  ok(F.runAwards(MAR) >= 1, "итоги пула месяца");
+  ok(tk() - tk1 === CLAN_AWARDS[0] / 2 && db.prepare("SELECT tk FROM users WHERE id=2").get().tk - tk2 === CLAN_AWARDS[0] / 2, "приз клана делится поровну между майнившими");
+  ok(F.runAwards(MAR) === 0, "пул выдаётся один раз"); }
 console.log(fails ? `\nФерма: ошибок ${fails}` : "\nФерма: майнинг, износ, лимит, ремонт и продажа работают");
 process.exit(fails ? 1 : 0);
