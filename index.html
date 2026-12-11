@@ -7828,7 +7828,7 @@ function wpCard(it){const own=!!COS.own[it.id],till=own&&COS.until&&COS.until[it
    <div class="md-in"><span class="md-rar">${wpRar(it)}</span><span class="wpc-base">${esc(it.base||"")}</span><b class="md-n">${esc(it.n)}</b>${till?`<span class="md-left">${mdlLeft(till)}</span>`:""}${btn}</div></article>`}
 const W_CATS_S=["wknife","wpistol","wgun"];
 // все модели оружия одной сеткой, как персонажи: от дорогих к дешёвым (ножи, затем винтовки, ПП и пистолеты)
-function drawWeapons(){const L=CI.filter(x=>W_CATS_S.includes(x.cat)).sort(wpSort);
+function drawWeapons(){const L=CI.filter(x=>W_CATS_S.includes(x.cat)&&x.ex!=="Крипторынок").sort(wpSort); // модели с Крипторынка в магазине не показываем
   return L.length?`<div class="md-head"><span>Модель появится, когда возьмёшь это оружие в руки</span></div><div class="md-grid">${L.map(wpCard).join("")}</div>`:`<p class="wp-note">Моделей оружия пока нет.</p>`}
 async function wpEquip(it,slot){if(!needLogin())return;const on=COS.eq[slot]===it.id;
   if(!SRV){if(on)delete COS.eq[slot];else COS.eq[slot]=it.id;cosSave();keepScroll(drawModels);return}

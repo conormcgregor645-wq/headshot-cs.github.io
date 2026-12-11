@@ -336,7 +336,7 @@ get("/api/game/wallet", ctx => {
   const st = CTL.statuses().find(x => x.sid === sid);
   const pass = ps.season ? { n: ps.season.n, to: ps.season.to, max: ps.levels, need: ps.xpLevel, cap: ps.dayCap,
     lv: ps.me ? ps.me.lv : 0, into: ps.me ? ps.me.into : 0, prem: !!(ps.me && ps.me.prem), today: ps.me ? ps.me.today : 0, un: ps.me ? ps.me.unclaimed : 0 } : null;
-  return { account: !!u, tk: u ? u.tk : 0, rub: u ? u.rub : 0, pending: e.pending, today: e.base, cap: e.cap, mult: e.mult, tier: st ? st.t : "", stkDisc: stkDisc(sid), pass, now: now() };
+  return { account: !!u, tk: u ? u.tk : 0, rub: u ? u.rub : 0, pending: e.pending, today: e.base, cap: e.cap, mult: e.mult, tier: st ? st.t : "", stkDisc: stkDisc(sid), pass, ...(fb => ({ hash: fb.h, hashRate: fb.r }))(FARM.brief(sid) || { h: 0, r: 0 }), now: now() };
 });
 // модели игрока: купленные (со сроком) и модели привилегии; надетая — eq
 get("/api/game/models", ctx => {

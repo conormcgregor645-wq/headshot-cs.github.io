@@ -465,6 +465,7 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
                 SetVar(ent, p, st, "stbarl", $"За игру сегодня: {Num(d.Today)} из {Num(d.Cap)} ТК");
                 rows.Add(("На сайте", d.Account ? $"{Num(d.Tk)} ТК" : "нет аккаунта"));
                 if (d.Pending > 0) rows.Add(("Ждут зачисления", $"{Num(d.Pending)} ТК"));
+                rows.Add(("Хэши (ферма)", d.HashRate > 0 ? $"{Num((long)Math.Floor(d.Hash))} · +{d.HashRate.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture)} в час" : $"{Num((long)Math.Floor(d.Hash))}"));
                 rows.Add(("Множитель за игру", d.Mult == 1 ? "×1" : $"×{d.Mult.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)}"));
                 if (d.Account) rows.Add(("Баланс в рублях", $"{Num(d.Rub)} ₽"));
                 if (d.StkDisc > 0) rows.Add(("Скидка на наклейки", $"{d.StkDisc}%"));
