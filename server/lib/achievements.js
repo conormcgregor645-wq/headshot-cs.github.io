@@ -107,6 +107,13 @@ const DEFS = [
   ["Поддержка проекта", "buyTier", 1, 6],
   ["Модник", "cos", 5, 10],
   ["Азарт", "cases", 100, 20],
+  // ферма (lib/farm.js)
+  ["Первый блок", "fmtotal", 1, 30],
+  ["Майнер", "fmtotal", 1000, 8],
+  ["Криптомагнат", "fmtotal", 10000, 1],
+  ["Флагман", "fm5090", 1, 6],
+  ["Полная стойка", "fmrack", 7, 4],
+  ["Мастер на все руки", "fmrep", 10, 12],
 ].map(([n, m, t, pct]) => ({ n, m, t, pct, tk: tkFor(pct) }));
 // «Легенда сервера» — все остальные достижения (проверяется после них)
 const LEGEND = { n: "Легенда сервера", m: "all", t: DEFS.length, pct: 0.4, tk: tkFor(0.4) };
@@ -123,6 +130,7 @@ function value(m, s) {
     case "king": return s.king ? 1 : 0;
     case "top10": case "fb": case "ace": case "earn": case "quests": case "passlv": case "passprem":
     case "clan": case "clanOwner": case "clanChamp": case "buyTier": case "cos": case "cases": case "all":
+    case "fmtotal": case "fm5090": case "fmrack": case "fmrep":
       return s.x[m] || 0;
     default: return s.z[m] || 0; // k, hs, a, rp, rw, pl, df
   }
@@ -146,6 +154,11 @@ function makeAchievements({ db, tx, addMoney, PTS, now = Date.now, log = console
       quests: one("SELECT COUNT(*) v FROM quest_prog WHERE sid=? AND done=1", sid).v || 0,
       passlv: Math.min(50, Math.floor((pass.xp || 0) / 2000)), passprem: pass.prem ? 1 : 0,
       buyTier: one("SELECT 1 v FROM grants WHERE sid=? AND src='shop' LIMIT 1", sid).v ? 1 : 0,
+      // ферма: намайнено всего, была ли RTX 5090, карт в стойке сейчас, сколько раз чинил
+      fmtotal: Math.floor(one("SELECT total_h v FROM farm WHERE sid=?", sid).v || 0),
+      fm5090: one("SELECT 1 v FROM farm_gpu WHERE sid=? AND model='rtx5090' LIMIT 1", sid).v || one("SELECT 1 v FROM farm_log WHERE sid=? AND kind='gpu' AND k='rtx5090' LIMIT 1", sid).v ? 1 : 0,
+      fmrack: one("SELECT COUNT(*) v FROM farm_gpu WHERE sid=?", sid).v || 0,
+      fmrep: one("SELECT COUNT(*) v FROM farm_log WHERE sid=? AND kind='repair'", sid).v || 0,
     };
     if (u) {
       const cm = one("SELECT clan_id FROM clan_members WHERE user_id=?", u).clan_id;

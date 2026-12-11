@@ -268,6 +268,12 @@ function open(file) {
      CREATE TABLE farm_log(id INTEGER PRIMARY KEY AUTOINCREMENT, sid TEXT NOT NULL, kind TEXT NOT NULL, k TEXT NOT NULL DEFAULT '', h REAL NOT NULL DEFAULT 0, tk INTEGER NOT NULL DEFAULT 0, t INTEGER NOT NULL);
      CREATE INDEX farm_log_t ON farm_log(t);
      CREATE TABLE farm_award(month TEXT PRIMARY KEY, t INTEGER NOT NULL);`,
+    // 31: ферма 2 — разгон карты, блок питания, сложность сети по неделям, задания фермы, клановый пул
+    `ALTER TABLE farm_gpu ADD COLUMN oc INTEGER NOT NULL DEFAULT 0;
+     ALTER TABLE farm ADD COLUMN psu INTEGER NOT NULL DEFAULT 0;
+     CREATE TABLE farm_week(week TEXT PRIMARY KEY, base REAL NOT NULL DEFAULT 0);
+     CREATE TABLE farm_task(sid TEXT NOT NULL, day TEXT NOT NULL, id TEXT NOT NULL, prog REAL NOT NULL DEFAULT 0, done INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(sid, day, id));
+     CREATE TABLE farm_clan_award(month TEXT NOT NULL, place INTEGER NOT NULL, clan_id INTEGER NOT NULL, tag TEXT NOT NULL, name TEXT NOT NULL, h REAL NOT NULL, prize INTEGER NOT NULL, t INTEGER NOT NULL, PRIMARY KEY(month, place));`,
   ];
   for (let v = ver; v < MIG.length; v++) {
     db.exec("BEGIN");
