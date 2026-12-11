@@ -4434,8 +4434,6 @@ span.przc.przc.god{background:none!important;-webkit-background-clip:initial;bac
 .fm-tasks .qx-sh a{color:#3de0ff;font-weight:700}
 .qx-rw.fm-rw{color:#3de0ff}
 .fm-spec{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:600;color:var(--muted);margin-top:-6px}
-.fm-slot.oc .fm-info span{color:#ff8a3d}
-.fm-slot.oc .fm-wear i{background:#ff8a3d}
 .fm-oc{display:inline-flex;align-items:center;gap:8px;padding:6px 4px;border:0;background:none;color:var(--muted);font:inherit;font-size:13px;font-weight:800;cursor:pointer;margin-right:auto}
 .fm-oc i{position:relative;width:30px;height:18px;border-radius:99px;background:rgba(255,255,255,.12);transition:background .2s ease}
 .fm-oc i::after{content:"";position:absolute;top:3px;left:3px;width:12px;height:12px;border-radius:50%;background:#c9cdc4;transition:transform .2s cubic-bezier(.23,1,.32,1),background .2s ease}
@@ -4455,11 +4453,89 @@ span.przc.przc.god{background:none!important;-webkit-background-clip:initial;bac
 .fmt-cn small{font-size:12px;color:var(--muted);font-weight:600;display:inline-flex;align-items:baseline;gap:2px}
 @media (max-width:640px){.fm-net{grid-template-columns:auto minmax(0,1fr);gap:10px 14px}.fm-net-w{grid-column:1/-1}.fm-net-m{font-size:28px;min-width:0}}
 @media (prefers-reduced-motion:reduce){.fm-oc i,.fm-oc i::after{transition:none}}
-.fm-slot.on{grid-template-rows:auto auto auto 1fr}
-.fm-slot.on .fm-gpu{grid-row:1/5}
-.fm-slot.on .fm-acts{grid-column:2}
-@media (max-width:560px){.fm-slot.on .fm-gpu{grid-row:1/3}.fm-slot.on .fm-acts,.fm-slot.on .fm-wear{grid-column:1/-1}.fm-spec{grid-column:1/-1;margin-top:0}}
 .fm-tasks .qx-rw,.fm-tasks .qx-rw.fm-rw{color:#3de0ff!important}
+
+/* ===== ферма 3: сводка, карточки карт в стойке и в каталоге ===== */
+/* сводка: мощность крупно, питание с полосой по картам, остальное списком */
+.fm-sum{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.5fr) minmax(0,1fr);gap:0;margin:4px 0 30px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fm-sum>*{padding:20px 26px;min-width:0}.fm-sum>:first-child{padding-left:0}.fm-sum>:last-child{padding-right:0}
+.fm-sum>*+*{border-left:1px solid var(--line)}
+.fm-sum small,.fm-sum dt{font-size:12px;font-weight:700;color:var(--muted)}
+.fm-sum-a{display:flex;flex-direction:column;gap:6px}
+.fm-sum-a b{display:flex;align-items:baseline;gap:8px;font-family:var(--f-display);font-style:italic;font-weight:900;font-size:40px;line-height:1;color:#3de0ff;font-variant-numeric:tabular-nums}
+.fm-sum-a b em{font-style:normal;font-family:var(--f-body);font-size:13px;font-weight:700;color:var(--muted)}
+.fm-sum-a span{font-size:13px;font-weight:600;color:var(--muted)}
+.fm-sum-p{display:flex;flex-direction:column;gap:12px;justify-content:center}
+.fm-sum-ph{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.fm-sum-ph span{font-size:14px;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}.fm-sum-ph b{color:var(--fg);font-weight:800;font-size:16px}
+.fm-pw{display:flex;gap:2px;height:10px;border-radius:3px;background:rgba(255,255,255,.06);overflow:hidden}
+.fm-pw i{display:block;height:100%;background:var(--gc);opacity:.85;transition:width .5s cubic-bezier(.23,1,.32,1)}
+.fm-pw i.oc{background:repeating-linear-gradient(135deg,var(--gc) 0 5px,color-mix(in srgb,var(--gc) 55%,#000) 5px 8px)}
+.fm-sum-pf{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;color:var(--muted);font-weight:600;flex-wrap:wrap}
+.fm-sum-l{margin:0;display:flex;flex-direction:column;justify-content:center}
+.fm-sum-l>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:5px 0}
+.fm-sum-l dd{margin:0;display:inline-flex;align-items:baseline;gap:2px;font-weight:800;font-variant-numeric:tabular-nums;text-align:right}
+.fm-ok{color:#3de0ff;font-weight:700;font-size:13px}
+/* текстовые кнопки фермы */
+.fm-tb{display:inline-flex;align-items:baseline;gap:4px;padding:7px 12px;border:1px solid rgba(255,255,255,.1);border-radius:9px;background:none;color:var(--fg);font:inherit;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap;transition:background .15s ease,border-color .15s ease,transform .1s ease}
+.fm-tb:hover{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.2)}.fm-tb:active{transform:scale(.97)}
+.fm-tb.mute{border-color:transparent;color:var(--muted)}.fm-tb.mute:hover{color:var(--fg)}
+.fm-tb.hot{background:#3de0ff;border-color:#3de0ff;color:#04161b}
+.fm-sum-l .fm-tb{padding:4px 10px}
+/* стойка без «коробки в коробке» */
+.fm-rack{background:none!important;border:0!important;padding:0!important;gap:14px!important;box-shadow:none!important}
+.fm-slot.on{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:16px;border-radius:14px;border:1px solid var(--line);background:var(--panel)!important;align-items:stretch}
+.fm-slot.on .fm-gpu{grid-row:auto;align-self:stretch;aspect-ratio:auto;min-height:128px;border:0;border-radius:10px;box-shadow:none!important;animation:none}
+.fm-slot.on .fm-gpu::after{display:none}
+.fm-sb{display:flex;flex-direction:column;gap:12px;min-width:0}
+.fm-sh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.fm-sh b{font-family:var(--f-display);font-style:italic;font-weight:900;font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fm-sh b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--gc);margin-right:9px;vertical-align:.12em}
+.fm-state{font-size:12px;font-weight:700;color:var(--muted);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.fm-state::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.fm-state.live{color:#3de0ff}.fm-state.bad{color:#ff4d6d}
+.fm-specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0}
+.fm-specs dt{font-size:11px;font-weight:700;color:var(--muted);margin-bottom:3px}
+.fm-specs dd{margin:0;font-weight:800;font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fm-specs dd small{font-size:11px;font-weight:700;color:var(--muted);margin-left:4px}
+.fm-specs dd.oc{color:#ff8a3d}
+.fm-slot.on .fm-wear{height:3px;border-radius:2px}
+.fm-slot.on .fm-wear i{background:#3de0ff}
+.fm-slot.on .fm-wear.low i{background:#ff8a3d}
+.fm-slot.oc .fm-wear i{background:#ff8a3d}
+.fm-slot.on .fm-acts{display:flex;align-items:center;gap:4px;margin-top:auto;flex-wrap:wrap}
+.fm-slot.on .fm-acts .fm-state{margin-right:auto}
+.fm-sh .fm-oc{margin:0;padding:0;flex:none}
+.fm-c .fm-c-p>span{white-space:nowrap;font-size:12px}
+.fm-slot.on .fm-tb{padding:6px 10px}
+.fm-oc em{font-style:normal;color:#ff8a3d;font-weight:800}
+.fm-slot.broken{border-color:rgba(255,77,109,.35)}
+.fm-slot.empty,.fm-slot.lock{min-height:162px}
+/* каталог: картинка сверху, данные и цена снизу */
+.fm-cat{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:14px!important}
+@media (max-width:1280px){.fm-cat{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+.fm-c{display:flex!important;flex-direction:column;aspect-ratio:auto!important;padding:0!important;border:1px solid var(--line)!important;border-radius:14px!important;background:var(--panel)!important;box-shadow:none!important;overflow:hidden;cursor:pointer;color:var(--fg);font:inherit;text-align:left;transition:border-color .2s ease,transform .2s cubic-bezier(.23,1,.32,1)!important}
+.fm-c::before{display:none!important}
+.fm-c:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--gc) 45%,var(--line))!important}
+.fm-c-img{display:block;aspect-ratio:16/10;overflow:hidden;background:#050605}
+.fm-c-img img{position:static!important;display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.23,1,.32,1)}
+.fm-c:hover .fm-c-img img{transform:scale(1.04)}
+.fm-c .fm-c-tx{position:static!important;display:flex;flex-direction:column;gap:4px;padding:12px 14px 0}
+.fm-c .fm-c-tx b{font-family:var(--f-display);font-style:italic;font-weight:900;font-size:17px!important;text-shadow:none!important}
+.fm-c-sp{display:flex;gap:10px;font-size:12px;font-weight:700;color:var(--muted)}
+.fm-c-sp>span:first-child{color:#3de0ff}
+.fm-c.nopw .fm-cw{color:#ff8a3d}
+.fm-c .fm-c-p{position:static!important;display:flex!important;justify-content:space-between;align-items:baseline;margin:12px 14px 14px;padding:10px 0 0!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;background:none!important;backdrop-filter:none!important;font-size:13px;font-weight:700;color:var(--muted)}
+.fm-c .fm-c-p b{display:inline-flex;align-items:baseline;gap:2px;color:var(--fg);font-weight:900;font-size:16px}
+.fm-c:hover .fm-c-p>span,.fm-c.arm .fm-c-p>span{color:var(--accent)}
+.fm-c.arm{border-color:var(--accent)!important}
+.fm-c:disabled{cursor:not-allowed;opacity:.55;transform:none}
+@media (max-width:860px){.fm-sum{grid-template-columns:1fr 1fr}.fm-sum-l{grid-column:1/-1;border-left:0!important;border-top:1px solid var(--line);padding-left:0!important;padding-right:0!important}.fm-sum-p{padding-right:0}}
+@media (max-width:560px){.fm-sum{grid-template-columns:1fr}.fm-sum>*{padding:16px 0!important;border-left:0!important}.fm-sum>*+*{border-top:1px solid var(--line)}
+  .fm-slot.on{grid-template-columns:110px minmax(0,1fr);gap:12px;padding:12px}.fm-slot.on .fm-gpu{min-height:0;aspect-ratio:3/2;align-self:start}
+  .fm-specs{grid-column:1/-1}.fm-sb{display:contents}.fm-sh{grid-column:2;flex-direction:column;align-items:flex-start;gap:6px}.fm-slot.on .fm-acts .fm-state{flex-basis:100%;margin:0 0 2px}.fm-slot.empty,.fm-slot.lock{min-height:72px}.fm-specs,.fm-slot.on .fm-wear,.fm-slot.on .fm-acts{grid-column:1/-1}
+  .fm-cat{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.fm-c .fm-c-tx{padding:10px 10px 0}.fm-c .fm-c-p{margin:10px}.fm-c-sp{flex-direction:column;gap:2px}}
+@media (prefers-reduced-motion:reduce){.fm-c,.fm-c-img img,.fm-pw i{transition:none!important}}
 </style>
 </head>
 <body>
@@ -6569,11 +6645,6 @@ function fmTasksHtml(f,where){const T=f&&f.tasks;if(!T)return"";const g=!(f.gpus
     <div class="qx-top"><span class="qx-lv">${FM_LV[x.lv]}</span><span class="qx-rw fm-rw">+${x.rew}${HSI}</span></div><b class="qx-n">${esc(x.n)}</b>
     <div class="qx-foot"><div class="qx-bar"><i></i></div><span class="qx-pg">${dn?"Готово":`${logged?x.prog:0} / ${x.goal}${x.goal>1?" мин":""}`.replace(" / 1 мин"," / 1")}</span></div></article>`}).join("")}</div>
    ${where==="quests"?`<p class="qx-wn">Все три задания фермы за день — ещё +${T.all}${HSI}${T.allDone&&logged?" (уже получено)":""}.</p>`:T.allDone&&logged?'<p class="fm-note">Все задания фермы на сегодня выполнены. Новые — в полночь по Москве.</p>':""}</section>`}
-// сложность сети: строка под показателями
-function fmNetHtml(f){const n=f.net;if(!n)return"";const pct=Math.min(100,Math.round((n.now||0)/n.target*100)),low=n.mult<1;
-  return`<div class="fm-net${low?" low":""}"><span class="fm-net-m">×${fmR(n.mult)}</span><div class="fm-net-tx"><b>Сложность сети</b>
-   <span>${low?`На прошлой неделе сеть намайнила ${fmt(n.prev)} Хэш при норме ${fmt(n.target)}, поэтому добыча сейчас ниже.`:`Добыча полная. Если за неделю вся сеть намайнит больше ${fmt(n.target)} Хэш, на следующей неделе добыча снизится (не ниже ×${fmR(n.min)}).`}</span></div>
-   <div class="fm-net-w"><small>Эта неделя</small><b>${fmt(n.now||0)} <em>/ ${fmt(n.target)}</em></b><span class="fm-bar"><i style="width:${pct}%"></i></span></div></div>`}
 const fmCat=k=>FM&&FM.catalog.find(g=>g.k===k);
 function fmGpu(k){const c=fmCat(k);return`<div class="fm-gpu" style="--gc:${FM_C[k]}"><img src="img/farm/${k}.webp?v=1" alt="${c?c.n:""}" loading="lazy" decoding="async" width="768" height="512"></div>`}
 function fmTop(f){const L=FMTOP?FMTOP.list:null,aw=FMTOP?FMTOP.awards:[500,300,150],me=r=>logged&&r.sid===ME.steamid?" me":"";
@@ -6591,7 +6662,7 @@ function fmTop(f){const L=FMTOP?FMTOP.list:null,aw=FMTOP?FMTOP.awards:[500,300,1
    ${L.length>3?`<ol class="fmt-rows" start="4">${L.slice(3).map(r=>`<li class="${me(r)}"><span>${r.place}</span><b>${esc(r.n)}</b><span class="fmt-h">${fmH(r.h)}${HSI}</span></li>`).join("")}</ol>`:""}
    <p class="fm-note">Награды топ-3 приходят 1-го числа. Ты в этом месяце: <b>${fmH(f.month||0)}${HSI}</b></p>`}
 function fmAdmHtml(){const a=FMADM;if(!a)return'<div class="fm-note">Открой, чтобы загрузить…</div>';const n=k=>(fmCat(k)||{n:k}).n;
-  return`<div class="fma-g"><div><small>Ферм</small><b>${fmt(a.farms)}</b></div><div><small>Майнили за неделю</small><b>${fmt(a.activeWeek)}</b></div><div><small>Стартовых карт</small><b>${fmt(a.starters)}</b></div><div><small>Намайнено всего</small><b>${fmt(a.minedTotal)}${HSI}</b></div><div><small>За месяц</small><b>${fmt(a.minedMonth)}${HSI}</b></div><div><small>Лежит на балансах</small><b>${fmt(a.onBalances)}${HSI}</b></div><div><small>Потрачено Хэшей</small><b>${fmt(a.hashSpent)}${HSI}</b></div><div><small>ТК на ферму всего</small><b>${fmt(a.tkSpent)}${TKI}</b></div><div><small>ТК за неделю</small><b>${fmt(a.tkWeek)}${TKI}</b></div>${a.net?`<div><small>Сеть: эта неделя / норма</small><b>${fmt(a.net.now)} / ${fmt(a.net.target)}</b></div><div><small>Множитель сети</small><b>×${fmR(a.net.mult)}</b></div>`:""}<div><small>Карт в разгоне</small><b>${fmt(a.oc||0)}</b></div><div><small>Заданий фермы сегодня</small><b>${fmt(a.tasksToday||0)}</b></div></div>
+  return`<div class="fma-g"><div><small>Ферм</small><b>${fmt(a.farms)}</b></div><div><small>Майнили за неделю</small><b>${fmt(a.activeWeek)}</b></div><div><small>Стартовых карт</small><b>${fmt(a.starters)}</b></div><div><small>Намайнено всего</small><b>${fmt(a.minedTotal)}${HSI}</b></div><div><small>За месяц</small><b>${fmt(a.minedMonth)}${HSI}</b></div><div><small>Лежит на балансах</small><b>${fmt(a.onBalances)}${HSI}</b></div><div><small>Потрачено Хэшей</small><b>${fmt(a.hashSpent)}${HSI}</b></div><div><small>ТК на ферму всего</small><b>${fmt(a.tkSpent)}${TKI}</b></div><div><small>ТК за неделю</small><b>${fmt(a.tkWeek)}${TKI}</b></div><div><small>Вся сеть за неделю</small><b>${fmH(a.week||0)}${HSI}</b></div><div><small>Карт в разгоне</small><b>${fmt(a.oc||0)}</b></div><div><small>Заданий фермы сегодня</small><b>${fmt(a.tasksToday||0)}</b></div></div>
    <div class="fma-l"><div><b>Карты</b>${a.gpus.map(g=>`<span>${n(g.k)}: ${g.n}${g.broken?` (сломано ${g.broken})`:""}</span>`).join("")||"<span>нет</span>"}</div>${a.psu?`<div><b>Блоки питания</b>${a.psu.map(x=>`<span>${x.w} Вт: ${x.n}</span>`).join("")}</div>`:""}<div><b>Крипторынок</b>${a.market.map(m=>`<span>${esc(((FM&&FM.shop||[]).find(s=>s.k===m.k)||{n:m.k}).n)}: ${m.n}</span>`).join("")||"<span>покупок нет</span>"}</div></div>`}
 function fmMarket(f){const me=logged?ME.n:"Player";
   const pv={bd_miner:'<span class="mb-miner">⛏ Майнер</span>',nk_hash:`<b class="fmk-nk">${esc(me)}</b>`,fr_chip:`<i class="av fr fr-chip fmk-av">${esc(ini(me))}</i>`,pt_hash:'<span class="fmk-trl"><i></i></span>',
@@ -6613,14 +6684,16 @@ function drawFarm(first){const el=$("fmBody");if(!el)return;
   const f=FM,used=f.gpus.length,life=f.life;
   const slot=i=>{
     const g=f.gpus[i];
-    if(g){const c=fmCat(g.k),left=Math.max(0,life-g.used),pct=Math.round(left/life*100);
+    if(g){const c=fmCat(g.k),left=Math.max(0,life-g.used),pct=Math.round(left/life*100),st=g.broken?["bad","Сломана"]:f.mining?["live","Майнит"]:["","Ждёт игры"];
       return`<article class="fm-slot on${g.broken?" broken":""}${g.oc?" oc":""}${f.mining&&!g.broken?" spin":""}" style="--gc:${FM_C[g.k]}">
-        <span class="fm-led" aria-hidden="true"></span>${fmGpu(g.k)}
-        <div class="fm-info"><b>${c.n}</b><span>${fmR(g.rate||c.rate)}${HSI}<small>/ час</small></span></div>
-        <div class="fm-spec"><span>${g.w||c.w} Вт</span><span>ресурс ${Math.ceil(left)} ч${g.oc?" · износ ×2":""}</span></div>
-        <div class="fm-wear" title="Ресурс: ${Math.ceil(left)} ч игры"><i style="width:${pct}%"></i></div>
-        <div class="fm-acts"><button type="button" class="fm-oc${g.oc?" on":""}" data-fmoc="${g.id}" aria-pressed="${!!g.oc}" title="Разгон: +30% добычи, износ ×2, питание ×1,3"><i aria-hidden="true"></i>Разгон</button>${g.repair?`<button type="button" class="fm-b${g.broken?" hot":""}" data-fmrep="${g.id}">${g.broken?"Починить":"Ремонт"} · ${g.repair}${HSI}</button>`:""}<button type="button" class="fm-b ghost" data-fmsell="${g.id}">${g.sell?`Продать · ${fmt(g.sell)}${TKI}`:"Убрать"}</button></div>
-        ${g.broken?'<span class="fm-tag">Сломана</span>':""}</article>`}
+        ${fmGpu(g.k)}
+        <div class="fm-sb">
+          <header class="fm-sh"><b>${c.n}</b><button type="button" class="fm-oc${g.oc?" on":""}" data-fmoc="${g.id}" aria-pressed="${!!g.oc}" title="Разгон: +30% добычи, износ ×2, питание ×1,3"><i aria-hidden="true"></i>Разгон${g.oc?" <em>+30%</em>":""}</button></header>
+          <dl class="fm-specs"><div><dt>Добыча</dt><dd class="${g.oc?"oc":""}">${fmR(g.rate||c.rate)}<small>Хэш/ч</small></dd></div><div><dt>Питание</dt><dd>${fmt(g.w||c.w)}<small>Вт</small></dd></div><div><dt>Ресурс</dt><dd>${Math.ceil(left)}<small>из ${life} ч</small></dd></div></dl>
+          <div class="fm-wear${pct<25?" low":""}" role="meter" aria-label="Ресурс карты" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>
+          <footer class="fm-acts"><span class="fm-state ${st[0]}">${st[1]}</span>
+            ${g.repair?`<button type="button" class="fm-tb${g.broken?" hot":""}" data-fmrep="${g.id}">${g.broken?"Починить":"Ремонт"} ${g.repair}${HSI}</button>`:""}<button type="button" class="fm-tb mute" data-fmsell="${g.id}">${g.sell?`Продать ${fmt(g.sell)}${TKI}`:"Убрать"}</button></footer>
+        </div></article>`}
     if(i<f.slots)return`<button type="button" class="fm-slot empty" data-fmgo="shop"><span class="fm-plus" aria-hidden="true">+</span><b>Поставить карту</b></button>`;
     if(i===f.slots)return`<button type="button" class="fm-slot lock" data-fmslot><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><b>Слот ${i+1}</b><span>${fmt(f.slotPrice)}${TKI}</span></button>`;
     return""};
@@ -6632,20 +6705,24 @@ function drawFarm(first){const el=$("fmBody");if(!el)return;
   if(fmTab==="market"){el.innerHTML=head+fmMarket(f);if(first)animIn(el);return}
   if(fmTab==="top"){el.innerHTML=head+fmTop(f);if(first)animIn(el);if(!FMTOP||first)api("/api/farm/top").then(r=>{FMTOP=r;if(curView==="farm"&&fmTab==="top")drawFarm()}).catch(()=>{});return}
   el.innerHTML=head+`
-   <section class="fm-top fm-strip">
-    <div class="fm-k"><small>Мощность</small><b>${String(f.rate).replace(".",",")}<em>/ ч</em></b></div>
-    <div class="fm-k fm-day"><small>Сегодня</small><b>${fmH(f.dayH)}${HSI}</b>${f.cap?`<span class="fm-bar"><i style="width:${dayPct}%"></i></span>`:`<span class="fm-sub">${f.boostUntil?`Турбо до ${new Date(f.boostUntil).toLocaleDateString("ru-RU",{day:"2-digit",month:"2-digit"})}`:"без лимита"}</span>`}</div>
-    <div class="fm-k"><small>Всего намайнено</small><b>${fmH(f.total||0)}${HSI}</b><span class="fm-sub">в этом месяце ${fmH(f.month||0)}</span></div>
-    ${(()=>{const P=f.power;if(!P)return"";const pct=Math.min(100,Math.round(P.used/P.cap*100));return`<button type="button" class="fm-k fm-psu" ${P.next?"data-fmpsu":"disabled"}><small>Питание</small><b>${fmt(P.used)}<em>/ ${fmt(P.cap)} Вт</em></b><span class="fm-bar${pct>=90?" hi":""}"><i style="width:${pct}%"></i></span><span class="fm-sub">${P.next?`Блок ${fmt(P.next.w)} Вт · ${fmt(P.next.h)}${HSI}`:"Самый мощный блок"}</span></button>`})()}
-    <button type="button" class="fm-k fm-cool${f.cool?" has":""}" ${f.cool?"disabled":"data-fmcool"}><small>Охлаждение</small><b>${f.cool?"Стоит":`${f.coolPrice}${HSI}`}</b><span>${f.cool?"карты служат":"ресурс карт"} ×${String(f.coolMult).replace(".",",")}</span></button>
-   </section>
-   ${fmNetHtml(f)}
-   ${fmTasksHtml(f,"farm")}
+   ${(()=>{const P=f.power||{used:0,cap:1,levels:[]},pw=Math.min(100,P.used/P.cap*100),on=f.gpus.filter(g=>!g.broken).length,oc=f.gpus.filter(g=>g.oc).length,dd=d=>new Date(d).toLocaleDateString("ru-RU",{day:"2-digit",month:"2-digit"});
+     const why=[f.boostUntil?`турбо ×1,5 до ${dd(f.boostUntil)}`:"",oc?`${oc} в разгоне`:"",used?`работают ${on} из ${used}`:"карт нет"].filter(Boolean).join(" · ");
+     return`<section class="fm-sum">
+     <div class="fm-sum-a"><small>Мощность фермы</small><b>${fmR(f.rate)}<em>Хэш в час</em></b><span>${why}</span></div>
+     <div class="fm-sum-p"><div class="fm-sum-ph"><small>Питание</small><span><b>${fmt(P.used)}</b> / ${fmt(P.cap)} Вт</span></div>
+      <div class="fm-pw" role="img" aria-label="Занято ${fmt(P.used)} из ${fmt(P.cap)} Вт">${f.gpus.map(g=>`<i class="${g.oc?"oc":""}" style="width:${(g.w/P.cap*100).toFixed(2)}%;--gc:${FM_C[g.k]}" title="${esc(fmCat(g.k).n)}: ${g.w} Вт"></i>`).join("")}</div>
+      <div class="fm-sum-pf"><span>${pw>=95?"Блок почти полный":`Свободно ${fmt(P.cap-P.used)} Вт`}</span>${P.next?`<button type="button" class="fm-tb" data-fmpsu>Блок ${fmt(P.next.w)} Вт · ${fmt(P.next.h)}${HSI}</button>`:'<span>Самый мощный блок</span>'}</div></div>
+     <dl class="fm-sum-l"><div><dt>Сегодня</dt><dd>${fmH(f.dayH)}${HSI}</dd></div><div><dt>За месяц</dt><dd>${fmH(f.month||0)}${HSI}</dd></div><div><dt>Всего</dt><dd>${fmH(f.total||0)}${HSI}</dd></div>
+      <div><dt>Охлаждение</dt><dd>${f.cool?`<span class="fm-ok">стоит, ресурс ×${fmR(f.coolMult)}</span>`:`<button type="button" class="fm-tb" data-fmcool>Поставить · ${f.coolPrice}${HSI}</button>`}</dd></div></dl>
+    </section>`})()}
    ${f.starter?`<section class="fm-start"><img src="img/farm/gt1030.webp?v=1" alt="" width="768" height="512"><div><b>Первая карта — бесплатно</b><span>GT 1030 в подарок: поставь и играй на сервере.</span></div><button type="button" class="fm-buy" data-fmstart${used>=f.slots?" disabled":""}>Забрать</button></section>`:""}
    <section class="fm-rack" aria-label="Стойка">${Array.from({length:Math.min(f.maxSlots,f.slots+1)},(_,i)=>slot(i)).join("")}</section>
    <section class="fm-shop" id="fmShop"><h2>Видеокарты</h2>
-    <div class="fm-cat">${f.catalog.map(c=>`<button type="button" class="fm-c" style="--gc:${FM_C[c.k]}" data-fmbuy="${c.k}"${used>=f.slots?" disabled":""}><img src="img/farm/${c.k}.webp?v=1" alt="" loading="lazy" decoding="async" width="768" height="512"><span class="fm-c-tx"><b>${c.n}</b><span class="fm-r">${String(c.rate).replace(".",",")}${HSI}<small>в час</small></span><small class="fm-cw${f.power&&c.w>f.power.cap-f.power.used?" no":""}"${f.power&&c.w>f.power.cap-f.power.used?' title="Не хватит питания — поставь блок помощнее"':""}>${c.w} Вт</small></span><span class="fm-c-p">${fmt(c.p)}${TKI}</span></button>`).join("")}</div>
-    ${used>=f.slots?'<p class="fm-note">Все слоты заняты — открой новый слот или продай карту.</p>':f.power&&f.catalog.some(c=>c.w>f.power.cap-f.power.used)?`<p class="fm-note">Свободно ${fmt(f.power.cap-f.power.used)} Вт. Карты с оранжевыми ваттами не влезут — сначала поставь блок питания помощнее.</p>`:""}
+    <div class="fm-cat">${f.catalog.map(c=>{const no=f.power&&c.w>f.power.cap-f.power.used;return`<button type="button" class="fm-c${no?" nopw":""}" style="--gc:${FM_C[c.k]}" data-fmbuy="${c.k}"${used>=f.slots?" disabled":""}${no?' title="Не хватит питания — поставь блок помощнее"':""}>
+      <span class="fm-c-img"><img src="img/farm/${c.k}.webp?v=1" alt="" loading="lazy" decoding="async" width="768" height="512"></span>
+      <span class="fm-c-tx"><b>${c.n}</b><span class="fm-c-sp"><span>${fmR(c.rate)} Хэш/ч</span><span class="fm-cw">${c.w} Вт</span></span></span>
+      <span class="fm-c-p"><span>${no?"Нужен блок":"Купить"}</span><b>${fmt(c.p)}${TKI}</b></span></button>`}).join("")}</div>
+    ${used>=f.slots?'<p class="fm-note">Все слоты заняты — открой новый слот или продай карту.</p>':f.power&&f.catalog.some(c=>c.w>f.power.cap-f.power.used)?`<p class="fm-note">Свободно ${fmt(f.power.cap-f.power.used)} Вт. Карты с пометкой «Нужен блок» не влезут — сначала поставь блок питания помощнее.</p>`:""}
     ${isStaff()?`<details class="fm-adm" id="fmAdm"><summary>Сводка фермы (видно только админам)</summary><div id="fmAdmBody">${fmAdmHtml()}</div></details>`:""}
     <p class="fm-note">Майнят только активные игроки: фраг, помощь или бомба за последние 10 минут. Карта живёт ${life} ч игры, в разгоне — вдвое меньше.</p>
    </section>`;
