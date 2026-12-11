@@ -4619,10 +4619,11 @@ button.sm-p{cursor:pointer}button.sm-p:hover{background:rgba(255,255,255,.04)}
 #v-public{overflow-x:clip}
 @media (max-width:640px){.mh2::before{inset:-20px -16px 0 -16px}}
 .fmk-wm .fmk-pv{height:230px!important;padding:0;overflow:hidden;margin-bottom:6px}
-.fmk-wm{--kc:#e4ae39}.fmk-wm.t5{--kc:#eb4b4b}.fmk-wm.t3{--kc:#a970ff}
+.fmk-wm{--kc:#e4ae39}.fmk-wm.wr-m{--kc:#eb4b4b}.fmk-wm.wr-e{--kc:#a970ff}
+.fmk-wm{transform:none!important;margin:0!important;height:100%}.fmk-wm>small{min-height:0!important}.fmk-wm .fmk-b{margin-top:auto}
 .fmk-wm .fmk-pv img{width:100%;height:100%;object-fit:cover;object-position:center 35%;display:block}
 .fmk-wr{margin:0 16px;font-size:12px;font-weight:700;color:var(--muted)}
-.fmk-wm.t4 .fmk-wr{color:#e4ae39}.fmk-wm.t5 .fmk-wr{color:#eb4b4b}.fmk-wm.t3 .fmk-wr{color:#a970ff}
+.fmk-wm .fmk-wr{color:var(--kc)}
 .wpc-ex{display:flex;justify-content:center;text-align:center;font-size:13px}
 </style>
 </head>
@@ -6775,9 +6776,10 @@ function fmMarket(f){const me=logged?ME.n:"Player";
     let btn;
     if(x.t==="cos"&&x.own)btn=`<button type="button" class="fmk-b ${eq?"ghost":"on"}" data-fmeq="${x.k}">${eq?"Снять":"Надеть"}</button>`;
     else if(x.t==="slot"&&x.own)btn='<button type="button" class="fmk-b ghost" disabled>Открыт</button>';
-    else btn=`<button type="button" class="fmk-b" data-fmmk="${x.k}"${f.hash<x.h?" data-poor":""}>${x.t==="wmodel"&&COS.until&&COS.until[x.k]?"Продлить · ":""}${fmt(x.h)}${HSI}</button>`;
+    else if(x.t==="wmodel")btn=`<button type="button" class="fmk-b" data-fmwm="${x.k}">${COS.until&&COS.until[x.k]?"Продлить":`от ${fmt(wmH(x.h,0))}${HSI}`}</button>`;
+    else btn=`<button type="button" class="fmk-b" data-fmmk="${x.k}"${f.hash<x.h?" data-poor":""}>${fmt(x.h)}${HSI}</button>`;
     if(x.t==="wmodel"){const w=cosI(x.k),till=COS.until&&COS.until[x.k];
-      return`<article class="fmk-it fmk-wm ${w?WP_TIER[wpRk(w)]:""}"><div class="fmk-pv">${w?wpPortrait(w):""}</div><span class="fmk-wr">${w?wpRar(w)+" · "+esc(w.base||""):""}</span><b>${esc(x.n)}</b><small>${till?mdlLeft(till)+" · продление +30 дней":"Модель оружия на 30 дней"}</small>${btn}</article>`}
+      return`<article class="fmk-it fmk-wm wr-${w?wpRk(w):"e"}"><div class="fmk-pv">${w?wpPortrait(w):""}</div><span class="fmk-wr">${w?wpRar(w)+" · "+esc(w.base||""):""}</span><b>${esc(x.n)}</b><small>${till?mdlLeft(till):"7 дней, 30 дней или год"}</small>${btn}</article>`}
     return`<article class="fmk-it k-${x.k}${x.own?" own":""}"><div class="fmk-pv">${pv[x.k]||""}</div><b>${esc(x.n)}</b><small>${x.t==="boost"&&f.boostUntil?`Включено до ${new Date(f.boostUntil).toLocaleDateString("ru-RU",{day:"2-digit",month:"2-digit"})} · купи ещё, чтобы продлить`:sub[x.k]||""}</small>${btn}</article>`};
   return`<h2 class="fmk-h">Оформление</h2><section class="fmk-grid">${f.shop.filter(x=>x.t==="cos").map(card).join("")}</section>
    <h2 class="fmk-h">Модели оружия</h2><section class="fmk-grid">${f.shop.filter(x=>x.t==="wmodel").map(card).join("")}</section>
@@ -6834,7 +6836,7 @@ function drawFarm(first){const el=$("fmBody");if(!el)return;
    </section>`;
   if(first)animIn(el);
   clearInterval(fmT);fmT=setInterval(()=>{if(curView!=="farm"){clearInterval(fmT);return}if(!document.hidden)fmLoad()},30e3)}
-document.addEventListener("click",e=>{if(e.target.closest("[data-fmgo-market]"))fmTab="market"},true);
+document.addEventListener("click",e=>{if(e.target.closest("[data-fmgo-market]"))fmTab="market";const w=e.target.closest("[data-fmwm]");if(w){e.preventDefault();e.stopPropagation();wmOpen(w.dataset.fmwm)}},true);
 document.addEventListener("click",async e=>{const tb=e.target.closest("[data-fmtab]");if(tb&&$("v-farm").contains(tb)){fmTab=tb.dataset.fmtab;drawFarm(1);return}
   const tm=e.target.closest("[data-fmtm]");if(tm&&$("v-farm").contains(tm)){fmTopM=tm.dataset.fmtm;drawFarm();return}
   const m=e.target.closest("[data-fmmk],[data-fmeq]");if(m&&$("v-farm").contains(m)&&!m.disabled){if(!needLogin())return;
@@ -7779,6 +7781,8 @@ var MDL_IMG=new Set(["neptune","kujousara","nier2b","violinist","jokechrist","ar
 var MDL_ALT={omon2:"omon2_ct",santa:"santa_ct"}; // вторая версия модели (за спецназ) — показывается при наведении
 // модели на срок (как на сервере: MDL_DAYS в app.js): неделя 35 % базовой цены, месяц 70 %, год — 5 цен
 const MDL_PER=[[7,"7 дней",.35],[30,"30 дней",.7],[365,"Год",5]];
+// модели с Крипторынка: цена в Хэшах за 30 дней, неделя — половина, год — 7 месячных (как на сервере)
+const wmH=(h,k)=>k===0?Math.round(h*.5/10)*10:k===2?Math.round(h*7/100)*100:h;
 const mdlPrice=(it,k)=>Math.max(19,Math.round(it.p*MDL_PER[k][2]/10)*10-1);
 const mdlLeft=u=>{const d=Math.ceil((u-Date.now())/864e5);return d<=1?"последний день":`ещё ${d} ${plural(d,"день","дня","дней")}`};
 // редкость — по качеству и красоте модели (r в каталоге), а не по цене
@@ -7816,8 +7820,8 @@ const WP_TIER={l:"t4",m:"t5",e:"t3"};
 function wpPortrait(it){if(WPP_IMG.has(it.v))return`<img src="img/weapons/p/${esc(it.v)}.webp?v=2" alt="${esc(it.n)}" loading="lazy" decoding="async">`;
   return WP_IMG.has(it.v)?`<img class="wpc-bg" src="img/weapons/${esc(it.v)}.webp?v=2" alt="" loading="lazy" decoding="async"><img class="wpc-fg" src="img/weapons/${esc(it.v)}.webp?v=2" alt="${esc(it.n)}" loading="lazy" decoding="async">`:wpMedia(it)}
 function wpCard(it){const own=!!COS.own[it.id],till=own&&COS.until&&COS.until[it.id],sl=wpSlots(it),on=sl.filter(k=>COS.eq[k]===it.id),eq=on.length>0;
-  const ext=till&&it.ex?`<a class="ghost co-b md-ext" href="#farm" data-fmgo-market title="Продлить на Крипторынке" aria-label="Продлить ${esc(it.n)} на Крипторынке"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg></a>`:till?`<button type="button" class="ghost co-b md-ext" data-mbuy="${it.id}" title="Продлить" aria-label="Продлить ${esc(it.n)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg></button>`:"";
-  const btn=!own&&it.ex?`<a class="ghost co-b wpc-ex" href="#farm" data-fmgo-market>За Хэши на Крипторынке</a>`:!own?`<button type="button" class="steam co-b" data-mbuy="${it.id}">от ${fmt(mdlPrice(it,0))} ₽</button>`
+  const ext=till&&it.ex?`<button type="button" class="ghost co-b md-ext" data-fmwm="${it.id}" title="Продлить за Хэши" aria-label="Продлить ${esc(it.n)} за Хэши"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg></button>`:till?`<button type="button" class="ghost co-b md-ext" data-mbuy="${it.id}" title="Продлить" aria-label="Продлить ${esc(it.n)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg></button>`:"";
+  const btn=!own&&it.ex?`<button type="button" class="steam co-b" data-fmwm="${it.id}">за Хэши</button>`:!own?`<button type="button" class="steam co-b" data-mbuy="${it.id}">от ${fmt(mdlPrice(it,0))} ₽</button>`
    :it.cat==="wknife"?`<span class="wpc-hint">За какую сторону</span><div class="wpc-sides">${[["w_knife_ct","КТ","спецназ"],["w_knife_t","Т","террористов"]].map(([k,n,w])=>{const on=COS.eq[k]===it.id;return`<button type="button" class="ghost co-b wp-side" data-weq="${it.id}" data-wslot="${k}" aria-pressed="${on}" title="${on?"Снять":"Надеть"} за ${w}">${on?"✓ ":""}${n}</button>`}).join("")}${ext}</div>`
    :`<div class="md-btns"><button type="button" class="${eq?"ghost":"ghost on"} co-b" data-weq="${it.id}" data-wslot="${sl[0]||""}">${eq?"Снять":"Надеть"}</button>${ext}</div>`;
   return`<article class="md-card wpc ${WP_TIER[wpRk(it)]}${eq?" eq":""}"><div class="md-ph">${wpPortrait(it)}</div>${wpTag(it)}
@@ -7837,23 +7841,29 @@ $("mdlBox").addEventListener("click",e=>{let b;
   if(b=e.target.closest("[data-weq]")){const it=CI.find(x=>x.id===b.dataset.weq);if(!it||!b.dataset.wslot)return;if(!COS.own[it.id]){mdlOpen(it.id);return}if(b.disabled)return;b.disabled=true;wpEquip(it,b.dataset.wslot).finally(()=>{b.disabled=false})}});
 // окно покупки модели: срок, цена, продление
 let MM=null;
-function mmDraw(){const it=MM.it,till=COS.until&&COS.until[it.id],k=MM.k,pr=mdlPrice(it,k),base=Math.max(Date.now(),till||0),end=new Date(base+MDL_PER[k][0]*864e5);
+function mmDraw(){const it=MM.it,till=COS.until&&COS.until[it.id],k=MM.k,hs=MM.h!=null,cur=hs?HSI:" ₽",price=i=>hs?wmH(MM.h,i):mdlPrice(it,i),pr=price(k),base=Math.max(Date.now(),till||0),end=new Date(base+MDL_PER[k][0]*864e5);
   const isW=it.cat!=="model";
   $("mdlModal").querySelector(".mm").className="sheet mm "+(isW?WP_RAR[wpRk(it)][1]+" wp":mdlTier(it));
   $("mmLore").hidden=!it.lore;$("mmLore").textContent=it.lore||"";
   $("mmPh").innerHTML=isW?wpPortrait(it):MDL_IMG.has(it.v)?`<img src="img/models/${esc(it.v)}.webp?v=3" alt="">`:`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.2" r="2.7"/><path d="M8.4 21v-6.3L6.3 10l3.4-1.7h4.6l3.4 1.7-2.1 4.7V21M10.6 21v-4.8h2.8V21"/></svg>`;
   $("mmRar").textContent=isW?wpRar(it)+(it.base?" · "+it.base:""):mdlRar(it);$("mmT").textContent=it.n;
   $("mmSt").innerHTML=till?`Модель твоя до <b>${new Date(till).toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"})}</b> — продление добавит дни к сроку`:isW?`Модель сразу наденется — появится, когда возьмёшь ${esc(it.base||"это оружие")}`:"Модель сразу наденется — меняется со следующего возрождения";
-  const mo=mdlPrice(it,1);
-  $("mmPer").innerHTML=MDL_PER.map((p,i)=>{const v=mdlPrice(it,i),save=i===2?Math.round((1-v/(mo*12))*100):0;return`<button type="button" role="radio" aria-checked="${i===k}" data-k="${i}"><span>${p[1]}</span><b>${fmt(v)} ₽</b><small>${save>0?`выгода ${save}%`:`${fmt(Math.round(v/p[0]*10)/10)} ₽ в день`}</small></button>`}).join("");
+  const mo=price(1);
+  $("mmPer").innerHTML=MDL_PER.map((p,i)=>{const v=price(i),save=i===2?Math.round((1-v/(mo*12))*100):0;return`<button type="button" role="radio" aria-checked="${i===k}" data-k="${i}"><span>${p[1]}</span><b>${fmt(v)}${cur}</b><small>${save>0?`выгода ${save}%`:`${fmt(Math.round(v/p[0]*10)/10)}${hs?" Хэш":" ₽"} в день`}</small></button>`}).join("");
   $("mmEnd").textContent="Будет действовать до "+end.toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"});
-  $("mmBuy").textContent=`${till?"Продлить":"Купить"} за ${fmt(pr)} ₽`;$("mmBal").textContent=`Баланс: ${fmt(ME.balance)} ₽`}
-function mdlOpen(id){const it=CI.find(x=>x.id===id&&MDL_CATS.includes(x.cat));if(!it||it.vip)return;if(!needLogin())return;MM={it,k:1};mmDraw();$("mdlModal").hidden=false;$("mmBuy").focus()}
+  $("mmBuy").innerHTML=`${till?"Продлить":"Купить"} за ${fmt(pr)}${cur}`;$("mmBal").innerHTML=hs?`Баланс фермы: ${fmH(FM?FM.hash:0)}${HSI}`:`Баланс: ${fmt(ME.balance)} ₽`}
+// окно срока для модели с Крипторынка (за Хэши)
+async function wmOpen(id){const it=CI.find(x=>x.id===id);if(!it||!needLogin())return;if(!FM)await fmLoad();const x=FM&&FM.shop.find(s=>s.k===id);if(!x){toast("Крипторынок сейчас недоступен");return}
+  MM={it,k:1,h:x.h};mmDraw();$("mdlModal").hidden=false;$("mmBuy").focus()}
+function mdlOpen(id){const it=CI.find(x=>x.id===id&&MDL_CATS.includes(x.cat));if(!it||it.vip)return;if(it.ex==="Крипторынок"){wmOpen(id);return}if(!needLogin())return;MM={it,k:1};mmDraw();$("mdlModal").hidden=false;$("mmBuy").focus()}
 $("mmPer").onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;MM.k=+b.dataset.k;mmDraw()};
 $("mmPer").onkeydown=e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;e.preventDefault();MM.k=(MM.k+(e.key==="ArrowRight"?1:2))%3;mmDraw();$("mmPer").querySelector(`[data-k="${MM.k}"]`).focus()};
 $("mmClose").onclick=()=>$("mdlModal").hidden=true;
 $("mdlModal").onclick=e=>{if(e.target.id==="mdlModal")$("mdlModal").hidden=true};
-$("mmBuy").onclick=async()=>{const it=MM.it,k=MM.k,pr=mdlPrice(it,k),days=MDL_PER[k][0];if(ME.balance<pr){toast(`Не хватает ${fmt(pr-ME.balance)} ₽ — пополни баланс`);return}
+$("mmBuy").onclick=async()=>{const it=MM.it,k=MM.k,days=MDL_PER[k][0];
+  if(MM.h!=null){const pr=wmH(MM.h,k);if(!FM||FM.hash<pr){toast(`Не хватает ${fmH(pr-(FM?FM.hash:0))} Хэш`);return}const b=$("mmBuy");b.disabled=true;
+    try{const r=await api("/api/farm/market",{k:it.id,days});if(r.cos)srvCosSet(r.cos);fmSet(r.farm);$("mdlModal").hidden=true;try{drawMe()}catch(_){}cosRefresh();if(curView==="farm")drawFarm();toast(`${it.n}: ${MDL_PER[k][1].toLowerCase()} — модель надета`)}catch(e){toast(e.message)}finally{b.disabled=false}return}
+  const pr=mdlPrice(it,k);if(ME.balance<pr){toast(`Не хватает ${fmt(pr-ME.balance)} ₽ — пополни баланс`);return}
   const b=$("mmBuy");b.disabled=true;try{
     if(SRV){const r=await api("/api/shop/model",{id:it.id,days});ME.balance=r.balance;srvCosSet(r.cos);srvPurchasesSet(r.purchases)}
     else{ME.balance-=pr;walletSave();COS.own[it.id]=1;COS.until=COS.until||{};COS.until[it.id]=Math.max(Date.now(),COS.until[it.id]||0)+days*864e5;if(it.cat==="model")COS.eq.model=it.id;else wpSlots(it).forEach(k=>{COS.eq[k]=it.id});cosSave()}
