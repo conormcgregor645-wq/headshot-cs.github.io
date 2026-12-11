@@ -662,7 +662,7 @@ post("/api/farm/buy", ctx => { const u = needUser(ctx); rateLimit("farm:" + u.id
 post("/api/farm/slot", ctx => { const u = needUser(ctx); rateLimit("farm:" + u.id, 30, 60e3); FARM.slot(u); return farmOut(u); });
 post("/api/farm/cool", ctx => { const u = needUser(ctx); rateLimit("farm:" + u.id, 30, 60e3); FARM.cool(u); return farmOut(u); });
 post("/api/farm/repair", ctx => { const u = needUser(ctx); rateLimit("farm:" + u.id, 30, 60e3); const r = FARM.repair(u, (ctx.body || {}).id); return { ...farmOut(u), cost: r.cost }; });
-post("/api/farm/market", ctx => { const u = needUser(ctx); rateLimit("farm:" + u.id, 30, 60e3); const r = FARM.market(u, String((ctx.body || {}).k || "")); infoSoon(); const fresh = db.prepare("SELECT * FROM users WHERE id=?").get(u.id); return { ...farmOut(u), n: r.n, cos: userCos(fresh), statuses: CTL.statuses() }; });
+post("/api/farm/market", ctx => { const u = needUser(ctx); rateLimit("farm:" + u.id, 30, 60e3); const k = String((ctx.body || {}).k || ""), r = FARM.market(u, k); infoSoon(); if (COSM.has(k)) { styleSync(); if (COSM.get(k).cat === "wknife") syncGame(u); } const fresh = db.prepare("SELECT * FROM users WHERE id=?").get(u.id); return { ...farmOut(u), n: r.n, cos: userCos(fresh), statuses: CTL.statuses() }; });
 post("/api/farm/oc", ctx => { const u = needUser(ctx); rateLimit("farm:" + u.id, 30, 60e3); const r = FARM.oc(u, (ctx.body || {}).id); return { ...farmOut(u), on: r.on }; });
 post("/api/farm/psu", ctx => { const u = needUser(ctx); rateLimit("farm:" + u.id, 30, 60e3); const r = FARM.psu(u); return { ...farmOut(u), w: r.w }; });
 post("/api/farm/starter", ctx => { const u = needUser(ctx); rateLimit("farm:" + u.id, 30, 60e3); FARM.starter(u); return farmOut(u); });
@@ -712,6 +712,16 @@ const EARN = makeEarn({ db, tx: fn => tx(db, fn), addMoney, statusOf: statusTier
 const FARM = makeFarm({ db, tx: fn => tx(db, fn), addMoney, bad,
   ownsCos: (sid, id) => !!db.prepare("SELECT 1 FROM cos_own o JOIN users u ON u.id=o.user_id WHERE u.steamid=? AND o.item_id=?").get(sid, id),
   giveCos: (u, id) => { db.prepare("INSERT OR IGNORE INTO cos_own(user_id,item_id,created_at) VALUES(?,?,?)").run(u.id, id, now()); },
+  // модель оружия с Крипторынка: на срок, как из магазина (продление прибавляет дни), сразу надевается
+  giveModel: (u, id, days) => { const it = COSM.get(id); if (!it) bad("Такой модели нет");
+    const own = db.prepare("SELECT until FROM cos_own WHERE user_id=? AND item_id=?").get(u.id, id);
+    if (own && !own.until) bad(`«${it.n}» у тебя навсегда`, 409);
+    const until = Math.max(now(), own ? own.until : 0) + days * 86400e3;
+    if (own) db.prepare("UPDATE cos_own SET until=? WHERE user_id=? AND item_id=?").run(until, u.id, id);
+    else db.prepare("INSERT INTO cos_own(user_id,item_id,created_at,until) VALUES(?,?,?,?)").run(u.id, id, now(), until);
+    const fresh = db.prepare("SELECT * FROM users WHERE id=?").get(u.id), eq = cosState(fresh).eq;
+    for (const s of wSlots(it)) eq[s] = it.id;
+    db.prepare("UPDATE users SET cos_eq=? WHERE id=?").run(JSON.stringify(eq), u.id); },
   addGrant: (...a) => { const g = CTL.addGrant(...a); vipSync(); styleSync(); return g; } });
 if (CFG.gameLogUnit && require.main === module) {
   // минута в игре: всем, кто сейчас на сервере (если сервер живой — журнал писался за последние 3 минуты)
@@ -1135,6 +1145,7 @@ post("/api/shop/model", ctx => {
   const u = needUser(ctx); rateLimit("mdl:" + u.id, 20, 60e3);
   const it = COSM.get(String(ctx.body.id || "")); if (!it || !MDL_CATS.includes(it.cat)) bad("Такой модели нет");
   if (it.vip) bad(`«${it.n}» не продаётся — это модель привилегии ${it.vip}`, 403);
+  if (it.ex === "Крипторынок") bad(`«${it.n}» продаётся только на Крипторынке за Хэши`, 403);
   const days = Number(ctx.body.days); if (!Object.hasOwn(MDL_DAYS, days)) bad("Срок: 7 дней, 30 дней или год");
   expireModels(true);
   const price = mdlPrice(it, days), what = `Модель «${it.n}» на ${days === 365 ? "год" : days + " дней"}`;

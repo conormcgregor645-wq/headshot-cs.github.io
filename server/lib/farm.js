@@ -49,6 +49,10 @@ const SHOP = [
   { k: "boost", t: "boost", n: "Турбо ×1,5 на 7 дней", h: 300 },
   { k: "slot7", t: "slot", to: 7, n: "7-й слот фермы", h: 1500 },
   { k: "slot8", t: "slot", to: 8, n: "8-й слот фермы", h: 3000 },
+  // модели оружия на 30 дней (только здесь, в магазине их нет); повторная покупка продлевает срок
+  { k: "wm_bayonetprs", t: "wmodel", n: "Белый код", h: 1500, days: 30 },
+  { k: "wm_aklaffey", t: "wmodel", n: "Сонная Лаффи", h: 1000, days: 30 },
+  { k: "wm_mp9jxl", t: "wmodel", n: "Юная сыщица", h: 700, days: 30 },
   { k: "elite3", t: "tier", n: "ELITE на 3 дня", h: 600, tier: "ELITE", d: 3 },
 ];
 const SHOP_BY = new Map(SHOP.map(x => [x.k, x]));
@@ -65,7 +69,7 @@ const tasksFor = day => ["easy", "medium", "hard"].map((lv, i) => { const pool =
 const cardRate = g => GPU.get(g.model).rate * (g.oc ? OC_RATE : 1);
 const cardWatt = g => Math.round(GPU.get(g.model).w * (g.oc ? OC_WATT : 1));
 
-function makeFarm({ db, tx, addMoney, bad, giveCos = () => {}, ownsCos = () => false, addGrant = () => {}, now = Date.now }) {
+function makeFarm({ db, tx, addMoney, bad, giveCos = () => {}, ownsCos = () => false, addGrant = () => {}, giveModel = () => {}, now = Date.now }) {
   const act = new Map(); // sid → время последнего действия в игре
   const getF = sid => db.prepare("SELECT * FROM farm WHERE sid=?").get(sid) || { sid, hash: 0, slots: BASE_SLOTS, cool: 0, day: "", day_h: 0, last_mine: 0, boost_until: 0, starter: 0, total_h: 0, psu: 0 };
   const putF = f => db.prepare(`INSERT INTO farm(sid,hash,slots,cool,day,day_h,last_mine,boost_until,starter,total_h,psu) VALUES(?,?,?,?,?,?,?,?,?,?,?)
@@ -163,7 +167,7 @@ function makeFarm({ db, tx, addMoney, bad, giveCos = () => {}, ownsCos = () => f
       catalog: GPUS, life: LIFE_H, coolMult: COOL_MULT, coolPrice: COOL_PRICE,
       slotPrice: f.slots < TK_SLOTS ? SLOT_PRICES[f.slots - BASE_SLOTS] : 0,
       starter: !!sid && !f.starter, total: Math.floor((f.total_h || 0) * 10) / 10, month: sid ? Math.floor(((db.prepare("SELECT h FROM farm_month WHERE sid=? AND month=?").get(sid, monthOf(t)) || {}).h || 0) * 10) / 10 : 0,
-      shop: SHOP.map(x => ({ k: x.k, t: x.t, n: x.n, h: x.h, own: x.t === "cos" ? !!(sid && ownsCos(sid, x.k)) : x.t === "slot" ? f.slots >= x.to : false })),
+      shop: SHOP.map(x => ({ k: x.k, t: x.t, n: x.n, h: x.h, ...(x.days ? { days: x.days } : {}), own: x.t === "cos" ? !!(sid && ownsCos(sid, x.k)) : x.t === "slot" ? f.slots >= x.to : false })),
     };
   }
 
@@ -233,6 +237,7 @@ function makeFarm({ db, tx, addMoney, bad, giveCos = () => {}, ownsCos = () => f
       if (x.t === "cos") giveCos(u, x.k);
       if (x.t === "boost") f.boost_until = Math.max(f.boost_until || 0, now()) + BOOST_DAYS * 864e5;
       if (x.t === "slot") f.slots = x.to;
+      if (x.t === "wmodel") giveModel(u, x.k, x.days);
       if (x.t === "tier") addGrant(u.steamid, x.tier, x.d, "farm", "Крипторынок", "Крипторынок");
       putF(f); log(u.steamid, "market", x.k, x.h);
       return { ok: true, n: x.n };
