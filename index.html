@@ -4654,6 +4654,18 @@ button.sm-p{cursor:pointer}button.sm-p:hover{background:rgba(255,255,255,.04)}
 .fmk-nk{animation:none!important}
 .fmk-trl i{box-shadow:0 0 8px rgba(61,224,255,.6)!important}
 @media (max-width:560px){.fmk-it .fmk-pv{height:96px!important}.fmk-wm .fmk-pv{height:160px!important}.fmk-tx{padding:12px 12px 0}.fmk-tx b{font-size:15px}.fmk-ft{margin:12px;flex-wrap:wrap}.fmk-it .fmk-b{flex:1}}
+
+/* ===== кейсы: без подложки, картинка, название и цена ===== */
+#csGrid .cs-card{display:flex;flex-direction:column;align-items:center;gap:10px;padding:6px 4px 10px;background:none!important;border:0!important;box-shadow:none!important;border-radius:16px;transition:transform .25s cubic-bezier(.23,1,.32,1)}
+#csGrid .cs-card:hover{transform:translateY(-4px);box-shadow:none!important}
+#csGrid .cs-card .cs-art{width:100%;aspect-ratio:1/.8;background:none!important;border:0!important}
+#csGrid .cs-card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cs-nm{margin:0;font-family:var(--f-display);font-style:italic;font-weight:900;font-size:16px;text-transform:uppercase;letter-spacing:.02em;text-align:center;color:color-mix(in srgb,var(--cc) 55%,#e9ece6)}
+.cs-pb{display:inline-flex;align-items:baseline;justify-content:center;gap:4px;min-width:110px;padding:9px 18px;border-radius:11px;background:rgba(255,255,255,.07);font-weight:800;font-size:14px;font-variant-numeric:tabular-nums;transition:background .2s ease,color .2s ease}
+.cs-pb b{font-weight:900}
+#csGrid .cs-card:hover .cs-pb{background:var(--accent);color:#0b0d08}
+#csGrid .cs-card.king .cs-nm{color:#f5c451}
+#csGrid .cs-card.fromps .cs-pb{box-shadow:inset 0 0 0 1px rgba(245,196,81,.55)}
 </style>
 </head>
 <body>
@@ -6130,6 +6142,29 @@ const skImg=sk=>SKLOCAL&&!sk[6].startsWith("http")?`img/sk/${skId(sk[6])}.webp`:
 const SXI=[36,47,58,69,80];
 function stkLayerImg(stk){return(stk||[]).map((x,k)=>x?`<g data-k="${k}"><svg x="${SXI[k]-6.5}" y="26" width="13" height="13" viewBox="0 0 48 48">${stkInner(x.i,x.wear)}</svg></g>`:"").join("")}
 function stkSelImg(sel){return sel==null?"":`<circle data-k="${sel}" cx="${SXI[sel]}" cy="32.5" r="7.8" fill="none" stroke="#b5e853" stroke-width=".7" stroke-dasharray="1.6 1.2"/>`}
+// места наклеек как в игре: для каждой пушки — 5 точек на её картинке (x и y в % ширины/высоты картинки) и размер наклейки (% ширины).
+// Картинки Valve у одной модели всегда в одной позе, поэтому точки подходят ко всем её скинам. Нет в таблице — ищем места по картинке.
+const STK_SLOTS={
+ "CZ75-Auto":[8,[25,24],[35,24],[46,26],[58,40],[74,55]],"Desert Eagle":[8,[25,26],[38,27],[52,28],[66,30],[77,60]],
+ "Dual Berettas":[7,[37,30],[31,45],[25,60],[62,30],[68,45]],"Five-SeveN":[8,[20,22],[33,25],[46,28],[58,30],[70,62]],
+ "Glock-18":[8,[18,25],[32,25],[46,25],[60,25],[63,62]],"P2000":[8,[25,22],[38,24],[51,26],[64,28],[56,65]],
+ "P250":[8,[25,20],[38,22],[51,24],[63,26],[63,60]],"R8 Revolver":[7,[20,20],[35,20],[50,25],[62,35],[76,70]],
+ "Tec-9":[7,[30,22],[42,28],[55,32],[68,35],[60,60]],"USP-S":[7,[55,38],[65,39],[75,40],[86,41],[82,65]],
+ "MAC-10":[8,[28,18],[40,22],[52,25],[64,28],[44,56]],"MP5-SD":[6,[48,32],[58,34],[68,37],[78,40],[87,44]],
+ "MP7":[7,[30,24],[42,27],[54,30],[66,33],[50,52]],"MP9":[6.5,[25,20],[34,23],[43,26],[52,29],[61,32]],
+ "P90":[7,[28,40],[40,42],[52,45],[64,48],[78,58]],"PP-Bizon":[6,[25,40],[38,41],[51,43],[64,46],[76,48]],
+ "UMP-45":[6.5,[25,26],[36,28],[47,30],[58,33],[70,36]],"AK-47":[6,[38,33],[47,35],[56,38],[65,41],[76,46]],
+ "AUG":[6,[65,34],[73,36],[81,39],[89,42],[60,45]],"FAMAS":[6,[40,25],[52,28],[64,33],[76,38],[86,45]],
+ "Galil AR":[6,[42,32],[51,34],[60,37],[69,40],[78,44]],"M4A1-S":[5.5,[52,38],[60,40],[68,42],[76,45],[86,48]],
+ "M4A4":[6,[40,32],[50,35],[60,38],[70,42],[82,48]],"SG 553":[5.5,[50,35],[60,38],[70,42],[80,46],[89,50]],
+ "AWP":[5.5,[58,44],[66,46],[74,49],[82,52],[89,56]],"G3SG1":[6,[40,35],[50,40],[60,45],[70,50],[80,55]],
+ "SCAR-20":[6,[42,38],[52,40],[62,43],[72,46],[82,50]],"SSG 08":[5.5,[45,40],[55,42],[65,45],[75,48],[85,51]],
+ "M249":[7,[45,45],[55,50],[62,55],[68,62],[58,70]],"MAG-7":[6,[40,28],[52,32],[64,35],[76,39],[88,43]],
+ "Negev":[6,[44,30],[54,35],[64,40],[74,45],[55,62]],"Nova":[5.5,[52,40],[58,42],[64,44],[70,46],[76,49]],
+ "Sawed-Off":[6,[35,42],[60,40],[68,42],[76,45],[84,50]],"XM1014":[5.5,[47,42],[56,44],[65,46],[74,48],[83,52]]};
+const STK_SCALE=1.6; // наклейки крупнее, как в игре
+function stkSpotsW(name,ar){const t=STK_SLOTS[name];if(!t)return null;const sz=t[0]*STK_SCALE,vh=100/ar,P=t.slice(1).map(([x,y])=>({x,y:y*vh/100}));
+  return P.map((q,k)=>{const a=P[Math.max(0,k-1)],b=P[Math.min(P.length-1,k+1)],ang=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;return{x:q.x,y:q.y,s:sz,r:Math.max(-25,Math.min(25,ang*.6))}})}
 // места под наклейки по картинке: 5 точек вдоль корпуса, в каждой — середина самой широкой непрозрачной полосы; размер — по её толщине
 const STKSPOT=new Map();
 // места под наклейки: идём вдоль верхнего края корпуса (затвор, ствольная коробка), наклейка встаёт сразу под краем
@@ -6155,11 +6190,11 @@ function skwFit(img){const p=img.parentNode;p.classList.add("ok");const ls=p.que
   ls.forEach(l=>{l.style.cssText=`left:${(W-rw)/2/W*100}%;top:${(H-rh)/2/H*100}%;width:${rw/W*100}%;height:${rh/H*100}%`;
     if(same&&!l.classList.contains("sel")){const u=`url("${img.currentSrc||img.src}")`;l.style.webkitMaskImage=u;l.style.maskImage=u;l.style.webkitMaskSize=l.style.maskSize="100% 100%"}
     const sv=l.querySelector("svg");sv.setAttribute("viewBox",`0 0 100 ${vh.toFixed(2)}`);
-    const sp=same?stkSpots(img):null;
+    const sp=stkSpotsW(p.dataset.w,ar)||(same?stkSpots(img):null);
     sv.querySelectorAll(":scope>g").forEach(gr=>{const s=gr.firstElementChild,q=sp&&sp[+gr.dataset.k];if(q){s.setAttribute("x",(q.x-q.s/2).toFixed(2));s.setAttribute("y",(q.y-q.s/2).toFixed(2));s.setAttribute("width",q.s.toFixed(2));s.setAttribute("height",q.s.toFixed(2));gr.setAttribute("transform",`rotate(${q.r.toFixed(1)} ${q.x.toFixed(2)} ${q.y.toFixed(2)})`)}else s.setAttribute("y",(vh*.44-6.5).toFixed(2))});
     sv.querySelectorAll("circle").forEach(c=>{const q=sp&&sp[+c.dataset.k];if(q){c.setAttribute("cx",q.x.toFixed(2));c.setAttribute("cy",q.y.toFixed(2));c.setAttribute("r",(q.s*.62).toFixed(2))}else c.setAttribute("cy",(vh*.44).toFixed(2))})})}
 function art(w,skin,wear,stk,sel){const sl=(stk&&stk.some(Boolean)?`<i class="skw-stk" aria-hidden="true"><svg viewBox="0 0 100 75">${stkLayerImg(stk)}</svg></i>`:"")+(sel!=null?`<i class="skw-stk sel" aria-hidden="true"><svg viewBox="0 0 100 75">${stkSelImg(sel)}</svg></i>`:"");
-  if(skin&&skin[6])return`<span class="skw">${artBase(w,skin,wear)}<img src="${skImg(skin)}" data-s="${skSteam(skin)}" alt="" loading="lazy" decoding="async" onload="skwFit(this)" ${IMGFB}>${sl}</span>`;let h=artBase(w,skin,wear);if((stk&&stk.some(Boolean))||sel!=null)h=h.replace(/<\/svg>$/,stkLayer(stk||[],sel)+"</svg>");return h}
+  if(skin&&skin[6])return`<span class="skw" data-w="${esc(w&&w.n||"")}">${artBase(w,skin,wear)}<img src="${skImg(skin)}" data-s="${skSteam(skin)}" alt="" loading="lazy" decoding="async" onload="skwFit(this)" ${IMGFB}>${sl}</span>`;let h=artBase(w,skin,wear);if((stk&&stk.some(Boolean))||sel!=null)h=h.replace(/<\/svg>$/,stkLayer(stk||[],sel)+"</svg>");return h}
 function needLogin(){if(logged)return true;toast("Сначала войди через Steam");return false}
 function syncActive(){SKST.cols[SKST.active].sets=JSON.parse(JSON.stringify(SKST.sets));SKST.cols[SKST.active].setsT=JSON.parse(JSON.stringify(SKST.setsT||{}));skSave()}
 document.addEventListener("keydown",e=>{if(e.key==="Escape")$("tierModal").hidden=true});
@@ -6301,8 +6336,8 @@ var FREEC=(window.TSRV&&window.TSRV.freeCases)||{};
 const freeN=c=>(FREEC&&FREEC[c.k])|0;
 function drawCases(){const mine=CASES.map((c,i)=>[c,i]).filter(([c])=>freeN(c)>0);
   const card=(c,i)=>{const free=!c.p,used=free&&csDay===mskDay(),fn=freeN(c);
-  return`<article class="cs-card ${c.k==="king"?"king":""}${fn?" fromps":""}" style="--cc:${c.c}" data-cprev="${i}" tabindex="0" role="button" aria-label="${c.n}: что внутри">${fn?`<span class="cs-fps">Из пропуска ×${fn}</span>`:""}<i class="ny-cap sm" aria-hidden="true"></i><div class="cs-art">${caseArt(c)}</div><div class="cs-body"><h3>${c.n}</h3><small>${c.d}</small></div>
-  <div class="cs-foot"><span class="cs-price">${free?(used?`через <b class="csLeft">${csLeft()}</b>`:"<b>Бесплатно</b>"):`<b>${fmt(c.p)}</b>${TKI}`}</span><span class="cs-look">Открыть</span></div></article>`};
+  return`<article class="cs-card ${c.k==="king"?"king":""}${fn?" fromps":""}" style="--cc:${c.c}" data-cprev="${i}" tabindex="0" role="button" aria-label="${c.n}: ${esc(c.d||"")}" title="${esc(c.d||"")}">${fn?`<span class="cs-fps">Из пропуска ×${fn}</span>`:""}<i class="ny-cap sm" aria-hidden="true"></i><div class="cs-art">${caseArt(c)}</div><h3 class="cs-nm">${c.n}</h3>
+  <span class="cs-pb">${free?(used?`через <b class="csLeft">${csLeft()}</b>`:"<b>Бесплатно</b>"):`<b>${fmt(c.p)}</b>${TKI}`}</span></article>`};
   $("csGrid").innerHTML=(mine.length?`<div class="cs-sec ps"><h2>Кейсы из пропуска</h2><span>открываются бесплатно · ${mine.reduce((t,[c])=>t+freeN(c),0)} шт.</span></div>`+mine.map(([c,i])=>card(c,i)).join(""):"")+
    CSEC.map(([sk,t,sub])=>`<div class="cs-sec"><h2>${t}</h2><span>${sub} · ${CASES.filter(c=>c.sec===sk).length}</span></div>`+CASES.map((c,i)=>c.sec!==sk?"":card(c,i)).join("")).join("")}
 setInterval(()=>{document.querySelectorAll(".csLeft").forEach(e=>e.textContent=csLeft());if(csDay&&csDay!==mskDay()){if(curView==="skins"&&document.querySelector(".csLeft"))drawCases();if(curView==="case"&&czState!=="spin"&&document.querySelector("#czTop .csLeft"))czRenderTop()}},1000);
