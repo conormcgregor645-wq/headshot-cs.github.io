@@ -6834,7 +6834,7 @@ function drawFarm(first){const el=$("fmBody");if(!el)return;
         ${fmGpu(g.k)}
         <div class="fm-sb">
           <header class="fm-sh"><b>${c.n}</b><button type="button" class="fm-oc${g.oc?" on":""}" data-fmoc="${g.id}" aria-pressed="${!!g.oc}" title="Разгон: +25% добычи, износ ×2, питание ×1,3"><i aria-hidden="true"></i>Разгон${g.oc?" <em>+25%</em>":""}</button></header>
-          <dl class="fm-specs"><div><dt>Добыча${g.pos&&g.pos<1?` · ${Math.round(g.pos*100)}%`:""}</dt><dd class="${g.oc?"oc":""}" title="${g.pos&&g.pos<1?`Карта ${fmR(g.rate)} Хэш/ч, на этом месте в стойке — ${Math.round(g.pos*100)}%`:"Самая мощная карта считается полностью"}">${fmR(g.broken?0:(g.eff!=null?g.eff:g.rate||c.rate))}<small>Хэш/ч</small></dd></div><div><dt>Питание</dt><dd>${fmt(g.w||c.w)}<small>Вт</small></dd></div><div><dt>Ресурс</dt><dd>${Math.ceil(left)}<small>из ${life} ч</small></dd></div></dl>
+          <dl class="fm-specs"><div><dt>Добыча</dt><dd class="${g.oc?"oc":""}">${fmR(g.broken?0:(g.rate||c.rate))}<small>Хэш/ч</small></dd></div><div><dt>Питание</dt><dd>${fmt(g.w||c.w)}<small>Вт</small></dd></div><div><dt>Ресурс</dt><dd>${Math.ceil(left)}<small>из ${life} ч</small></dd></div></dl>
           <div class="fm-wear${pct<25?" low":""}" role="meter" aria-label="Ресурс карты" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>
           <footer class="fm-acts"><span class="fm-state ${st[0]}">${st[1]}</span>
             ${g.repair?`<button type="button" class="fm-tb${g.broken?" hot":""}" data-fmrep="${g.id}">${g.broken?"Починить":"Ремонт"} ${g.repair}${HSI}</button>`:""}<button type="button" class="fm-tb mute" data-fmsell="${g.id}">${g.sell?`Продать ${fmt(g.sell)}${TKI}`:"Убрать"}</button></footer>
@@ -6869,7 +6869,7 @@ function drawFarm(first){const el=$("fmBody");if(!el)return;
       <span class="fm-c-p"><span>${no?"Нужен блок":"Купить"}</span><b>${fmt(c.p)}${TKI}</b></span></button>`}).join("")}</div>
     ${used>=f.slots?'<p class="fm-note">Все слоты заняты — открой новый слот или продай карту.</p>':f.power&&f.catalog.some(c=>c.w>f.power.cap-f.power.used)?`<p class="fm-note">Свободно ${fmt(f.power.cap-f.power.used)} Вт. Карты с пометкой «Нужен блок» не влезут — сначала поставь блок питания помощнее.</p>`:""}
     ${isStaff()?`<details class="fm-adm" id="fmAdm"><summary>Сводка фермы (видно только админам)</summary><div id="fmAdmBody">${fmAdmHtml()}</div></details>`:""}
-    <p class="fm-note">Майнят только активные игроки: фраг или помощь по живому игроку, бомба — за последние 10 минут. Карта живёт ${life} ч игры, в разгоне — вдвое меньше. Каждая следующая карта в стойке добывает меньше: ${(f.posMult||[]).map(x=>Math.round(x*100)+"%").join(", ")}.</p>
+    <p class="fm-note">Майнят только активные игроки: фраг или помощь по живому игроку, бомба — за последние 10 минут. Карта живёт ${life} ч игры, в разгоне — вдвое меньше.</p>
    </section>`;
   if(first)animIn(el);
   clearInterval(fmT);fmT=setInterval(()=>{if(curView!=="farm"){clearInterval(fmT);return}if(!document.hidden)fmLoad()},30e3)}

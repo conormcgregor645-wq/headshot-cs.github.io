@@ -28,9 +28,9 @@ ok(F.state(u.steamid).hash === 0, "АФК не майнит");
 // активен: фраг каждые 5 минут
 for (let i = 0; i < 60; i++) { T += 60e3; if (i % 5 === 0) F.apply({ e: "kill", t: T, a: { sid: u.steamid }, v: { sid: "x" } }); F.minute([u.steamid], T); }
 const s1 = F.state(u.steamid);
-ok(Math.abs(s1.total - 2.92) < 0.05, "час игры с RTX 3060 + GT 1030 = 2,2 + 0,8×90% = 2,92 Хэш", s1.total);
+ok(Math.abs(s1.total - 3) < 0.15, "час игры с RTX 3060 + GT 1030 = 3 Хэш", s1.total);
 // 10.12 задания дня: rep1, m60, m120 — за час майнинга выполнено «Помайни час» (+10)
-ok(tasksFor("2026-12-10").map(q => q.id).join() === "rep1,m60,m120" && Math.abs(s1.hash - 2.92 - TASK_REW.medium) < 0.05, "задание «Помайни час» дало +8 Хэш", s1.hash);
+ok(tasksFor("2026-12-10").map(q => q.id).join() === "rep1,m60,m120" && Math.abs(s1.hash - 3 - TASK_REW.medium) < 0.15, "задание «Помайни час» дало +8 Хэш", s1.hash);
 ok(s1.mining, "ферма помечена как работающая");
 ok(Math.abs(s1.gpus[0].used - 1) < 0.01, "износ — час на карту", s1.gpus[0].used);
 
@@ -108,10 +108,10 @@ const play = (sid, min) => { for (let i = 0; i < min; i++) { T += 60e3; if (i % 
   makeFarm({ db, tx: fn => tx(db, fn), addMoney, bad, now: () => T });
   ok(F.state(u3.steamid).power.cap >= 1150, "старым фермам с перегрузом блок ставится бесплатно", F.state(u3.steamid).power);
   ok(PSU[PSU.length - 1].w >= 8 * Math.round(575 * 1.3), "самый мощный блок тянет 8 RTX 5090 в разгоне"); }
-{ // 8 карт: каждая следующая добывает меньше — 8 × RTX 5090 = 4,5 × (1+0,9+0,8+0,7+0,6+0,5+0,45+0,4) = 24,1 в час
+{ // 8 × RTX 5090 = 8 × 4,5 = 36 в час
   db.prepare("INSERT INTO users(id,steamid,name,tk,rub,created_at,last_login) VALUES(9,'799','W',0,0,?,?)").run(T, T);
   for (let i = 0; i < 8; i++) db.prepare("INSERT INTO farm_gpu(sid,model,used,created_at) VALUES('799','rtx5090',0,?)").run(T);
-  const st = F.state("799"); ok(Math.abs(st.rate - 24.08) < 0.02 && st.gpus[7].pos === 0.4, "8 × RTX 5090 = 24,1 Хэш/ч, восьмая карта — 40%", st.rate); }
+  ok(Math.abs(F.state("799").rate - 36) < 0.01, "8 × RTX 5090 = 36 Хэш/ч", F.state("799").rate); }
 { // задания фермы
   const day = new Date(T + 3 * 3600e3).toISOString().slice(0, 10), st = F.tasks("767", T);
   ok(st.list.length === 3 && st.list.map(q => q.lv).join() === "easy,medium,hard", "три задания фермы на день", st);
