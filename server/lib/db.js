@@ -274,6 +274,8 @@ function open(file) {
      CREATE TABLE farm_week(week TEXT PRIMARY KEY, base REAL NOT NULL DEFAULT 0);
      CREATE TABLE farm_task(sid TEXT NOT NULL, day TEXT NOT NULL, id TEXT NOT NULL, prog REAL NOT NULL DEFAULT 0, done INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(sid, day, id));
      CREATE TABLE farm_clan_award(month TEXT NOT NULL, place INTEGER NOT NULL, clan_id INTEGER NOT NULL, tag TEXT NOT NULL, name TEXT NOT NULL, h REAL NOT NULL, prize INTEGER NOT NULL, t INTEGER NOT NULL, PRIMARY KEY(month, place));`,
+    // 32: сборка — текущая сборка игрока (оружие и три части)
+    `CREATE TABLE ctor(user_id INTEGER PRIMARY KEY, w TEXT NOT NULL, parts TEXT NOT NULL DEFAULT '[null,null,null]', spent INTEGER NOT NULL DEFAULT 0, spins INTEGER NOT NULL DEFAULT 0, t INTEGER NOT NULL);`,
   ];
   for (let v = ver; v < MIG.length; v++) {
     db.exec("BEGIN");

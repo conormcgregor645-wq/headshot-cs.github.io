@@ -508,6 +508,15 @@ post("/api/upgrade", ctx => {
   return out;
 });
 
+// сборка: прокрутка частей оружия и сборка скина (lib/constructor.js)
+const CTOR = require("./lib/constructor").makeConstructor({ db, tx: fn => tx(db, fn), addMoney, giveItem, bad, now });
+get("/api/ctor", ctx => ({ weapons: CTOR.weapons(), s: ctx.user ? CTOR.state(ctx.user.id) : null }));
+get("/api/ctor/pool", ctx => CTOR.pool(String(ctx.query.get("w") || "")));
+post("/api/ctor/spin", ctx => { const u = needUser(ctx); rateLimit("ctor:" + u.id, 8, 10e3); return CTOR.spin(u.id, String(ctx.body.w || ""), ctx.body.k); });
+post("/api/ctor/reset", ctx => CTOR.reset(needUser(ctx).id));
+get("/api/ctor/offers", ctx => CTOR.offers(needUser(ctx).id));
+post("/api/ctor/finish", ctx => { const u = needUser(ctx); rateLimit("ctorf:" + u.id, 4, 10e3); return CTOR.finish(u.id, ctx.body.pick); });
+
 // игровые серверы: опрашиваем раз в 10 секунд, сайту отдаём последний результат
 let GS = null;
 async function pollServers() {
