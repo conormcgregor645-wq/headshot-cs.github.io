@@ -3,7 +3,7 @@
 const os = require("node:os"), path = require("node:path"), fs = require("node:fs");
 const { open, tx } = require("../lib/db");
 const G = require("../lib/game");
-const { makeConstructor, POOLS, SHARE, EDGE, evalParts, offersFor } = require("../lib/constructor");
+const { makeConstructor, POOLS, evalParts, offersFor, pick } = require("../lib/constructor");
 let fails = 0; const ok = (c, n, x) => { if (!c) fails++; console.log((c ? "  ok  " : "FAIL  ") + n + (c ? "" : " " + JSON.stringify(x))); };
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "tasher-ctor-")), db = open(path.join(dir, "t.db"));
 db.prepare("INSERT INTO users(id,steamid,name,tk,rub,created_at,last_login) VALUES(1,'765','A',1000000,0,0,0)").run();
@@ -14,44 +14,45 @@ const C = makeConstructor({ db, tx: fn => tx(db, fn), addMoney, giveItem, bad, n
 const tk = () => db.prepare("SELECT tk FROM users WHERE id=1").get().tk;
 const throws = (f, re) => { try { f(); return false; } catch (e) { return re.test(e.message); } };
 
-ok(POOLS.size > 40 && POOLS.has("AK-47") && !POOLS.has("Агент CT"), "оружие в сборке есть, агентов нет", POOLS.size);
-ok(Math.abs(SHARE.reduce((a, b) => a + b) - 1) < 1e-9, "доли частей в сумме 100%");
-const P = POOLS.get("AK-47");
-ok(P.cost.every((c, k) => c >= SHARE[k] * P.mean * EDGE - 1), "прокрутка не дешевле средней цены части");
-
-// полная сборка = цена скина, разные части — со штрафом
-const a = P.pool[10], b = P.pool[20], c = P.pool[30];
-const full = evalParts(P, [a.s, a.s, a.s]); ok(full.full && full.value === a.p && full.pen === 0, "три одинаковые части = скин целиком", full);
-const two = evalParts(P, [a.s, a.s, b.s]); ok(two.pen === 0.08 && two.value === Math.floor(two.sum * 0.92), "две одинаковые −8%", two);
-const one = evalParts(P, [a.s, b.s, c.s]); ok(one.pen === 0.2 && one.value === Math.floor(one.sum * 0.8), "все разные −20%", one);
+ok(POOLS.size === 9 && POOLS.has("awp") && POOLS.has("pknife"), "9 видов оружия как на скинити", [...POOLS.keys()]);
+for (const P of POOLS.values()) {
+  ok(Math.abs(P.shares.reduce((a, b) => a + b) - 1) < 1e-9 && Math.abs(P.parts.reduce((a, p) => a + p.w, 0) - 1) < 1e-3, P.n + ": доли и ширины частей = 100%");
+  ok(Math.abs(P.pool.reduce((a, x) => a + x.ch, 0) - 1) < 1e-9, P.n + ": шансы в сумме 100%");
+}
+const P = POOLS.get("awp");
+ok(P.pool.length === 14 && P.by.has("AWP|Dragon Lore") && P.parts.length === 4, "AWP: 14 скинов, 4 части", P.pool.length);
+ok(P.pool[0].ch > P.pool.at(-1).ch * 100, "дорогие скины выпадают реже дешёвых");
+const [a, b, c] = [P.pool[3].k, P.pool[5].k, P.pool[7].k];
+const full = evalParts(P, [a, a, a, a]); ok(full.full && full.pen === 0 && full.value === P.by.get(a).p, "все части одного скина = скин целиком", full);
+const two = evalParts(P, [a, a, b, c]); ok(two.pen === 0.08 && two.value === Math.floor(two.sum * 0.92), "есть совпадения −8%", two);
+const one = evalParts(P, [a, b, c, P.pool[9].k]); ok(one.pen === 0.2 && one.value === Math.floor(one.sum * 0.8), "все разные −20%", one);
 ok(offersFor(5000).every(o => o.p <= 5000) && offersFor(5000).length > 5, "награда не дороже сборки");
 
-// прокрутка
-const t0 = tk(); const r = C.spin(1, "AK-47", 0);
-ok(tk() === t0 - P.cost[0] && r.s.parts[0] && !r.s.parts[1], "прокрутка ствола списала цену", r.s);
-ok(throws(() => C.spin(1, "AWP", 1), /забери/), "оружие не сменить, пока сборка не забрана");
-ok(throws(() => C.finish(1, "tk"), /все три/), "забрать можно только с тремя частями");
-C.spin(1, "AK-47", 1); C.spin(1, "AK-47", 2);
+const t0 = tk(); const r = C.spin(1, "awp", 0);
+ok(tk() === t0 - P.cost[0] && r.s.parts[0] && !r.s.parts[1] && r.s.parts.length === 4, "прокрутка ствола списала цену", r.s);
+ok(throws(() => C.spin(1, "ak", 1), /забери/), "оружие не сменить, пока сборка не забрана");
+ok(throws(() => C.finish(1, "tk"), /все части/), "забрать можно только со всеми частями");
+for (const k of [1, 2, 3]) C.spin(1, "awp", k);
 const st = C.state(1), of = C.offers(1);
-if (st.full) { const f = C.finish(1); ok(f.item && f.item.w === "AK-47", "полная сборка дала скин"); }
-else {
-  const pick = of.list[0]; const before = tk(); const f = C.finish(1, pick.key);
-  ok(f.item && f.item.s === pick.s && tk() === before + (st.value - pick.p), "выбран предмет, остаток вернулся ТК", { f, st, pick });
-}
+if (st.full) { const f = C.finish(1); ok(f.item && f.item.w === "AWP", "полная сборка дала скин"); }
+else { const pk = of.list[0], before = tk(), f = C.finish(1, pk.key); ok(f.item && f.item.s === pk.s && tk() === before + (st.value - pk.p), "выбран предмет, остаток вернулся ТК", { f, st, pk }); }
 ok(!C.state(1), "после забора сборка закрыта");
-// можно забрать всё TasherCoins
-for (const k of [0, 1, 2]) C.spin(1, "Glock-18", k);
-const s2 = C.state(1), b2 = tk(); C.finish(1, s2.full ? undefined : "tk");
-ok(s2.full || tk() === b2 + s2.value, "забрать сборку TasherCoins");
-ok(throws(() => { for (const k of [0, 1, 2]) C.spin(1, "P250", k); C.finish(1, "Керамбит|Fade|0|0"); }, /дороже|из списка/), "нельзя взять предмет дороже сборки");
+for (const k of [0, 1, 2]) C.spin(1, "glock", k);
+const s2 = C.state(1), b2 = tk(); C.finish(1, "tk");
+ok(tk() === b2 + s2.value, "забрать сборку TasherCoins");
+ok(throws(() => { for (const k of [0, 1, 2]) C.spin(1, "usp", k); C.finish(1, "Керамбит|Fade|0|0"); }, /дороже|из списка/), "нельзя взять предмет дороже сборки");
 db.prepare("DELETE FROM ctor").run();
+// старая сборка (формат по имени оружия) возвращает потраченное
+db.prepare("INSERT INTO ctor(user_id,w,parts,spent,spins,t) VALUES(1,'AK-47','[null,null,null]',500,1,0)").run();
+const b3 = tk(); ok(C.state(1) === null && tk() === b3 + 500, "старая сборка закрыта, ТК вернулись");
 
-// честность: случайные сборки (без стратегии) возвращают меньше, чем стоят
+// честность: случайные сборки без стратегии возвращают меньше, чем стоят
 let spent = 0, back = 0;
-for (const P2 of POOLS.values()) for (let n = 0; n < 300; n++) {
-  const parts = [0, 1, 2].map(() => P2.pool[Math.floor(G.rnd() * P2.pool.length)].s);
+for (const P2 of POOLS.values()) for (let n = 0; n < 4000; n++) {
+  const parts = P2.parts.map(() => pick(P2, G.rnd()).k);
   spent += P2.cost.reduce((x, y) => x + y); back += evalParts(P2, parts).value;
 }
-ok(back / spent < 0.95, "средний возврат меньше 95% от потраченного", back / spent);
+ok(back / spent < 0.95 && back / spent > 0.6, "средний возврат 60–95%", back / spent);
 console.log("возврат " + (back / spent * 100).toFixed(1) + "%");
+for (const P2 of POOLS.values()) console.log("  " + P2.n.padEnd(13) + " прокрутка " + P2.cost.join("/") + " ТК, скинов " + P2.pool.length);
 console.log(fails ? `Ошибок: ${fails}` : "Все проверки пройдены"); process.exit(fails ? 1 : 0);
