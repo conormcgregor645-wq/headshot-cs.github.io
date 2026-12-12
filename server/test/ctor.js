@@ -40,7 +40,9 @@ ok(!C.state(1), "после забора сборка закрыта");
 for (const k of [0, 1, 2]) C.spin(1, "glock", k);
 const s2 = C.state(1), b2 = tk(); C.finish(1, "tk");
 ok(tk() === b2 + s2.value, "забрать сборку TasherCoins");
-ok(throws(() => { for (const k of [0, 1, 2]) C.spin(1, "usp", k); C.finish(1, "Керамбит|Fade|0|0"); }, /дороже|из списка/), "нельзя взять предмет дороже сборки");
+C.spin(1, "usp", 0); const U = POOLS.get("usp").pool;
+db.prepare("UPDATE ctor SET parts=? WHERE user_id=1").run(JSON.stringify([U[0].k, U[1].k, U[2].k]));
+ok(throws(() => C.finish(1, "Керамбит|Fade|0|0"), /дороже|из списка/), "нельзя взять предмет дороже сборки");
 db.prepare("DELETE FROM ctor").run();
 // старая сборка (формат по имени оружия) возвращает потраченное
 db.prepare("INSERT INTO ctor(user_id,w,parts,spent,spins,t) VALUES(1,'AK-47','[null,null,null]',500,1,0)").run();
