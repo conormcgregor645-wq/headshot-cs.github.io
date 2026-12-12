@@ -4666,6 +4666,95 @@ button.sm-p{cursor:pointer}button.sm-p:hover{background:rgba(255,255,255,.04)}
 #csGrid .cs-card:hover .cs-pb{background:var(--accent);color:#0b0d08}
 #csGrid .cs-card.king .cs-nm{color:#f5c451}
 #csGrid .cs-card.fromps .cs-pb{box-shadow:inset 0 0 0 1px rgba(245,196,81,.55)}
+/* ---------- Сборка ---------- */
+.ct-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.ct-wsel{position:relative}
+.ct-wbtn{display:flex;align-items:center;gap:10px;height:48px;padding:0 14px 0 6px;border-radius:12px;background:var(--panel);border:1px solid var(--line);color:var(--fg);font:700 15px Montserrat,sans-serif;cursor:pointer;transition:border-color .15s}
+.ct-wbtn:hover{border-color:#3d4335}
+.ct-wbtn img{width:60px;height:45px;object-fit:contain}
+.ct-wbtn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;margin-left:4px;transition:transform .2s var(--ease)}
+.ct-wbtn[aria-expanded=true] svg{transform:rotate(180deg)}
+.ct-wl{position:absolute;top:54px;left:0;z-index:30;width:min(440px,calc(100vw - 32px));max-height:min(460px,70vh);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 24px 60px rgba(0,0,0,.55);transform-origin:top left;animation:ctPop .18s var(--ease)}
+@keyframes ctPop{from{opacity:0;transform:translateY(-4px) scale(.98)}}
+.ct-wl input{width:100%;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--ink);color:var(--fg);padding:0 12px;font:600 14px Montserrat,sans-serif;margin-bottom:4px}
+.ct-wl h4{font:700 12px Montserrat,sans-serif;color:var(--muted);margin:12px 8px 4px}
+.ct-wl button{display:flex;align-items:center;gap:10px;width:100%;padding:4px 8px;border-radius:8px;background:none;border:0;color:var(--fg);font:600 14px Montserrat,sans-serif;cursor:pointer;text-align:left}
+.ct-wl button:hover,.ct-wl button[aria-pressed=true]{background:rgba(255,255,255,.05)}
+.ct-wl button[aria-pressed=true]{color:var(--accent)}
+.ct-wl button img{width:46px;height:34px;object-fit:contain}
+.ct-wl button span{margin-left:auto;color:var(--muted);font-size:12px;white-space:nowrap}
+.ct-fast{display:flex;align-items:center;gap:8px;color:var(--muted);font:600 14px Montserrat,sans-serif;cursor:pointer;margin-left:auto;user-select:none}
+.ct-fast input{accent-color:var(--accent);width:16px;height:16px}
+.ct-stage{position:relative;height:clamp(260px,34vw,440px);border-radius:18px;background:var(--panel);overflow:hidden;--gc:#b5e853}
+.ct-glow{position:absolute;inset:0;background:radial-gradient(42% 55% at 50% 58%,var(--gc),transparent 72%);opacity:.16;transition:opacity .5s}
+.ct-art{position:absolute;top:40px;bottom:6px;left:50%;aspect-ratio:4/3;transform:translateX(-50%);max-width:100%}
+.ct-col{position:absolute;inset:0;overflow:hidden}
+.ct-reel{position:absolute;inset:0;will-change:transform}
+.ct-f{position:absolute;left:0;right:0;height:100%;display:grid;place-items:center}
+.ct-f img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 14px 22px rgba(0,0,0,.45))}
+.ct-f.e img{opacity:.14;filter:grayscale(1)}
+.ct-dv{position:absolute;top:4%;bottom:4%;width:0;border-left:1px dashed rgba(255,255,255,.18);transition:opacity .35s}
+.ct-dv.m{opacity:0}
+.ct-lb{position:absolute;top:12px;left:0;right:0;height:20px}
+.ct-lb span{position:absolute;transform:translateX(-50%);font:800 12px Montserrat,sans-serif;color:var(--muted);white-space:nowrap;transition:color .3s}
+.ct-lb span.on{color:var(--fg)}
+.ct-stage.done .ct-glow{opacity:.3}
+.ct-parts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.ct-p{background:var(--panel);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:4px;min-width:0;border-top:2px solid var(--rc,transparent);transition:border-color .3s}
+.ct-p small{color:var(--muted);font:600 12px Montserrat,sans-serif}
+.ct-p b{font:800 15px Montserrat,sans-serif;color:var(--rc,var(--fg));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ct-p em{font-style:normal;color:var(--muted);font-size:13px;margin-bottom:8px}
+.ct-p .steam{justify-content:center;margin-top:auto;padding:10px 12px;font-size:14px;white-space:nowrap}
+.ct-p .steam .tki{margin-left:-4px}
+.ct-sum{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:10px;background:var(--panel);border-radius:14px;padding:14px 16px}
+.ct-sum div{display:flex;flex-direction:column;gap:2px}
+.ct-sum small{color:var(--muted);font:600 12px Montserrat,sans-serif}
+.ct-sum b{font:800 18px Montserrat,sans-serif;white-space:nowrap}
+.ct-sum b.ok{color:var(--accent)}
+.ct-sum b.pen{color:#ff8f6b}
+.ct-act{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.ct-act .steam,.ct-act .ghost{justify-content:center;white-space:nowrap;width:auto;margin:0}
+.ct-info{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px;margin-top:28px}
+.ct-info h3{font:800 18px Montserrat,sans-serif;margin:0 0 10px}
+.ct-info ol{margin:0;padding-left:20px;color:var(--muted);line-height:1.55;font-size:14px}
+.ct-info ol b{color:var(--fg)}
+.ct-pool{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.ct-pi{background:var(--panel);border-radius:12px;padding:8px 10px 10px;border-bottom:2px solid var(--rc);min-width:0}
+.ct-pi img{width:100%;aspect-ratio:4/3;object-fit:contain}
+.ct-pi b{display:block;font:700 13px Montserrat,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ct-pi span{font:700 13px Montserrat,sans-serif;color:var(--muted)}
+.ct-sheet{width:min(760px,100%);max-height:88vh;overflow:auto}
+.ct-res{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:8px 0 4px}
+.ct-res img{width:min(360px,80%);aspect-ratio:4/3;object-fit:contain;animation:ctIn .5s var(--ease)}
+@keyframes ctIn{from{opacity:0;transform:scale(.92) translateY(8px)}}
+.ct-res b{font:800 20px Montserrat,sans-serif;color:var(--rc)}
+.ct-res .steam{margin-top:10px;justify-content:center}
+.ct-of{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:12px}
+.ct-o{background:var(--panel-2);border:1px solid transparent;border-radius:12px;padding:8px 10px 10px;text-align:left;color:var(--fg);cursor:pointer;border-bottom:2px solid var(--rc);min-width:0;transition:border-color .15s,transform .15s var(--ease)}
+.ct-o:hover{border-color:#3d4335;border-bottom-color:var(--rc)}
+.ct-o:active{transform:scale(.97)}
+.ct-o img{width:100%;aspect-ratio:4/3;object-fit:contain}
+.ct-o small{display:block;color:var(--muted);font:600 12px Montserrat,sans-serif}
+.ct-o b{display:block;font:700 13px Montserrat,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ct-o span{display:flex;align-items:center;gap:4px;font:800 14px Montserrat,sans-serif;margin-top:2px}
+.ct-o i.bk{background:none;padding:0;border:0;font-style:normal;color:var(--muted);font-size:12px;font-weight:600;margin-left:auto}
+.ct-cash{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;margin-top:6px}
+.ct-cash p{margin:0;color:var(--muted);font-size:14px}
+@media (max-width:760px){
+  .ct-stage{height:250px}
+  .ct-art{top:34px}
+  .ct-parts{gap:6px}
+  .ct-p{padding:10px 8px}
+  .ct-p b{font-size:13px}
+  .ct-p .steam{padding:9px 6px;font-size:13px}
+  .ct-sum{gap:14px}
+  .ct-act{margin-left:0;width:100%}
+  .ct-act>*{flex:1}
+  .ct-info{grid-template-columns:1fr}
+  .ct-fast{margin-left:0}
+  .ct-wide{display:none}
+  .ct-p em{font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -4693,6 +4782,7 @@ button.sm-p{cursor:pointer}button.sm-p:hover{background:rgba(255,255,255,.04)}
       <span class="nav-h">Скины</span>
       <a href="#skins" data-v="skins"><i class="nv-ic"><svg viewBox="0 0 24 24"><path d="M4 20l9-9M13 11l7-8-1 7-6 1z"/><path d="M15 15l4 4"/></svg></i><span class="nv-t">Кейсы</span></a>
       <a href="#upgrade" data-v="upgrade"><i class="nv-ic"><svg viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6"/><path d="M5 20h14"/></svg></i><span class="nv-t">Апгрейд</span></a>
+      <a href="#ctor" data-v="ctor"><i class="nv-ic"><svg viewBox="0 0 24 24"><path d="M3 9h7v6H3zM10 10h5v4h-5zM15 9h6v6h-6z"/><path d="M6.5 15v4"/></svg></i><span class="nv-t">Сборка</span></a>
       <a href="#jackpot" data-v="jackpot"><i class="nv-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.4 6.4"/><path d="M12 12 3.6 9.2"/></svg></i><span class="nv-t">Джекпот</span><em class="nv-dot" title="Идёт раунд"></em></a>
       <span class="nav-h">Мои предметы</span>
       <a href="#inventory" data-v="inventory"><i class="nv-ic"><svg viewBox="0 0 24 24"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg></i><span class="nv-t">Инвентарь</span><span id="invCnt" hidden></span></a>
@@ -4862,6 +4952,10 @@ button.sm-p{cursor:pointer}button.sm-p:hover{background:rgba(255,255,255,.04)}
     <div class="view" id="v-farm" hidden><div id="fmBody"></div></div>
     <div class="view" id="v-quests" hidden><div id="qBody"></div></div>
     <div class="view" id="v-pass" hidden><div id="psBody"></div></div>
+    <div class="view" id="v-ctor" hidden>
+      <div class="page-head"><h1>Сборка</h1><p>Крути части оружия и собирай скин. Три части одного скина дают его целиком.</p></div>
+      <div id="ctBody"></div>
+    </div>
     <div class="view" id="v-upgrade" hidden>
       <div class="page-head"><h1>Апгрейд</h1><p>Чем дороже цель, тем ниже шанс.</p></div>
       <div id="upBody"></div>
@@ -5288,6 +5382,13 @@ button.sm-p{cursor:pointer}button.sm-p:hover{background:rgba(255,255,255,.04)}
     <div class="skm-top"><div><h2 id="tkmT">Тикет</h2><small id="tkmSub"></small></div><button class="x" id="tkmClose" aria-label="Закрыть">✕</button></div>
     <div class="tk-thread" id="tkThread"></div>
     <div class="tk-reply" id="tkReply"><textarea class="tk-in" id="tkReplyIn" rows="3" maxlength="1000" placeholder="Напиши ответ"></textarea><div class="row" id="tkActs"></div></div>
+  </div>
+</div>
+
+<div class="modal" id="ctModal" hidden>
+  <div class="sheet ct-sheet" role="dialog" aria-modal="true" aria-labelledby="ctmT">
+    <div class="skm-top"><div><h2 id="ctmT">Забрать сборку</h2><small id="ctmSub"></small></div><button class="x" id="ctmClose" aria-label="Закрыть">✕</button></div>
+    <div id="ctmBody"></div>
   </div>
 </div>
 
@@ -8017,7 +8118,7 @@ const DANCES_OFF=true;
 function setShopTab(t){if(DANCES_OFF&&t==="emotes")t="tiers";shopTab=t;document.querySelectorAll("[data-shopt]").forEach(b=>b.setAttribute("aria-selected",b.dataset.shopt===t));document.querySelectorAll('#v-shop .shop-pane').forEach(p=>p.hidden=p.dataset.pane!==t);if(t==="style")drawCos();if(t==="models")drawModels();if(t==="emotes")drawEmotes()}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-shopt]");if(b){setShopTab(b.dataset.shopt);animIn(document.querySelector(`#v-shop .shop-pane[data-pane="${b.dataset.shopt}"]`))}});
 
-const VIEWS=["farm","play","public","me","player","clan","case","wheel","quests","pass","market","upgrade","inventory","jackpot","support","tickets","shop","skins","stats","clans","ach","bans","rules","admin","offer","privacy","consent","404"];
+const VIEWS=["ctor","farm","play","public","me","player","clan","case","wheel","quests","pass","market","upgrade","inventory","jackpot","support","tickets","shop","skins","stats","clans","ach","bans","rules","admin","offer","privacy","consent","404"];
 let curView="play";
 function viewFrom(h){return !h?"play":VIEWS.includes(h)&&h!=="404"?h:"404"}
 function route(forced){try{closeProfile()}catch(e){}["modal","srvModal","cmdModal","clanModal","stkModal","tkModal","buyModal","tierModal"].forEach(id=>{const m=$(id);if(m)m.hidden=true});
@@ -8042,6 +8143,7 @@ function route(forced){try{closeProfile()}catch(e){}["modal","srvModal","cmdModa
   if(v==="pass")try{drawPass(1)}catch(e){console.error(e)}
   if(v==="farm")try{drawFarm(1)}catch(e){console.error(e)}
   if(v==="upgrade")try{drawUp()}catch(e){console.error(e)}
+  if(v==="ctor")try{ctOpen()}catch(e){console.error(e)}else try{ctIdleStop()}catch(e){}
   if(v==="inventory")try{drawInv()}catch(e){console.error(e)}
   if(!STKREADY&&["inventory","me","player"].includes(v))try{stkLoad()}catch(e){}
   if(v==="shop")try{setShopTab(shopTab)}catch(e){console.error(e)}
@@ -8055,8 +8157,103 @@ function route(forced){try{closeProfile()}catch(e){}["modal","srvModal","cmdModa
   if(SRV&&(v==="support"||v==="tickets"))srvTickets();
   if(SRV&&v==="admin"){try{drawTkAdm()}catch(e){}try{drawAdmin();if(!document.querySelector('.adm-pane[data-pane="srv"]').hidden)srvAdmServer()}catch(e){}}
   document.querySelector(".rail").classList.remove("open");$("burger").setAttribute("aria-expanded","false");
-  {const T={farm:"Ферма",play:"",public:"Public",me:"Мой профиль",player:"Профиль игрока",clan:"Клан",case:"Кейс",wheel:"Фортуна",upgrade:"Апгрейд",inventory:"Инвентарь",jackpot:"Джекпот",support:"Поддержка",tickets:"Тикеты",shop:"Магазин",skins:"Кейсы",stats:"Рейтинг",clans:"Кланы",quests:"Задания",pass:"Боевой пропуск",market:"Торговая площадка",ach:"Достижения",bans:"Банлист",rules:"Правила",admin:"Админ-панель",offer:"Публичная оферта",privacy:"Конфиденциальность",consent:"Согласие на обработку персональных данных","404":"Страница не найдена"};document.title=(T[v]?T[v]+" — ":"")+"Tasher CS2"}
+  {const T={ctor:"Сборка",farm:"Ферма",play:"",public:"Public",me:"Мой профиль",player:"Профиль игрока",clan:"Клан",case:"Кейс",wheel:"Фортуна",upgrade:"Апгрейд",inventory:"Инвентарь",jackpot:"Джекпот",support:"Поддержка",tickets:"Тикеты",shop:"Магазин",skins:"Кейсы",stats:"Рейтинг",clans:"Кланы",quests:"Задания",pass:"Боевой пропуск",market:"Торговая площадка",ach:"Достижения",bans:"Банлист",rules:"Правила",admin:"Админ-панель",offer:"Публичная оферта",privacy:"Конфиденциальность",consent:"Согласие на обработку персональных данных","404":"Страница не найдена"};document.title=(T[v]?T[v]+" — ":"")+"Tasher CS2"}
   window.scrollTo(0,0);setTimeout(()=>{try{if(!document.documentElement.classList.contains("no-anim"))countIn(document.getElementById("v-"+v))}catch(e){}},30)}
+// ---------- сборка: три части оружия крутятся отдельно, три части одного скина дают скин целиком ----------
+const CT={list:null,w:"AK-47",pool:null,s:null,busy:false,open:false,q:"",idle:0,demo:null,fast:false};
+try{CT.fast=localStorage.getItem("ctFast")==="1"}catch(e){}
+const CT_CUT=[0,.36,.62,1],CT_CAT=[["rifle","Винтовки"],["sniper","Снайперские"],["pistol","Пистолеты"],["smg","Пистолеты-пулемёты"],["heavy","Тяжёлое"],["knife","Ножи"]];
+const ctPN=w=>(CT.list&&(CT.list.find(x=>x.w===w)||{}).c)==="knife"?["Клинок","Гарда","Рукоять"]:["Ствол","Корпус","Рукоять"];
+const ctW=n=>W.find(w=>w.n===n),ctSk=(w,s)=>{const x=ctW(w);return x&&x.skins.find(k=>k[0]===s)};
+function ctImg(w,s,cls){const sk=ctSk(w,s);return sk&&sk[6]?`<img src="${skImg(sk)}" data-s="${skSteam(sk)}" alt="" decoding="async" ${IMGFB}${cls?` class="${cls}"`:""}>`:""}
+const ctTop=()=>CT.pool?CT.pool.pool[CT.pool.pool.length-1]:null;
+const ctP=s=>CT.pool&&CT.pool.pool.find(x=>x.s===s);
+async function ctOpen(){if(!SRV){$("ctBody").innerHTML=`<div class="up-empty">Сборка работает только на сайте tashercs.ru</div>`;return}
+  try{if(!CT.list||logged){const d=await api("/api/ctor");CT.list=d.weapons;CT.s=d.s;if(CT.s)CT.w=CT.s.w}}catch(e){toast(e.message)}
+  await ctLoadPool(CT.w);ctDraw();ctIdleStart()}
+async function ctLoadPool(w){try{CT.pool=await api("/api/ctor/pool?w="+encodeURIComponent(w));CT.w=w;CT.pool.pool.forEach(x=>{const sk=ctSk(w,x.s);if(sk&&sk[6]){const i=new Image();i.decoding="async";i.src=skImg(sk)}})}catch(e){toast(e.message)}}
+function ctParts(){return CT.s&&CT.s.w===CT.w?CT.s.parts:[null,null,null]}
+function ctFrame(s,i,empty){return`<div class="ct-f${empty?" e":""}" style="top:${i*100}%">${ctImg(CT.w,s)}</div>`}
+function ctStageHTML(){const pr=ctParts(),top=ctTop(),dm=CT.demo,pn=ctPN(CT.w);
+  const cols=[0,1,2].map(k=>{const s=pr[k]||(dm||(top&&top.s));return`<div class="ct-col" style="clip-path:inset(0 ${(1-CT_CUT[k+1])*100}% 0 ${CT_CUT[k]*100}%)"><div class="ct-reel" id="ctR${k}">${ctFrame(s,0,!pr[k]&&!dm)}</div></div>`}).join("");
+  const dv=[1,2].map(k=>`<i class="ct-dv${pr[k-1]&&pr[k-1]===pr[k]?" m":""}" style="left:${CT_CUT[k]*100}%"></i>`).join("");
+  const lb=`<div class="ct-lb">${[0,1,2].map(k=>`<span class="${pr[k]?"on":""}" style="left:${(CT_CUT[k]+CT_CUT[k+1])/2*100}%">${pn[k]}</span>`).join("")}</div>`;
+  return`<div class="ct-glow"></div><div class="ct-art">${lb}${cols}${dv}</div>`}
+function ctGlow(){const pr=ctParts(),st=$("ctStage");if(!st)return;const f=pr.filter(Boolean);let best=null,n=0;for(const s of f){const c=f.filter(x=>x===s).length;if(c>n){n=c;best=s}}
+  const x=best?ctP(best):CT.demo?ctP(CT.demo):null;st.style.setProperty("--gc",x?RC[x.r]:"#b5e853");st.classList.toggle("done",!!(CT.s&&CT.s.full))}
+function ctWList(){const q=CT.q.trim().toLowerCase(),l=(CT.list||[]).filter(x=>!q||x.w.toLowerCase().includes(q));
+  return`<input id="ctQ" type="search" placeholder="Поиск оружия" value="${esc(CT.q)}" autocomplete="off">`+CT_CAT.map(([c,n])=>{const g=l.filter(x=>x.c===c);return g.length?`<h4>${n}</h4>`+g.map(x=>`<button type="button" data-ctw="${esc(x.w)}" aria-pressed="${x.w===CT.w}">${x.w}<span>от ${fmt(Math.min(...x.cost))}${TKI}</span></button>`).join(""):""}).join("")||`<div class="up-empty">Ничего не найдено</div>`}
+function ctPartsHTML(){const pr=ctParts(),P=CT.pool,pn=ctPN(CT.w);if(!P)return"";
+  return[0,1,2].map(k=>{const x=pr[k]&&ctP(pr[k]),v=x?Math.round(x.p*P.share[k]):0;
+    return`<div class="ct-p" style="${x?`--rc:${RC[x.r]}`:""}"><small>${pn[k]} · ${Math.round(P.share[k]*100)}%<span class="ct-wide"> цены</span></small><b>${x?esc(x.s):"Не выбрано"}</b><em>${x?`${WSH[x.i]} · часть ${fmt(v)} ТК`:"Крути, чтобы получить"}</em>
+    <button class="steam" type="button" data-cts="${k}" ${CT.busy?"disabled":""}><span class="ct-wide">${x?"Ещё раз":"Крутить"} · </span>${fmt(P.cost[k])}${TKI}</button></div>`}).join("")}
+function ctSumHTML(){const s=CT.s&&CT.s.w===CT.w?CT.s:null,P=CT.pool;if(!P)return"";
+  const all=s&&s.pen!=null,pen=all?(s.full?"Без штрафа":s.same===2?"Две одинаковые −8%":"Все разные −20%"):"Нужны 3 части";
+  const empty=ctParts().map((x,k)=>x?0:P.cost[k]).reduce((a,b)=>a+b,0),rest=empty||P.cost.reduce((a,b)=>a+b,0);
+  return`<div><small>Части</small><b>${fmt(s?s.sum:0)} ТК</b></div><div><small>Совпадения</small><b class="${all?(s.full?"ok":"pen"):""}">${pen}</b></div><div><small>Сборка стоит</small><b class="${s&&s.full?"ok":""}">${all?fmt(s.value)+" ТК":"—"}</b></div><div><small>Потрачено</small><b>${fmt(s?s.spent:0)} ТК</b></div>
+  <div class="ct-act"><button class="ghost" type="button" data-ctall ${CT.busy?"disabled":""}>${empty?"Крутить пустые":"Крутить все"} · ${fmt(rest)} ТК</button><button class="steam" type="button" data-ctfin ${!all||CT.busy?"disabled":""}>Забрать</button></div>`}
+function ctPoolHTML(){const P=CT.pool;if(!P)return"";const l=P.pool.slice().reverse();
+  return l.map(x=>`<div class="ct-pi" style="--rc:${RC[x.r]}">${ctImg(CT.w,x.s)}<b>${esc(x.s)}</b><span>${WSH[x.i]} · ${fmt(x.p)} ТК</span></div>`).join("")}
+function ctDraw(){const b=$("ctBody");if(!b)return;const P=CT.pool,top=ctTop(),wl=CT.list&&CT.list.find(x=>x.w===CT.w);
+  b.innerHTML=`<div class="ct-top"><div class="ct-wsel"><button class="ct-wbtn" type="button" id="ctWb" aria-expanded="${CT.open}" aria-haspopup="listbox">${top?ctImg(CT.w,top.s):""}${esc(CT.w)}<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>${CT.open?`<div class="ct-wl" id="ctWl">${ctWList()}</div>`:""}</div>
+    <label class="ct-fast"><input type="checkbox" id="ctFast" ${CT.fast?"checked":""}>Быстрая прокрутка</label></div>
+  <div class="ct-stage" id="ctStage">${ctStageHTML()}</div>
+  <div class="ct-parts" id="ctParts">${ctPartsHTML()}</div>
+  <div class="ct-sum" id="ctSum">${ctSumHTML()}</div>
+  <div class="ct-info"><div><h3>Как это работает</h3><ol>
+    <li>Выбери оружие. Оно делится на три части.</li>
+    <li>Каждая прокрутка даёт части случайный скин этого оружия. Любую часть можно перекрутить, цена та же.</li>
+    <li><b>Три части одного скина</b> — забираешь этот скин.</li>
+    <li>Разные части — выбираешь скин любого оружия на сумму частей со штрафом: две одинаковые −8%, все разные −20%. Остаток вернётся TasherCoins, можно забрать всё TasherCoins.</li>
+    <li>Каждый скин выпадает с одинаковым шансом: 1 из ${P?P.pool.length:"—"} на часть.</li></ol></div>
+    <div><h3>Скины ${esc(CT.w)} · ${P?P.pool.length:0}</h3><div class="ct-pool">${ctPoolHTML()}</div></div></div>`;
+  ctGlow();if(CT.open){const q=$("ctQ");if(q)q.focus({preventScroll:true})}}
+function ctRefresh(){const a=$("ctParts"),b=$("ctSum");if(a)a.innerHTML=ctPartsHTML();if(b)b.innerHTML=ctSumHTML();
+  const pr=ctParts();document.querySelectorAll(".ct-dv").forEach((d,i)=>d.classList.toggle("m",!!(pr[i]&&pr[i]===pr[i+1])));document.querySelectorAll(".ct-lb span").forEach((x,k)=>x.classList.toggle("on",!!pr[k]));ctGlow()}
+// прокрутка одной колонки: лента кадров уезжает вверх и плавно тормозит на выпавшем скине
+function ctReel(k,s,dur){return new Promise(res=>{const r=$("ctR"+k);if(!r){res();return}const P=CT.pool.pool,cur=ctParts()[k]||CT.demo||(ctTop()&&ctTop().s),n=dur<1000?9:22;
+  let h=ctFrame(cur,0,!ctParts()[k]&&!CT.demo);for(let i=1;i<n-1;i++)h+=ctFrame(P[Math.floor(Math.random()*P.length)].s,i);h+=ctFrame(s,n-1);r.innerHTML=h;
+  const end=-(n-1)*100,a=r.animate([{transform:"translateY(0)"},{transform:`translateY(${end-3}%)`,offset:.9},{transform:`translateY(${end}%)`}],{duration:dur,easing:"cubic-bezier(.2,.7,.15,1)",fill:"forwards"});
+  try{const A=sndCtx();if(A){const bz=(p1,p2,t)=>3*p1*t*(1-t)*(1-t)+3*p2*t*t*(1-t)+t*t*t;let last=0,lt=-1;for(let j=1;j<=400;j++){const t=j/400,x=bz(.2,.15,t),y=bz(.7,1,t),c=Math.floor(y*(n-1));if(c!==last){last=c;const tm=x*dur/1000;if(tm-lt>.05){lt=tm;tone(1100-k*120,.03,"square",.006,tm)}}}}}catch(e){}
+  a.onfinish=()=>{r.innerHTML=ctFrame(s,0);a.cancel();res()}})}
+async function ctSpin(ks){if(!needLogin()||CT.busy||!CT.pool)return;const P=CT.pool;
+  if(CT.s&&CT.s.w!==CT.w&&CT.s.spins){toast("Сначала забери сборку "+CT.s.w);return}
+  const cost=ks.reduce((a,k)=>a+P.cost[k],0);if(ME.tk<cost){toast("Не хватает TasherCoins");return}
+  CT.busy=true;ctIdleStop();if(CT.demo){CT.demo=null}ctRefresh();const got=[];
+  for(const k of ks){try{const r=await api("/api/ctor/spin",{w:CT.w,k});got.push([k,r.got.s]);CT.next=r.s;ME.tk=r.tk}catch(e){toast(e.message);break}}
+  walletSave();drawChip();const d=CT.fast?650:2400;
+  await Promise.all(got.map(([k,s],i)=>new Promise(r=>setTimeout(r,i*(CT.fast?90:260))).then(()=>ctReel(k,s,d))));
+  if(CT.next)CT.s=CT.next;CT.next=null;CT.busy=false;ctRefresh();
+  if(CT.s&&CT.s.full){try{tone(660,.12,"sine",.03,0);tone(990,.18,"sine",.03,.12)}catch(e){}toast("Собран "+CT.w+" | "+CT.s.parts[0]+". Забирай!")}}
+function ctIdleStart(){ctIdleStop();if(ctParts().some(Boolean)||!CT.pool)return;CT.idle=setInterval(()=>{if(curView!=="ctor"||CT.busy||document.hidden||CT.open||ctParts().some(Boolean))return;const P=CT.pool.pool,x=P[Math.floor(Math.random()*P.length)];
+  [0,1,2].forEach(k=>setTimeout(()=>{const r=$("ctR"+k);if(!r)return;r.insertAdjacentHTML("beforeend",ctFrame(x.s,1));const a=r.animate([{transform:"translateY(0)"},{transform:"translateY(-100%)"}],{duration:700,easing:"cubic-bezier(.65,0,.35,1)",fill:"forwards"});a.onfinish=()=>{r.innerHTML=ctFrame(x.s,0);a.cancel()}},k*110));
+  CT.demo=x.s;setTimeout(ctGlow,200)},2800)}
+function ctIdleStop(){clearInterval(CT.idle);CT.idle=0}
+async function ctFinish(){if(!needLogin()||CT.busy||!CT.s)return;const s=CT.s;
+  if(s.full){ctShow(`<div class="ct-res" style="--rc:${RC[ctP(s.parts[0])?ctP(s.parts[0]).r:0]}">${ctImg(s.w,s.parts[0])}<small>Все три части совпали</small><b>${esc(s.w)} | ${esc(s.parts[0])}</b><span>${fmt(s.value)} ТК</span><button class="steam" type="button" data-ctpick="">Забрать скин</button></div>`,"Скин собран");return}
+  let d;try{d=await api("/api/ctor/offers")}catch(e){toast(e.message);return}
+  ctShow(`<div class="ct-cash"><p>Сборка стоит <b>${fmt(d.value)} ТК</b>. Выбери скин, разница вернётся TasherCoins.</p><button class="ghost" type="button" data-ctpick="tk">Забрать ${fmt(d.value)} ТК</button></div>
+    <div class="ct-of">${d.list.map(o=>`<button class="ct-o" type="button" data-ctpick="${esc(o.key)}" style="--rc:${RC[o.r]}">${ctImg(o.w,o.s)}<small>${esc(o.w)}</small><b>${esc(o.s)}</b><span>${fmt(o.p)}${TKI}${d.value-o.p>0?`<i class="bk">+${fmt(d.value-o.p)} ТК</i>`:""}</span></button>`).join("")}</div>`,"Скин любого оружия до "+fmt(d.value)+" ТК")}
+function ctShow(h,sub){$("ctmBody").innerHTML=h;$("ctmSub").textContent=sub||"";$("ctModal").hidden=false}
+async function ctPick(pick){if(CT.busy)return;CT.busy=true;let r;try{r=await api("/api/ctor/finish",pick?{pick}:{})}catch(e){CT.busy=false;toast(e.message);return}CT.busy=false;
+  $("ctModal").hidden=true;ME.tk=r.tk;walletSave();drawChip();
+  if(r.item){INV.push({...r.item,t:Date.now()});invSave();myDrop(r.item,null,"сборка");toast(`${r.item.w} | ${r.item.s} в инвентаре`+(r.back?`, +${fmt(r.back)} ТК`:""))}else toast(`+${fmt(r.back)} ТК на балансе`);
+  CT.s=null;ctDraw();ctIdleStart()}
+document.addEventListener("click",async e=>{if(e.target.closest("#ctmClose")||e.target.id==="ctModal"){$("ctModal").hidden=true;return}
+  const pk=e.target.closest("[data-ctpick]");if(pk){ctPick(pk.dataset.ctpick);return}
+  if(curView!=="ctor")return;let b;
+  if(e.target.closest("#ctWb")){CT.open=!CT.open;CT.q="";ctDraw();return}
+  if(b=e.target.closest("[data-ctw]")){const w=b.dataset.ctw;CT.open=false;if(w===CT.w){ctDraw();return}
+    if(CT.s&&CT.s.spins&&CT.s.w!==w){toast("Сначала забери сборку "+CT.s.w);ctDraw();return}
+    if(CT.s&&!CT.s.spins){try{await api("/api/ctor/reset",{})}catch(x){}CT.s=null}
+    CT.demo=null;await ctLoadPool(w);ctDraw();ctIdleStart();return}
+  if(CT.open&&!e.target.closest(".ct-wl")){CT.open=false;ctDraw();return}
+  if(b=e.target.closest("[data-cts]")){ctSpin([+b.dataset.cts]);return}
+  if(e.target.closest("[data-ctall]")){const pr=ctParts(),em=[0,1,2].filter(k=>!pr[k]);ctSpin(em.length?em:[0,1,2]);return}
+  if(e.target.closest("[data-ctfin]")){ctFinish();return}});
+document.addEventListener("input",e=>{if(e.target.id==="ctQ"){CT.q=e.target.value;const l=$("ctWl");if(l){const p=e.target.selectionStart;l.innerHTML=ctWList();const q=$("ctQ");q.focus();q.setSelectionRange(p,p)}}
+  if(e.target.id==="ctFast"){CT.fast=e.target.checked;try{localStorage.setItem("ctFast",CT.fast?"1":"0")}catch(x){}}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("ctModal").hidden)$("ctModal").hidden=true;else if(CT.open&&curView==="ctor"){CT.open=false;ctDraw()}}});
 // переход по странице: работает и там, где ссылки с # не меняют адрес
 function go(v){route(v);try{if(location.hash!=="#"+v)history.pushState(null,"","#"+v)}catch(e){try{history.replaceState(null,"","#"+v)}catch(_){}}}
 document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented)return;const v=a.getAttribute("href").slice(1);if(!v)return;e.preventDefault();go(v)});
