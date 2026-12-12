@@ -6799,11 +6799,11 @@ function fmAdmHtml(){const a=FMADM;if(!a)return'<div class="fm-note">Откро�
    <div class="fma-l"><div><b>Карты</b>${a.gpus.map(g=>`<span>${n(g.k)}: ${g.n}${g.broken?` (сломано ${g.broken})`:""}</span>`).join("")||"<span>нет</span>"}</div>${a.psu?`<div><b>Блоки питания</b>${a.psu.map(x=>`<span>${x.w} Вт: ${x.n}</span>`).join("")}</div>`:""}<div><b>Крипторынок</b>${a.market.map(m=>`<span>${esc(((FM&&FM.shop||[]).find(s=>s.k===m.k)||{n:m.k}).n)}: ${m.n}</span>`).join("")||"<span>покупок нет</span>"}</div></div>`}
 function fmMarket(f){const me=logged?ME.n:"Player";
   const pv={bd_miner:'<span class="mb-miner">⛏ Майнер</span>',nk_hash:`<b class="fmk-nk">${esc(me)}</b>`,fr_chip:`<i class="av fr fr-chip fmk-av">${esc(ini(me))}</i>`,pt_hash:'<span class="fmk-trl"><i></i></span>',
-    boost:'<b class="fmk-big">×1,5</b>',slot7:'<b class="fmk-slot">7</b>',slot8:'<b class="fmk-slot">8</b>',elite3:'<b class="fmk-tier">ELITE</b>'};
-  const sub={bd_miner:"Значок у ника на сайте",nk_hash:"Цвет ника на сайте",fr_chip:"Рамка аватара",pt_hash:"Трейл за игроком в игре",boost:"Вся ферма майнит в 1,5 раза больше 7 дней",slot7:"Ещё одна карта в стойке",slot8:"Восьмая карта, после 7-го слота",elite3:"Привилегия на 3 дня"};
+    boost:'<b class="fmk-big">×1,25</b>',slot7:'<b class="fmk-slot">7</b>',slot8:'<b class="fmk-slot">8</b>',elite3:'<b class="fmk-tier">ELITE</b>'};
+  const sub={bd_miner:"Значок у ника на сайте",nk_hash:"Цвет ника на сайте",fr_chip:"Рамка аватара",pt_hash:"Трейл за игроком в игре",boost:"Вся ферма майнит в 1,25 раза больше 7 дней",slot7:"Ещё одна карта в стойке",slot8:"Восьмая карта, после 7-го слота",elite3:"Привилегия на 3 дня"};
   const CAT={bd_miner:"Значок у ника",nk_hash:"Цвет ника",fr_chip:"Рамка аватара",pt_hash:"Трейл в игре",boost:"Бонус фермы",slot7:"Слот фермы",slot8:"Слот фермы",elite3:"Привилегия"};
-  const TTL={boost:"Турбо ×1,5",slot7:"7-й слот",slot8:"8-й слот",elite3:"ELITE на 3 дня"};
-  const DSC={bd_miner:"Виден всем в рейтинге и профиле",nk_hash:"Ник на сайте этим цветом",fr_chip:"Неоновая рамка вокруг аватара",pt_hash:"След за тобой на сервере",boost:"Вся ферма майнит в 1,5 раза больше 7 дней",slot7:"Ещё одна карта в стойке",slot8:"Открывается после 7-го слота",elite3:"Привилегия ELITE на сервере"};
+  const TTL={boost:"Турбо ×1,25",slot7:"7-й слот",slot8:"8-й слот",elite3:"ELITE на 3 дня"};
+  const DSC={bd_miner:"Виден всем в рейтинге и профиле",nk_hash:"Ник на сайте этим цветом",fr_chip:"Неоновая рамка вокруг аватара",pt_hash:"След за тобой на сервере",boost:"Вся ферма майнит в 1,25 раза больше 7 дней",slot7:"Ещё одна карта в стойке",slot8:"Открывается после 7-го слота",elite3:"Привилегия ELITE на сервере"};
   const ttl=x=>TTL[x.k]||((x.n.match(/«(.+)»/)||[])[1])||x.n;
   const price=h=>`<span class="fmk-pr">${fmt(h)}${HSI}</span>`;
   const card=x=>{const it=x.t==="cos"?cosI(x.k):null,eq=it&&COS.eq[it.cat]===it.id,dd=d=>new Date(d).toLocaleDateString("ru-RU",{day:"2-digit",month:"2-digit"});
@@ -6833,8 +6833,8 @@ function drawFarm(first){const el=$("fmBody");if(!el)return;
       return`<article class="fm-slot on${g.broken?" broken":""}${g.oc?" oc":""}${f.mining&&!g.broken?" spin":""}" style="--gc:${FM_C[g.k]}">
         ${fmGpu(g.k)}
         <div class="fm-sb">
-          <header class="fm-sh"><b>${c.n}</b><button type="button" class="fm-oc${g.oc?" on":""}" data-fmoc="${g.id}" aria-pressed="${!!g.oc}" title="Разгон: +30% добычи, износ ×2, питание ×1,3"><i aria-hidden="true"></i>Разгон${g.oc?" <em>+30%</em>":""}</button></header>
-          <dl class="fm-specs"><div><dt>Добыча</dt><dd class="${g.oc?"oc":""}">${fmR(g.rate||c.rate)}<small>Хэш/ч</small></dd></div><div><dt>Питание</dt><dd>${fmt(g.w||c.w)}<small>Вт</small></dd></div><div><dt>Ресурс</dt><dd>${Math.ceil(left)}<small>из ${life} ч</small></dd></div></dl>
+          <header class="fm-sh"><b>${c.n}</b><button type="button" class="fm-oc${g.oc?" on":""}" data-fmoc="${g.id}" aria-pressed="${!!g.oc}" title="Разгон: +25% добычи, износ ×2, питание ×1,3"><i aria-hidden="true"></i>Разгон${g.oc?" <em>+25%</em>":""}</button></header>
+          <dl class="fm-specs"><div><dt>Добыча${g.pos&&g.pos<1?` · ${Math.round(g.pos*100)}%`:""}</dt><dd class="${g.oc?"oc":""}" title="${g.pos&&g.pos<1?`Карта ${fmR(g.rate)} Хэш/ч, на этом месте в стойке — ${Math.round(g.pos*100)}%`:"Самая мощная карта считается полностью"}">${fmR(g.broken?0:(g.eff!=null?g.eff:g.rate||c.rate))}<small>Хэш/ч</small></dd></div><div><dt>Питание</dt><dd>${fmt(g.w||c.w)}<small>Вт</small></dd></div><div><dt>Ресурс</dt><dd>${Math.ceil(left)}<small>из ${life} ч</small></dd></div></dl>
           <div class="fm-wear${pct<25?" low":""}" role="meter" aria-label="Ресурс карты" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>
           <footer class="fm-acts"><span class="fm-state ${st[0]}">${st[1]}</span>
             ${g.repair?`<button type="button" class="fm-tb${g.broken?" hot":""}" data-fmrep="${g.id}">${g.broken?"Починить":"Ремонт"} ${g.repair}${HSI}</button>`:""}<button type="button" class="fm-tb mute" data-fmsell="${g.id}">${g.sell?`Продать ${fmt(g.sell)}${TKI}`:"Убрать"}</button></footer>
@@ -6851,7 +6851,7 @@ function drawFarm(first){const el=$("fmBody");if(!el)return;
   if(fmTab==="top"){el.innerHTML=head+fmTop(f);if(first)animIn(el);if(!FMTOP||first)api("/api/farm/top").then(r=>{FMTOP=r;if(curView==="farm"&&fmTab==="top")drawFarm()}).catch(()=>{});return}
   el.innerHTML=head+`
    ${(()=>{const P=f.power||{used:0,cap:1,levels:[]},pw=Math.min(100,P.used/P.cap*100),on=f.gpus.filter(g=>!g.broken).length,oc=f.gpus.filter(g=>g.oc).length,dd=d=>new Date(d).toLocaleDateString("ru-RU",{day:"2-digit",month:"2-digit"});
-     const why=[f.boostUntil?`турбо ×1,5 до ${dd(f.boostUntil)}`:"",oc?`${oc} в разгоне`:"",used?`работают ${on} из ${used}`:"карт нет"].filter(Boolean).join(" · ");
+     const why=[f.boostUntil?`турбо ×1,25 до ${dd(f.boostUntil)}`:"",oc?`${oc} в разгоне`:"",used?`работают ${on} из ${used}`:"карт нет"].filter(Boolean).join(" · ");
      return`<section class="fm-sum">
      <div class="fm-sum-a"><small>Мощность фермы</small><b>${fmR(f.rate)}<em>Хэш в час</em></b><span>${why}</span></div>
      <div class="fm-sum-p"><div class="fm-sum-ph"><small>Питание</small><span><b>${fmt(P.used)}</b> / ${fmt(P.cap)} Вт</span></div>
@@ -6869,7 +6869,7 @@ function drawFarm(first){const el=$("fmBody");if(!el)return;
       <span class="fm-c-p"><span>${no?"Нужен блок":"Купить"}</span><b>${fmt(c.p)}${TKI}</b></span></button>`}).join("")}</div>
     ${used>=f.slots?'<p class="fm-note">Все слоты заняты — открой новый слот или продай карту.</p>':f.power&&f.catalog.some(c=>c.w>f.power.cap-f.power.used)?`<p class="fm-note">Свободно ${fmt(f.power.cap-f.power.used)} Вт. Карты с пометкой «Нужен блок» не влезут — сначала поставь блок питания помощнее.</p>`:""}
     ${isStaff()?`<details class="fm-adm" id="fmAdm"><summary>Сводка фермы (видно только админам)</summary><div id="fmAdmBody">${fmAdmHtml()}</div></details>`:""}
-    <p class="fm-note">Майнят только активные игроки: фраг, помощь или бомба за последние 10 минут. Карта живёт ${life} ч игры, в разгоне — вдвое меньше.</p>
+    <p class="fm-note">Майнят только активные игроки: фраг или помощь по живому игроку, бомба — за последние 10 минут. Карта живёт ${life} ч игры, в разгоне — вдвое меньше. Каждая следующая карта в стойке добывает меньше: ${(f.posMult||[]).map(x=>Math.round(x*100)+"%").join(", ")}.</p>
    </section>`;
   if(first)animIn(el);
   clearInterval(fmT);fmT=setInterval(()=>{if(curView!=="farm"){clearInterval(fmT);return}if(!document.hidden)fmLoad()},30e3)}
@@ -6889,7 +6889,7 @@ document.addEventListener("click",async e=>{const tb=e.target.closest("[data-fmt
   if(t.dataset.fmbuy){const c=fmCat(t.dataset.fmbuy);if(ME.tk<c.p){toast(`Не хватает ${fmt(c.p-ME.tk)} ТК`);return}if(t.dataset.armed!=="1"){t.dataset.armed="1";t.classList.add("arm");toast(`Нажми ещё раз — купить ${c.n} за ${fmt(c.p)} ТК`);setTimeout(()=>{t.dataset.armed="";t.classList.remove("arm")},3500);return}url="/api/farm/buy";body={k:c.k};ok=`${c.n} в стойке`}
   else if(t.dataset.fmslot!==undefined){if(!armed(t,"Купить слот?"))return;url="/api/farm/slot";ok="Новый слот открыт"}
   else if(t.dataset.fmcool!==undefined){url="/api/farm/cool";ok="Охлаждение установлено"}
-  else if(t.dataset.fmoc){const on=t.getAttribute("aria-pressed")!=="true";url="/api/farm/oc";body={id:+t.dataset.fmoc};ok=on?"Разгон включён: +30% добычи, износ ×2":"Разгон выключен"}
+  else if(t.dataset.fmoc){const on=t.getAttribute("aria-pressed")!=="true";url="/api/farm/oc";body={id:+t.dataset.fmoc};ok=on?"Разгон включён: +25% добычи, износ ×2":"Разгон выключен"}
   else if(t.dataset.fmpsu!==undefined){const nx=FM.power&&FM.power.next;if(!nx)return;if(FM.hash<nx.h){toast(`Не хватает ${fmH(nx.h-FM.hash)} Хэш`);return}if(!armed(t,`Блок ${fmt(nx.w)} Вт за ${fmt(nx.h)} Хэш?`))return;url="/api/farm/psu";ok=`Блок ${fmt(nx.w)} Вт стоит`}
   else if(t.dataset.fmrep){url="/api/farm/repair";body={id:+t.dataset.fmrep};ok="Карта как новая"}
   else if(t.dataset.fmsell){if(!armed(t,"Точно?"))return;url="/api/farm/sell";body={id:+t.dataset.fmsell};ok="Карта продана"}

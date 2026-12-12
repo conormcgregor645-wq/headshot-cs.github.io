@@ -10,15 +10,18 @@
 
 // w — потребление, Вт (как у настоящих карт)
 const GPUS = [
-  { k: "gt1030", n: "GT 1030", rate: 1, p: 300, w: 30 },
-  { k: "gtx1660", n: "GTX 1660", rate: 2, p: 800, w: 120 },
-  { k: "rtx3060", n: "RTX 3060", rate: 3.5, p: 1500, w: 170 },
-  { k: "rtx3080", n: "RTX 3080", rate: 5.5, p: 3000, w: 320 },
-  { k: "rtx4090", n: "RTX 4090", rate: 8, p: 5500, w: 450 },
-  { k: "rtx5090", n: "RTX 5090", rate: 12, p: 9000, w: 575 },
+  // баланс декабрь 2026: топовые карты больше не дают кратно больше — разница между картами мягче
+  { k: "gt1030", n: "GT 1030", rate: 0.8, p: 300, w: 30 },
+  { k: "gtx1660", n: "GTX 1660", rate: 1.4, p: 800, w: 120 },
+  { k: "rtx3060", n: "RTX 3060", rate: 2.2, p: 1500, w: 170 },
+  { k: "rtx3080", n: "RTX 3080", rate: 3, p: 3000, w: 320 },
+  { k: "rtx4090", n: "RTX 4090", rate: 3.8, p: 6000, w: 450 },
+  { k: "rtx5090", n: "RTX 5090", rate: 4.5, p: 12000, w: 575 },
 ];
+// каждая следующая карта в стойке добывает меньше (карты считаются от самой мощной): 100%, 90%, 80%…
+const POS_MULT = [1, 0.9, 0.8, 0.7, 0.6, 0.5, 0.45, 0.4];
 // разгон одной карты: больше добыча, быстрее износ, больше ватт
-const OC_RATE = 1.3, OC_WEAR = 2, OC_WATT = 1.3;
+const OC_RATE = 1.25, OC_WEAR = 2, OC_WATT = 1.3;
 // блоки питания: уровень 0 стоит у всех, следующие — за Хэши
 const PSU = [{ w: 600, h: 0 }, { w: 1000, h: 150 }, { w: 1600, h: 400 }, { w: 2500, h: 900 }, { w: 4200, h: 2000 }, { w: 6000, h: 3500 }]; // 6 000 Вт: 8 × RTX 5090 в разгоне = 5 984 Вт
 // задания фермы: каждый день по одному из каждой группы, одинаковые для всех; награда — Хэши
@@ -27,33 +30,33 @@ const TASKS = {
   medium: [{ id: "m60", n: "Помайни час", c: "min", goal: 60 }, { id: "oc30", n: "Помайни 30 минут с разгоном", c: "oc", goal: 30 }],
   hard: [{ id: "m120", n: "Помайни 2 часа", c: "min", goal: 120 }, { id: "oc90", n: "Помайни полтора часа с разгоном", c: "oc", goal: 90 }],
 };
-const TASK_REW = { easy: 5, medium: 10, hard: 20 }, TASK_ALL = 15;
+const TASK_REW = { easy: 4, medium: 8, hard: 15 }, TASK_ALL = 10;
 // клановый пул: топ-3 клана месяца по Хэшам участников; TasherCoins делятся поровну между теми, кто майнил
 const CLAN_AWARDS = [15000, 10000, 5000];
 const GPU = new Map(GPUS.map(g => [g.k, g]));
 const LIFE_H = 100;            // часов игры до поломки
 const COOL_MULT = 1.5;         // с охлаждением износ в 1,5 раза медленнее
-const COOL_PRICE = 60;         // охлаждение, Хэшей (один раз)
-const REPAIR_H = 15;           // полный ремонт = 15 часов работы карты (в Хэшах)
+const COOL_PRICE = 150;        // охлаждение, Хэшей (один раз)
+const REPAIR_H = 20;           // полный ремонт = 20 часов работы карты (в Хэшах)
 const BASE_SLOTS = 2, TK_SLOTS = 6, MAX_SLOTS = 8; // 3–6-й слот за ТК, 7-й и 8-й — только на Крипторынке
 const SLOT_PRICES = [2000, 4000, 8000, 12000]; // 3-й…6-й слот, TasherCoins
 const SELL_RATIO = 0.4;        // продажа карты: 40% цены с учётом износа
 const DAY_CAP = 0;             // лимита в сутки нет (0)
-const BOOST_MULT = 1.5, BOOST_DAYS = 7;
+const BOOST_MULT = 1.25, BOOST_DAYS = 7;
 // Крипторынок: только за Хэши, без рандома
 const SHOP = [
   { k: "bd_miner", t: "cos", n: "Значок «Майнер»", h: 150 },
   { k: "nk_hash", t: "cos", n: "Цвет ника «Хэш-голубой»", h: 200 },
   { k: "fr_chip", t: "cos", n: "Рамка «Неон-чип»", h: 250 },
   { k: "pt_hash", t: "cos", n: "Трейл «Цифровой след»", h: 400 },
-  { k: "boost", t: "boost", n: "Турбо ×1,5 на 7 дней", h: 300 },
+  { k: "boost", t: "boost", n: "Турбо ×1,25 на 7 дней", h: 200 },
   { k: "slot7", t: "slot", to: 7, n: "7-й слот фермы", h: 1500 },
   { k: "slot8", t: "slot", to: 8, n: "8-й слот фермы", h: 3000 },
   // модели оружия на 30 дней (только здесь, в магазине их нет); повторная покупка продлевает срок
   { k: "wm_bayonetprs", t: "wmodel", n: "Белый код", h: 1500, days: 30 },
   { k: "wm_aklaffey", t: "wmodel", n: "Сонная Лаффи", h: 1000, days: 30 },
   { k: "wm_mp9jxl", t: "wmodel", n: "Юная сыщица", h: 700, days: 30 },
-  { k: "elite3", t: "tier", n: "ELITE на 3 дня", h: 600, tier: "ELITE", d: 3 },
+  { k: "elite3", t: "tier", n: "ELITE на 3 дня", h: 900, tier: "ELITE", d: 3 },
 ];
 const SHOP_BY = new Map(SHOP.map(x => [x.k, x]));
 const ACTIVE_MS = 10 * 60e3;   // окно активности
@@ -70,6 +73,8 @@ const weekOf = t => { const d = new Date(t + 3 * 3600e3); d.setUTCDate(d.getUTCD
 const seedOf = s => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
 const tasksFor = day => ["easy", "medium", "hard"].map((lv, i) => { const pool = TASKS[lv]; return { ...pool[(seedOf(day) >> (i * 3)) % pool.length], lv, rew: TASK_REW[lv] }; });
 const cardRate = g => GPU.get(g.model).rate * (g.oc ? OC_RATE : 1);
+// добыча всей стойки в час: карты по убыванию, каждая следующая с меньшим множителем
+const rackRate = list => list.map(cardRate).sort((a, b) => b - a).reduce((s, r, i) => s + r * (POS_MULT[i] ?? POS_MULT[POS_MULT.length - 1]), 0);
 const cardWatt = g => Math.round(GPU.get(g.model).w * (g.oc ? OC_WATT : 1));
 
 function makeFarm({ db, tx, addMoney, bad, giveCos = () => {}, ownsCos = () => false, addGrant = () => {}, giveModel = () => {}, now = Date.now }) {
@@ -123,7 +128,8 @@ function makeFarm({ db, tx, addMoney, bad, giveCos = () => {}, ownsCos = () => f
   function apply(ev, warm) {
     if (!ev || warm) return;
     const t = ev.t || now(), human = p => p && p.sid && !p.bot;
-    if ((ev.e === "kill" || ev.e === "assist" || ev.e === "plant" || ev.e === "defuse") && human(ev.a)) act.set(ev.a.sid, t);
+    // фраг и помощь засчитываются только по живым игрокам (боты не в счёт), бомба — всегда
+    if (((ev.e === "kill" || ev.e === "assist") && human(ev.a) && ev.v && !ev.v.bot) || ((ev.e === "plant" || ev.e === "defuse") && human(ev.a))) act.set(ev.a.sid, t);
   }
 
   // раз в минуту: тем, кто сейчас на сервере и активен
@@ -138,7 +144,7 @@ function makeFarm({ db, tx, addMoney, bad, giveCos = () => {}, ownsCos = () => f
         const left = DAY_CAP > 0 ? DAY_CAP - f.day_h : Infinity;
         if (left <= 0) return;
         const boost = (f.boost_until || 0) > t ? BOOST_MULT : 1;
-        const base = list.reduce((s, g) => s + cardRate(g), 0) * boost / 60;
+        const base = rackRate(list) * boost / 60;
         const h = Math.min(left, base);
         const wear = (1 / 60) / (f.cool ? COOL_MULT : 1);
         for (const g of list) db.prepare("UPDATE farm_gpu SET used=MIN(?, used+?) WHERE id=?").run(LIFE_H, wear * (g.oc ? OC_WEAR : 1), g.id);
@@ -158,12 +164,15 @@ function makeFarm({ db, tx, addMoney, bad, giveCos = () => {}, ownsCos = () => f
     const f = sid ? getF(sid) : getF("");
     const dayH = f.day === mskDay(t) ? f.day_h : 0;
     const list = sid ? gpus(sid) : [];
+    // место карты в стойке → множитель (сломанные не считаются)
+    const posOf = new Map(list.filter(g => g.used < LIFE_H && GPU.has(g.model)).sort((a, b) => cardRate(b) - cardRate(a)).map((g, i) => [g.id, POS_MULT[i] ?? POS_MULT[POS_MULT.length - 1]]));
     return {
       hash: Math.floor(f.hash * 10) / 10, slots: f.slots, maxSlots: MAX_SLOTS, cool: !!f.cool, dayH: Math.floor(dayH * 10) / 10, cap: DAY_CAP,
       mining: !!f.last_mine && t - f.last_mine < 3 * 60e3,
-      rate: r2(list.filter(g => g.used < LIFE_H && GPU.has(g.model)).reduce((s, g) => s + cardRate(g), 0) * ((f.boost_until || 0) > t ? BOOST_MULT : 1)),
+      rate: r2(rackRate(list.filter(g => g.used < LIFE_H && GPU.has(g.model))) * ((f.boost_until || 0) > t ? BOOST_MULT : 1)),
       boostUntil: (f.boost_until || 0) > t ? f.boost_until : 0,
-      gpus: list.filter(g => GPU.has(g.model)).map(g => ({ id: g.id, k: g.model, used: r2(g.used), broken: g.used >= LIFE_H, repair: g.used > 0 ? repairCost(g) : 0, sell: sellPrice(g), oc: !!g.oc, w: cardWatt(g), rate: r2(cardRate(g)) })),
+      gpus: list.filter(g => GPU.has(g.model)).map(g => ({ id: g.id, k: g.model, used: r2(g.used), broken: g.used >= LIFE_H, repair: g.used > 0 ? repairCost(g) : 0, sell: sellPrice(g), oc: !!g.oc, w: cardWatt(g), rate: r2(cardRate(g)), pos: posOf.get(g.id) || 0, eff: r2(cardRate(g) * (posOf.get(g.id) || 0)) })),
+      posMult: POS_MULT,
       power: { used: load(list), cap: cap(f), lv: f.psu || 0, levels: PSU.map(p => p.w), next: (f.psu || 0) < PSU.length - 1 ? PSU[(f.psu || 0) + 1] : null },
       oc: { rate: OC_RATE, wear: OC_WEAR, watt: OC_WATT },
       tasks: tasks(sid, t),
@@ -343,7 +352,7 @@ function makeFarm({ db, tx, addMoney, bad, giveCos = () => {}, ownsCos = () => f
     const list = gpus(sid).filter(g => GPU.has(g.model));
     if (!list.length && !f.hash) return null;
     const boost = (f.boost_until || 0) > t ? BOOST_MULT : 1;
-    return { h: Math.floor(f.hash * 10) / 10, r: r2(list.filter(g => g.used < LIFE_H).reduce((s, g) => s + cardRate(g), 0) * boost), d: Math.floor((f.day === mskDay(t) ? f.day_h : 0) * 10) / 10,
+    return { h: Math.floor(f.hash * 10) / 10, r: r2(rackRate(list.filter(g => g.used < LIFE_H)) * boost), d: Math.floor((f.day === mskDay(t) ? f.day_h : 0) * 10) / 10,
       m: f.last_mine && t - f.last_mine < 3 * 60e3 ? 1 : 0, g: list.length, b: list.filter(g => g.used >= LIFE_H).length, x: boost > 1 ? 1 : 0 };
   }
   // админ: выдать или списать Хэши (не ниже нуля); возвращает новый баланс
@@ -358,4 +367,4 @@ function makeFarm({ db, tx, addMoney, bad, giveCos = () => {}, ownsCos = () => f
 }
 
 module.exports = { AWARDS, CLAN_AWARDS, makeFarm, GPUS, SHOP, LIFE_H, DAY_CAP, SLOT_PRICES, COOL_PRICE, REPAIR_H, BASE_SLOTS, TK_SLOTS, MAX_SLOTS, BOOST_MULT,
-  OC_RATE, OC_WEAR, OC_WATT, PSU, TASKS, WM_DAYS, wmPrice, TASK_REW, TASK_ALL, weekOf, tasksFor };
+  OC_RATE, OC_WEAR, OC_WATT, PSU, POS_MULT, TASKS, WM_DAYS, wmPrice, TASK_REW, TASK_ALL, weekOf, tasksFor };
