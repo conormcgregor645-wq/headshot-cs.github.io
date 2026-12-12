@@ -2,15 +2,15 @@
 // Сборка: игрок выбирает оружие, крутит его части (ствол, корпус, рукоять…) за TasherCoins и собирает скин.
 // Оружие, части и пулы скинов — в data/ctor.json. Цена части — доля цены скина (у каждого оружия свои доли).
 // Картинки скинов в Steam лежат наискосок: rot — угол, на который их поворачиваем, bb — рамка оружия после поворота.
-// Шанс скина в прокрутке обратно пропорционален его цене: каждый скин в среднем даёт одинаковую стоимость,
-// поэтому прокрутка стоит долю «гармонической средней» цены пула (×EDGE).
+// Шанс скина в прокрутке пропорционален цене^(−ALPHA): дешёвые чаще, дорогие реже (ALPHA<1 — дорогие чуть чаще,
+// чем при строгой обратной пропорции). Прокрутка стоит долю средней (по этим шансам) цены пула ×EDGE.
 // Все части одного скина → этот скин. Разные → скин любого оружия на сумму частей минус штраф, остаток TasherCoins.
 const G = require("./game");
 const CFG = require("../data/ctor.json");
 
 const EDGE = 1.05;                       // прокрутка на 5% дороже средней стоимости части
 const PEN_ALL_DIFF = 0.20, PEN_SOME = 0.08; // все разные −20%, есть совпадения −8%, все одинаковые — без штрафа
-const MIN_SPIN = 5;
+const MIN_SPIN = 5, ALPHA = 0.8;
 const IW = 360, IH = 270;                // размер картинок скинов (img/sk)
 
 const aspectOf = bb => ((bb[2] - bb[0]) * IW) / ((bb[3] - bb[1]) * IH);
@@ -35,13 +35,14 @@ for (const c of CFG) {
   const A = c.bb ? aspectOf(c.bb) : median(pool.map(x => aspectOf(x.bb)));
   for (const x of pool) if (x.bb) x.bb = fitBB(x.bb, A);
   pool.sort((a, b) => a.p - b.p);
-  const inv = pool.reduce((s, x) => s + 1 / x.p, 0), hm = pool.length / inv;
-  for (const x of pool) x.ch = (1 / x.p) / inv;  // шанс выпасть в одной прокрутке
+  const inv = pool.reduce((s, x) => s + Math.pow(x.p, -ALPHA), 0);
+  for (const x of pool) x.ch = Math.pow(x.p, -ALPHA) / inv;  // шанс выпасть в одной прокрутке
+  const hm = pool.reduce((s, x) => s + x.ch * x.p, 0);         // средняя цена скина в прокрутке
   const shares = c.parts.map(p => p.f), cost = shares.map(f => Math.max(MIN_SPIN, Math.round(f * hm * EDGE)));
   POOLS.set(c.id, { id: c.id, n: c.n, parts: c.parts, bb: c.bb || null, rot: c.rot || 0, aspect: Math.round(A * 1000) / 1000, pool, hm, cost, shares, by: new Map(pool.map(x => [x.k, x])) });
 }
 
-// награда за разную сборку: все предметы (кроме агентов и снаряжения), обычные без StatTrak, по возрастанию цены
+// награда за разную сборку: случайный предмет на сумму сборки (от 75% до 100%), остаток — TasherCoins. Все предметы (кроме агентов и снаряжения), обычные без StatTrak, по возрастанию цены
 function wearIdx(sk) {
   const a = sk[9] || [], l = [0, 1, 2, 3, 4].filter(i => a[i] > 0);
   if (!l.length) return null;
@@ -112,6 +113,10 @@ function makeConstructor({ db, tx, addMoney, giveItem, bad, now }) {
     });
   }
   function reset(uid) { const r = clean(uid); if (r && r.spins) bad("Сначала забери текущую сборку"); db.prepare("DELETE FROM ctor WHERE user_id=?").run(uid); return { ok: true }; }
+  function randomOffer(budget) {
+    const l = []; for (let j = OFFERS.length - 1; j >= 0; j--) { const o = OFFERS[j]; if (o.p > budget) continue; if (o.p < budget * 0.75) break; l.push(o); }
+    return l.length ? l[Math.floor(G.rnd() * l.length)] : null;
+  }
   function offers(uid) {
     const s = pub(clean(uid)); if (!s || s.pen == null) bad("Собери все части");
     return { value: s.value, full: s.full, list: s.full ? [] : offersFor(s.value) };
@@ -126,7 +131,10 @@ function makeConstructor({ db, tx, addMoney, giveItem, bad, now }) {
         const x = P.by.get(s.parts[0]); const t = G.upTarget(`${x.w}|${x.s}|${x.i}|0`); if (!t) bad("Скин недоступен");
         item = giveItem(uid, G.upItem(t), "ctor", r.w);
       } else if (pickKey === "tk") back = s.value;
-      else {
+      else if (pickKey == null || pickKey === "rand") {
+        const o = randomOffer(s.value), t = o && G.upTarget(o.key);
+        if (t) { item = giveItem(uid, G.upItem(t), "ctor", r.w); back = s.value - t.p; } else back = s.value;
+      } else {
         const t = typeof pickKey === "string" && G.upTarget(pickKey); if (!t || t.st || t.sv || t.sp || t.fx) bad("Выбери предмет из списка");
         if (t.p > s.value) bad("Предмет дороже сборки");
         item = giveItem(uid, G.upItem(t), "ctor", r.w); back = s.value - t.p;

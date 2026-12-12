@@ -21,7 +21,7 @@ for (const P of POOLS.values()) {
 }
 const P = POOLS.get("awp");
 ok(P.pool.length === 14 && P.by.has("AWP|Dragon Lore") && P.parts.length === 4, "AWP: 14 скинов, 4 части", P.pool.length);
-ok(P.pool[0].ch > P.pool.at(-1).ch * 100, "дорогие скины выпадают реже дешёвых");
+ok(P.pool[0].ch > P.pool.at(-1).ch * 20, "дорогие скины выпадают реже дешёвых", P.pool[0].ch / P.pool.at(-1).ch);
 const [a, b, c] = [P.pool[3].k, P.pool[5].k, P.pool[7].k];
 const full = evalParts(P, [a, a, a, a]); ok(full.full && full.pen === 0 && full.value === P.by.get(a).p, "все части одного скина = скин целиком", full);
 const two = evalParts(P, [a, a, b, c]); ok(two.pen === 0.08 && two.value === Math.floor(two.sum * 0.92), "есть совпадения −8%", two);
@@ -35,7 +35,7 @@ ok(throws(() => C.finish(1, "tk"), /все части/), "забрать мож�
 for (const k of [1, 2, 3]) C.spin(1, "awp", k);
 const st = C.state(1), of = C.offers(1);
 if (st.full) { const f = C.finish(1); ok(f.item && f.item.w === "AWP", "полная сборка дала скин"); }
-else { const pk = of.list[0], before = tk(), f = C.finish(1, pk.key); ok(f.item && f.item.s === pk.s && tk() === before + (st.value - pk.p), "выбран предмет, остаток вернулся ТК", { f, st, pk }); }
+else { const before = tk(), f = C.finish(1); ok((f.item ? f.back <= st.value * 0.25 + 1 : f.back === st.value) && tk() === before + f.back && f.back >= 0, "случайный предмет на сумму сборки, остаток ТК", { f, st }); }
 ok(!C.state(1), "после забора сборка закрыта");
 for (const k of [0, 1, 2]) C.spin(1, "glock", k);
 const s2 = C.state(1), b2 = tk(); C.finish(1, "tk");
