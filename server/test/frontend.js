@@ -29,6 +29,9 @@ assert.match(html, /class="pz-scroll" id="psTrack"/, "Pass must render the chapt
 assert.match(html, /data-pzlv=/, "Map pedestals must be selectable");
 assert.match(html, /data-psclaim=/, "Rewards must stay claimable");
 assert.match(html, /@media\(max-width:620px\)/, "Pass must define phone layout rules");
+// владелец хочет анимации всегда: системное «уменьшить движение» (Windows/Chrome) их не выключает
+for (const m of html.matchAll(/@media\s*\(prefers-reduced-motion:\s*reduce\)([^{]*)\{/g)) assert.match(m[1], /max-width:1px/, "Reduced-motion rules must stay neutralised: " + m[0]);
+assert.doesNotMatch(html, /matchMedia\(["']\(prefers-reduced-motion/, "JS must not switch animations off by reduced-motion");
 console.log(`Frontend: ${scripts.length} inline JS block(s) parsed; UPD smoke checks passed`);
 
 // каталог оформления на сайте совпадает с серверным: те же предметы, цены и пометки эксклюзивов
