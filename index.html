@@ -5580,6 +5580,41 @@ main:has(#v-pass:not([hidden])) .ny-garland{z-index:7}
 .mkx .mk-c .iv-sn{font-size:15px}.mkx .mk-who{font-size:11px}
 @media (max-width:640px){.mkx .cs-inv{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}}
 .mkx>div,.mkx>aside{min-width:0}
+/* ===== Апгрейд по макету ===== */
+.upx-head{position:relative;display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin:4px 0 22px;padding-bottom:14px}
+.upx-head::after{content:"";position:absolute;left:0;right:22%;bottom:0;height:2px;background:linear-gradient(90deg,#b5e853,rgba(181,232,83,.2))}
+.upx-head h1{margin:0;font:900 clamp(32px,3.4vw,48px)/1 var(--f-display);font-style:italic;text-transform:uppercase;color:#fff}
+.upx-head p{margin:0;font-size:14px;color:#9fb0c0}
+#upBody .up-top{grid-template-columns:minmax(0,1fr) 380px minmax(0,1fr);gap:22px}
+#upBody .up-card{border-radius:18px;border:0;background:radial-gradient(70% 50% at 50% 35%,color-mix(in srgb,var(--uc,#b5e853) 14%,transparent),transparent 75%),#0e110c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+#upBody .up-card>h3{position:relative;justify-content:center;text-align:center;font:900 22px/1 var(--f-display);font-style:italic;text-transform:uppercase;color:#fff;letter-spacing:0}
+#upBody .up-card>h3::before,#upBody .up-card>h3::after{content:"";position:absolute;top:-2px;width:3px;height:26px;background:#b5e853;transform:skewX(-22deg)}
+#upBody .up-card>h3::before{left:6px}#upBody .up-card>h3::after{right:6px}
+#upBody .up-slot{border-radius:12px;background:#12160f}
+#upBody .up-slot.on{background:linear-gradient(180deg,color-mix(in srgb,var(--rc) 22%,#12160f),#0d0f0b);border:1.5px solid color-mix(in srgb,var(--rc) 70%,transparent)}
+.upx-bet{margin-top:6px;text-align:center;font:900 22px/1 var(--f-display);font-style:italic;text-transform:uppercase;color:#b5e853}
+.upx-bet b{display:inline-flex;align-items:center;gap:6px;color:#fff}
+.upx-bal{display:block;text-align:center;color:#8ea3b5;font-size:12px}
+#upBody .up-target{position:relative;isolation:isolate}
+#upBody .up-target .pic{position:relative}
+#upBody .up-target .pic::after{content:"";position:absolute;left:50%;bottom:-6%;width:80%;height:26%;transform:translateX(-50%);z-index:-1;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--rc) 55%,transparent),transparent);box-shadow:0 0 0 2px color-mix(in srgb,var(--rc) 70%,transparent) inset}
+#upBody .up-target .pr{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:12px;background:#0b0d09;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--rc) 70%,transparent);font:900 22px/1 var(--f-display);font-style:italic;color:#fff}
+#upBody .up-ring{width:320px;height:320px;filter:drop-shadow(0 0 22px rgba(181,232,83,.25))}
+#upBody .up-ring .bg{stroke:#151a12;stroke-width:16}
+#upBody .up-ring .win{stroke-width:16;filter:drop-shadow(0 0 6px rgba(181,232,83,.8))}
+#upBody .up-needle::before{border-left-width:13px;border-right-width:13px;border-top:30px solid #f5c451;filter:drop-shadow(0 0 10px rgba(245,196,81,.7))}
+#upBody .up-c b{font:900 60px/1 var(--f-display);font-style:italic;color:#fff}
+#upBody .up-c small{font:900 20px/1 var(--f-display);font-style:italic;text-transform:uppercase;color:#b5e853;letter-spacing:0}
+#upBody .up-go{min-width:300px;height:66px;border-radius:14px;font:900 30px/1 var(--f-display);font-style:italic;text-transform:uppercase;box-shadow:0 12px 30px rgba(181,232,83,.35)}
+#upBody .up-go[disabled]{font-size:18px}
+#upBody .up-list{border-radius:18px;background:#0e110c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);padding:18px}
+#upBody .up-lh h3{font:900 20px/1 var(--f-display);font-style:italic;text-transform:uppercase}
+#upBody .up-it{border-radius:12px;border:1.5px solid color-mix(in srgb,var(--rc) 65%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--rc) 22%,#12160f),#0d0f0b 75%)}
+#upBody .up-it[aria-pressed="true"]{border-color:#b5e853;box-shadow:0 0 0 1px #b5e853 inset,0 0 18px -4px rgba(181,232,83,.6)}
+#upBody .up-flt button{border-radius:99px;font:900 13px/1 var(--f-display);font-style:italic}
+#upBody .up-flt button[aria-pressed="true"]{background:#b5e853;color:#0c1405;box-shadow:0 0 14px rgba(181,232,83,.45)}
+@media (max-width:1240px){#upBody .up-top{grid-template-columns:1fr 1fr}#upBody .up-mid{grid-column:1/-1;order:-1}}
+@media (max-width:640px){#upBody .up-top{grid-template-columns:1fr}#upBody .up-ring{width:250px;height:250px}#upBody .up-c b{font-size:52px}#upBody .up-go{min-width:0;width:100%}}
 </style>
 </head>
 <body>
@@ -5780,7 +5815,7 @@ main:has(#v-pass:not([hidden])) .ny-garland{z-index:7}
             <div id="ctBody"></div>
     </div>
     <div class="view" id="v-upgrade" hidden>
-      <div class="page-head"><h1>Апгрейд</h1><p>Чем дороже цель, тем ниже шанс.</p></div>
+      <div class="upx-head"><h1>Апгрейд</h1><p>Чем дороже цель, тем ниже шанс</p></div>
       <div id="upBody"></div>
     </div>
 
@@ -7440,12 +7475,12 @@ function drawUp(){UP.sel=UP.sel.filter(id=>{const it=INV.find(x=>x.id===id);retu
   const tgt=t?`<div class="up-target" style="--rc:${RC[t.sk[5]]}"><span class="pic">${art(t.w,t.sk,WBR[t.i][0]+.01)}</span><b>${itPre(t)}${t.w.n}</b><span class="nm">${t.sk[0]==="Vanilla"?"Обычный":t.sk[0]}</span><em>${t.van?"Без износа":wearName(WBR[t.i][0]+.01)}${t.sp?` · <span class="sp-t">✦ ${SP[t.sp].n}</span>`:""}</em><span class="pr">${fmt(t.p)}${TKI}${s?` · ×${(t.p/s).toFixed(2)}`:""}</span></div>`:`<div class="up-target"><div class="up-empty">Выбери скин, который хочешь получить</div></div>`;
   const cen=r&&!UP.busy?`<div class="up-c ${r.win?"win":"lose"}"><b>${r.win?"Есть!":"Мимо"}</b><small>${r.win?"Скин в инвентаре":"Ставка сгорела"}</small></div>`:`<div class="up-c"><b>${ch?ch.toFixed(ch<10?2:1):"0"}%</b><small>Шанс</small></div>`;
   $("upBody").className="up-s-"+UP.st;$("upBody").innerHTML=`<section class="up-top">
-   <div class="up-card"><h3>Ставка <b>${fmt(s)}${TKI}</b></h3><div class="up-stake">${slots}</div>
+   <div class="up-card upx-l"><h3>Твои скины</h3><div class="up-stake">${slots}</div>
     <div class="up-tk"><input id="upTk" type="number" min="0" step="1" inputmode="numeric" placeholder="Добавить TasherCoins" value="${UP.tk||""}" ${logged?"":"disabled"}><button type="button" id="upMax">Макс.</button></div>
-    <small style="color:var(--muted)">Баланс: <b style="color:var(--accent)">${logged?fmt(ME.tk):"—"} TasherCoins</b></small></div>
+    <div class="upx-bet">Ставка: <b>${fmt(s)}${TKI}</b></div><small class="upx-bal">Баланс: ${logged?fmt(ME.tk):"—"} TasherCoins</small></div>
    <div class="up-mid">${UP.st==="e"?upPortal(ch,t):UP.st==="f"?upLane(ch,t,s):UP.st==="g"?upReactor(ch):UP.st==="c"?`<div class="up-x">${t&&s?`×${(t.p/s).toFixed(2)}`:"×—"}</div><div class="up-bar"><div class="up-bar-tr"><i class="up-bar-win" id="upArc" style="width:${ch}%"></i><i class="up-bar-mk" id="upNeedle" style="left:${UP.pos||0}%"></i></div></div>${cen}`:UP.st==="d"?`<div class="up-ring"><div class="up-dial" id="upDial" style="transform:rotate(${UP.dang||0}deg)">${upRing(ch)}</div><div class="up-needle"></div>${cen}</div>`:`<div class="up-ring">${upRing(ch)}<div class="up-needle" id="upNeedle" style="transform:rotate(${UP.ang||0}deg)"><i class="up-trail"></i></div>${cen}</div>`}
     <button class="steam up-go" id="upGo" type="button" ${!t||!s||UP.busy?"disabled":""}>${UP.busy?"Крутим…":!s?"Выбери ставку":!t?"Выбери цель":"Апгрейд"}</button></div>
-   <div class="up-card" style="--uc:${t?RC[t.sk[5]]:"var(--accent)"}"><h3>Цель ${t?`<b>${fmt(t.p)}${TKI}</b>`:""}</h3>${tgt}</div>
+   <div class="up-card upx-r" style="--uc:${t?RC[t.sk[5]]:"var(--accent)"}"><h3>Цель</h3>${tgt}</div>
   </section>
   <section class="up-lists">
    <div class="up-list"><div class="up-lh"><h3>Мои скины</h3><span style="color:var(--muted);font-size:13px">до 6 штук</span></div><div class="up-grid" id="upInv">${upInvHTML()}</div></div>
