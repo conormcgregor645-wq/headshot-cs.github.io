@@ -5494,6 +5494,61 @@ main:has(#v-pass:not([hidden])) .ny-garland{z-index:7}
   .pfx>.pf-stats>div::before{display:none}
   .pfx>.pf-stats b{font-size:26px}
 }
+/* ===== Кланы по макету ===== */
+.clx-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:4px 0 20px}
+.clx-head h1{margin:0;font:900 clamp(34px,3.6vw,52px)/1 var(--f-display);font-style:italic;text-transform:uppercase;color:#b5e853}
+.clx-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.clx-q{position:relative;display:block}
+.clx-q input{width:min(340px,80vw);height:48px;padding:0 44px 0 18px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#0e110c;color:#fff;font:600 14px var(--f-body)}
+.clx-q input:focus{outline:0;border-color:#b5e853}
+.clx-q svg{position:absolute;right:14px;top:50%;width:20px;height:20px;transform:translateY(-50%);fill:none;stroke:#8ea3b5;stroke-width:2;stroke-linecap:round}
+.clx-btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 26px;border:0;border-radius:99px;cursor:pointer;font:900 15px/1 var(--f-display);text-transform:uppercase;color:#0c1405;background:#b5e853;box-shadow:0 8px 24px rgba(181,232,83,.3);transition:filter .15s,transform .1s}
+.clx-btn:hover{filter:brightness(1.07)}.clx-btn:active{transform:scale(.97)}
+.clx-my{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:28px;padding:26px 34px;margin-bottom:30px;border-radius:18px;overflow:hidden;isolation:isolate;
+  background:radial-gradient(60% 120% at 0% 50%,color-mix(in srgb,var(--cc,#b5e853) 16%,transparent),transparent 70%),#0e110c;box-shadow:inset 0 0 0 2px #b5e853,0 0 34px -10px rgba(181,232,83,.5)}
+.clx-my::before,.clx-my::after{content:"";position:absolute;top:-10%;bottom:-10%;width:5px;background:#b5e853;transform:skewX(-26deg);opacity:.55;z-index:-1}
+.clx-my::before{left:170px}.clx-my::after{right:270px}
+.clx-my.none{grid-template-columns:minmax(0,1fr) auto}
+.clx-big{display:block;width:150px;filter:drop-shadow(0 0 20px color-mix(in srgb,var(--cc) 55%,transparent))}
+.clx-big svg,.clx-e svg,.clx-sh-e svg{display:block;width:100%;height:auto}
+.clx-id small{font:900 22px/1 var(--f-display);font-style:italic;color:#b5e853}
+.clx-id>b{display:block;margin:4px 0 14px;font:900 clamp(28px,3vw,46px)/1 var(--f-display);font-style:italic;text-transform:uppercase;color:#fff}
+.clx-id p{margin:6px 0 0;max-width:640px;font-size:14px;line-height:1.5;color:#9fb0c0}
+.clx-id dl{display:flex;gap:36px;flex-wrap:wrap;margin:0}
+.clx-id dt{font-size:14px;color:#9fb0c0}.clx-id dd{display:flex;align-items:center;gap:8px;margin:4px 0 0;font:900 22px/1 var(--f-display);color:#fff}
+.clx-id dd svg{width:22px;height:22px;fill:none;stroke:#b5e853;stroke-width:2}
+.clx-sh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:0 0 18px}
+.clx-sh h2{margin:0;font:900 clamp(22px,2.2vw,32px)/1 var(--f-display);font-style:italic;text-transform:uppercase;color:#b5e853}
+.clx-main{display:grid;grid-template-columns:minmax(300px,.8fr) minmax(0,1.6fr);gap:34px;align-items:end}
+.clx-pod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end}
+.clx-p{position:relative;display:grid;justify-items:center;gap:4px;padding:0 6px 18px;border:0;cursor:pointer;color:#fff;text-align:center;background:linear-gradient(180deg,color-mix(in srgb,var(--pc) 18%,transparent),transparent 85%);border-radius:14px 14px 0 0;transition:transform .2s}
+.clx-p:hover{transform:translateY(-4px)}
+.clx-p.p1{min-height:330px}.clx-p.p2{min-height:280px}.clx-p.p3{min-height:250px}
+.clx-sh-e{width:min(110px,90%);margin-top:-30px;filter:drop-shadow(0 0 16px color-mix(in srgb,var(--pc) 60%,transparent))}
+.clx-p.p1 .clx-sh-e{width:min(130px,95%)}
+.clx-pl{font:900 30px/1 var(--f-display);font-style:italic;color:var(--pc)}
+.clx-p small{font-size:13px;font-weight:800;color:var(--pc)}
+.clx-n{font:900 15px/1.15 var(--f-display);text-transform:uppercase}
+.clx-pts{display:grid;font:900 18px/1.1 var(--f-display)}.clx-pts em{font:600 12px var(--f-body);font-style:normal;color:#8ea3b5}
+.clx-prz{display:inline-flex;align-items:center;gap:4px;font:800 12px/1 var(--f-body);color:#f5c451}.clx-prz .tki{width:13px;height:13px}
+.clx-list{display:grid}
+.clx-r{display:grid;grid-template-columns:30px 42px minmax(0,1fr) 84px 110px 84px auto;align-items:center;gap:14px;padding:12px 4px;border-bottom:1px solid rgba(181,232,83,.16);cursor:pointer;transition:background .15s}
+.clx-r:hover{background:rgba(181,232,83,.05)}
+.clx-r.me{background:rgba(181,232,83,.08)}
+.clx-k{font:900 22px/1 var(--f-display);color:#fff;text-align:center}
+.clx-e{width:40px}
+.clx-nm{display:grid;min-width:0}.clx-nm small{font-size:12px;font-weight:800;color:var(--cc)}.clx-nm b{font:900 16px/1.1 var(--f-display);text-transform:uppercase;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.clx-c{display:grid;font:900 16px/1.1 var(--f-display);color:#fff}.clx-c small{font:600 12px var(--f-body);color:#8ea3b5}
+.clx-avs{display:flex}.clx-avs i{display:grid;place-items:center;width:32px;height:32px;margin-left:-8px;border-radius:50%;overflow:hidden;font:800 12px/1 var(--f-body);font-style:normal;color:#fff;background:var(--ac);box-shadow:0 0 0 2px #0b0d09}
+.clx-avs i:first-child{margin-left:0}.clx-avs i img{width:100%;height:100%;object-fit:cover}
+.clx-go{display:flex;align-items:center;justify-content:flex-end;gap:10px}
+.clx-ap{display:inline-flex;align-items:center;height:36px;padding:0 18px;border-radius:99px;box-shadow:inset 0 0 0 2px #b5e853;font:900 13px/1 var(--f-display);text-transform:uppercase;color:#b5e853}
+.clx-r:hover .clx-ap{background:#b5e853;color:#0c1405}
+.clx-me{font:900 13px/1 var(--f-display);text-transform:uppercase;color:#b5e853}
+.clx-empty{color:#8ea3b5;font-size:14px}
+@media (max-width:1240px){.clx-main{grid-template-columns:1fr;align-items:start}.clx-pod{max-width:560px;margin:30px auto 0;width:100%}}
+@media (max-width:820px){.clx-my{grid-template-columns:auto minmax(0,1fr);gap:16px;padding:20px}.clx-my::before,.clx-my::after{display:none}.clx-big{width:84px}.clx-act{grid-column:1/-1}.clx-act .clx-btn{width:100%}.clx-my.none{grid-template-columns:1fr}.clx-id dl{gap:18px}.clx-id dd{font-size:17px}
+  .clx-r{grid-template-columns:28px 36px minmax(0,1fr) auto;gap:10px}.clx-r .clx-c,.clx-r .clx-avs{display:none}.clx-go .clx-prz{display:none}.clx-p.p1{min-height:240px}.clx-p.p2{min-height:210px}.clx-p.p3{min-height:190px}.clx-n{font-size:12px}}
 </style>
 </head>
 <body>
@@ -5652,14 +5707,10 @@ main:has(#v-pass:not([hidden])) .ny-garland{z-index:7}
 
     <!-- CLANS -->
     <div class="view" id="v-clans" hidden>
-      <div class="page-head"><h1>Кланы</h1><p>Очки клана — сумма очков участников. Лучшие кланы месяца делят призовой фонд.</p></div>
-      <section class="podium3" id="clanPodium" aria-label="Топ-3 клана"></section>
-      <div class="clan-tools">
-        <div class="seg seg-wide" id="clanPeriod" role="group" aria-label="Период"><button data-p="month" aria-pressed="true">Рейтинг за месяц</button><button data-p="all">За всё время</button></div>
-        <input type="search" id="clanQ" placeholder="Поиск клана по названию или тегу">
-      </div>
+      <div class="clx-head"><h1>Кланы</h1><div class="clx-tools"><span id="clanNew"></span><label class="clx-q"><input type="search" id="clanQ" placeholder="Найти клан по названию или тегу"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></label></div></div>
       <div id="clanMine"></div>
-      <div class="rt-wrap"><div class="rt rt-clan" id="clanGrid"></div></div>
+      <div class="clx-sh"><h2 id="clanTitle">Топ кланов месяца</h2><div class="seg" id="clanPeriod" role="group" aria-label="Период"><button data-p="month" aria-pressed="true">Месяц</button><button data-p="all">Всё время</button></div></div>
+      <div class="clx-main"><section class="clx-pod" id="clanPodium" aria-label="Топ-3 клана"></section><div class="clx-list" id="clanGrid"></div></div>
       <p class="note">Кланы с 1 по 5 место получают призовой фонд в TasherCoins: 120 000, 80 000, 50 000, 30 000 и 20 000. Фонд делится поровну между участниками клана, которые сыграли за месяц не меньше 10 часов. Итоги подводятся 1-го числа в 00:00 МСК.</p>
     </div>
 
@@ -6625,12 +6676,17 @@ function ranked(){return[...clans].sort((a,b)=>score(b)-score(a))}
 const CPRZ=[120000,80000,50000,30000,20000];
 const clanEach=(c,k)=>Math.floor(CPRZ[k]/Math.max(1,c.members.length));
 const clanKills=c=>c.members.reduce((s,m)=>s+m.kills,0);
+function clxAvs(c){return`<span class="clx-avs">${c.members.slice(0,3).map(m=>`<i style="--ac:${m.c||"#5a6"}">${cosAvInner(m.n)||esc(ini(m.n))}</i>`).join("")}</span>`}
 function drawClans(){const list=ranked();const q=$("clanQ").value.trim().toLowerCase();
-  $("clanPodium").innerHTML=[1,0,2].map(k=>{const c=list[k];if(!c)return"<div></div>";const i=clans.indexOf(c);return`<button class="pod p${k+1}" data-clan="${i}" style="--pc:${PLACE[k][0]};--pg:${PLACE[k][1]}"><span class="num">#${k+1}</span><span class="ava" style="${avaStyle(c)}">${avaHTML(c)}</span><span class="pl">#${k+1}</span><b>${esc(c.n)}</b><small>${fmt(score(c))} ${plural(score(c),"очко","очка","очков")}</small><span class="pod-meta"><span>${c.members.length}/${c.slots||30} игроков</span><span>У/С ${c.kd.toFixed(2)}</span></span><span class="pd-prize">${fmt(CPRZ[k])}${TKI} · ≈${fmt(clanEach(c,k))} каждому</span></button>`}).join("");
-  $("clanMine").innerHTML=myClan?"":`<div class="cl-cta"><div><b>У тебя нет клана</b><span>Создай свой за 50 000 TasherCoins или подай заявку в любой клан из рейтинга.</span></div><button class="steam" id="newClanBtn">Создать клан</button></div>`;
-  const rows=list.map((c,k)=>[c,k]).filter(([c])=>!q||c.n.toLowerCase().includes(q)||c.t.toLowerCase().includes(q));
-  $("clanGrid").innerHTML=rtHead(["Место","Клан","Рейтинг","Игроков","Убийств","Средний У/С","Побед","Приз"])+(rows.length?rows.map(([c,k])=>`<div class="rt-row ${k<3?"top t"+(k+1):""} ${c===myClan?"me":""}" data-clan="${clans.indexOf(c)}" tabindex="0" role="button"><span class="rt-pl">${k+1}</span><span class="rt-who"><span class="cl-av" style="${avaStyle(c)}">${avaHTML(c)}</span><span class="nm">${esc(c.n)}</span><span class="ctag">${esc(c.t)}</span></span><span>${rtPts(score(c))}</span>${rc("users",c.members.length+"/"+(c.slots||30))}${rc("kill",fmt(clanKills(c)))}${rc("kd",c.members.length?c.kd.toFixed(2):"—")}${rc("win",c.wins)}<span>${k<5?`<span class="przc ${k===0?"god":k===1?"leg":"tk"}" title="≈${fmt(clanEach(c,k))} ${tcw(clanEach(c,k))} каждому из ${c.members.length}">${fmt(CPRZ[k])}${TKI}</span>`:""}</span></div>`).join(""):`<div class="rt-empty">${q?`Клан «${esc(q)}» не найден`:"Кланов пока нет — создай первый"}</div>`);
-  const nb=$("newClanBtn");if(nb)nb.onclick=tryNewClan}
+  const t=$("clanTitle");if(t)t.textContent=period==="month"?"Топ кланов месяца":"Топ кланов за всё время";
+  $("clanPodium").innerHTML=[1,0,2].map(k=>{const c=list[k];if(!c)return"<div></div>";const i=clans.indexOf(c);return`<button class="clx-p p${k+1}" data-clan="${i}" style="--pc:${PLACE[k][0]};--cc:${c.c}"><span class="clx-sh-e">${avaHTML(c)}</span><b class="clx-pl">${k+1}</b><small>[${esc(c.t)}]</small><span class="clx-n">${esc(c.n)}</span><span class="clx-pts">${fmt(score(c))}<em>${plural(score(c),"очко","очка","очков")}</em></span>${period==="month"?`<span class="clx-prz">${fmt(CPRZ[k])}${TKI}</span>`:""}</button>`}).join("");
+  if(myClan){const c=myClan,k=list.indexOf(c);$("clanMine").innerHTML=`<section class="clx-my" style="--cc:${c.c}"><span class="clx-big">${avaHTML(c)}</span><div class="clx-id"><small>[${esc(c.t)}]</small><b>${esc(c.n)}</b>
+    <dl><div><dt>Участники</dt><dd>${ICO_USERS}${c.members.length} / ${c.slots||30}</dd></div><div><dt>Место</dt><dd>${ICO_CROWN}#${k+1}</dd></div><div><dt>Казна</dt><dd>${fmt(CB.bank||0)} ₽</dd></div></dl></div>
+    <div class="clx-act"><button class="clx-btn" data-clan="${clans.indexOf(c)}">Открыть клан</button></div></section>`}
+  else $("clanMine").innerHTML=`<section class="clx-my none"><div class="clx-id"><b>У тебя нет клана</b><p>Создай свой за 50 000 TasherCoins или подай заявку в любой клан из рейтинга. Кланы с 1 по 5 место получают призовой фонд каждый месяц.</p></div><div class="clx-act"><button class="clx-btn" id="newClanBtn2">Создать клан</button></div></section>`;
+  const rows=list.map((c,k)=>[c,k]).filter(([c,k])=>q?c.n.toLowerCase().includes(q)||c.t.toLowerCase().includes(q):k>=3);
+  $("clanGrid").innerHTML=rows.length?rows.map(([c,k])=>`<div class="clx-r${c===myClan?" me":""}" data-clan="${clans.indexOf(c)}" tabindex="0" role="button" style="--cc:${c.c}"><span class="clx-k">${k+1}</span><span class="clx-e">${avaHTML(c)}</span><span class="clx-nm"><small>[${esc(c.t)}]</small><b>${esc(c.n)}</b></span><span class="clx-c"><small>Участники</small>${c.members.length}/${c.slots||30}</span><span class="clx-c"><small>Очки</small>${fmt(score(c))}${period==="month"&&k<5?`<span class="clx-prz">приз ${fmt(CPRZ[k])}${TKI}</span>`:""}</span>${clxAvs(c)}<span class="clx-go">${c===myClan?'<span class="clx-me">Твой</span>':`<span class="clx-ap">${myClan?"Открыть":"Вступить"}</span>`}</span></div>`).join(""):`<p class="clx-empty">${q?"Ничего не нашли":"Пока в рейтинге только топ-3"}</p>`;
+  const nb=$("newClanBtn");if(nb)nb.onclick=tryNewClan;const nb2=$("newClanBtn2");if(nb2)nb2.onclick=tryNewClan}
 function clanCard(c,k,preview){const pc=k<3?PLACE[k][0]:c.c;return`<div class="ccard" ${preview?"":`data-clan="${clans.indexOf(c)}" tabindex="0" role="button"`} style="--pc:${pc}"><span class="cov ${c.cover?"":"gen"}" style="${c.cover?`background-image:url(${c.cover})`:`--cc:${c.c}`}"></span><span class="ava" style="${avaStyle(c)}">${avaHTML(c)}</span><span class="pl">#${k+1}</span><span class="cn"><span>${esc(c.n)}</span><span class="tagchip">${esc(c.t)}</span></span><span class="crow">Игроков<b>${ICO_USERS}${c.members.length}/${c.slots||30}</b></span><span class="crow">Рейтинг<b>${ICO_CROWN}${fmt(score(c))}</b></span></div>`}
 document.querySelectorAll("#clanPeriod button").forEach(b=>b.onclick=()=>{period=b.dataset.p;document.querySelectorAll("#clanPeriod button").forEach(x=>x.setAttribute("aria-pressed",x===b));drawClans()});
 $("clanQ").oninput=drawClans;
