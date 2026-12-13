@@ -5459,7 +5459,7 @@ main:has(#v-pass:not([hidden])) .ny-garland{z-index:7}
 .ct-pg .ct-pi::before{display:none}
 @media (max-width:1180px){.ctx-main{grid-template-columns:1fr}.ctx-side{display:grid;grid-template-columns:1fr auto;align-items:center}.ctx-opt{margin:0;border:0;padding:0}}
 @media (max-width:640px){.ctx-head{gap:12px;flex-direction:column;align-items:stretch}.ctx-h{border:0;padding:0}.ctx-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px}.ctx-tabs::-webkit-scrollbar{display:none}.ctx-t{flex:0 0 120px;width:auto}.ctx-t img{width:84px}.ctx-side{grid-template-columns:1fr}}
-.cb-c.nw .cb-sp>span,.cb-c.nw .cb-m em{display:none}.cb-c.nw .cb-m{justify-content:flex-start}
+.cb-c.cbn .cb-sp>span,.cb-c.cbn .cb-m em{display:none}.cb-c.cbn .cb-m{justify-content:flex-start}
 /* ===== Кланы по макету ===== */
 .clx-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:4px 0 20px}
 .clx-head h1{margin:0;font:900 clamp(34px,3.6vw,52px)/1 var(--f-display);font-style:italic;text-transform:uppercase;color:#b5e853}
@@ -5585,6 +5585,10 @@ main:has(#v-pass:not([hidden])) .ny-garland{z-index:7}
 .clx-p .clx-img{box-shadow:0 0 0 3px var(--pc),0 0 18px color-mix(in srgb,var(--pc) 55%,transparent)}
 .clx-p.cov{background:linear-gradient(180deg,rgba(11,13,9,.35),rgba(11,13,9,.92) 70%),var(--cov) center/cover,linear-gradient(180deg,color-mix(in srgb,var(--pc) 18%,transparent),transparent 85%)}
 .clx-my.cov{background-color:#0e110c}
+/* сборка: без подложки-колонки за узкой частью (гарда у M9), подпись части на одной высоте */
+.ctx-main .cb-c::before,.ctx-main .cb-c::after{display:none}
+.ctx-main .cb-c.on .cb-it{border-color:color-mix(in srgb,var(--rc) 55%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--rc) 10%,transparent),rgba(255,255,255,.02))}
+.cb-c.cbn .cb-h svg{display:none}.cb-c.cbn .cb-h{font-size:12px;overflow:visible}
 </style>
 </head>
 <body>
@@ -9192,7 +9196,7 @@ function ctDraw(){const b=$("ctBody");if(!b||!CT.P)return;
   <section class="ct-pool"><h3>Возможные полные скины</h3><div class="ct-pg">${ctPoolHTML()}</div></section>`;
   ctGlow();ctNarrow()}
 // узкие карточки частей (4 части на неширокой доске): прячем подписи на кнопках
-function ctNarrow(){const bd=$("ctBoard");if(!bd||!CT.P)return;const w=bd.clientWidth;bd.classList.toggle("narrow",Math.min(...CT.P.parts.map(p=>p.w))*w<150);bd.querySelectorAll(".cb-c").forEach(c=>c.classList.toggle("nw",c.clientWidth<230))}
+function ctNarrow(){const bd=$("ctBoard");if(!bd||!CT.P)return;const w=bd.clientWidth;bd.classList.toggle("narrow",w<600);bd.querySelectorAll(".cb-c").forEach(c=>c.classList.toggle("cbn",c.clientWidth<230))}
 window.addEventListener("resize",()=>{if(curView==="ctor")ctNarrow()});
 function ctGlow(){const bd=$("ctBoard");if(!bd)return;const pr=ctParts().filter(Boolean);let best=null,n=0;for(const k of pr){const c=pr.filter(x=>x===k).length;if(c>n||(c===n&&ctX(k).p>ctX(best).p)){n=c;best=k}}const x=ctX(best||CT.demo);bd.style.setProperty("--rc0",x?RC[x.r]:"#b5e853")}
 function ctRefresh(){const row=$("ctRow"),v=$("ctVal");if(row)row.innerHTML=CT.P.parts.map((_,j)=>ctCardHTML(j)).join("");ctNarrow();if(v)v.innerHTML=ctValHTML();
