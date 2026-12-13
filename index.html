@@ -5642,6 +5642,11 @@ main:has(#v-pass:not([hidden])) .ny-garland{z-index:7}
 .fmt-you{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;max-width:900px;margin:16px auto 0;padding:16px 20px;border-radius:14px;background:rgba(61,224,255,.06);box-shadow:inset 0 0 0 1px rgba(61,224,255,.3)}
 .fmt-you span{font-weight:800;color:#dfe9f2}.fmt-you b{display:inline-flex;align-items:center;gap:5px;font:900 22px/1 var(--f-display);color:#3de0ff}.fmt-you small{color:#8ea3b5;font-size:13px}
 @media (max-width:640px){.fmx-pod{gap:8px;margin-top:40px}.fmx-pod .fmt-pod{padding:44px 6px 14px}.fmx-pod .fmt-av{width:54px;height:54px;top:-28px}.fmx-pod .p1 .fmt-av{width:64px;height:64px;top:-32px}.fmt-cr{top:-58px}.fmx-pod b{font-size:13px}.fmx-pod .fmt-h{font-size:17px}.fmx-pod em{font-size:10px}.fmt-list li{gap:10px;padding:10px 12px}.fmt-sw2 span{margin-left:0;width:100%}.fmx-grid{grid-template-columns:1fr!important}}
+.ctx-head>*{min-width:0;max-width:100%}.ctx-tabs{min-width:0}
+/* привилегии: соседние карточки не выглядывают кривыми из-за основной — листание ровным сдвигом */
+.tcs-slide[data-pos=l],.tcs-slide[data-pos=r],.tcs-slide[data-pos=hl],.tcs-slide[data-pos=hr]{opacity:0!important;filter:none!important;pointer-events:none}
+.tcs-slide[data-pos=l],.tcs-slide[data-pos=hl]{transform:translateX(-14%) scale(.97)!important}
+.tcs-slide[data-pos=r],.tcs-slide[data-pos=hr]{transform:translateX(14%) scale(.97)!important}
 </style>
 </head>
 <body>
@@ -8385,11 +8390,11 @@ function tcCard(t,i){const k=TPER[i]||0,p=priceOf(t.p,k),full=fullOf(t.p,k),mine
 let TCI=0;
 const tcList=()=>T6.map((t,i)=>t.off?-1:i).filter(i=>i>=0);
 function tcFit(){const vp=document.querySelector("#tiers6 .tcs-vp"),cur=vp&&vp.children[TCI];if(!cur)return;const h=cur.firstElementChild.offsetHeight;vp.style.height=h>0?h+"px":""}
-const tcRO=typeof ResizeObserver==="function"?new ResizeObserver(()=>tcFit()):null;
+const tcRO=typeof ResizeObserver==="function"?new ResizeObserver(()=>{tcFit();const ind=document.querySelector("#tiers6 .tcs-ind");if(ind&&!parseFloat(ind.style.width))tcMark()}):null;
 function tcMark(){const L=tcList();
   document.querySelectorAll("#tiers6 [data-tcgo]").forEach((x,k)=>x.setAttribute("aria-selected",String(k===TCI)));
   const ind=document.querySelector("#tiers6 .tcs-ind"),pb=document.querySelector(`#tiers6 [data-tcgo="${TCI}"]`),box=$("tiers6");
-  if(ind&&pb){ind.style.width=pb.offsetWidth+"px";ind.style.transform=`translateX(${pb.offsetLeft}px)`;ind.style.backgroundColor=T6[L[TCI]].c}
+  if(ind&&pb){if(!pb.offsetWidth){requestAnimationFrame(()=>{if(pb.isConnected&&pb.offsetWidth)tcMark()});}ind.style.width=pb.offsetWidth+"px";ind.style.transform=`translateX(${pb.offsetLeft}px)`;ind.style.backgroundColor=T6[L[TCI]].c}
   if(box)box.style.setProperty("--glow",T6[L[TCI]].c);tcFit()}
 // карусель: активная по центру, соседние видны по бокам на фоне; клик по соседней — перелистнуть к ней
 function tcLay(){const vp=document.querySelector("#tiers6 .tcs-vp");if(!vp)return;const n=vp.children.length;
