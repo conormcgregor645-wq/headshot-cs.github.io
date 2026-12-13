@@ -2677,7 +2677,7 @@ select#invSort:focus{outline:none;border-color:#b5e853}
 .fm-slot.spin .fm-led{background:#3de0ff;box-shadow:0 0 8px #3de0ff}
 .fm-slot.broken .fm-led{background:#ff4d6d;box-shadow:0 0 8px #ff4d6d}
 .fm-gpu{position:relative;aspect-ratio:3/2;border-radius:10px;overflow:hidden;background:#050605;border:1px solid rgba(255,255,255,.06);box-shadow:inset 0 -3px 0 var(--gc),0 10px 24px -14px #000;isolation:isolate}
-.fm-gpu img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;transition:transform .45s var(--ease-out,ease-out),filter .3s ease}
+.fm-gpu img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:5%;box-sizing:border-box;filter:drop-shadow(0 8px 12px rgba(0,0,0,.6));z-index:-1;transition:transform .45s var(--ease-out,ease-out),filter .3s ease}
 .fm-gpu::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.14) 48%,transparent 66%);transform:translateX(-110%);pointer-events:none}
 .fm-c:hover .fm-gpu img,.fm-slot.on:hover .fm-gpu img{transform:scale(1.05)}
 .fm-slot.spin .fm-gpu{animation:fmGlow 2.4s ease-in-out infinite}
@@ -2772,7 +2772,7 @@ select#invSort:focus{outline:none;border-color:#b5e853}
 @media (max-width:560px){.fmk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fmk-pv{height:88px}}
 /* ферма: стартовая карта, топ майнеров, сводка */
 .fm-start{display:flex;align-items:center;gap:16px;padding:12px 16px 12px 12px;margin-bottom:14px;border-radius:14px;border:1px solid rgba(181,232,83,.45);background:radial-gradient(90% 140% at 0% 50%,rgba(181,232,83,.16),transparent 60%),var(--panel)}
-.fm-start img{width:120px;height:80px;object-fit:cover;border-radius:10px;flex:none}
+.fm-start img{width:120px;height:80px;object-fit:contain;border-radius:10px;flex:none}
 .fm-start div{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
 .fm-start b{font-family:var(--f-display);font-style:italic;font-weight:900;font-size:20px}
 .fm-start span{color:var(--muted);font-size:14px}
@@ -4518,8 +4518,8 @@ span.przc.przc.god{background:none!important;-webkit-background-clip:initial;bac
 .fm-c{display:flex!important;flex-direction:column;aspect-ratio:auto!important;padding:0!important;border:1px solid var(--line)!important;border-radius:14px!important;background:var(--panel)!important;box-shadow:none!important;overflow:hidden;cursor:pointer;color:var(--fg);font:inherit;text-align:left;transition:border-color .2s ease,transform .2s cubic-bezier(.23,1,.32,1)!important}
 .fm-c::before{display:none!important}
 .fm-c:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--gc) 45%,var(--line))!important}
-.fm-c-img{display:block;aspect-ratio:16/10;overflow:hidden;background:#050605}
-.fm-c-img img{position:static!important;display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.23,1,.32,1)}
+.fm-c-img{display:block;aspect-ratio:16/10;overflow:hidden;background:radial-gradient(60% 55% at 50% 62%,color-mix(in srgb,var(--gc,#b5e853) 14%,transparent),transparent 70%),#070806}
+.fm-c-img img{position:static!important;display:block;width:100%;height:100%;object-fit:contain;padding:6% 5%;box-sizing:border-box;filter:drop-shadow(0 10px 14px rgba(0,0,0,.6));transition:transform .5s cubic-bezier(.23,1,.32,1)}
 .fm-c:hover .fm-c-img img{transform:scale(1.04)}
 .fm-c .fm-c-tx{position:static!important;display:flex;flex-direction:column;gap:4px;padding:12px 14px 0}
 .fm-c .fm-c-tx b{font-family:var(--f-display);font-style:italic;font-weight:900;font-size:17px!important;text-shadow:none!important}
@@ -7396,7 +7396,7 @@ function fmTasksHtml(f,where){const T=f&&f.tasks;if(!T)return"";const g=!(f.gpus
     <div class="qx-foot"><div class="qx-bar"><i></i></div><span class="qx-pg">${dn?"Готово":`${logged?x.prog:0} / ${x.goal}${x.goal>1?" мин":""}`.replace(" / 1 мин"," / 1")}</span></div></article>`}).join("")}</div>
    ${where==="quests"?`<p class="qx-wn">Все три задания фермы за день — ещё +${T.all}${HSI}${T.allDone&&logged?" (уже получено)":""}.</p>`:T.allDone&&logged?'<p class="fm-note">Все задания фермы на сегодня выполнены. Новые — в полночь по Москве.</p>':""}</section>`}
 const fmCat=k=>FM&&FM.catalog.find(g=>g.k===k);
-function fmGpu(k){const c=fmCat(k);return`<div class="fm-gpu" style="--gc:${FM_C[k]}"><img src="img/farm/${k}.webp?v=1" alt="${c?c.n:""}" loading="lazy" decoding="async" width="768" height="512"></div>`}
+function fmGpu(k){const c=fmCat(k);return`<div class="fm-gpu" style="--gc:${FM_C[k]}"><img src="img/farm/${k}.webp?v=2" alt="${c?c.n:""}" loading="lazy" decoding="async" width="768" height="512"></div>`}
 function fmTop(f){const L=FMTOP?FMTOP.list:null,aw=FMTOP?FMTOP.awards:[500,300,150],me=r=>logged&&r.sid===ME.steamid?" me":"";
   const sw=`<div class="seg fmt-sw" role="group" aria-label="Чей топ"><button type="button" data-fmtm="p" aria-pressed="${fmTopM==="p"}">Игроки</button><button type="button" data-fmtm="c" aria-pressed="${fmTopM==="c"}">Кланы</button></div>`;
   if(!L)return sw+'<p class="fm-note">Загружаю…</p>';
@@ -7477,11 +7477,11 @@ function drawFarm(first){const el=$("fmBody");if(!el)return;
      <dl class="fm-sum-l"><div><dt>Сегодня</dt><dd>${fmH(f.dayH)}${HSI}</dd></div><div><dt>За месяц</dt><dd>${fmH(f.month||0)}${HSI}</dd></div><div><dt>Всего</dt><dd>${fmH(f.total||0)}${HSI}</dd></div>
       <div><dt>Охлаждение</dt><dd>${f.cool?`<span class="fm-ok">стоит, ресурс ×${fmR(f.coolMult)}</span>`:`<button type="button" class="fm-tb" data-fmcool>Поставить · ${f.coolPrice}${HSI}</button>`}</dd></div></dl>
     </section>`})()}
-   ${f.starter?`<section class="fm-start"><img src="img/farm/gt1030.webp?v=1" alt="" width="768" height="512"><div><b>Первая карта — бесплатно</b><span>GT 1030 в подарок: поставь и играй на сервере.</span></div><button type="button" class="fm-buy" data-fmstart${used>=f.slots?" disabled":""}>Забрать</button></section>`:""}
+   ${f.starter?`<section class="fm-start"><img src="img/farm/gt1030.webp?v=2" alt="" width="768" height="512"><div><b>Первая карта — бесплатно</b><span>GT 1030 в подарок: поставь и играй на сервере.</span></div><button type="button" class="fm-buy" data-fmstart${used>=f.slots?" disabled":""}>Забрать</button></section>`:""}
    <section class="fm-rack" aria-label="Стойка">${Array.from({length:Math.min(f.maxSlots,f.slots+1)},(_,i)=>slot(i)).join("")}</section>
    <section class="fm-shop" id="fmShop"><h2>Видеокарты</h2>
     <div class="fm-cat">${f.catalog.map(c=>{const no=f.power&&c.w>f.power.cap-f.power.used;return`<button type="button" class="fm-c${no?" nopw":""}" style="--gc:${FM_C[c.k]}" data-fmbuy="${c.k}"${used>=f.slots?" disabled":""}${no?' title="Не хватит питания — поставь блок помощнее"':""}>
-      <span class="fm-c-img"><img src="img/farm/${c.k}.webp?v=1" alt="" loading="lazy" decoding="async" width="768" height="512"></span>
+      <span class="fm-c-img"><img src="img/farm/${c.k}.webp?v=2" alt="" loading="lazy" decoding="async" width="768" height="512"></span>
       <span class="fm-c-tx"><b>${c.n}</b><span class="fm-c-sp"><span>${fmR(c.rate)} Хэш/ч</span><span class="fm-cw">${c.w} Вт</span></span></span>
       <span class="fm-c-p"><span>${no?"Нужен блок":"Купить"}</span><b>${fmt(c.p)}${TKI}</b></span></button>`}).join("")}</div>
     ${used>=f.slots?'<p class="fm-note">Все слоты заняты — открой новый слот или продай карту.</p>':f.power&&f.catalog.some(c=>c.w>f.power.cap-f.power.used)?`<p class="fm-note">Свободно ${fmt(f.power.cap-f.power.used)} Вт. Карты с пометкой «Нужен блок» не влезут — сначала поставь блок питания помощнее.</p>`:""}
