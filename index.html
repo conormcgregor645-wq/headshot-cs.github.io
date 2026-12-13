@@ -5460,6 +5460,161 @@ main:has(#v-pass:not([hidden])) .ny-garland{z-index:7}
 @media (max-width:1180px){.ctx-main{grid-template-columns:1fr}.ctx-side{display:grid;grid-template-columns:1fr auto;align-items:center}.ctx-opt{margin:0;border:0;padding:0}}
 @media (max-width:640px){.ctx-head{gap:12px;flex-direction:column;align-items:stretch}.ctx-h{border:0;padding:0}.ctx-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px}.ctx-tabs::-webkit-scrollbar{display:none}.ctx-t{flex:0 0 120px;width:auto}.ctx-t img{width:84px}.ctx-side{grid-template-columns:1fr}}
 .cb-c.nw .cb-sp>span,.cb-c.nw .cb-m em{display:none}.cb-c.nw .cb-m{justify-content:flex-start}
+/* ===== Профиль по макету: герой с фоном, крупный аватар с неоновым кольцом, статистика полосой ===== */
+.pf-head.pfx{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"av id bd" "st st st";align-items:center;gap:0;padding:0;min-height:0;border-radius:18px;overflow:hidden;isolation:isolate;
+  background:linear-gradient(90deg,rgba(10,11,9,.55),rgba(10,11,9,.2) 45%,rgba(10,11,9,.6)),var(--pfbg,none) center 45%/cover,#0e110c}
+.pfx::before{content:"";position:absolute;z-index:0;top:0;bottom:92px;left:214px;width:10px;background:#b5e853;transform:skewX(-24deg);box-shadow:0 0 24px rgba(181,232,83,.6);opacity:.85;pointer-events:none}
+.pfx::after{content:"";position:absolute;z-index:0;top:0;bottom:92px;right:18%;width:6px;background:#b5e853;transform:skewX(-24deg);box-shadow:0 0 20px rgba(181,232,83,.5);opacity:.7;pointer-events:none}
+.pfx>.pf-av{grid-area:av;position:relative;z-index:1;width:176px;height:176px;margin:40px 34px 40px 48px;font-size:68px;box-shadow:0 0 0 7px #0b0d09,0 0 0 11px #b5e853,0 0 40px 8px rgba(181,232,83,.45)!important}
+.pfx>.pf-id{grid-area:id;position:relative;z-index:1;gap:10px;padding:24px 20px 24px 10px;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.pfx .pf-nm h1{font-size:clamp(34px,3.6vw,54px);font-weight:900;text-transform:uppercase;letter-spacing:0;color:#b5e853}
+.pfx .pf-nm h1[style]{text-transform:uppercase}
+.pfx .pf-steam{display:inline-flex;align-items:center;gap:8px;width:auto;height:auto;padding:8px 16px;border-radius:99px;background:rgba(10,11,9,.55);box-shadow:inset 0 0 0 1.5px #b5e853;color:#b5e853;font:800 13px/1 var(--f-body);text-transform:uppercase;text-decoration:none}
+.pfx .pf-steam svg{width:18px;height:18px;fill:currentColor}
+.pfx .pf-steam:hover{background:rgba(181,232,83,.15)}
+.pfx .pf-role{font-weight:900;text-transform:uppercase}
+.pfx .pf-on,.pfx .pf-pt{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:800;font-style:italic;color:#fff}
+.pfx .pf-pt svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.pfx>.pf-badges{grid-area:bd;position:relative;z-index:1;align-self:end;margin:0 24px 24px 0}
+.pfx>.pf-stats{grid-area:st;position:relative;z-index:2;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;padding:18px 10px;background:#0e110c;border-top:1px solid rgba(181,232,83,.18)}
+.pfx>.pf-stats>div{background:none!important;border:0;border-radius:0;padding:4px 12px;align-items:center;text-align:center;gap:6px;position:relative}
+.pfx>.pf-stats>div+div::before{content:"";position:absolute;left:0;top:12%;bottom:12%;width:2px;background:linear-gradient(transparent,#b5e853,transparent);transform:skewX(-14deg);opacity:.75}
+.pfx>.pf-stats small{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;color:#8ea3b5}
+.pfx>.pf-stats b{justify-content:center;font:900 clamp(24px,2.6vw,38px)/1 var(--f-display);font-style:italic;color:#fff}
+.pfx>.pf-stats b svg{display:none}
+.pfx>.pf-stats>div:first-child b svg{display:block;width:.8em;height:.8em;stroke:#f5c451}
+@media (max-width:820px){
+  .pf-head.pfx{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"av id" "bd bd" "st st"}
+  .pfx::before,.pfx::after{display:none}
+  .pfx>.pf-av{width:96px;height:96px;font-size:38px;margin:22px 14px 18px 18px;box-shadow:0 0 0 4px #0b0d09,0 0 0 7px #b5e853,0 0 24px 4px rgba(181,232,83,.4)!important}
+  .pfx>.pf-id{padding:18px 16px 12px 0}
+  .pfx>.pf-badges{margin:0 0 14px 18px;justify-self:start}
+  .pfx>.pf-stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}
+  .pfx>.pf-stats>div:first-child{grid-column:1/-1}.pfx>.pf-stats>div:last-child{grid-column:auto}
+  .pfx>.pf-stats>div::before{display:none}
+  .pfx>.pf-stats b{font-size:26px}
+}
+/* ===== Кланы по макету ===== */
+.clx-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:4px 0 20px}
+.clx-head h1{margin:0;font:900 clamp(34px,3.6vw,52px)/1 var(--f-display);font-style:italic;text-transform:uppercase;color:#b5e853}
+.clx-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.clx-q{position:relative;display:block}
+.clx-q input{width:min(340px,80vw);height:48px;padding:0 44px 0 18px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#0e110c;color:#fff;font:600 14px var(--f-body)}
+.clx-q input:focus{outline:0;border-color:#b5e853}
+.clx-q svg{position:absolute;right:14px;top:50%;width:20px;height:20px;transform:translateY(-50%);fill:none;stroke:#8ea3b5;stroke-width:2;stroke-linecap:round}
+.clx-btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 26px;border:0;border-radius:99px;cursor:pointer;font:900 15px/1 var(--f-display);text-transform:uppercase;color:#0c1405;background:#b5e853;box-shadow:0 8px 24px rgba(181,232,83,.3);transition:filter .15s,transform .1s}
+.clx-btn:hover{filter:brightness(1.07)}.clx-btn:active{transform:scale(.97)}
+.clx-my{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:28px;padding:26px 34px;margin-bottom:30px;border-radius:18px;overflow:hidden;isolation:isolate;
+  background:radial-gradient(60% 120% at 0% 50%,color-mix(in srgb,var(--cc,#b5e853) 16%,transparent),transparent 70%),#0e110c;box-shadow:inset 0 0 0 2px #b5e853,0 0 34px -10px rgba(181,232,83,.5)}
+.clx-my::before,.clx-my::after{content:"";position:absolute;top:-10%;bottom:-10%;width:5px;background:#b5e853;transform:skewX(-26deg);opacity:.55;z-index:-1}
+.clx-my::before{left:170px}.clx-my::after{right:270px}
+.clx-my.none{grid-template-columns:minmax(0,1fr) auto}
+.clx-big{display:block;width:150px;filter:drop-shadow(0 0 20px color-mix(in srgb,var(--cc) 55%,transparent))}
+.clx-big svg,.clx-e svg,.clx-sh-e svg{display:block;width:100%;height:auto}
+.clx-id small{font:900 22px/1 var(--f-display);font-style:italic;color:#b5e853}
+.clx-id>b{display:block;margin:4px 0 14px;font:900 clamp(28px,3vw,46px)/1 var(--f-display);font-style:italic;text-transform:uppercase;color:#fff}
+.clx-id p{margin:6px 0 0;max-width:640px;font-size:14px;line-height:1.5;color:#9fb0c0}
+.clx-id dl{display:flex;gap:36px;flex-wrap:wrap;margin:0}
+.clx-id dt{font-size:14px;color:#9fb0c0}.clx-id dd{display:flex;align-items:center;gap:8px;margin:4px 0 0;font:900 22px/1 var(--f-display);color:#fff}
+.clx-id dd svg{width:22px;height:22px;fill:none;stroke:#b5e853;stroke-width:2}
+.clx-sh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:0 0 18px}
+.clx-sh h2{margin:0;font:900 clamp(22px,2.2vw,32px)/1 var(--f-display);font-style:italic;text-transform:uppercase;color:#b5e853}
+.clx-main{display:grid;grid-template-columns:minmax(300px,.8fr) minmax(0,1.6fr);gap:34px;align-items:end}
+.clx-pod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end}
+.clx-p{position:relative;display:grid;justify-items:center;gap:4px;padding:0 6px 18px;border:0;cursor:pointer;color:#fff;text-align:center;background:linear-gradient(180deg,color-mix(in srgb,var(--pc) 18%,transparent),transparent 85%);border-radius:14px 14px 0 0;transition:transform .2s}
+.clx-p:hover{transform:translateY(-4px)}
+.clx-p.p1{min-height:330px}.clx-p.p2{min-height:280px}.clx-p.p3{min-height:250px}
+.clx-sh-e{width:min(110px,90%);margin-top:-30px;filter:drop-shadow(0 0 16px color-mix(in srgb,var(--pc) 60%,transparent))}
+.clx-p.p1 .clx-sh-e{width:min(130px,95%)}
+.clx-pl{font:900 30px/1 var(--f-display);font-style:italic;color:var(--pc)}
+.clx-p small{font-size:13px;font-weight:800;color:var(--pc)}
+.clx-n{font:900 15px/1.15 var(--f-display);text-transform:uppercase}
+.clx-pts{display:grid;font:900 18px/1.1 var(--f-display)}.clx-pts em{font:600 12px var(--f-body);font-style:normal;color:#8ea3b5}
+.clx-prz{display:inline-flex;align-items:center;gap:4px;font:800 12px/1 var(--f-body);color:#f5c451}.clx-prz .tki{width:13px;height:13px}
+.clx-list{display:grid}
+.clx-r{display:grid;grid-template-columns:30px 42px minmax(0,1fr) 84px 110px 84px auto;align-items:center;gap:14px;padding:12px 4px;border-bottom:1px solid rgba(181,232,83,.16);cursor:pointer;transition:background .15s}
+.clx-r:hover{background:rgba(181,232,83,.05)}
+.clx-r.me{background:rgba(181,232,83,.08)}
+.clx-k{font:900 22px/1 var(--f-display);color:#fff;text-align:center}
+.clx-e{width:40px}
+.clx-nm{display:grid;min-width:0}.clx-nm small{font-size:12px;font-weight:800;color:var(--cc)}.clx-nm b{font:900 16px/1.1 var(--f-display);text-transform:uppercase;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.clx-c{display:grid;font:900 16px/1.1 var(--f-display);color:#fff}.clx-c small{font:600 12px var(--f-body);color:#8ea3b5}
+.clx-avs{display:flex}.clx-avs i{display:grid;place-items:center;width:32px;height:32px;margin-left:-8px;border-radius:50%;overflow:hidden;font:800 12px/1 var(--f-body);font-style:normal;color:#fff;background:var(--ac);box-shadow:0 0 0 2px #0b0d09}
+.clx-avs i:first-child{margin-left:0}.clx-avs i img{width:100%;height:100%;object-fit:cover}
+.clx-go{display:flex;align-items:center;justify-content:flex-end;gap:10px}
+.clx-ap{display:inline-flex;align-items:center;height:36px;padding:0 18px;border-radius:99px;box-shadow:inset 0 0 0 2px #b5e853;font:900 13px/1 var(--f-display);text-transform:uppercase;color:#b5e853}
+.clx-r:hover .clx-ap{background:#b5e853;color:#0c1405}
+.clx-me{font:900 13px/1 var(--f-display);text-transform:uppercase;color:#b5e853}
+.clx-empty{color:#8ea3b5;font-size:14px}
+@media (max-width:1240px){.clx-main{grid-template-columns:1fr;align-items:start}.clx-pod{max-width:560px;margin:30px auto 0;width:100%}}
+@media (max-width:820px){.clx-my{grid-template-columns:auto minmax(0,1fr);gap:16px;padding:20px}.clx-my::before,.clx-my::after{display:none}.clx-big{width:84px}.clx-act{grid-column:1/-1}.clx-act .clx-btn{width:100%}.clx-my.none{grid-template-columns:1fr}.clx-id dl{gap:18px}.clx-id dd{font-size:17px}
+  .clx-r{grid-template-columns:28px 36px minmax(0,1fr) auto;gap:10px}.clx-r .clx-c,.clx-r .clx-avs{display:none}.clx-go .clx-prz{display:none}.clx-p.p1{min-height:240px}.clx-p.p2{min-height:210px}.clx-p.p3{min-height:190px}.clx-n{font-size:12px}}
+/* ===== Площадка по макету ===== */
+.mkx-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:4px 0 18px}
+.mkx-head h1{margin:0;font:900 clamp(32px,3.4vw,50px)/1 var(--f-display);font-style:italic;text-transform:uppercase;color:#fff}
+.mkx-head p{display:flex;align-items:center;gap:10px;margin:8px 0 0;font-size:14px;color:#9fb0c0}
+.mkx-head p::before{content:"";width:34px;height:2px;background:#9fb0c0}
+.mkx-act{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.mkx-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mkx-pills{display:flex;flex-wrap:wrap;gap:8px;margin-right:auto}
+.mkx-pills button{height:38px;padding:0 16px;border-radius:99px;border:1px solid rgba(255,255,255,.16);background:none;cursor:pointer;font:900 13px/1 var(--f-display);font-style:italic;text-transform:uppercase;color:#dfe9f2;transition:all .15s}
+.mkx-pills button:hover{border-color:#b5e853}
+.mkx-pills button[aria-pressed="true"]{background:#b5e853;border-color:#b5e853;color:#0c1405}
+.mkx-tools select{height:38px;border-radius:10px}
+.mkx .mk-c{position:relative;isolation:isolate;overflow:hidden;border-radius:14px;border:0;background:linear-gradient(180deg,color-mix(in srgb,var(--rc) 22%,#10130d),#0d0f0b 62%);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--rc) 70%,transparent)}
+.mkx .mk-c .pic{position:relative}
+.mkx .mk-c .pic::before{content:"";position:absolute;left:50%;bottom:4%;width:74%;height:22%;transform:translateX(-50%);z-index:-1;border-radius:6px;background:linear-gradient(180deg,#20251c,#0f120d);box-shadow:0 -2px 0 color-mix(in srgb,var(--rc) 60%,transparent),0 0 30px color-mix(in srgb,var(--rc) 45%,transparent)}
+.mkx .mk-c .pic::after{content:"";position:absolute;inset:0 10% 10%;z-index:-2;background:radial-gradient(closest-side,color-mix(in srgb,var(--rc) 40%,transparent),transparent)}
+.mkx .mk-c .iv-sn{font-family:var(--f-display);font-weight:900}
+.mkx .mk-pr b{color:#f5c451;font:900 18px/1 var(--f-display)}
+.mkx .mk-c .iv-acts button.use{border-radius:99px;background:#b5e853;color:#0c1405;font:900 13px/1 var(--f-display);font-style:italic;text-transform:uppercase}
+.mkx-my h3{margin:0 0 10px;font:900 20px/1 var(--f-display);font-style:italic;text-transform:uppercase;color:#fff}
+.mkx-ml{display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 0;border-top:1px solid rgba(255,255,255,.07)}
+.mkx-ml .pic{display:block;height:48px;border-radius:8px;background:linear-gradient(180deg,color-mix(in srgb,var(--rc) 30%,#10130d),#0d0f0b);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--rc) 60%,transparent);overflow:hidden}
+.mkx-ml .pic img,.mkx-ml .pic svg{width:100%;height:100%;object-fit:contain}
+.mkx-ml small{display:block;font-size:11px;color:#8ea3b5}.mkx-ml b{display:block;font-size:13px;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mkx-ml em{display:inline-flex;align-items:center;gap:3px;font-style:normal;font-weight:800;font-size:13px;color:#f5c451}
+.mkx-ml button{border:0;background:none;cursor:pointer;color:#b5e853;font:800 12px var(--f-body);text-decoration:underline;text-underline-offset:3px}
+.mkx-all{margin-top:8px;border:0;background:none;color:#b5e853;font:800 13px var(--f-body);cursor:pointer}
+@media (max-width:640px){.mkx-pills{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px;width:calc(100% + 32px)}.mkx-pills::-webkit-scrollbar{display:none}.mkx-pills button{flex:none}.mkx-act{width:100%}.mkx-act .clx-q{flex:1}.mkx-act .clx-q input{width:100%}}
+.mkx .cs-inv{grid-template-columns:repeat(auto-fill,minmax(196px,1fr))!important;gap:12px}
+.mkx .mk-c .iv-sn{font-size:15px}.mkx .mk-who{font-size:11px}
+@media (max-width:640px){.mkx .cs-inv{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}}
+.mkx>div,.mkx>aside{min-width:0}
+/* ===== Апгрейд по макету ===== */
+.upx-head{position:relative;display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin:4px 0 22px;padding-bottom:14px}
+.upx-head::after{content:"";position:absolute;left:0;right:22%;bottom:0;height:2px;background:linear-gradient(90deg,#b5e853,rgba(181,232,83,.2))}
+.upx-head h1{margin:0;font:900 clamp(32px,3.4vw,48px)/1 var(--f-display);font-style:italic;text-transform:uppercase;color:#fff}
+.upx-head p{margin:0;font-size:14px;color:#9fb0c0}
+#upBody .up-top{grid-template-columns:minmax(0,1fr) 380px minmax(0,1fr);gap:22px}
+#upBody .up-card{border-radius:18px;border:0;background:radial-gradient(70% 50% at 50% 35%,color-mix(in srgb,var(--uc,#b5e853) 14%,transparent),transparent 75%),#0e110c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+#upBody .up-card>h3{position:relative;justify-content:center;text-align:center;font:900 22px/1 var(--f-display);font-style:italic;text-transform:uppercase;color:#fff;letter-spacing:0}
+#upBody .up-card>h3::before,#upBody .up-card>h3::after{content:"";position:absolute;top:-2px;width:3px;height:26px;background:#b5e853;transform:skewX(-22deg)}
+#upBody .up-card>h3::before{left:6px}#upBody .up-card>h3::after{right:6px}
+#upBody .up-slot{border-radius:12px;background:#12160f}
+#upBody .up-slot.on{background:linear-gradient(180deg,color-mix(in srgb,var(--rc) 22%,#12160f),#0d0f0b);border:1.5px solid color-mix(in srgb,var(--rc) 70%,transparent)}
+.upx-bet{margin-top:6px;text-align:center;font:900 22px/1 var(--f-display);font-style:italic;text-transform:uppercase;color:#b5e853}
+.upx-bet b{display:inline-flex;align-items:center;gap:6px;color:#fff}
+.upx-bal{display:block;text-align:center;color:#8ea3b5;font-size:12px}
+#upBody .up-target{position:relative;isolation:isolate}
+#upBody .up-target .pic{position:relative}
+#upBody .up-target .pic::after{content:"";position:absolute;left:50%;bottom:-6%;width:80%;height:26%;transform:translateX(-50%);z-index:-1;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--rc) 55%,transparent),transparent);box-shadow:0 0 0 2px color-mix(in srgb,var(--rc) 70%,transparent) inset}
+#upBody .up-target .pr{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:12px;background:#0b0d09;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--rc) 70%,transparent);font:900 22px/1 var(--f-display);font-style:italic;color:#fff}
+#upBody .up-ring{width:320px;height:320px;filter:drop-shadow(0 0 22px rgba(181,232,83,.25))}
+#upBody .up-ring .bg{stroke:#151a12;stroke-width:16}
+#upBody .up-ring .win{stroke-width:16;filter:drop-shadow(0 0 6px rgba(181,232,83,.8))}
+#upBody .up-needle::before{border-left-width:13px;border-right-width:13px;border-top:30px solid #f5c451;filter:drop-shadow(0 0 10px rgba(245,196,81,.7))}
+#upBody .up-c b{font:900 60px/1 var(--f-display);font-style:italic;color:#fff}
+#upBody .up-c small{font:900 20px/1 var(--f-display);font-style:italic;text-transform:uppercase;color:#b5e853;letter-spacing:0}
+#upBody .up-go{min-width:300px;height:66px;border-radius:14px;font:900 30px/1 var(--f-display);font-style:italic;text-transform:uppercase;box-shadow:0 12px 30px rgba(181,232,83,.35)}
+#upBody .up-go[disabled]{font-size:18px}
+#upBody .up-list{border-radius:18px;background:#0e110c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);padding:18px}
+#upBody .up-lh h3{font:900 20px/1 var(--f-display);font-style:italic;text-transform:uppercase}
+#upBody .up-it{border-radius:12px;border:1.5px solid color-mix(in srgb,var(--rc) 65%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--rc) 22%,#12160f),#0d0f0b 75%)}
+#upBody .up-it[aria-pressed="true"]{border-color:#b5e853;box-shadow:0 0 0 1px #b5e853 inset,0 0 18px -4px rgba(181,232,83,.6)}
+#upBody .up-flt button{border-radius:99px;font:900 13px/1 var(--f-display);font-style:italic}
+#upBody .up-flt button[aria-pressed="true"]{background:#b5e853;color:#0c1405;box-shadow:0 0 14px rgba(181,232,83,.45)}
+@media (max-width:1240px){#upBody .up-top{grid-template-columns:1fr 1fr}#upBody .up-mid{grid-column:1/-1;order:-1}}
+@media (max-width:640px){#upBody .up-top{grid-template-columns:1fr}#upBody .up-ring{width:250px;height:250px}#upBody .up-c b{font-size:52px}#upBody .up-go{min-width:0;width:100%}}
 </style>
 </head>
 <body>
@@ -5618,14 +5773,10 @@ main:has(#v-pass:not([hidden])) .ny-garland{z-index:7}
 
     <!-- CLANS -->
     <div class="view" id="v-clans" hidden>
-      <div class="page-head"><h1>Кланы</h1><p>Очки клана — сумма очков участников. Лучшие кланы месяца делят призовой фонд.</p></div>
-      <section class="podium3" id="clanPodium" aria-label="Топ-3 клана"></section>
-      <div class="clan-tools">
-        <div class="seg seg-wide" id="clanPeriod" role="group" aria-label="Период"><button data-p="month" aria-pressed="true">Рейтинг за месяц</button><button data-p="all">За всё время</button></div>
-        <input type="search" id="clanQ" placeholder="Поиск клана по названию или тегу">
-      </div>
+      <div class="clx-head"><h1>Кланы</h1><div class="clx-tools"><span id="clanNew"></span><label class="clx-q"><input type="search" id="clanQ" placeholder="Найти клан по названию или тегу"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></label></div></div>
       <div id="clanMine"></div>
-      <div class="rt-wrap"><div class="rt rt-clan" id="clanGrid"></div></div>
+      <div class="clx-sh"><h2 id="clanTitle">Топ кланов месяца</h2><div class="seg" id="clanPeriod" role="group" aria-label="Период"><button data-p="month" aria-pressed="true">Месяц</button><button data-p="all">Всё время</button></div></div>
+      <div class="clx-main"><section class="clx-pod" id="clanPodium" aria-label="Топ-3 клана"></section><div class="clx-list" id="clanGrid"></div></div>
       <p class="note">Кланы с 1 по 5 место получают призовой фонд в TasherCoins: 120 000, 80 000, 50 000, 30 000 и 20 000. Фонд делится поровну между участниками клана, которые сыграли за месяц не меньше 10 часов. Итоги подводятся 1-го числа в 00:00 МСК.</p>
     </div>
 
@@ -5664,7 +5815,7 @@ main:has(#v-pass:not([hidden])) .ny-garland{z-index:7}
             <div id="ctBody"></div>
     </div>
     <div class="view" id="v-upgrade" hidden>
-      <div class="page-head"><h1>Апгрейд</h1><p>Чем дороже цель, тем ниже шанс.</p></div>
+      <div class="upx-head"><h1>Апгрейд</h1><p>Чем дороже цель, тем ниже шанс</p></div>
       <div id="upBody"></div>
     </div>
 
@@ -5837,7 +5988,6 @@ main:has(#v-pass:not([hidden])) .ny-garland{z-index:7}
 
 
     <div class="view" id="v-market" hidden>
-      <div class="page-head"><h1>Торговая площадка</h1><p>Покупай скины у других игроков и продавай свои за TasherCoins. Комиссия площадки — 5% с продавца. Продать сайту мгновенно, без комиссии, можно в инвентаре.</p></div>
       <div id="mkBody"></div>
     </div>
 
@@ -6591,12 +6741,17 @@ function ranked(){return[...clans].sort((a,b)=>score(b)-score(a))}
 const CPRZ=[120000,80000,50000,30000,20000];
 const clanEach=(c,k)=>Math.floor(CPRZ[k]/Math.max(1,c.members.length));
 const clanKills=c=>c.members.reduce((s,m)=>s+m.kills,0);
+function clxAvs(c){return`<span class="clx-avs">${c.members.slice(0,3).map(m=>`<i style="--ac:${m.c||"#5a6"}">${cosAvInner(m.n)||esc(ini(m.n))}</i>`).join("")}</span>`}
 function drawClans(){const list=ranked();const q=$("clanQ").value.trim().toLowerCase();
-  $("clanPodium").innerHTML=[1,0,2].map(k=>{const c=list[k];if(!c)return"<div></div>";const i=clans.indexOf(c);return`<button class="pod p${k+1}" data-clan="${i}" style="--pc:${PLACE[k][0]};--pg:${PLACE[k][1]}"><span class="num">#${k+1}</span><span class="ava" style="${avaStyle(c)}">${avaHTML(c)}</span><span class="pl">#${k+1}</span><b>${esc(c.n)}</b><small>${fmt(score(c))} ${plural(score(c),"очко","очка","очков")}</small><span class="pod-meta"><span>${c.members.length}/${c.slots||30} игроков</span><span>У/С ${c.kd.toFixed(2)}</span></span><span class="pd-prize">${fmt(CPRZ[k])}${TKI} · ≈${fmt(clanEach(c,k))} каждому</span></button>`}).join("");
-  $("clanMine").innerHTML=myClan?"":`<div class="cl-cta"><div><b>У тебя нет клана</b><span>Создай свой за 50 000 TasherCoins или подай заявку в любой клан из рейтинга.</span></div><button class="steam" id="newClanBtn">Создать клан</button></div>`;
-  const rows=list.map((c,k)=>[c,k]).filter(([c])=>!q||c.n.toLowerCase().includes(q)||c.t.toLowerCase().includes(q));
-  $("clanGrid").innerHTML=rtHead(["Место","Клан","Рейтинг","Игроков","Убийств","Средний У/С","Побед","Приз"])+(rows.length?rows.map(([c,k])=>`<div class="rt-row ${k<3?"top t"+(k+1):""} ${c===myClan?"me":""}" data-clan="${clans.indexOf(c)}" tabindex="0" role="button"><span class="rt-pl">${k+1}</span><span class="rt-who"><span class="cl-av" style="${avaStyle(c)}">${avaHTML(c)}</span><span class="nm">${esc(c.n)}</span><span class="ctag">${esc(c.t)}</span></span><span>${rtPts(score(c))}</span>${rc("users",c.members.length+"/"+(c.slots||30))}${rc("kill",fmt(clanKills(c)))}${rc("kd",c.members.length?c.kd.toFixed(2):"—")}${rc("win",c.wins)}<span>${k<5?`<span class="przc ${k===0?"god":k===1?"leg":"tk"}" title="≈${fmt(clanEach(c,k))} ${tcw(clanEach(c,k))} каждому из ${c.members.length}">${fmt(CPRZ[k])}${TKI}</span>`:""}</span></div>`).join(""):`<div class="rt-empty">${q?`Клан «${esc(q)}» не найден`:"Кланов пока нет — создай первый"}</div>`);
-  const nb=$("newClanBtn");if(nb)nb.onclick=tryNewClan}
+  const t=$("clanTitle");if(t)t.textContent=period==="month"?"Топ кланов месяца":"Топ кланов за всё время";
+  $("clanPodium").innerHTML=[1,0,2].map(k=>{const c=list[k];if(!c)return"<div></div>";const i=clans.indexOf(c);return`<button class="clx-p p${k+1}" data-clan="${i}" style="--pc:${PLACE[k][0]};--cc:${c.c}"><span class="clx-sh-e">${avaHTML(c)}</span><b class="clx-pl">${k+1}</b><small>[${esc(c.t)}]</small><span class="clx-n">${esc(c.n)}</span><span class="clx-pts">${fmt(score(c))}<em>${plural(score(c),"очко","очка","очков")}</em></span>${period==="month"?`<span class="clx-prz">${fmt(CPRZ[k])}${TKI}</span>`:""}</button>`}).join("");
+  if(myClan){const c=myClan,k=list.indexOf(c);$("clanMine").innerHTML=`<section class="clx-my" style="--cc:${c.c}"><span class="clx-big">${avaHTML(c)}</span><div class="clx-id"><small>[${esc(c.t)}]</small><b>${esc(c.n)}</b>
+    <dl><div><dt>Участники</dt><dd>${ICO_USERS}${c.members.length} / ${c.slots||30}</dd></div><div><dt>Место</dt><dd>${ICO_CROWN}#${k+1}</dd></div><div><dt>Казна</dt><dd>${fmt(CB.bank||0)} ₽</dd></div></dl></div>
+    <div class="clx-act"><button class="clx-btn" data-clan="${clans.indexOf(c)}">Открыть клан</button></div></section>`}
+  else $("clanMine").innerHTML=`<section class="clx-my none"><div class="clx-id"><b>У тебя нет клана</b><p>Создай свой за 50 000 TasherCoins или подай заявку в любой клан из рейтинга. Кланы с 1 по 5 место получают призовой фонд каждый месяц.</p></div><div class="clx-act"><button class="clx-btn" id="newClanBtn2">Создать клан</button></div></section>`;
+  const rows=list.map((c,k)=>[c,k]).filter(([c,k])=>q?c.n.toLowerCase().includes(q)||c.t.toLowerCase().includes(q):k>=3);
+  $("clanGrid").innerHTML=rows.length?rows.map(([c,k])=>`<div class="clx-r${c===myClan?" me":""}" data-clan="${clans.indexOf(c)}" tabindex="0" role="button" style="--cc:${c.c}"><span class="clx-k">${k+1}</span><span class="clx-e">${avaHTML(c)}</span><span class="clx-nm"><small>[${esc(c.t)}]</small><b>${esc(c.n)}</b></span><span class="clx-c"><small>Участники</small>${c.members.length}/${c.slots||30}</span><span class="clx-c"><small>Очки</small>${fmt(score(c))}${period==="month"&&k<5?`<span class="clx-prz">приз ${fmt(CPRZ[k])}${TKI}</span>`:""}</span>${clxAvs(c)}<span class="clx-go">${c===myClan?'<span class="clx-me">Твой</span>':`<span class="clx-ap">${myClan?"Открыть":"Вступить"}</span>`}</span></div>`).join(""):`<p class="clx-empty">${q?"Ничего не нашли":"Пока в рейтинге только топ-3"}</p>`;
+  const nb=$("newClanBtn");if(nb)nb.onclick=tryNewClan;const nb2=$("newClanBtn2");if(nb2)nb2.onclick=tryNewClan}
 function clanCard(c,k,preview){const pc=k<3?PLACE[k][0]:c.c;return`<div class="ccard" ${preview?"":`data-clan="${clans.indexOf(c)}" tabindex="0" role="button"`} style="--pc:${pc}"><span class="cov ${c.cover?"":"gen"}" style="${c.cover?`background-image:url(${c.cover})`:`--cc:${c.c}`}"></span><span class="ava" style="${avaStyle(c)}">${avaHTML(c)}</span><span class="pl">#${k+1}</span><span class="cn"><span>${esc(c.n)}</span><span class="tagchip">${esc(c.t)}</span></span><span class="crow">Игроков<b>${ICO_USERS}${c.members.length}/${c.slots||30}</b></span><span class="crow">Рейтинг<b>${ICO_CROWN}${fmt(score(c))}</b></span></div>`}
 document.querySelectorAll("#clanPeriod button").forEach(b=>b.onclick=()=>{period=b.dataset.p;document.querySelectorAll("#clanPeriod button").forEach(x=>x.setAttribute("aria-pressed",x===b));drawClans()});
 $("clanQ").oninput=drawClans;
@@ -6750,10 +6905,10 @@ function pfHTML(p,own){const st=statusOf(p),cl=clanOf(p)||(own?myClan:null),on=i
   const tabs=own?[["info","Информация","info"],["skins","Надето","gun"],["mine","Мои вещи","brush"],["serv","Услуги","star"],["pay","Пополнения","wallet"],["set","Настройки","gear"]]:[["info","Информация","info"],["skins","Скины","gun"],["serv","Услуги","star"]];
   const cur=own?pfTab:pfTabO;
   const hb=own?cosEq("bg"):profBg(p);
-  return`<section class="pf-head${hb?cosBgCls(hb):""}" style="${MAPIMG.Dust2?`--pfbg:url(${MAPIMG.Dust2})`:""};${hb?cosBg(hb):""}">${hb?cosLayer(hb):""}<div class="pf-av${cosFrame(p.n)}${cosAvInner(p.n)?" hasav":""}" style="--ac:${p.c}">${cosAvInner(p.n)||ini(p.n)}</div>
-  <div class="pf-id"><div class="pf-nm"><h1${cosNick(p.n)}>${esc(p.n)}</h1>${cosBadge(p.n,p)}<span title="Очки рейтинга за месяц">${rtPts(monthPts(p))}</span>${/^\d{17}$/.test(sidOfP(p))?`<a class="pf-steam" href="https://steamcommunity.com/profiles/${sidOfP(p)}" target="_blank" rel="noopener noreferrer" title="Профиль в Steam" aria-label="Профиль ${esc(p.n)} в Steam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-9.96 9.1l5.36 2.22a2.82 2.82 0 0 1 1.6-.49h.15l2.39-3.46v-.05a3.78 3.78 0 1 1 3.78 3.78h-.09l-3.4 2.43v.13a2.84 2.84 0 0 1-5.62.58L2.4 14.8A10 10 0 1 0 12 2zM8.28 17.17l-1.23-.51a2.13 2.13 0 1 0 1.16-2.9l1.27.52a1.57 1.57 0 1 1-1.2 2.89zm9.3-7.7a2.52 2.52 0 1 0-2.52 2.52 2.52 2.52 0 0 0 2.52-2.52zm-4.4 0a1.89 1.89 0 1 1 1.89 1.89 1.89 1.89 0 0 1-1.9-1.89z"/></svg></a>`:""}</div>
+  return`<section class="pf-head pfx${hb?cosBgCls(hb):""}" style="${MAPIMG.Dust2?`--pfbg:url(${MAPIMG.Dust2})`:""};${hb?cosBg(hb):""}">${hb?cosLayer(hb):""}<div class="pf-av${cosFrame(p.n)}${cosAvInner(p.n)?" hasav":""}" style="--ac:${p.c}">${cosAvInner(p.n)||ini(p.n)}</div>
+  <div class="pf-id"><div class="pf-nm"><h1${cosNick(p.n)}>${esc(p.n)}</h1>${cosBadge(p.n,p)}<span title="Очки рейтинга за месяц">${rtPts(monthPts(p))}</span>${/^\d{17}$/.test(sidOfP(p))?`<a class="pf-steam" href="https://steamcommunity.com/profiles/${sidOfP(p)}" target="_blank" rel="noopener noreferrer" title="Профиль в Steam" aria-label="Профиль ${esc(p.n)} в Steam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-9.96 9.1l5.36 2.22a2.82 2.82 0 0 1 1.6-.49h.15l2.39-3.46v-.05a3.78 3.78 0 1 1 3.78 3.78h-.09l-3.4 2.43v.13a2.84 2.84 0 0 1-5.62.58L2.4 14.8A10 10 0 1 0 12 2zM8.28 17.17l-1.23-.51a2.13 2.13 0 1 0 1.16-2.9l1.27.52a1.57 1.57 0 1 1-1.2 2.89zm9.3-7.7a2.52 2.52 0 1 0-2.52 2.52 2.52 2.52 0 0 0 2.52-2.52zm-4.4 0a1.89 1.89 0 1 1 1.89 1.89 1.89 1.89 0 0 1-1.9-1.89z"/></svg><span>Профиль Steam</span></a>`:""}</div>
   ${st||cl?`<div class="pf-tags">${st?`<span class="pf-role" style="--tc:${TCOL(st.t)}"><i></i>${st.t}</span>`:""}${cl?`<button class="pf-role" data-clan="${clans.indexOf(cl)}"><i style="background:${cl.c}"></i>[${esc(cl.t)}] ${esc(cl.n)}</button>`:""}</div>`:""}
-  <span class="pf-on ${on?"on":""}">${on?"В сети":"Был в сети "+dts(lastIn(p),1)}</span></div>
+  <span class="pf-on ${on?"on":""}">${on?"В сети":"Был в сети "+dts(lastIn(p),1)}</span>${p.pt?`<span class="pf-pt"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>на сервере ${ptStr(p.pt)}</span>`:""}</div>
   ${pfBadges(p)}
   <div class="pf-stats">${tkOf(p)==null?`<div><small>В игре</small><b>${svgI(PI.info)}<span>${ptStr(p.pt).replace(/ /g,"\u00a0")}</span></b></div>`:`<div><small>TasherCoins</small><b>${svgI(PI.tk)}${fmt(tkOf(p))}</b></div>`}<div><small>Убийств</small><b>${svgI(PI.kill)}${fmt(p.kills)}</b></div><div><small>Смертей</small><b>${svgI(PI.skull)}${fmt(p.deaths)}</b></div><div><small>Хедшотов</small><b>${svgI(PI.hs)}${p.hs}%</b></div><div><small>У/С</small><b>${p.kd.toFixed(2)}</b></div></div></section>
   <div class="pf-tabs" role="tablist">${tabs.map(([k,n,ic])=>`<button role="tab" data-pft="${k}" aria-selected="${k===cur}">${svgI(PI[ic])}<span>${n}</span></button>`).join("")}</div>
@@ -7320,12 +7475,12 @@ function drawUp(){UP.sel=UP.sel.filter(id=>{const it=INV.find(x=>x.id===id);retu
   const tgt=t?`<div class="up-target" style="--rc:${RC[t.sk[5]]}"><span class="pic">${art(t.w,t.sk,WBR[t.i][0]+.01)}</span><b>${itPre(t)}${t.w.n}</b><span class="nm">${t.sk[0]==="Vanilla"?"Обычный":t.sk[0]}</span><em>${t.van?"Без износа":wearName(WBR[t.i][0]+.01)}${t.sp?` · <span class="sp-t">✦ ${SP[t.sp].n}</span>`:""}</em><span class="pr">${fmt(t.p)}${TKI}${s?` · ×${(t.p/s).toFixed(2)}`:""}</span></div>`:`<div class="up-target"><div class="up-empty">Выбери скин, который хочешь получить</div></div>`;
   const cen=r&&!UP.busy?`<div class="up-c ${r.win?"win":"lose"}"><b>${r.win?"Есть!":"Мимо"}</b><small>${r.win?"Скин в инвентаре":"Ставка сгорела"}</small></div>`:`<div class="up-c"><b>${ch?ch.toFixed(ch<10?2:1):"0"}%</b><small>Шанс</small></div>`;
   $("upBody").className="up-s-"+UP.st;$("upBody").innerHTML=`<section class="up-top">
-   <div class="up-card"><h3>Ставка <b>${fmt(s)}${TKI}</b></h3><div class="up-stake">${slots}</div>
+   <div class="up-card upx-l"><h3>Твои скины</h3><div class="up-stake">${slots}</div>
     <div class="up-tk"><input id="upTk" type="number" min="0" step="1" inputmode="numeric" placeholder="Добавить TasherCoins" value="${UP.tk||""}" ${logged?"":"disabled"}><button type="button" id="upMax">Макс.</button></div>
-    <small style="color:var(--muted)">Баланс: <b style="color:var(--accent)">${logged?fmt(ME.tk):"—"} TasherCoins</b></small></div>
+    <div class="upx-bet">Ставка: <b>${fmt(s)}${TKI}</b></div><small class="upx-bal">Баланс: ${logged?fmt(ME.tk):"—"} TasherCoins</small></div>
    <div class="up-mid">${UP.st==="e"?upPortal(ch,t):UP.st==="f"?upLane(ch,t,s):UP.st==="g"?upReactor(ch):UP.st==="c"?`<div class="up-x">${t&&s?`×${(t.p/s).toFixed(2)}`:"×—"}</div><div class="up-bar"><div class="up-bar-tr"><i class="up-bar-win" id="upArc" style="width:${ch}%"></i><i class="up-bar-mk" id="upNeedle" style="left:${UP.pos||0}%"></i></div></div>${cen}`:UP.st==="d"?`<div class="up-ring"><div class="up-dial" id="upDial" style="transform:rotate(${UP.dang||0}deg)">${upRing(ch)}</div><div class="up-needle"></div>${cen}</div>`:`<div class="up-ring">${upRing(ch)}<div class="up-needle" id="upNeedle" style="transform:rotate(${UP.ang||0}deg)"><i class="up-trail"></i></div>${cen}</div>`}
     <button class="steam up-go" id="upGo" type="button" ${!t||!s||UP.busy?"disabled":""}>${UP.busy?"Крутим…":!s?"Выбери ставку":!t?"Выбери цель":"Апгрейд"}</button></div>
-   <div class="up-card" style="--uc:${t?RC[t.sk[5]]:"var(--accent)"}"><h3>Цель ${t?`<b>${fmt(t.p)}${TKI}</b>`:""}</h3>${tgt}</div>
+   <div class="up-card upx-r" style="--uc:${t?RC[t.sk[5]]:"var(--accent)"}"><h3>Цель</h3>${tgt}</div>
   </section>
   <section class="up-lists">
    <div class="up-list"><div class="up-lh"><h3>Мои скины</h3><span style="color:var(--muted);font-size:13px">до 6 штук</span></div><div class="up-grid" id="upInv">${upInvHTML()}</div></div>
@@ -7560,15 +7715,18 @@ function drawMarket(){const box=$("mkBody");if(!box)return;const my=MK.my,openN=
   else if(MK.tab==="sell")body=mkSellHTML();
   else if(MK.tab==="my")body=mkMyHTML();
   else body=mkHistHTML();
-  box.innerHTML=`<div class="mk-top"><div class="mk-st"><small>Лотов на площадке</small><b>${fmt(MK.all)}</b></div><div class="mk-st"><small>Комиссия</small><b>5%</b></div><div class="mk-st"><small>Твой баланс</small><b>${logged?fmt(ME.tk)+TKI:"—"}</b></div></div>
+  box.innerHTML=`<div class="mkx-head"><div><h1>Торговая площадка</h1><p>Скины других игроков за TasherCoins · комиссия 5% с продавца · ${fmt(MK.all)} ${plural(MK.all,"лот","лота","лотов")}</p></div>
+    <div class="mkx-act">${MK.tab==="buy"?`<label class="clx-q"><input type="search" id="mkQ" placeholder="Поиск скина" value="${esc(MK.q)}" aria-label="Поиск"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></label>`:""}<button type="button" class="clx-btn" data-mktab="sell">Продать скины</button></div></div>
    <div class="seg mk-tabs" role="group" aria-label="Раздел площадки">${tabs.map(([k,n])=>`<button type="button" data-mktab="${k}" aria-pressed="${MK.tab===k}">${n}</button>`).join("")}</div>${body}`;
   if(MK.tab==="sell")mkSum()}
 function mkBuyHTML(){const cats=Object.entries(MK_CAT).map(([k,n])=>`<option value="${k}"${MK.cat===k?" selected":""}>${n}</option>`).join(""),rs=RN.map((n,i)=>`<option value="${i}"${MK.r===String(i)?" selected":""}>${n}</option>`).join("");
   const grid=!MK.loaded?`<div class="mk-empty">Загружаю…</div>`:MK.lots.length?MK.lots.map(mkCard).join(""):`<div class="mk-empty">${MK.all?"Ничего не нашлось — измени поиск или фильтры":"Пока никто ничего не выставил. Стань первым — во вкладке «Продать»."}</div>`;
-  return`<div class="mk-wrap"><div><div class="mk-tools"><input type="search" id="mkQ" placeholder="Поиск: AK-47, Redline…" value="${esc(MK.q)}" aria-label="Поиск"><select id="mkCat" aria-label="Тип"><option value="">Все типы</option>${cats}</select><select id="mkR" aria-label="Редкость"><option value="">Любая редкость</option>${rs}</select>
+  const pills=[["","Все"],["knife","Ножи"],["gloves","Перчатки"],["rifle","Винтовки"],["sniper","Снайперские"],["pistol","Пистолеты"],["smg","ПП"],["heavy","Тяжёлое"],["agent","Агенты"]];
+  const my=MK.my&&logged?MK.my.open:[];
+  return`<div class="mk-wrap mkx"><div><div class="mk-tools mkx-tools"><div class="mkx-pills">${pills.map(([k,n])=>`<button type="button" data-mkcat="${k}" aria-pressed="${MK.cat===k}">${n}</button>`).join("")}</div><select id="mkR" aria-label="Редкость"><option value="">Любая редкость</option>${rs}</select>
    <select id="mkSort" aria-label="Сортировка">${[["new","Сначала новые"],["cheap","Сначала дешёвые"],["exp","Сначала дорогие"],["deal","Самые выгодные"]].map(([k,n])=>`<option value="${k}"${MK.sort===k?" selected":""}>${n}</option>`).join("")}</select></div>
    <div class="cs-inv" id="mkGrid">${grid}</div>${MK.lots.length<MK.total?`<div class="mk-more"><button class="ghost" type="button" data-mkmore>Показать ещё ${fmt(Math.min(48,MK.total-MK.lots.length))}</button></div>`:""}</div>
-   <aside class="mk-side"><div class="mk-box"><small>Последние продажи</small><div class="mk-feed">${MK.feed.length?MK.feed.map(mkFeedRow).join(""):`<div class="mk-note">Продаж ещё не было</div>`}</div></div>
+   <aside class="mk-side">${logged?`<div class="mk-box mkx-my"><h3>Мои лоты</h3>${my.length?my.slice(0,4).map(l=>{const n=mkName(l.it);return`<div class="mkx-ml" style="--rc:${RC[l.it.r]||"#888"}"><span class="pic">${mkPic(l.it)}</span><div><small>${esc(n.w)}</small><b>${esc(n.s)}</b><em>${fmt(l.price)}${TKI}</em></div><button type="button" data-mkcancel="${l.id}">Снять</button></div>`}).join("")+(my.length>4?`<button type="button" class="mkx-all" data-mktab="my">Все лоты · ${my.length}</button>`:""):`<div class="mk-note">Ты ничего не продаёшь.</div>`}</div>`:""}<div class="mk-box"><small>Последние продажи</small><div class="mk-feed">${MK.feed.length?MK.feed.map(mkFeedRow).join(""):`<div class="mk-note">Продаж ещё не было</div>`}</div></div>
    <div class="mk-box"><small>Как это работает</small><div class="mk-note">Продавец сам ставит цену. Покупка проходит сразу: скин переходит в твой инвентарь, TasherCoins — продавцу за вычетом 5%. Цена «Сайт» — сколько сайт платит за скин в инвентаре.</div></div></aside></div>`}
 function mkSellHTML(){const list=INV.slice().sort((a,b)=>b.r-a.r||itDust(b)-itDust(a)),sel=list.find(x=>x.id===MK.sel)||null;
   if(MK.sel&&!sel)MK.sel=null;
@@ -7591,6 +7749,7 @@ function mkHistHTML(){const my=MK.my;if(!my)return`<div class="mk-empty">Заг�
   return my.hist.length?`<div class="mk-rows">${my.hist.map(h=>mkRow(h.it,[`<small>${h.kind==="sold"?`Продан за ${fmt(h.price)}${TKI}, комиссия ${fmt(h.fee)}${TKI}`:"Куплен"} · ${new Date(h.t).toLocaleString("ru-RU",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}</small>`,`<span class="mk-v ${h.got>0?"plus":"minus"}">${h.got>0?"+":"−"}${fmt(Math.abs(h.got))}${TKI}</span>`])).join("")}</div>`:`<div class="mk-empty">Сделок на площадке пока не было.</div>`}
 let mkT=null;
 document.addEventListener("input",e=>{if(e.target.id==="mkQ"){clearTimeout(mkT);mkT=setTimeout(()=>{MK.q=e.target.value.trim();mkLoad(false)},300)}if(e.target.id==="mkPrice")mkSum()});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-mkcat]");if(!b||!$("v-market").contains(b))return;MK.cat=b.dataset.mkcat;drawMarket();mkLoad(false)});
 document.addEventListener("change",e=>{const id=e.target.id;if(id==="mkCat"||id==="mkR"||id==="mkSort"){MK[{mkCat:"cat",mkR:"r",mkSort:"sort"}[id]]=e.target.value;mkLoad(false)}});
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches("[data-mkpick]")){e.preventDefault();e.target.click()}if(e.key==="Enter"&&e.target.id==="mkPrice"){const b=$("mkList");if(b&&!b.disabled)b.click()}});
 document.addEventListener("click",async e=>{const t=e.target.closest("[data-mktab],[data-mkmore],[data-mkpick],[data-mkq],#mkList,[data-mkbuy],[data-mkcancel]");if(!t||!$("v-market").contains(t))return;
