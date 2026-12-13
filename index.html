@@ -5365,6 +5365,64 @@ main:has(#v-pass:not([hidden])) .ny-garland{z-index:7}
 .fx-acts{flex-wrap:nowrap}
 .fx-ob{white-space:nowrap}
 .fx-add{min-height:240px}
+/* ===== Магазин → Стиль: чипы категорий, карточки с подиумом, примерка ===== */
+.st-top{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 28px;margin:4px 0 22px}
+.st-grp{display:grid;gap:8px;min-width:0}
+.st-grp small{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#6f8193}
+.st-chips{display:flex;flex-wrap:wrap;gap:8px}
+.st-chip{display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:99px;border:1px solid rgba(255,255,255,.16);background:none;cursor:pointer;font:700 13px/1 var(--f-body);color:#c9d4dd;white-space:nowrap;transition:border-color .15s,color .15s,background .15s,transform .1s}
+.st-chip svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.st-chip:hover{border-color:#b5e853;color:#fff}
+.st-chip:active{transform:scale(.97)}
+.st-chip[aria-pressed="true"]{background:#b5e853;border-color:#b5e853;color:#0c1405;box-shadow:0 0 22px rgba(181,232,83,.35)}
+.st-top .co-bal{margin-left:auto;align-self:center}
+.st-wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+.st-d{margin:0 0 14px;font-size:14px;color:#8ea3b5}
+.st-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.st-c{position:relative;display:flex;flex-direction:column;border-radius:14px;overflow:hidden;cursor:pointer;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--rc) 16%,#0f120d),#0d0f0b 70%);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--rc) 55%,transparent);transition:transform .2s cubic-bezier(.23,1,.32,1),box-shadow .2s}
+.st-c::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(115deg,transparent 0 46px,color-mix(in srgb,var(--rc) 9%,transparent) 46px 48px)}
+.st-c:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1.5px var(--rc),0 14px 30px -14px color-mix(in srgb,var(--rc) 70%,transparent)}
+.st-c.try{box-shadow:inset 0 0 0 2px #b5e853,0 0 26px -6px rgba(181,232,83,.55)}
+.st-c.eq{box-shadow:inset 0 0 0 2px #b5e853}
+.st-stage{position:relative;height:150px;display:grid;place-items:center;isolation:isolate}
+.st-stage::before{content:"";position:absolute;left:50%;bottom:14px;width:62%;height:26px;transform:translateX(-50%);border-radius:50%;z-index:-1;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--rc) 45%,transparent),transparent),linear-gradient(180deg,#2a2f26,#151812);box-shadow:inset 0 2px 0 color-mix(in srgb,var(--rc) 40%,transparent)}
+.st-stage::after{content:"";position:absolute;inset:10% 20% 30%;z-index:-2;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--rc) 30%,transparent),transparent);filter:blur(6px)}
+.st-stage .co-sw{width:100%;height:100%;background:none;border-radius:0}
+.st-stage .co-avp.big{width:96px;height:96px}
+.st-stage .co-bgp,.st-stage .co-rrow{width:86%;height:74%;margin:auto;border-radius:10px}
+.st-stage .co-nk{font-size:20px}
+.st-own{position:absolute;top:10px;right:10px;padding:3px 8px;border-radius:6px;font-size:11px;font-weight:800;color:#0c1405;background:rgba(255,255,255,.8)}
+.st-in{position:relative;display:grid;gap:3px;padding:12px 14px 14px;border-top:1px solid color-mix(in srgb,var(--rc) 35%,transparent)}
+.st-in>b{font:900 15px/1.15 var(--f-display);font-style:italic;text-transform:uppercase;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.st-r{font-size:12px;font-weight:700;color:var(--rc)}.st-r i{font-style:normal}
+.st-ft{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;min-height:30px}
+.st-p{font:900 16px/1 var(--f-display);color:#f5c451;font-variant-numeric:tabular-nums}
+.st-try{border:0;background:none;padding:4px 0;cursor:pointer;font:800 13px/1 var(--f-body);color:#b5e853;text-decoration:underline;text-underline-offset:4px;margin-left:auto}
+.st-try.on{color:#fff;text-decoration:none}
+.st-eq{display:inline-flex;align-items:center;gap:6px;margin-left:auto;padding:7px 12px;border-radius:8px;border:0;cursor:pointer;font:900 12px/1 var(--f-display);text-transform:uppercase;color:#0c1405;background:#b5e853}
+.st-eq.on{background:none;color:#b5e853;padding-inline:0}
+.st-eq svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.st-src{margin-left:auto;font-size:12px;font-weight:700;color:#3de0ff;text-align:right}
+.st-side{position:sticky;top:16px;display:grid;gap:12px;padding:18px;border-radius:16px;background:#0e110c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.st-h{margin:0;font:900 20px/1 var(--f-display);font-style:italic;text-transform:uppercase;color:#fff}
+.st-side .co-pv{border:0;background:none}
+.st-side .co-pv-cap{display:none}
+.st-sel{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding-top:4px}
+.st-sel b{display:block;font:900 17px/1.15 var(--f-display);font-style:italic;text-transform:uppercase;color:#fff}
+.st-sel span{font-size:12px;font-weight:700;color:var(--rc)}
+.st-sel em{font:900 18px/1 var(--f-display);font-style:normal;color:#f5c451;white-space:nowrap}
+.st-buy{display:flex;align-items:center;justify-content:center;width:100%;padding:15px;border:0;border-radius:12px;cursor:pointer;font:900 16px/1 var(--f-display);text-transform:uppercase;color:#0c1405;background:#b5e853;box-shadow:0 10px 26px rgba(181,232,83,.3);transition:filter .15s,transform .1s;text-decoration:none}
+.st-buy:hover{filter:brightness(1.07)}.st-buy:active{transform:scale(.98)}
+.st-buy.ghost{background:none;color:#b5e853;box-shadow:inset 0 0 0 1.5px #b5e853}
+.st-reset{width:100%;padding:12px;border-radius:12px;border:0;background:none;cursor:pointer;font:800 13px/1 var(--f-body);color:#8ea3b5;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.st-reset:hover{color:#fff}
+.st-hint{margin:0;font-size:13px;line-height:1.45;color:#8ea3b5}
+@media (max-width:1100px){.st-wrap{grid-template-columns:1fr}.st-side{position:static}}
+@media (max-width:640px){.st-top{gap:12px}.st-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px}.st-chips::-webkit-scrollbar{display:none}.st-grp{width:100%}.st-top .co-bal{margin-left:0}.st-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.st-stage{height:120px}.st-in{padding:10px}.st-in>b{font-size:13px}.st-r i{display:none}.st-ft{flex-wrap:wrap}}
+.st-side .co-gkv,.st-side .co-pvrow,.st-side .co-chat{background:none;border:0;box-shadow:none;border-radius:0;padding-left:0;padding-right:0}
+.st-side .co-game{gap:2px 16px}.st-side .co-pvr{padding-left:0;padding-right:0}
 </style>
 </head>
 <body>
@@ -8519,7 +8577,7 @@ if(typeof drawTiers==="function")drawTiers();
 const CCAT={mbadge:["Значки","Значок рядом с ником в профиле"],emote:["Танцы","В игре: !e — твои танцы, !e 3 — включить"],frame:["Рамки аватара","Обводка аватарки в профиле, рейтинге и джекпоте"],bg:["Фоны профиля","Фон твоего профиля — на всю страницу профиля"],rbg:["Фон в рейтинге","Картинка за твоей карточкой на подиуме, когда ты в топ-3 рейтинга месяца"],rrow:["Полоска в рейтинге","Картинка в твоей строке таблицы рейтинга — видна всем, кто смотрит рейтинг"],
  nick:["Цвет ника","Ник в чате сервера, рейтинге и на сайте"],tag:["Тег в чате","До 6 символов перед ником: [TAG] Ник"],kill:["Эффект убийства",""],snd:["Звук убийства","Слышишь только ты"],smoke:["Цвет дыма","Твои дымовые гранаты"],ptrail:["Трейл за игроком","Цветной след за тобой в игре — видят все. У LEGEND, TITAN и KING трейл цвета привилегии уже есть. Выключить: !menu в игре"],trail:["Трейл гранат","Белый след есть у всех бесплатно, здесь — цветной. Выключить: !menu в игре"],tracer:["Трассеры пуль","Белые трассеры есть у всех бесплатно, здесь — цветные. Выключить: !menu в игре"],model:["Модели игроков","Твой персонаж в игре вместо стандартного агента — видят все. Выключить: !menu в игре"],wknife:["Ножи","Твой нож в руках вместо стандартного — видят все, и ты от первого лица. Выключить: !menu в игре"],wpistol:["Пистолеты","Модель появляется, когда берёшь этот пистолет"],wgun:["Винтовки и ПП","Модель появляется, когда покупаешь или поднимаешь это оружие"]};
 const CTABS={prof:["nick","frame","bg"],rate:["rbg","rrow"],game:["tag","kill","snd","ptrail","tracer","smoke","trail"],models:["model"]};
-function cosI(id){return CI?CI.find(x=>x.id===id):null}function cosEq(cat){if(!CI||!COS)return null;const id=COS.eq[cat];return id?cosI(id):null}
+function cosI(id){return CI?CI.find(x=>x.id===id):null}function cosEq(cat){if(!CI||!COS)return null;if(COS_TRYON&&COS_TRY){const t=cosI(COS_TRY);if(t&&t.cat===cat)return t}const id=COS.eq[cat];return id?cosI(id):null}
 function isMe(n){try{return n===ME.n}catch(e){return false}}
 // аватар Steam: свой — из входа на сайт, чужой — из рейтинга / клана (сервер отдаёт только ссылки Steam)
 // аватарка Steam; если картинка не загрузилась — на её месте первая буква ника (не пустой круг)
@@ -8647,9 +8705,45 @@ function cosClan(){if(!myClan)return`<div class="co-empty"><b>У тебя пок
    <section class="co-sec"><div class="co-sh"><b>Сменить тег</b><span>${fmt(CLAN_UP.tag)} ₽</span></div><div class="co-tagin"><input id="clTagIn" maxlength="5" placeholder="${esc(c.t)}" autocomplete="off"><button type="button" class="steam" data-ctag>Сменить</button></div></section>
    ${CB.log.length?`<section class="co-sec"><div class="co-sh"><b>История казны</b></div><div class="co-log">${CB.log.slice(0,10).map(l=>`<div><span>${esc(l.t)}</span><b class="${l.v>0?"pl":"mn"}">${l.v>0?"+":"−"}${fmt(Math.abs(l.v))} ₽</b></div>`).join("")}</div></section>`:""}</div>`}
 function cbSpend(v,what){if(CB.bank<v){toast(`В казне не хватает ${fmt(v-CB.bank)} ₽`);return false}CB.bank-=v;CB.log.unshift({t:what,v:-v,d:Date.now()});CB.log=CB.log.slice(0,40);cbSave();return true}
+// вкладка «Стиль»: категории чипами (на сайте / в игре), сетка карточек одной категории и справа примерка «Как тебя видят»
+const ST_SITE=["frame","bg","rbg","rrow","nick"],ST_GAME=["tag","kill","snd","smoke","ptrail","trail","tracer"];
+const ST_RAR=[["Обычная","#9aa3ad"],["Редкая","#4b69ff"],["Эпическая","#a78bfa"],["Легендарная","#f5c451"]];
+const stRar=it=>it.ex?["Эксклюзив","#3de0ff"]:ST_RAR[it.p>=350?3:it.p>=150||it.anim?2:it.p>=60?1:0];
+var cosCat="frame",COS_TRY=null,COS_TRYON=false;
+try{const v=localStorage.getItem("tasher_cocat");if(v&&(ST_SITE.includes(v)||ST_GAME.includes(v)))cosCat=v}catch(_){}
+const ST_IC={frame:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="10" r="2.6"/><path d="M7.5 17.5c1-2 2.6-3 4.5-3s3.5 1 4.5 3"/>',bg:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/>',rbg:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/>',rrow:'<path d="M3 7h18M3 12h18M3 17h18"/>',nick:'<path d="M5 19 12 5l7 14M8 14h8"/>',
+  tag:'<path d="M4 6h16v10H9l-5 4z"/>',kill:BADGES.skull,snd:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6"/>',smoke:'<path d="M6 18a4 4 0 0 1 0-8 5 5 0 0 1 9.6-1.6A4 4 0 1 1 18 18z"/>',ptrail:'<path d="M3 17c4-8 8-8 12-4s4 2 6-2"/>',trail:'<circle cx="17" cy="7" r="3"/><path d="M15 9 4 20"/>',tracer:'<path d="M3 12h12M15 9l6 3-6 3"/>'};
+function stCard(it){const own=!!COS.own[it.id],eq=COS.eq[it.cat]===it.id,ex=it.ex&&!own,[rn,rc]=stRar(it),tr=COS_TRY===it.id;
+  const act=eq?`<button type="button" class="st-eq on" data-cs="${it.id}" title="Снять">Надето<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>`
+    :own?`<button type="button" class="st-eq" data-cs="${it.id}">Надеть</button>`
+    :ex?`<a class="st-src" href="#${it.ex==="Крипторынок"?"farm":"pass"}">${cosExTxt(it)}</a>`
+    :`<button type="button" class="st-try${tr?" on":""}" data-ctry="${it.id}">${tr?"Примеряешь":"Примерить"}</button>`;
+  return`<article class="st-c${eq?" eq":""}${tr?" try":""}" style="--rc:${rc}" data-csp="${it.id}" data-ctry="${it.id}">
+    <div class="st-stage">${cosSwatch(it)}${own&&!eq?'<span class="st-own">Куплено</span>':""}</div>
+    <div class="st-in"><b>${esc(it.n)}</b><span class="st-r">${rn}${it.anim?"<i> · анимированная</i>":""}</span>
+     <div class="st-ft">${ex||own?"":`<span class="st-p">${it.p>0?`${fmt(it.p)} ₽`:"Бесплатно"}</span>`}${act}</div></div></article>`}
+function stSide(){let pv;COS_TRYON=true;try{pv=cosPreview()}finally{COS_TRYON=false}
+  const it=COS_TRY?cosI(COS_TRY):null;let info="";
+  if(it){const own=!!COS.own[it.id],eq=COS.eq[it.cat]===it.id,[rn,rc]=stRar(it);
+    const btn=eq?`<button type="button" class="st-buy ghost" data-cs="${it.id}">Снять</button>`:own?`<button type="button" class="st-buy" data-cs="${it.id}">Надеть</button>`
+      :it.ex?`<a class="st-buy ghost" href="#${it.ex==="Крипторынок"?"farm":"pass"}">${cosExTxt(it)}</a>`
+      :`<button type="button" class="st-buy" data-cs="${it.id}">${it.v==="img:custom"?"Загрузить":"Купить"} за ${fmt(it.p)} ₽</button>`;
+    info=`<div class="st-sel" style="--rc:${rc}"><div><b>${esc(it.n)}</b><span>${rn} · ${CCAT[it.cat][0]}</span></div>${!own&&!it.ex?`<em>${fmt(it.p)} ₽</em>`:""}</div>${btn}<button type="button" class="st-reset" data-ctryx>Сбросить примерку</button>`}
+  else info=`<p class="st-hint">Нажми на любую вещь — она примерится здесь, и ты увидишь её до покупки.</p>`;
+  return`<h2 class="st-h">Как тебя видят</h2>${pv}${info}`}
 function drawCos(){const box=$("cosBox");if(!box)return;
-  box.innerHTML=`<div class="co-tabs" role="tablist">${[["prof","Профиль"],["rate","Рейтинг"],["game","В игре"]].map(([k,t])=>`<button type="button" role="tab" data-cst="${k}" aria-selected="${cosTab===k}">${t}</button>`).join("")}<span class="co-bal">Баланс <b>${fmt(ME.balance)} ₽</b></span></div>
-   ${`<div class="co-wrap"><aside class="co-side">${cosPreview()}</aside><div class="co-main">${CTABS[cosTab].map(cosSection).join("")}</div></div>`}`;cosClamp()}
+  if(![...ST_SITE,...ST_GAME].includes(cosCat))cosCat="frame";
+  const chip=c=>`<button type="button" class="st-chip" data-ccat2="${c}" aria-pressed="${cosCat===c}"><svg viewBox="0 0 24 24" aria-hidden="true">${ST_IC[c]||""}</svg>${CCAT[c][0]}</button>`;
+  const L=CI.filter(x=>x.cat===cosCat).sort((a,b)=>(!!b.ex-!!a.ex)||a.p-b.p);
+  box.innerHTML=`<div class="st-top"><div class="st-grp"><small>На сайте</small><div class="st-chips">${ST_SITE.map(chip).join("")}</div></div><div class="st-grp"><small>В игре</small><div class="st-chips">${ST_GAME.map(chip).join("")}</div></div><span class="co-bal">Баланс <b>${fmt(ME.balance)} ₽</b></span></div>
+   <div class="st-wrap"><div class="st-main"><p class="st-d">${CCAT[cosCat][1]}</p>${cosCat==="tag"?cosTagBox():L.length?`<div class="st-grid">${L.map(stCard).join("")}</div>`:'<p class="co-soon">Скоро появятся — следи за обновлениями.</p>'}</div>
+   <aside class="st-side" id="stSide">${stSide()}</aside></div>`}
+function stSideRedraw(){const s=$("stSide");if(s)s.innerHTML=stSide();document.querySelectorAll("#cosBox .st-c").forEach(c=>{const on=c.dataset.ctry===COS_TRY;c.classList.toggle("try",on);const b=c.querySelector(".st-try");if(b){b.classList.toggle("on",on);b.textContent=on?"Примеряешь":"Примерить"}})}
+document.addEventListener("click",e=>{if(!e.target.closest("#cosBox"))return;let b;
+  if(b=e.target.closest("[data-ccat2]")){cosCat=b.dataset.ccat2;COS_TRY=null;try{localStorage.setItem("tasher_cocat",cosCat)}catch(_){}drawCos();animIn($("cosBox").querySelector(".st-main"));return}
+  if(e.target.closest("[data-ctryx]")){COS_TRY=null;stSideRedraw();return}
+  if(e.target.closest("[data-cs],a,input,[data-tagbuy],[data-tagt],[data-cup]"))return;
+  if(b=e.target.closest("[data-ctry]")){COS_TRY=b.dataset.ctry;stSideRedraw();if(innerWidth<=1100){const s=$("stSide");if(s)s.scrollIntoView({behavior:"smooth",block:"nearest"})}}},true);
 // вкладка магазина «Модели»: подвкладки «Модели игроков» и «Модели оружия»
 // модели персонажей: крупные карточки с фото (img/models/<v>.jpg, когда у предмета img:1), без фото — силуэт
 // фото моделей: img/models/<v>.webp — персонаж без фона (фон общий, у карточки)
