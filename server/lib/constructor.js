@@ -8,9 +8,9 @@
 const G = require("./game");
 const CFG = require("../data/ctor.json");
 
-const EDGE = 1.05;                       // прокрутка на 5% дороже средней стоимости части
+const EDGE = 1.0;                        // прокрутка стоит ровно среднюю стоимость части; доход сайта — штраф за разные части
 const PEN_ALL_DIFF = 0.20, PEN_SOME = 0.08; // все разные −20%, есть совпадения −8%, все одинаковые — без штрафа
-const MIN_SPIN = 5, ALPHA = 0.8;
+const MIN_SPIN = 5, ALPHA = 0.6;
 const IW = 360, IH = 270;                // размер картинок скинов (img/sk)
 
 const aspectOf = bb => ((bb[2] - bb[0]) * IW) / ((bb[3] - bb[1]) * IH);
@@ -42,7 +42,7 @@ for (const c of CFG) {
   POOLS.set(c.id, { id: c.id, n: c.n, parts: c.parts, bb: c.bb || null, rot: c.rot || 0, aspect: Math.round(A * 1000) / 1000, pool, hm, cost, shares, by: new Map(pool.map(x => [x.k, x])) });
 }
 
-// награда за разную сборку: случайный предмет на сумму сборки (от 75% до 100%), остаток — TasherCoins. Все предметы (кроме агентов и снаряжения), обычные без StatTrak, по возрастанию цены
+// награда за разную сборку: случайный предмет на сумму сборки (от 85% до 100%), остаток — TasherCoins. Все предметы (кроме агентов и снаряжения), обычные без StatTrak, по возрастанию цены
 function wearIdx(sk) {
   const a = sk[9] || [], l = [0, 1, 2, 3, 4].filter(i => a[i] > 0);
   if (!l.length) return null;
@@ -114,7 +114,7 @@ function makeConstructor({ db, tx, addMoney, giveItem, bad, now }) {
   }
   function reset(uid) { const r = clean(uid); if (r && r.spins) bad("Сначала забери текущую сборку"); db.prepare("DELETE FROM ctor WHERE user_id=?").run(uid); return { ok: true }; }
   function randomOffer(budget) {
-    const l = []; for (let j = OFFERS.length - 1; j >= 0; j--) { const o = OFFERS[j]; if (o.p > budget) continue; if (o.p < budget * 0.75) break; l.push(o); }
+    const l = []; for (let j = OFFERS.length - 1; j >= 0; j--) { const o = OFFERS[j]; if (o.p > budget) continue; if (o.p < budget * 0.85) break; l.push(o); }
     return l.length ? l[Math.floor(G.rnd() * l.length)] : null;
   }
   function offers(uid) {
