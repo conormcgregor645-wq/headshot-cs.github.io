@@ -5,7 +5,7 @@ const tcw = n => Math.abs(+n) === 1 ? "TasherCoin" : "TasherCoins";
 // Две ветки наград: бесплатная и премиум (покупается за рубли с баланса, открывает премиум-награды всех уровней, в том числе уже пройденных).
 // Награды забираются кнопкой на сайте до конца сезона.
 
-const LEVELS = 50, XP_LEVEL = 2000, DAY_CAP = 1500, PREMIUM_PRICE = 599;
+const LEVELS = 50, XP_LEVEL = 2000, DAY_CAP = 1500, PREMIUM_PRICE = 799;
 // опыт за игру (до множителя события «Выходные опыта»), в сутки по Москве не больше DAY_CAP
 const XP = { kill: 10, killBot: 2, hs: 3, assist: 5, plant: 10, defuse: 15, roundWin: 10, minute: 5 };
 // за задания дня — без суточного лимита
@@ -28,8 +28,9 @@ function rewards() {
   // кейсы чётных уровней 2, 4 … 50 — по возрастанию цены
   const FREE_CASES = ["pistol", "pistol", "cblackandwhite", "cblackandwhite", "cgreen", "cgreen", "cblue", "cblue", "cagents", "forb", "forb", "cyellow", "secret",
     "desert", "cred", "fire", "fire", "tasher", "cpremium1", "sniper", "cpremium2", "cvanilla", "cdamascussteel", "cultraviolet", "knife"];
-  const PREM_CASES = ["fire", "tasher", "cpremium1", "sniper", "cpremium2", "cvanilla", "cdamascussteel", "cultraviolet", "cpremium3", "ctigertooth", "knife", "ccasehardened", "ccrimsonweb",
-    "cpremium4", "cfade", "cdoppler", "clore", "cpremium5", "cluxurygloves", "gloves", "gloves", "king", "king", "king", "csapphire"];
+  // премиум урезан 13.12.2026: дорогие кейсы только ближе к концу, на 50 уровне «Перчаточный»
+  const PREM_CASES = ["fire", "fire", "fire", "tasher", "tasher", "tasher", "cpremium1", "cpremium1", "sniper", "sniper", "cpremium2", "cpremium2", "cvanilla",
+    "cvanilla", "cdamascussteel", "cdamascussteel", "cultraviolet", "cultraviolet", "cpremium3", "cpremium3", "knife", "knife", "ccasehardened", "cfade", "gloves"];
   // нечётные уровни: оформление, бусты, статусы, модели
   const FREE = { 3: [O("nk_2")], 7: [B("xp2", 24)], 11: [O("sm_0")], 17: [B("tk2", 24)], 23: [O("tc_1")], 25: [B("tk2", 48)], 31: [O("tr_4")], 33: [M("wm_aklaffey")], 39: [O("pt_lime")], 43: [B("xp2", 24)], 49: [S("ELITE", 3)] };
   const PREM = { 5: [M("md_santa")], 7: [B("xp2", 48)], 13: [O("tr_neon")], 15: [S("ELITE", 3)], 19: [O("tr_wops")], 23: [O("nk_wops")], 25: [O("pt_aurora")], 29: [O("tc_flame")],
