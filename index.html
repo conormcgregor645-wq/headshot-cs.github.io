@@ -8316,7 +8316,7 @@ function ctValHTML(){const P=CT.P,s=CT.s&&CT.s.w===CT.id?CT.s:null,pr=ctParts(),
   else if(s.pen==null){lab="Собрано частей на";val=s.sum;sub=`Осталось частей: ${pr.filter(x=>!x).length}`}
   else{lab=s.full?"Скин собран":"Стоимость сборки";val=s.value;sub=s.full?`<em class="ok">${esc(ctNm(ctX(s.parts[0])))} без штрафа</em>`:`Части ${fmt(s.sum)} ТК · <em>${s.same>1?"есть совпадения −8%":"все разные −20%"}</em>`}
   const done=s&&s.pen!=null;
-  return`<small>${lab}</small><b>${TKI}${fmt(val)}</b><p>${sub}</p>
+  return`<small>${lab}</small><b>${fmt(val)}${TKI}</b><p>${sub}</p>
   <button class="ct-go" type="button" id="ctGo" ${CT.busy?"disabled":""}>${CT.busy?"Крутим…":done?(s.full?"Забрать скин":"Забрать"):`Собрать<small>${pr.some(Boolean)?"Докрутить пустые":"Все части"} · ${fmt(empty)} ТК</small>`}</button>`}
 function ctWList(){return(CT.list||[]).map(x=>{const t=ctX(x.top)||(()=>{const[w,s]=x.top.split("|");return{w,s}})();return`<button type="button" role="option" data-ctw="${x.id}" aria-selected="${x.id===CT.id}">${ctImg(t.w,t.s)}<span><b>${esc(x.n)}</b><small>от ${fmt(x.min)}${TKI}</small></span>${x.id===CT.id?"<i>✓</i>":""}</button>`}).join("")}
 function ctPoolHTML(){const P=CT.P;return P.pool.slice().reverse().map(x=>`<div class="ct-pi" style="--rc:${RC[x.r]}" title="Шанс выпасть в одной прокрутке: ${(x.ch*100).toFixed(x.ch<.01?2:1).replace(".",",")}%">${ctFlat(x)}<small>${esc(x.w)}</small><b>${esc(x.s)}</b></div>`).join("")}
@@ -8373,7 +8373,7 @@ function ctHow(){const P=CT.P,n=P?P.parts.length:3;ctShow(`<ol class="ct-rules">
   <li><b>Выбери оружие.</b> Оно делится на ${n===4?"4 части":"3 части"}: ${P?P.parts.map(p=>p.l.toLowerCase()).join(", "):"ствол, корпус, рукоять"}.</li>
   <li><b>Крути части.</b> Каждая прокрутка даёт части случайный скин из списка ниже. Любую часть можно перекрутить за ту же цену.</li>
   <li><b>Собери один скин.</b> Все части одного скина — забираешь его целиком, без штрафа.</li>
-  <li><b>Или получи другой скин.</b> Если части разные, выпадает случайный скин любого оружия на сумму частей: есть совпадения −8%, все разные −20%. Остаток вернётся TasherCoins. Скин можно забрать или сразу продать.</li>
+  <li><b>Или получи другой скин.</b> Если части разные, выпадает случайный скин любого оружия на 85–100% суммы частей (есть совпадения −8%, все разные −20%). Остаток вернётся TasherCoins. Скин можно забрать или сразу продать.</li>
   <li><b>Шансы честные.</b> У каждого скина в списке указан шанс выпасть в одной прокрутке: чем дороже скин, тем реже.</li></ol>`,"","Как работает сборка")}
 // забрать сборку: полная — сам скин, разная — случайный скин на сумму сборки, остаток TasherCoins
 async function ctTake(pk){if(CT.busy)return;CT.busy=true;const v=$("ctVal");if(v)v.innerHTML=ctValHTML();let r;try{r=await api("/api/ctor/finish",pk?{pick:pk}:{})}catch(e){CT.busy=false;ctRefresh();toast(e.message);return}CT.busy=false;
