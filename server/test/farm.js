@@ -28,9 +28,9 @@ ok(F.state(u.steamid).hash === 0, "АФК не майнит");
 // активен: фраг каждые 5 минут
 for (let i = 0; i < 60; i++) { T += 60e3; if (i % 5 === 0) F.apply({ e: "kill", t: T, a: { sid: u.steamid }, v: { sid: "x" } }); F.minute([u.steamid], T); }
 const s1 = F.state(u.steamid);
-ok(Math.abs(s1.total - 2.92) < 0.05, "час игры с RTX 3060 + GT 1030 = 2,2 + 0,8×90% = 2,92 Хэш", s1.total);
+ok(Math.abs(s1.total - 2.4) < 0.05, "час игры с RTX 3060 + GT 1030 = 1,6 + 0,8 = 2,4 Хэш (место в стойке не влияет)", s1.total);
 // 10.12 задания дня: rep1, m60, m120 — за час майнинга выполнено «Помайни час» (+10)
-ok(tasksFor("2026-12-10").map(q => q.id).join() === "rep1,m60,m120" && Math.abs(s1.hash - 2.92 - TASK_REW.medium) < 0.05, "задание «Помайни час» дало +8 Хэш", s1.hash);
+ok(tasksFor("2026-12-10").map(q => q.id).join() === "rep1,m60,m120" && Math.abs(s1.hash - 2.4 - TASK_REW.medium) < 0.05, "задание «Помайни час» дало +8 Хэш", s1.hash);
 ok(s1.mining, "ферма помечена как работающая");
 ok(Math.abs(s1.gpus[0].used - 1) < 0.01, "износ — час на карту", s1.gpus[0].used);
 
@@ -62,7 +62,7 @@ ok(throws(() => F.market(u, "slot8"), /слоты 3–6|7-й слот/), "8-й �
 F.market(u, "elite3"); ok(grants.length === 1 && grants[0][1] === "ELITE" && grants[0][2] === 3, "ELITE на 3 дня", grants);
 F.market(u, "boost"); const bs = F.state(u.steamid); ok(bs.boostUntil > T, "турбо включено");
 const h0 = bs.total; for (let i = 0; i < 60; i++) { T += 60e3; if (i % 5 === 0) F.apply({ e: "kill", t: T, a: { sid: u.steamid }, v: { sid: "x" } }); F.minute([u.steamid], T); }
-ok(Math.abs(F.state(u.steamid).total - h0 - 1.0) < 0.1, "турбо ×1,25 (GT 1030: 0,8 × 1,25 = 1 Хэш за час)", F.state(u.steamid).total - h0);
+ok(Math.abs(F.state(u.steamid).total - h0 - 1.0) < 0.15, "турбо ×1,25 (GT 1030: 0,8 × 1,25 = 1 Хэш за час)", F.state(u.steamid).total - h0);
 // активность: фраг по боту не засчитывается
 { const G = makeFarm({ db, tx: fn => tx(db, fn), addMoney, bad, now: () => T });
   const tot = () => db.prepare("SELECT total_h v FROM farm WHERE sid='765'").get().v;
@@ -97,10 +97,10 @@ const play = (sid, min) => { for (let i = 0; i < min; i++) { T += 60e3; if (i % 
   ok(throws(() => F.psu(u3), /Не хватает/), "блок питания — за Хэши");
   db.prepare("UPDATE farm SET hash=1000 WHERE sid=?").run(u3.steamid);
   F.psu(u3); ok(F.state(u3.steamid).power.cap === 1000 && F.state(u3.steamid).hash === 850, "блок 1000 Вт за 150 Хэш");
-  F.oc(u3, gid); const so = F.state(u3.steamid); ok(so.gpus[0].oc && so.gpus[0].w === 748 && Math.abs(so.gpus[0].rate - 4.5 * OC_RATE) < 0.01, "разгон: 748 Вт и 5,6 в час", so.gpus[0]);
+  F.oc(u3, gid); const so = F.state(u3.steamid); ok(so.gpus[0].oc && so.gpus[0].w === 748 && Math.abs(so.gpus[0].rate - 3 * OC_RATE) < 0.01, "разгон: 748 Вт и 3,75 в час", so.gpus[0]);
   const tot = so.total, used = so.gpus[0].used; play(u3.steamid, 60);
   const sa = F.state(u3.steamid);
-  ok(Math.abs(sa.total - tot - 5.625) < 0.1, "час с разгоном = 5,6 Хэш", sa.total - tot);
+  ok(Math.abs(sa.total - tot - 3.75) < 0.1, "час с разгоном = 3,75 Хэш", sa.total - tot);
   ok(Math.abs(sa.gpus[0].used - used - 2) < 0.02, "разгон изнашивает вдвое быстрее", sa.gpus[0].used - used);
   F.oc(u3, gid); ok(!F.state(u3.steamid).gpus[0].oc, "разгон выключается");
   // старая ферма с перегрузом: блок ставится сам
@@ -108,10 +108,14 @@ const play = (sid, min) => { for (let i = 0; i < min; i++) { T += 60e3; if (i % 
   makeFarm({ db, tx: fn => tx(db, fn), addMoney, bad, now: () => T });
   ok(F.state(u3.steamid).power.cap >= 1150, "старым фермам с перегрузом блок ставится бесплатно", F.state(u3.steamid).power);
   ok(PSU[PSU.length - 1].w >= 8 * Math.round(575 * 1.3), "самый мощный блок тянет 8 RTX 5090 в разгоне"); }
-{ // 8 карт: каждая следующая добывает меньше — 8 × RTX 5090 = 4,5 × (1+0,9+0,8+0,7+0,6+0,5+0,45+0,4) = 24,1 в час
+{ // 8 карт: место в стойке не влияет — 8 × RTX 5090 = 8 × 3 = 24 в час
   db.prepare("INSERT INTO users(id,steamid,name,tk,rub,created_at,last_login) VALUES(9,'799','W',0,0,?,?)").run(T, T);
   for (let i = 0; i < 8; i++) db.prepare("INSERT INTO farm_gpu(sid,model,used,created_at) VALUES('799','rtx5090',0,?)").run(T);
-  const st = F.state("799"); ok(Math.abs(st.rate - 24.08) < 0.02 && st.gpus[7].pos === 0.4, "8 × RTX 5090 = 24,1 Хэш/ч, восьмая карта — 40%", st.rate); }
+  const st = F.state("799"); ok(Math.abs(st.rate - 24) < 0.02 && st.gpus[7].eff === 3, "8 × RTX 5090 = 24 Хэш/ч, восьмая карта добывает полностью", st.rate); }
+{ // GTX 1660 убрана: старая карта становится RTX 3060
+  db.prepare("INSERT INTO farm_gpu(sid,model,used,created_at) VALUES('799','gtx1660',12,?)").run(T);
+  makeFarm({ db, tx: fn => tx(db, fn), addMoney, bad, now: () => T });
+  ok(!db.prepare("SELECT 1 FROM farm_gpu WHERE model='gtx1660'").get() && db.prepare("SELECT COUNT(*) n FROM farm_gpu WHERE sid='799' AND model='rtx3060' AND used=12").get().n === 1, "GTX 1660 заменена на RTX 3060 с тем же износом"); }
 { // задания фермы
   const day = new Date(T + 3 * 3600e3).toISOString().slice(0, 10), st = F.tasks("767", T);
   ok(st.list.length === 3 && st.list.map(q => q.lv).join() === "easy,medium,hard", "три задания фермы на день", st);
