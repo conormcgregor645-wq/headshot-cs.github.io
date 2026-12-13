@@ -5423,6 +5423,43 @@ main:has(#v-pass:not([hidden])) .ny-garland{z-index:7}
 @media (max-width:640px){.st-top{gap:12px}.st-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px}.st-chips::-webkit-scrollbar{display:none}.st-grp{width:100%}.st-top .co-bal{margin-left:0}.st-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.st-stage{height:120px}.st-in{padding:10px}.st-in>b{font-size:13px}.st-r i{display:none}.st-ft{flex-wrap:wrap}}
 .st-side .co-gkv,.st-side .co-pvrow,.st-side .co-chat{background:none;border:0;box-shadow:none;border-radius:0;padding-left:0;padding-right:0}
 .st-side .co-game{gap:2px 16px}.st-side .co-pvr{padding-left:0;padding-right:0}
+/* ===== Сборка по макету: вкладки ножей, сцена с ножом, панель стоимости справа ===== */
+.ctx-head{display:flex;align-items:center;gap:22px;margin:4px 0 22px;flex-wrap:wrap}
+.ctx-h{margin:0;font:900 clamp(30px,3vw,44px)/1 var(--f-display);font-style:italic;color:#fff;padding-right:22px;border-right:2px solid rgba(181,232,83,.35);transform:skewX(0)}
+.ctx-tabs{display:flex;gap:12px;flex-wrap:wrap;flex:1;min-width:0}
+.ctx-t{position:relative;display:grid;justify-items:center;gap:4px;width:150px;padding:10px 10px 12px;border:0;border-radius:14px;cursor:pointer;background:#10130d;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);color:#dfe9f2;transition:box-shadow .2s,transform .15s}
+.ctx-t::after{content:"";position:absolute;top:10px;right:12px;width:2px;height:14px;background:rgba(181,232,83,.5);transform:skewX(-25deg)}
+.ctx-t img{width:100px;height:44px;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(0,0,0,.6))}
+.ctx-t b{font:800 14px/1.1 var(--f-display);white-space:nowrap}
+.ctx-t small{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:700;color:#8ea3b5}
+.ctx-t small .tki{width:12px;height:12px}
+.ctx-t:hover{box-shadow:inset 0 0 0 1px rgba(181,232,83,.5);transform:translateY(-2px)}
+.ctx-t[aria-pressed="true"]{box-shadow:inset 0 0 0 2px #b5e853,0 0 24px -6px rgba(181,232,83,.6);background:linear-gradient(180deg,rgba(181,232,83,.1),#10130d)}
+.ctx-main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:stretch}
+.ctx-stage{min-width:0;display:grid;align-items:center;border-radius:18px;background:radial-gradient(60% 70% at 50% 45%,rgba(181,232,83,.08),transparent 70%),linear-gradient(180deg,#121610,#0b0d09);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.ctx-stage .cb{width:100%;max-width:none;margin:0;border:0;box-shadow:none;background:none}
+.ctx-side{display:flex;flex-direction:column;gap:14px;padding:22px;border-radius:18px;background:#0e110c;box-shadow:inset 0 0 0 1px rgba(181,232,83,.18);position:relative;overflow:hidden}
+.ctx-side::before{content:"";position:absolute;top:-10px;left:18px;width:3px;height:70px;background:linear-gradient(#b5e853,transparent);transform:skewX(-25deg);opacity:.7}
+.ctx-side .ct-val{margin:0;padding:0;border:0;max-width:none;text-align:center}
+.ctx-side .ct-val>small{font:900 13px/1 var(--f-display);text-transform:uppercase;letter-spacing:.04em;color:#b5e853}
+.ctx-side .ct-val b{font-size:42px;color:#fff;margin-top:6px}
+.ctx-side .ct-go{width:100%;height:60px;margin-top:14px;border-radius:14px;text-transform:uppercase;font-style:normal;box-shadow:0 10px 26px rgba(181,232,83,.3)}
+.ctx-m{display:grid;gap:8px;margin-top:12px;font-size:14px;font-weight:700;color:#dfe9f2}
+.ctx-m em{font-style:normal;color:#b5e853}
+.ctx-m i{display:block;height:4px;border-radius:99px;background:linear-gradient(90deg,#b5e853 var(--p),rgba(255,255,255,.08) var(--p));transition:background .4s}
+.ctx-opt{display:grid;gap:10px;justify-items:center;margin-top:auto;padding-top:14px;border-top:1px solid rgba(255,255,255,.07)}
+.ctx-opt .ct-how{border:0;background:none;color:#b5e853;padding:4px}
+.ctx-main .cb-c{background:none}
+.ctx-main .cb-sp{border-radius:99px;box-shadow:inset 0 0 0 2px rgba(181,232,83,.75),0 0 18px -6px rgba(181,232,83,.6);background:rgba(10,12,8,.6)}
+.ctx-main .cb-sp.go{background:rgba(181,232,83,.1)}
+.ct-pool{margin-top:26px}
+.ct-pool h3{font:900 22px/1 var(--f-display);font-style:italic;text-transform:uppercase;color:#fff;margin:0 0 14px}
+.ct-pg .ct-pi{position:relative;isolation:isolate;padding-bottom:12px;border-radius:14px;background:linear-gradient(180deg,#13170f,#0c0e0a);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),inset 0 -3px 0 var(--rc)}
+.ct-pg .ct-pi::after{display:none}
+.ct-pg .ct-pi::before{display:none}
+@media (max-width:1180px){.ctx-main{grid-template-columns:1fr}.ctx-side{display:grid;grid-template-columns:1fr auto;align-items:center}.ctx-opt{margin:0;border:0;padding:0}}
+@media (max-width:640px){.ctx-head{gap:12px;flex-direction:column;align-items:stretch}.ctx-h{border:0;padding:0}.ctx-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px}.ctx-tabs::-webkit-scrollbar{display:none}.ctx-t{flex:0 0 120px;width:auto}.ctx-t img{width:84px}.ctx-side{grid-template-columns:1fr}}
+.cb-c.nw .cb-sp>span,.cb-c.nw .cb-m em{display:none}.cb-c.nw .cb-m{justify-content:flex-start}
 </style>
 </head>
 <body>
@@ -9010,23 +9047,24 @@ function ctValHTML(){const P=CT.P,s=CT.s&&CT.s.w===CT.id?CT.s:null,pr=ctParts(),
   if(!s||!s.spins){const x=ctX(CT.demo);lab="Пример стоимости сборки";val=x?x.p:0;sub="Все части одного скина — забираешь его целиком"}
   else if(s.pen==null){lab="Собрано частей на";val=s.sum;sub=`Осталось частей: ${pr.filter(x=>!x).length}`}
   else{lab=s.full?"Скин собран":"Стоимость сборки";val=s.value;sub=s.full?`<em class="ok">${esc(ctNm(ctX(s.parts[0])))} без штрафа</em>`:`Части ${fmt(s.sum)} ТК · <em>${s.same>1?"есть совпадения −8%":"все разные −20%"}</em>`}
-  const done=s&&s.pen!=null;
-  return`<small>${lab}</small><b>${fmt(val)}${TKI}</b><p>${sub}</p>
+  const done=s&&s.pen!=null,got=pr.filter(Boolean),same=got.length?Math.max(...got.map(k=>got.filter(x=>x===k).length)):0;
+  return`<small>${lab}</small><b>${fmt(val)}${TKI}</b><p>${sub}</p><div class="ctx-m"><span>Совпадает частей: <em>${same} из ${P.parts.length}</em></span><i style="--p:${same/P.parts.length*100}%"></i></div>
   <button class="ct-go" type="button" id="ctGo" ${CT.busy?"disabled":""}>${CT.busy?"Крутим…":done?(s.full?"Забрать скин":"Забрать"):`Собрать<small>${pr.some(Boolean)?"Докрутить пустые":"Все части"} · ${fmt(empty)} ТК</small>`}</button>`}
 function ctWList(){return(CT.list||[]).map(x=>{const t=ctX(x.top)||(()=>{const[w,s]=x.top.split("|");return{w,s}})();return`<button type="button" role="option" data-ctw="${x.id}" aria-selected="${x.id===CT.id}">${ctImg(t.w,t.s)}<span><b>${esc(x.n)}</b><small>от ${fmt(x.min)}${TKI}</small></span>${x.id===CT.id?"<i>✓</i>":""}</button>`}).join("")}
 function ctPoolHTML(){const P=CT.P;return P.pool.slice().reverse().map(x=>`<div class="ct-pi" style="--rc:${RC[x.r]}" title="Шанс выпасть в одной прокрутке: ${(x.ch*100).toFixed(x.ch<.01?2:1).replace(".",",")}%">${ctFlat(x)}<small>${esc(x.w)}</small><b>${esc(x.s)}</b></div>`).join("")}
-function ctDraw(){const b=$("ctBody");if(!b||!CT.P)return;const t=CT.list&&CT.list.find(x=>x.id===CT.id),tx=t&&ctX(t.top);
-  b.innerHTML=`${ctBoardHTML()}
-  <div class="ct-ctl"><div class="ct-wsel"><button class="ct-wbtn" type="button" id="ctWb" role="combobox" aria-haspopup="listbox" aria-expanded="${CT.open}">${tx?ctImg(tx.w,tx.s):""}${esc(CT.P.n)}<svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>${CT.open?`<div class="ct-wl" id="ctWl" role="listbox">${ctWList()}</div>`:""}</div>
-    <label class="ct-fast"><input type="checkbox" id="ctFast" ${CT.fast?"checked":""}><i></i>Быстрый режим</label><button class="ct-how" type="button" id="ctHow"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Как это работает?</button></div>
-  <div class="ct-val" id="ctVal">${ctValHTML()}</div>
+function ctTabs(){return(CT.list||[]).map(x=>{const t=ctX(x.top)||(()=>{const[w,s]=x.top.split("|");return{w,s}})();return`<button type="button" class="ctx-t" data-ctw="${x.id}" aria-pressed="${x.id===CT.id}">${ctImg(t.w,t.s)}<b>${esc(x.n)}</b><small>от ${fmt(x.min)}${TKI}</small></button>`}).join("")}
+function ctDraw(){const b=$("ctBody");if(!b||!CT.P)return;
+  b.innerHTML=`<div class="ctx-head"><h1 class="ctx-h">Сборка</h1><div class="ctx-tabs" role="group" aria-label="Нож">${ctTabs()}</div></div>
+  <div class="ctx-main"><div class="ctx-stage">${ctBoardHTML()}</div>
+   <aside class="ctx-side"><div class="ct-val" id="ctVal">${ctValHTML()}</div>
+    <div class="ctx-opt"><label class="ct-fast"><input type="checkbox" id="ctFast" ${CT.fast?"checked":""}><i></i>Быстрый режим</label><button class="ct-how" type="button" id="ctHow"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Как это работает?</button></div></aside></div>
   <section class="ct-pool"><h3>Возможные полные скины</h3><div class="ct-pg">${ctPoolHTML()}</div></section>`;
   ctGlow();ctNarrow()}
 // узкие карточки частей (4 части на неширокой доске): прячем подписи на кнопках
-function ctNarrow(){const bd=$("ctBoard");if(!bd||!CT.P)return;const w=bd.clientWidth;bd.classList.toggle("narrow",Math.min(...CT.P.parts.map(p=>p.w))*w<200)}
+function ctNarrow(){const bd=$("ctBoard");if(!bd||!CT.P)return;const w=bd.clientWidth;bd.classList.toggle("narrow",Math.min(...CT.P.parts.map(p=>p.w))*w<150);bd.querySelectorAll(".cb-c").forEach(c=>c.classList.toggle("nw",c.clientWidth<230))}
 window.addEventListener("resize",()=>{if(curView==="ctor")ctNarrow()});
 function ctGlow(){const bd=$("ctBoard");if(!bd)return;const pr=ctParts().filter(Boolean);let best=null,n=0;for(const k of pr){const c=pr.filter(x=>x===k).length;if(c>n||(c===n&&ctX(k).p>ctX(best).p)){n=c;best=k}}const x=ctX(best||CT.demo);bd.style.setProperty("--rc0",x?RC[x.r]:"#b5e853")}
-function ctRefresh(){const row=$("ctRow"),v=$("ctVal");if(row)row.innerHTML=CT.P.parts.map((_,j)=>ctCardHTML(j)).join("");if(v)v.innerHTML=ctValHTML();
+function ctRefresh(){const row=$("ctRow"),v=$("ctVal");if(row)row.innerHTML=CT.P.parts.map((_,j)=>ctCardHTML(j)).join("");ctNarrow();if(v)v.innerHTML=ctValHTML();
   const pr=ctParts();document.querySelectorAll(".cb-sm").forEach((m,i)=>m.classList.toggle("on",!!(pr[i]&&pr[i]===pr[i+1])));const bd=$("ctBoard");if(bd)bd.classList.toggle("cb-won",!!(CT.s&&CT.s.full&&CT.s.w===CT.id));ctGlow()}
 // смена картинки в части: новая проявляется из лёгкого размытия поверх старой
 function ctSwap(j,k,hit){const g=$("ctG"+j),x=ctX(k);if(!g||!x)return;g.classList.remove("ghost");g.insertAdjacentHTML("beforeend",ctImgBig(x,ctPartStyle(x,j),"in"));const im=g.lastElementChild;while(g.children.length>1)g.firstElementChild.remove();
