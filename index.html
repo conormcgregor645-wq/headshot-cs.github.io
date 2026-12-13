@@ -5039,6 +5039,9 @@ button.sm-p{cursor:pointer}button.sm-p:hover{background:rgba(255,255,255,.04)}
 #podM .pd-lr.r{right:0;transform:scaleX(-1)}
 #podM .pd.p1 .pd-lr{width:26px;height:66px;margin-top:-35px}
 #podM .pd-sl{opacity:.6;clip-path:polygon(7% 0,93% 0,100% 100%,0 100%)}
+/* купленный фон карточки (фото) повторяет форму ступени; сверху линия цвета медали, снизу затемнение под текст */
+#v-stats #podM .pd>.pbx,#v-stats #podM .pd>.pd-sh{clip-path:polygon(7% 0,93% 0,100% 100%,0 100%);border-radius:0}
+#v-stats #podM .pd>.pbx::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 8%,var(--mc) 50%,transparent 92%) 0 0/100% 2px no-repeat,linear-gradient(180deg,color-mix(in srgb,var(--mc) 14%,transparent),transparent 30%,rgba(9,10,8,.35) 65%,rgba(9,10,8,.7))}
 .rt-me{flex-wrap:nowrap;gap:18px;padding:10px 12px 10px 10px;border-radius:14px}
 .rt-me .rm-lb{flex:none;display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:9px;background:var(--accent);color:#0b1203;font:italic 900 16px var(--f-display);transform:skewX(-10deg);box-shadow:0 8px 18px -10px rgba(181,232,83,.8)}
 .rt-me .rm-n{flex:none;font:italic 900 30px/1 var(--f-display);color:#fff;letter-spacing:-.02em}
@@ -5048,7 +5051,7 @@ button.sm-p{cursor:pointer}button.sm-p:hover{background:rgba(255,255,255,.04)}
 .rt-me .rm-nx b{color:var(--accent);font-weight:900;white-space:nowrap}
 .rt-me .rm-go{margin-left:auto}
 #rtList:not(.rt-tkl) .rt-row:not(.rt-h)>span:nth-child(8){color:var(--accent);font-weight:800}
-@media (max-width:820px){#podM{padding-top:34px}#v-stats #podM .pd::after{clip-path:none;border-radius:16px}#podM .pd-sl{clip-path:none}#v-stats #podM .pd-num{top:-14px;left:auto;right:16px}}
+@media (max-width:820px){#podM{padding-top:34px}#v-stats #podM .pd::after,#v-stats #podM .pd>.pbx,#v-stats #podM .pd>.pd-sh{clip-path:none;border-radius:16px}#podM .pd-sl{clip-path:none}#v-stats #podM .pd-num{top:-14px;left:auto;right:16px}}
 @media (max-width:760px){.rt-me{flex-wrap:wrap;gap:10px 14px}.rt-me .rm-nx{display:block;flex-basis:100%;font-size:13px;line-height:1.5}.rt-me .rm-nx svg{display:none}.rt-me .rm-go{width:100%;margin-left:0}}
 </style>
 </head>
