@@ -19,12 +19,14 @@ assert.match(html, /\$\{esc\(m\)\}<small>/, "Имя карты экраниру�
 const passArt = fs.readFileSync(path.join(__dirname, "../../assets/winter-ops-card.avif"));
 assert.ok(passArt.length > 10000, "Winter Ops card is missing or unusually small");
 assert.equal(passArt.toString("ascii", 4, 8), "ftyp", "Winter Ops card must be a valid ISO-BMFF/AVIF container");
-// пропуск: трасса сезона с баннером и наградами-медальонами
-const passHero = fs.readFileSync(path.join(__dirname, "../../assets/pass-hero.jpg"));
-assert.ok(passHero.length > 50000 && passHero[0] === 0xff && passHero[1] === 0xd8, "Pass banner must be a real JPEG");
-assert.match(html, /assets\/pass-hero\.jpg/, "Pass must reference its banner image");
-assert.match(html, /class="pp-track" id="psTrack"/, "Pass must render the season track");
-assert.match(html, /class="pp-it /, "Rewards must render as item cards");
+// пропуск: карта из 5 глав с фонами и наградами на пьедесталах
+for (let n = 1; n <= 5; n++) {
+  const bg = fs.readFileSync(path.join(__dirname, `../../img/pass/ch${n}.webp`));
+  assert.ok(bg.length > 30000 && bg.toString("ascii", 8, 12) === "WEBP", `Pass chapter ${n} background must be a real WebP`);
+}
+assert.match(html, /img\/pass\/ch\$\{c\}\.webp/, "Pass must use the chapter background");
+assert.match(html, /class="pz-scroll" id="psTrack"/, "Pass must render the chapter map");
+assert.match(html, /data-pzlv=/, "Map pedestals must be selectable");
 assert.match(html, /data-psclaim=/, "Rewards must stay claimable");
 assert.match(html, /@media\(max-width:620px\)/, "Pass must define phone layout rules");
 console.log(`Frontend: ${scripts.length} inline JS block(s) parsed; UPD smoke checks passed`);
