@@ -4671,7 +4671,7 @@ button.sm-p{cursor:pointer}button.sm-p:hover{background:rgba(255,255,255,.04)}
 .ct-how{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:10px;background:var(--panel);border:1px solid var(--line);color:var(--fg);font:700 14px Montserrat,sans-serif;cursor:pointer;transition:border-color .15s}
 .ct-how:hover{border-color:#3d4335}
 .ct-how svg{width:16px;height:16px;fill:none;stroke:var(--accent);stroke-width:2}
-.cb{--bh:clamp(140px,22vw,270px);--mw:780px;--rc0:#b5e853;position:relative;width:min(100%,max(860px,min(var(--mw),var(--bh) * var(--a)) + 28px));margin:0 auto;border-radius:20px;padding:14px 14px 14px;background:radial-gradient(70% 60% at 50% 38%,color-mix(in srgb,var(--rc0) 13%,transparent),transparent 72%),linear-gradient(180deg,#141812,#0d0f0b);overflow:hidden;isolation:isolate;transition:--rc0 .6s}
+.cb{--bh:clamp(140px,22vw,250px);--mw:660px;--rc0:#b5e853;position:relative;width:min(100%,max(720px,min(var(--mw),var(--bh) * var(--a)) + 28px));margin:0 auto;border-radius:20px;padding:14px 14px 14px;background:radial-gradient(70% 60% at 50% 38%,color-mix(in srgb,var(--rc0) 13%,transparent),transparent 72%),linear-gradient(180deg,#141812,#0d0f0b);overflow:hidden;isolation:isolate;transition:--rc0 .6s}
 .cb-in{position:relative;container-type:inline-size;--hd:34px}
 .cb-in::after{content:"";position:absolute;left:8%;right:8%;top:calc(var(--hd) + min(var(--bh),100cqw / var(--a),var(--mw) / var(--a)) - 4px);height:2px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--rc0) 60%,transparent) 20%,color-mix(in srgb,var(--rc0) 60%,transparent) 80%,transparent);filter:blur(1px);opacity:.55;pointer-events:none;z-index:0}
 .cb-row{display:grid;grid-template-columns:var(--cols);gap:0 10px;margin:0;padding:0;list-style:none;position:relative;z-index:1}
@@ -4705,7 +4705,7 @@ button.sm-p{cursor:pointer}button.sm-p:hover{background:rgba(255,255,255,.04)}
 .cb-c.spin .cb-it{border-color:rgba(181,232,83,.35)}
 .cb-wp{position:absolute;z-index:2;top:var(--hd);left:50%;width:min(100%,var(--bh) * var(--a),var(--mw));aspect-ratio:var(--a);transform:translateX(-50%);pointer-events:none;filter:drop-shadow(0 14px 12px rgba(0,0,0,.6))}
 .cb-sg{position:absolute;top:0;bottom:0;overflow:hidden}
-.cb-sg img{position:absolute;max-width:none;display:block;transform-origin:50% 50%;transform:rotate(var(--rot,0deg))}
+.cb-sg img{position:absolute;max-width:none;display:block;transform-origin:50% 50%;transform:rotate(var(--rot,0deg));filter:contrast(1.06) saturate(1.08)}
 .cb-sg.ghost img{filter:brightness(0) invert(1);opacity:.1}
 .cb-sg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(181,232,83,.16),transparent 70%);opacity:0;pointer-events:none}
 .cb-sg.busy::after{animation:cbBreathe 1.4s ease-in-out infinite}
@@ -8267,11 +8267,12 @@ try{CT.fast=localStorage.getItem("ctFast")==="1"}catch(e){}
 const CT_IC={"Ствол":'<path d="M2 10.5h15v3H2zM17 11.5h5M6 13.5v2.5"/>',"Цевьё":'<path d="M3 9h18v6H3zM8 9v6M12 9v6M16 9v6"/>',"Корпус":'<path d="M3 8h13l3 3v4H3zM8 15v4h4l1-4"/>',"Приклад":'<path d="M3 10h9l9-4v12l-9-3H3z"/>',"Рукоять":'<path d="M8 4h9l-2.5 7L16 20h-6l-1-9z"/>',"Клинок":'<path d="M3 16c6-1 12-5 18-12-2 8-8 13-15 14z"/>',"Кольцо":'<circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2.5"/>',"Основание":'<path d="M4 14h16v4H4zM8 14V9h8v5"/>'};
 const CT_LOCK='<svg viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0110 0v3M5 11h14v10H5z"/></svg>',CT_RE='<svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-2.4-5.7M20 4v5h-5"/></svg>';
 const ctSk=(w,s)=>{const x=W.find(a=>a.n===w);return x&&x.skins.find(k=>k[0]===s)};
-const ctBig=sk=>sk[6].startsWith("http")?sk[6]:SKPRE+sk[6]+"/1024fx768f";
+// оригинал 512×384 через наш сервер (кэш Steam на диске): свой домен — можно замерить на холсте, без мыла от растяжения
+const ctBig=sk=>sk[6].startsWith("http")?sk[6]:`/api/skin/${skId(sk[6])}.png`;
 function ctImg(w,s,cls,st){const sk=ctSk(w,s);if(!sk||!sk[6])return"";return`<img src="${skImg(sk)}" data-s="${skSteam(sk)}" alt="" decoding="async" ${IMGFB}${cls?` class="${cls}"`:""}${st?` style="${st}"`:""}>`}
 // картинка для сцены: большая из Steam (если её можно замерить) или наша копия — рамка всегда считается по той, что показываем
 const ctSrc=sk=>CT.mode==="local"?skImg(sk):ctBig(sk);
-function ctImgBig(x,st,cls){const sk=ctSk(x.w,x.s);if(!sk||!sk[6])return"";return`<img src="${ctSrc(sk)}" alt="" decoding="async"${CT.mode==="local"?"":' crossorigin="anonymous"'} style="${st}"${cls?` class="${cls}"`:""}>`}
+function ctImgBig(x,st,cls){const sk=ctSk(x.w,x.s);if(!sk||!sk[6])return"";return`<img src="${ctSrc(sk)}" alt="" decoding="async" style="${st}"${cls?` class="${cls}"`:""}>`}
 // рамка предмета после поворота: рисуем картинку повёрнутой на холсте и ищем непрозрачные пиксели
 function ctBBox(img,rot){const S=Math.min(1,480/img.naturalWidth),Wd=img.naturalWidth*S,Ht=img.naturalHeight*S,r=rot*Math.PI/180,cw=Math.ceil(Math.abs(Wd*Math.cos(r))+Math.abs(Ht*Math.sin(r)))+4,ch=Math.ceil(Math.abs(Wd*Math.sin(r))+Math.abs(Ht*Math.cos(r)))+4;
   const c=document.createElement("canvas");c.width=cw;c.height=ch;const g=c.getContext("2d",{willReadFrequently:true});g.translate(cw/2,ch/2);g.rotate(-r);g.drawImage(img,-Wd/2,-Ht/2,Wd,Ht);
@@ -8289,12 +8290,12 @@ async function ctOpen(){if(!SRV){$("ctBody").innerHTML=`<div class="up-empty">С
   await ctLoad(CT.id);ctDraw();ctIdleStart()}
 async function ctLoad(id){try{const P=await api("/api/ctor/pool?w="+encodeURIComponent(id));P.knife=!P.bb;
   const top=P.pool[P.pool.length-1],tsk=ctSk(top.w,top.s),trot=P.knife?top.rot:P.rot;
-  let m=tsk&&tsk[6]?await ctMeasure(ctBig(tsk),trot,true):null;CT.mode=m?"big":"local";if(!m&&tsk&&tsk[6])m=await ctMeasure(skImg(tsk),trot,false);
+  let m=tsk&&tsk[6]?await ctMeasure(ctBig(tsk),trot,false):null;CT.mode=m?"big":"local";if(!m&&tsk&&tsk[6])m=await ctMeasure(skImg(tsk),trot,false);
   if(!P.knife){P.gbb=m?m.bb:P.bb;P.ar=m?m.ar:4/3;P.aspect=ctAsp(P.gbb,P.ar)}
-  else{const ms=await Promise.all(P.pool.map(x=>{const sk=ctSk(x.w,x.s);return sk&&sk[6]?ctMeasure(ctSrc(sk),x.rot,CT.mode!=="local"):null}));
+  else{const ms=await Promise.all(P.pool.map(x=>{const sk=ctSk(x.w,x.s);return sk&&sk[6]?ctMeasure(ctSrc(sk),x.rot,false):null}));
     P.pool.forEach((x,i)=>{const q=ms[i];x.ar=q?q.ar:4/3;x.mb=q?q.bb:x.bb});const as=P.pool.map(x=>ctAsp(x.mb,x.ar)).sort((a,b)=>a-b);P.aspect=as[as.length>>1];P.pool.forEach(x=>{x.mb=ctFitBB(x.mb,P.aspect,x.ar)})}
   CT.P=P;CT.id=id;CT.by={};P.pool.forEach(x=>{CT.by[x.k]=x});CT.demo=top.k;
-  P.pool.forEach(x=>{const sk=ctSk(x.w,x.s);if(sk&&sk[6]){const i=new Image();if(CT.mode!=="local")i.crossOrigin="anonymous";i.decoding="async";i.src=ctSrc(sk)}})}catch(e){toast(e.message)}}
+  P.pool.forEach(x=>{const sk=ctSk(x.w,x.s);if(sk&&sk[6]){const i=new Image();i.decoding="async";i.src=ctSrc(sk)}})}catch(e){toast(e.message)}}
 // картинка части: рамка оружия в картинке (bb) растягивается на рамку на сцене, часть показывает свой кусок
 function ctFit(x,pw,fl){const P=CT.P,bb=P.knife?x.mb:P.gbb,bw=bb[2]-bb[0],bh=bb[3]-bb[1],rot=P.knife?x.rot||0:P.rot||0;
   return`width:${(100/(pw*bw)).toFixed(3)}%;height:${(100/bh).toFixed(3)}%;left:${(-(bb[0]/bw+fl)/pw*100).toFixed(3)}%;top:${(-bb[1]/bh*100).toFixed(3)}%;--rot:${(-rot).toFixed(2)}deg`}
@@ -8308,7 +8309,7 @@ function ctCardHTML(j){const P=CT.P,p=P.parts[j],k=ctParts()[j],x=ctX(k),e=!x,sp
   return`<li class="cb-c${e?" e":" on"}${sp?" spin":""}" style="${x?`--rc:${RC[x.r]}`:""}"><header class="cb-h"><svg viewBox="0 0 24 24">${CT_IC[p.l]||""}</svg><span>${p.l}</span></header><div class="cb-band"></div>
     <div class="cb-it"><span class="cb-th">${ctFlat(x)}</span><b title="${x?esc(x.w+" | "+x.s):""}">${x?esc(ctNm(x)):"Пусто"}</b><span class="cb-m"><em>${x?WSH[x.i]:Math.round(p.f*100)+"% цены"}</em><strong>${x?fmt(Math.round(x.p*p.f))+" ТК":""}</strong></span></div>
     <button class="cb-sp${e?" go":""}" type="button" data-cts="${j}" ${CT.busy?"disabled":""}>${CT_RE}<span>${e?"Крутить":"Ещё раз"}</span><strong>${fmt(P.cost[j])}${TKI}</strong></button></li>`}
-function ctBoardHTML(){const P=CT.P;return`<div class="cb${CT.s&&CT.s.full&&CT.s.w===CT.id?" cb-won":""}" id="ctBoard" style="--a:${P.aspect}${P.aspect<1.8?";--bh:clamp(130px,19vw,230px)":P.knife?";--bh:clamp(140px,24vw,300px);--mw:820px":""}"><div class="cb-in" style="--cols:${P.parts.map(p=>p.w+"fr").join(" ")}"><ul class="cb-row" id="ctRow">${P.parts.map((_,j)=>ctCardHTML(j)).join("")}</ul><div class="cb-wp" id="ctWp">${ctSegHTML()}</div></div></div>`}
+function ctBoardHTML(){const P=CT.P;return`<div class="cb${CT.s&&CT.s.full&&CT.s.w===CT.id?" cb-won":""}" id="ctBoard" style="--a:${P.aspect}${P.aspect<1.8?";--bh:clamp(130px,19vw,230px)":P.knife?";--bh:clamp(140px,22vw,260px);--mw:700px":""}"><div class="cb-in" style="--cols:${P.parts.map(p=>p.w+"fr").join(" ")}"><ul class="cb-row" id="ctRow">${P.parts.map((_,j)=>ctCardHTML(j)).join("")}</ul><div class="cb-wp" id="ctWp">${ctSegHTML()}</div></div></div>`}
 function ctValHTML(){const P=CT.P,s=CT.s&&CT.s.w===CT.id?CT.s:null,pr=ctParts(),empty=pr.map((x,j)=>x?0:P.cost[j]).reduce((a,b)=>a+b,0);
   let lab,val,sub="";
   if(!s||!s.spins){const x=ctX(CT.demo);lab="Пример стоимости сборки";val=x?x.p:0;sub="Все части одного скина — забираешь его целиком"}

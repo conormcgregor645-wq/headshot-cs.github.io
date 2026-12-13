@@ -1059,6 +1059,46 @@ async function avServe(req, res, url) {
   return out(buf);
 }
 
+// /api/skin/<id>.png — оригинал картинки скина из Steam (512×384) в кэше на диске. Отдаём со своего домена,
+// чтобы «Сборка» могла замерить рамку пушки на холсте (Steam не даёт CORS) и показать её без мыла.
+// id — тот же короткий хеш, что у img/sk (skId), берём только картинки скинов из js/data.js.
+const SK_DIR = path.join(path.dirname(CFG.db), "skcache");
+const SK_WAIT = new Map();
+let SK_MAP = null;
+function skMap() {
+  if (SK_MAP) return SK_MAP;
+  SK_MAP = new Map();
+  try {
+    const vm = require("node:vm"), c = { window: {} }; vm.createContext(c);
+    vm.runInContext(fs.readFileSync(path.join(CFG.staticDir, "js", "data.js"), "utf8") + ";this.W=W", c);
+    const skId = h => { let a = 0x811c9dc5, b = 0x5bd1e995; for (let i = 0; i < h.length; i++) { const x = h.charCodeAt(i); a = Math.imul(a ^ x, 16777619) >>> 0; b = Math.imul(b ^ x, 2246822519) >>> 0; } return a.toString(16).padStart(8, "0") + b.toString(16).padStart(8, "0"); };
+    for (const w of c.W) for (const sk of w.skins || []) if (sk[6] && !String(sk[6]).startsWith("http")) SK_MAP.set(skId(sk[6]), sk[6]);
+  } catch (e) { console.error("skMap", e.message); }
+  return SK_MAP;
+}
+async function skServe(req, res, url) {
+  const m = /^\/api\/skin\/([0-9a-f]{16})\.png$/.exec(url.pathname), h = m && skMap().get(m[1]);
+  if (!h) { res.writeHead(404); return res.end(); }
+  const file = path.join(SK_DIR, m[1] + ".png");
+  const out = buf => { res.writeHead(200, { "content-type": "image/png", "cache-control": "public, max-age=31536000, immutable", "content-length": buf.length, "x-content-type-options": "nosniff" }); res.end(req.method === "HEAD" ? undefined : buf); };
+  try { return out(fs.readFileSync(file)); } catch (e) {}
+  let p = SK_WAIT.get(m[1]);
+  if (!p) {
+    p = (async () => {
+      const r = await fetch("https://community.akamai.steamstatic.com/economy/image/" + h + "/512fx384f", { signal: AbortSignal.timeout(10000) });
+      if (!r.ok || !/^image\//.test(r.headers.get("content-type") || "")) return null;
+      const buf = Buffer.from(await r.arrayBuffer());
+      if (!buf.length || buf.length > 3 * 1024 * 1024) return null;
+      try { fs.mkdirSync(SK_DIR, { recursive: true }); fs.writeFileSync(file, buf); } catch (e) {}
+      return buf;
+    })().catch(() => null).finally(() => SK_WAIT.delete(m[1]));
+    SK_WAIT.set(m[1], p);
+  }
+  const buf = await p;
+  if (!buf) { res.writeHead(404, { "cache-control": "no-store" }); return res.end(); }
+  return out(buf);
+}
+
 function cosImgServe(req, res, url) {
   const sid = String(url.searchParams.get("sid") || ""), cat = String(url.searchParams.get("cat") || "");
   const r = COS_IMG[cat] && /^\d{17}$/.test(sid) ? db.prepare("SELECT data, status FROM cos_img WHERE sid=? AND cat=?").get(sid, cat) : null;
@@ -1536,6 +1576,7 @@ const server = http.createServer(async (req, res) => {
     if (url.pathname === "/api/clans/img" && req.method === "GET") return clanImg(req, res, url);
     if (url.pathname === "/api/cos/img" && req.method === "GET") return cosImgServe(req, res, url);
     if (url.pathname.startsWith("/api/av/") && (req.method === "GET" || req.method === "HEAD")) return avServe(req, res, url);
+    if (url.pathname.startsWith("/api/skin/") && (req.method === "GET" || req.method === "HEAD")) return skServe(req, res, url);
     if (url.pathname.startsWith("/api/")) {
       const h = (R[req.method] || new Map()).get(url.pathname);
       if (!h) return fail(res, 404, "Нет такого метода");
