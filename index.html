@@ -5053,6 +5053,137 @@ button.sm-p{cursor:pointer}button.sm-p:hover{background:rgba(255,255,255,.04)}
 #rtList:not(.rt-tkl) .rt-row:not(.rt-h)>span:nth-child(8){color:var(--accent);font-weight:800}
 @media (max-width:820px){#podM{padding-top:34px}#v-stats #podM .pd::after,#v-stats #podM .pd>.pbx,#v-stats #podM .pd>.pd-sh{clip-path:none;border-radius:16px}#podM .pd-sl{clip-path:none}#v-stats #podM .pd-num{top:-14px;left:auto;right:16px}}
 @media (max-width:760px){.rt-me{flex-wrap:wrap;gap:10px 14px}.rt-me .rm-nx{display:block;flex-basis:100%;font-size:13px;line-height:1.5}.rt-me .rm-nx svg{display:none}.rt-me .rm-go{width:100%;margin-left:0}}
+/* ===== Пропуск: карта глав ===== */
+.pz{position:relative;border-radius:16px;overflow:hidden;isolation:isolate;background:#0a1018;box-shadow:inset 0 0 0 1px rgba(159,220,255,.14),0 24px 60px rgba(0,0,0,.35)}
+.pz-scroll{overflow:hidden}
+.pz-map{position:relative;aspect-ratio:2752/1536;container-type:inline-size;overflow:hidden}
+.pz-fr{position:absolute;left:-8%;top:-3%;width:106%;height:106%;background:var(--bg) center/100% 100% no-repeat;animation:pzBg .7s cubic-bezier(.23,1,.32,1)}
+@keyframes pzBg{from{opacity:.35;transform:scale(1.04)}}
+.pzw.still .pz-fr,.pzw.still .pz-p,.pzw.still .pz-ch.on::after{animation:none}
+.pz-ic{display:grid!important;place-items:center;width:78%!important;height:78%!important;margin:auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--rc) 55%,#fff 10%),color-mix(in srgb,var(--rc) 30%,#0a1018) 70%);box-shadow:inset 0 0 0 .15cqw color-mix(in srgb,var(--rc) 80%,#fff),0 0 1.4cqw color-mix(in srgb,var(--rc) 45%,transparent)}
+.pz-ic svg{width:55%!important;height:55%!important;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pz-map::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(52% 70% at 0% 0%,rgba(6,10,18,.95),rgba(6,10,18,.7) 50%,transparent 85%),linear-gradient(270deg,rgba(6,10,18,.88),rgba(6,10,18,.4) 22%,transparent 34%),linear-gradient(0deg,rgba(6,10,18,.55),transparent 18%)}
+.pz-p{position:absolute;left:var(--x);top:var(--y);width:5.6cqw;height:5.6cqw;margin:0;padding:0;border:0;background:none;cursor:pointer;transform:translate(-50%,-86%);z-index:2;-webkit-tap-highlight-color:transparent;
+  animation:pzIn .6s calc(var(--i)*50ms) cubic-bezier(.23,1,.32,1) both}
+@keyframes pzIn{from{opacity:0;transform:translate(-50%,-70%)}}
+.pz-p::before{content:"";position:absolute;left:50%;bottom:4%;width:118%;height:44%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,var(--rc),transparent);opacity:.38;transition:opacity .2s}
+.pz-art{position:absolute;inset:0;display:grid;place-items:center;transition:transform .25s cubic-bezier(.23,1,.32,1);filter:drop-shadow(0 .5cqw .7cqw rgba(0,0,0,.6))}
+.pz-art>*,.pz-pm>*{width:100%!important;height:100%!important;max-width:none!important;padding:0!important;display:grid!important;place-items:center}
+.pz-art img,.pz-pm img{width:100%!important;height:100%!important;object-fit:contain!important;border-radius:0!important;filter:none!important}
+.pz-art .co-sw,.pz-pm .co-sw{width:100%;height:100%!important;border-radius:.5cqw}
+.pz-art svg,.pz-pm svg{width:70%!important;height:70%!important}
+.pz-p:hover .pz-art,.pz-p.sel .pz-art{transform:translateY(-.5cqw) scale(1.08)}
+.pz-p:hover::before,.pz-p.sel::before{opacity:.75}
+.pz-pm{position:absolute;right:-26%;top:-6%;width:46%;height:46%;border-radius:.6cqw;background:linear-gradient(180deg,rgba(60,42,8,.92),rgba(24,17,4,.92));box-shadow:inset 0 0 0 .12cqw #f5c451,0 .3cqw .8cqw rgba(0,0,0,.5);padding:6%;overflow:hidden}
+.pz-pm.lk::after{content:"";position:absolute;inset:0;background:rgba(10,8,2,.45) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f5c451' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M7 11V8a5 5 0 0 1 10 0v3'/%3E%3Crect x='5' y='11' width='14' height='10' rx='2' fill='%23241804'/%3E%3C/svg%3E") 50%/48% no-repeat}
+.pz-lv{position:absolute;left:50%;bottom:-1.1cqw;transform:translateX(-50%);min-width:2.6cqw;height:1.9cqw;padding:0 .7cqw;display:grid;place-items:center;border-radius:99px;white-space:nowrap;
+  font:900 1.1cqw/1 var(--f-display);font-style:italic;color:#dfe9f2;background:rgba(8,14,24,.86);box-shadow:inset 0 0 0 .1cqw rgba(159,220,255,.35)}
+.pz-lv svg{width:1.2cqw;height:1.2cqw;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.pz-p.lock .pz-art{filter:saturate(.35) brightness(.62) drop-shadow(0 .5cqw .7cqw rgba(0,0,0,.6))}
+.pz-p.got .pz-lv{color:#0c1405;background:#b5e853;box-shadow:0 0 1cqw rgba(181,232,83,.55)}
+.pz-p.got .pz-art{opacity:.7}
+.pz-p.ready .pz-lv{color:#0c1405;background:#b5e853;padding:0 1cqw;animation:pzPulse 1.6s ease-in-out infinite}
+.pz-p.ready::before{background:radial-gradient(closest-side,#b5e853,transparent);opacity:.7}
+@keyframes pzPulse{50%{box-shadow:0 0 0 .5cqw rgba(181,232,83,.22),0 0 1.4cqw rgba(181,232,83,.6)}}
+.pz-p.sel .pz-lv{box-shadow:inset 0 0 0 .14cqw #fff,0 0 1cqw rgba(255,255,255,.35)}
+.pz-beam{position:absolute;left:50%;bottom:10%;width:84%;height:240%;transform:translateX(-50%);pointer-events:none;z-index:-1;
+  background:linear-gradient(0deg,rgba(181,232,83,.55),rgba(181,232,83,0));clip-path:polygon(18% 0,82% 0,100% 100%,0 100%);mix-blend-mode:screen;animation:pzBeam 2.6s ease-in-out infinite}
+@keyframes pzBeam{50%{opacity:.6}}
+.pz-gate{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-120%);z-index:2;display:grid;gap:.15cqw;padding:.6cqw 1.1cqw;border:0;border-radius:.7cqw;cursor:pointer;text-align:left;
+  background:rgba(8,14,24,.82);box-shadow:inset 0 0 0 .1cqw rgba(181,232,83,.5);color:#fff;transition:transform .2s cubic-bezier(.23,1,.32,1),background .2s}
+.pz-gate:hover{transform:translate(-50%,-128%);background:rgba(20,30,12,.9)}
+.pz-gate small{font:800 .85cqw/1 var(--f-display);color:#b5e853}.pz-gate b{font:900 1.2cqw/1.1 var(--f-display);font-style:italic;white-space:nowrap}
+.pz-gate.fin{cursor:default;box-shadow:inset 0 0 0 .1cqw rgba(245,196,81,.6)}.pz-gate.fin small{color:#f5c451}
+.pz-hud{position:absolute;left:0;top:0;padding:28px 32px;max-width:440px;z-index:3;pointer-events:none;text-shadow:0 1px 10px rgba(0,0,0,.7)}
+.pz-hud>*{pointer-events:auto}
+.pz-t{margin:0;font:900 clamp(44px,5.2vw,76px)/.9 var(--f-display);font-style:italic;letter-spacing:-.02em;color:#fff;text-transform:none!important;text-shadow:0 6px 26px rgba(0,0,0,.5)}
+.pz-t em{font-style:inherit;color:#b5e853}
+.pz-tm{display:flex;align-items:center;gap:7px;margin:12px 0 20px;font-size:14px;font-weight:700;color:#b9c7d4;font-variant-numeric:tabular-nums}
+.pz-tm svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.pz-lvl{display:flex;align-items:center;gap:16px}
+.pz-lvl .pp-hex{width:84px;height:84px}
+.pz-lt{flex:1;min-width:0;max-width:280px}.pz-lt>b{display:block;font:900 17px/1 var(--f-display);font-variant-numeric:tabular-nums;margin-bottom:9px}
+.pz-lt>span{display:block;margin-top:7px;font-size:13px;font-weight:700;color:#8ea3b5;font-variant-numeric:tabular-nums}
+.pz-lt .pp-bst{margin-top:8px}
+.pz-all,.pz-take{border:0;cursor:pointer;border-radius:10px;font:900 14px/1 var(--f-display);color:#0c1405;background:#b5e853;transition:transform .1s,filter .15s}
+.pz-all{margin-top:12px;padding:10px 16px}
+.pz-all:hover,.pz-take:hover{filter:brightness(1.08)}.pz-all:active,.pz-take:active{transform:scale(.97)}
+.pz-side{position:absolute;right:20px;top:20px;bottom:20px;width:min(270px,23%);display:flex;flex-direction:column;gap:14px;z-index:3}
+.pz-nx,.pz-buy{border-radius:14px;padding:18px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.pz-nx{background:rgba(8,14,22,.78);box-shadow:inset 0 0 0 1px rgba(181,232,83,.22)}
+.pz-nx h2,.pz-buy .pz-bk{margin:0;text-transform:none!important;letter-spacing:0;font:900 19px/1.1 var(--f-display);font-style:italic;color:#fff}
+.pz-nx h2::before{content:"//";color:#b5e853;margin-right:8px}
+.pz-nl{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 8px;margin:6px 0 12px;font-size:13px;font-weight:700;color:#8ea3b5}.pz-nl b{color:#b5e853;font-variant-numeric:tabular-nums}
+.pz-rw{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 12px;align-items:center;padding:10px 0;border-top:1px solid rgba(255,255,255,.07)}
+.pz-ra{grid-row:span 2;width:64px;height:64px;border-radius:10px;display:grid;place-items:center;overflow:hidden;background:radial-gradient(closest-side,color-mix(in srgb,var(--rc) 35%,transparent),transparent)}
+.pz-ra>*{width:100%!important;height:100%!important;max-width:none!important;display:grid!important;place-items:center}
+.pz-ra img{width:100%!important;height:100%!important;object-fit:contain!important;border-radius:0!important;filter:none!important}
+.pz-ra .co-sw{height:100%!important}.pz-ra svg{width:60%!important;height:60%!important}
+.pz-rn{min-width:0;display:grid;gap:2px}.pz-rn small{font-size:11px;font-weight:800;color:#8ea3b5}.pz-rw.pr .pz-rn small{color:#f5c451}
+.pz-rn b{font-size:14px;line-height:1.2;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pz-rn em{font-style:normal;font-size:12px;color:#8ea3b5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pz-rw>button,.pz-rw>.pz-tag{grid-column:2;justify-self:start}
+.pz-take{padding:8px 14px;font-size:13px}
+.pz-tag{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;color:#8ea3b5}
+.pz-tag svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.pz-tag.ok{color:#b5e853}.pz-tag.pl{color:#f5c451}
+.pz-rw.done .pz-ra{opacity:.5}
+.pz-buy{position:relative;overflow:hidden;margin-top:auto;min-height:170px;background:linear-gradient(160deg,rgba(70,50,10,.9),rgba(26,19,6,.92) 60%);box-shadow:inset 0 0 0 1px rgba(245,196,81,.45)}
+.pz-bimg{position:absolute;right:-22px;bottom:0;height:74%;width:auto;object-fit:contain;pointer-events:none;filter:drop-shadow(0 8px 20px rgba(0,0,0,.5));-webkit-mask:linear-gradient(90deg,transparent,#000 30%);mask:linear-gradient(90deg,transparent,#000 30%)}
+.pz-buy>*:not(.pz-bimg){position:relative;z-index:1}
+.pz-card{display:block!important;width:72%!important;height:96%!important;margin:auto;border-radius:.6cqw;overflow:hidden;background:#0a1018;box-shadow:0 0 0 .14cqw var(--rc),0 0 1.4cqw color-mix(in srgb,var(--rc) 50%,transparent)}
+.pz-card img{object-fit:cover!important;object-position:50% 12%}
+.pz-ra .pz-card{width:75%!important;height:100%!important;border-radius:8px;box-shadow:0 0 0 2px var(--rc)}
+.pz-cs img{transform:scale(1.2);-webkit-mask:radial-gradient(closest-side,#000 50%,transparent);mask:radial-gradient(closest-side,#000 50%,transparent)}
+.pz-bk{display:flex;align-items:center;gap:8px;color:#f5c451!important}.pz-bk .pp-crown{width:20px;height:20px;color:#f5c451}
+.pz-buy p{margin:6px 0 10px;max-width:58%;font-size:13px;line-height:1.35;color:#d9cfb6}
+.pz-pr{display:block;font:900 24px/1 var(--f-display);color:#fff;margin-bottom:12px}
+.pz-bb{border:0;cursor:pointer;border-radius:10px;padding:12px 18px;font:900 15px/1 var(--f-display);color:#1a1205;background:linear-gradient(180deg,#ffe07a,#f0aa22);box-shadow:0 6px 18px rgba(240,170,34,.3);transition:transform .1s,filter .15s}
+.pz-bb:hover{filter:brightness(1.06)}.pz-bb:active{transform:scale(.97)}
+.pz-buy.on{min-height:0}.pz-buy.on p{max-width:none;margin-bottom:0}
+.pz-road{margin-top:20px}
+.pz-chs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px}
+.pz-ch{position:relative;width:100%;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:4px;text-align:left;padding:4px 0 0;border:0;background:none;cursor:pointer;color:#fff;-webkit-tap-highlight-color:transparent}
+.pz-ch small{white-space:nowrap;display:flex;gap:6px;align-items:center;font-size:12px;font-weight:700;color:#6f8193;font-variant-numeric:tabular-nums}
+.pz-ch small em{font-style:normal;font-weight:900;color:#0c1405;background:#b5e853;border-radius:99px;padding:1px 7px}
+.pz-ch b{font:900 19px/1.1 var(--f-display);font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#9aa8b5;transition:color .2s}
+.pz-ch:hover b{color:#fff}
+.pz-ch.on b{color:#b5e853}
+.pz-tk{width:100%;display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin-top:6px}
+.pz-tk i{height:5px;border-radius:2px;background:rgba(255,255,255,.1);transition:background .3s,box-shadow .3s}
+.pz-tk i.on{background:#b5e853}
+.pz-ch.on .pz-tk i.on{box-shadow:0 0 8px rgba(181,232,83,.5)}
+.pz-tk i.sel{background:#fff;box-shadow:0 0 8px rgba(255,255,255,.6)}
+.pz-ch.on::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:2px;border-radius:2px;background:linear-gradient(90deg,#b5e853,transparent);transform-origin:left;animation:pzLine .45s cubic-bezier(.23,1,.32,1)}
+@keyframes pzLine{from{transform:scaleX(0)}}
+.pz-xpw{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px 26px;align-items:baseline}
+.pz-xpw li{display:flex;align-items:baseline;gap:6px;font-size:14px;font-weight:700;color:#8ea3b5}
+.pz-xpw li b{font:900 16px/1 var(--f-display);color:#b5e853;font-variant-numeric:tabular-nums}
+.pz-xpw li.h{font:900 16px/1 var(--f-display);font-style:italic;color:#fff}
+.pz-xpw li.h::before{content:"//";color:#b5e853;margin-right:6px}
+@media (max-width:1180px){
+  .pzw{display:flex;flex-direction:column;gap:14px}.pz{display:contents}
+  .pz-hud{position:static;max-width:none;padding:0;order:1}.pz-road{order:2;margin:0}.pz-xpw{order:5;margin:0}
+  .pz-fr{left:0;top:0;width:100%;height:100%}
+  .pz-scroll{order:3;overflow-x:auto;border-radius:14px;scrollbar-width:none;box-shadow:inset 0 0 0 1px rgba(159,220,255,.14)}
+  .pz-scroll::-webkit-scrollbar{display:none}
+  .pz-map{width:max(100%,780px)}
+  .pz-map::before{background:linear-gradient(0deg,rgba(6,10,18,.45),transparent 20%)}
+  .pz-side{order:4;position:static;width:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+  .pz-buy{margin-top:0}
+  .pz-nx,.pz-buy{backdrop-filter:none;-webkit-backdrop-filter:none}
+  .pz-nx{background:none;box-shadow:none;padding:4px 0}
+}
+@media (max-width:640px){
+  .pz-t{font-size:44px}
+  .pz-tm{margin:8px 0 14px}
+  .pz-lvl .pp-hex{width:70px;height:70px}
+  .pz-chs{display:flex;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
+  .pz-chs::-webkit-scrollbar{display:none}
+  .pz-chs{gap:20px;padding-bottom:12px}
+  .pz-ch{flex:0 0 140px}
+  .pz-xpw{gap:8px 18px}.pz-xpw li.h{width:100%}
+}
+@media (prefers-reduced-motion:reduce){.pz-p,.pz-beam,.pz-p.ready .pz-lv{animation:none}}
 </style>
 </head>
 <body>
@@ -7378,30 +7509,69 @@ function ppShow(p){const L=[];p.rewards.prem.forEach((l,i)=>l.forEach(r=>{const 
     return`<li style="--rc:${a.rc}"><span class="ppo-img${it.cat==="emote"?" em":""}">${src?`<img src="${src}" alt="" loading="lazy" decoding="async">`:a.art}</span><span class="ppo-lv">ур. ${lv}</span><span class="ppo-tx"><b>${esc(a.n)}</b><small>${esc(a.k)}</small></span></li>`}).join("")}
 // шестигранник уровня с кольцом прогресса
 function ppHex(lv,pct){const P="M60 6 107 33v54L60 114 13 87V33z",L=330;return`<svg class="pp-hex" viewBox="0 0 120 120" aria-hidden="true"><path d="${P}" class="bg"/><path d="${P}" class="fg" style="stroke-dasharray:${L};stroke-dashoffset:${(L*(1-pct/100)).toFixed(1)}"/><text x="60" y="74" text-anchor="middle">${lv}</text></svg>`}
+// ===== пропуск: карта глав (5 глав × 10 уровней) =====
+// точки пьедесталов на фоне главы (верхняя грань, % от картинки), по ходу дороги; последняя — переход в следующую главу
+const PZ_PT=[[36.5,85.3],[25.8,60.3],[38.5,58.8],[49.4,69.6],[66.1,68.7],[58.1,54.1],[46.5,48.9],[48.3,36],[60.5,39.6],[74,37.7]],PZ_GATE=[66,16.6];
+const PZ_CH=["База","Лес","Перевал","Ледяной город","Вершина"];
+let PZ_C=0,PZ_SEL=0,PZ_LC=0;
+const PZ_LOCK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3"/><rect x="5" y="11" width="14" height="10" rx="2"/></svg>';
+const PZ_OK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+function pzSt(l,me){const c=t=>!!(me&&me.claimed.includes(t+l)),r=!!(me&&me.lv>=l);return{r,fd:c("f"),pd:c("p"),fr:r&&!c("f"),pr:r&&!c("p")&&!!(me&&me.prem)}}
+function pzNeed(l,me,p){if(!me||me.lv>=l)return 0;return(l-me.lv-1)*p.xpLevel+(p.xpLevel-me.into)}
+function pzPick(p,me){const L=p.levels;for(let l=1;l<=Math.min(L,me?me.lv:0);l++){const s=pzSt(l,me);if(s.fr||s.pr)return l}return Math.min(L,(me?me.lv:0)+1)}
+function pzRow(tr,l,p,me){const list=(tr==="p"?p.rewards.prem:p.rewards.free)[l-1]||[];if(!list.length)return"";const s=pzSt(l,me),a=ppInfo(list[0]),more=list.length-1;
+  const done=tr==="p"?s.pd:s.fd,ready=tr==="p"?s.pr:s.fr,plock=tr==="p"&&!(me&&me.prem);
+  const act=done?`<span class="pz-tag ok">${PZ_OK}Получено</span>`:ready?`<button class="pz-take" type="button" data-psclaim="${tr}${l}">Забрать</button>`:plock?`<span class="pz-tag pl">${PZ_LOCK}Премиум</span>`:`<span class="pz-tag">${PZ_LOCK}Ур. ${l}</span>`;
+  return`<div class="pz-rw ${tr==="p"?"pr":"fr"}${done?" done":""}" style="--rc:${a.rc}"><span class="pz-ra">${pzArt(list[0],a)}</span><span class="pz-rn"><small>${tr==="p"?"Премиум":"Бесплатно"}${more?` · ещё ${more}`:""}</small><b>${esc(a.n)}</b><em>${esc(a.k)}</em></span>${act}</div>`}
+function pzArt(rw,a){if(/pp-coinimg/.test(a.art))return a.art;const m=a.art.match(/<img src="([^"]+)"/);
+  if(m)return rw.t==="case"?`<span class="pz-cs"><img src="${m[1]}" alt="" loading="lazy" decoding="async"></span>`:`<span class="pz-card"><img src="${m[1]}" alt="" loading="lazy" decoding="async"></span>`;
+  return`<span class="pz-ic"><svg viewBox="0 0 24 24">${PS_IC[rw.t]||PS_IC.cos}</svg></span>`}
+function pzTop(p){const L=[];p.rewards.prem.forEach(l=>l.forEach(r=>{const it=r.t==="cos"?cosI(r.id):null;if(it&&it.p&&!it.ex&&it.cat==="model")L.push(it)}));L.sort((a,b)=>b.p-a.p);return L[0]}
 function drawPass(scroll){const box=$("psBody");if(!box)return;if(!PS&&SRV&&SRV.pass)PS=SRV.pass;const p=PS;
   if(!SRV||!p){box.innerHTML=`<div class="page-head"><h1>Боевой пропуск</h1><p>Сезонный пропуск работает на сайте с игровым сервером.</p></div>`;return}
   if(!p.season){box.innerHTML=`<div class="page-head"><h1>Боевой пропуск</h1><p>${p.next?`Следующий сезон «${esc(p.next.n)}» начнётся ${new Date(p.next.from).toLocaleDateString("ru-RU")}.`:"Сезон закончился. Новый скоро."}</p></div>`;return}
   const me=p.me,s=p.season,left=Math.max(0,s.to-Date.now()),days=Math.floor(left/864e5),hrs=Math.floor(left%864e5/36e5);
-  const isWinter=/зим|winter/i.test(s.n),lv=me?me.lv:0,max=me&&lv>=p.levels,pct=me?(max?100:Math.round(me.into/p.xpLevel*100)):0;
-  const fill=me?Math.min(100,((Math.max(0,lv-1)+(max?0:me.into/p.xpLevel))/(p.levels-1))*100):0;
-  const pc=p.rewards.prem.flat(),cases=pc.filter(r=>r.t==="case"),caseVal=cases.reduce((t,r)=>{const c=CASES.find(x=>x.k===r.k);return t+(c?c.p:0)},0);
-  const exN=pc.filter(r=>r.t==="cos"&&(cosI(r.id)||{}).ex).length;
-  const cols=Array.from({length:p.levels},(_,i)=>{const l=i+1;return`<div class="pp-col${lv===l?" cur":""}${lv>=l?" got":""}${l%5===0?" big":""}" data-pslv="${l}">${psCell("f",l,p.rewards.free[i],me)}<span class="pp-node"><i>${l}</i></span>${psCell("p",l,p.rewards.prem[i],me)}</div>`}).join("");
-  const xpLine=me?(max?"Все уровни пройдены":`${fmt(me.into)} / ${fmt(p.xpLevel)} XP`):"";
-  box.innerHTML=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="ppcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".45" stop-color="#f5c451"/><stop offset="1" stop-color="#c98a1f"/></linearGradient></defs></svg><section class="pp-hero${isWinter?" img":""}"${isWinter?' style="--ppimg:url(/assets/pass-hero.jpg?v=7e596ea2)"':""}>
-     <div class="pp-hc"><div class="pp-top"><span class="pp-sn">${esc(s.n)}</span><span class="pp-tm">${days} д ${hrs} ч до конца</span></div>
-       <h1>${isWinter?"Winter<br>Ops":esc(s.n)}</h1>
-       <div class="pp-lvl">${ppHex(lv,pct)}<div class="pp-lvt"><b>${me?(max?"Максимальный уровень":`Уровень ${lv}`):"Войди, чтобы качать пропуск"}</b>${me?`<div class="pp-xp"><i style="--p:${pct}%"></i></div><span>${xpLine}<em>Сегодня за игру ${fmt(me.today)} / ${fmt(p.dayCap)}</em></span>${psBoosts(me)}`:`<button class="steam" type="button" data-login>Войти через Steam</button>`}</div></div></div></section>
-   ${me&&me.prem?`<div class="pp-on"><span class="pp-tier" style="color:#f5c451">${PP_CROWN}</span><b>Премиум активен</b><span>Обе ветки открыты на всех ${p.levels} уровнях</span></div>`
-     :`<section class="ppo"><div class="ppo-l"><span class="ppo-tag">${PP_CROWN}Премиум-пропуск</span><h2>Вторая ветка наград</h2>
-         <p>${p.levels} уровней сверху: модели, легендарное оружие, сильные кейсы и ${exN} ${plural(exN,"эксклюзив","эксклюзива","эксклюзивов")} сезона.</p>
-         <div class="ppo-buy"><b>${fmt(p.price)} ₽</b>${me?`<button class="ppo-btn" type="button" id="psBuy">Купить премиум</button>`:`<button class="ppo-btn" type="button" data-login>Войти через Steam</button>`}</div></div>
-       <ul class="ppo-items" aria-label="Самое ценное в премиуме">${ppShow(p)}</ul></section>`}
-   <section class="pp-road"><div class="pp-rh"><h2>Награды</h2><div class="pp-rt">${me&&me.unclaimed?`<button class="pp-all" type="button" id="psAll">Забрать всё · ${me.unclaimed}</button>`:""}<button class="pp-nav" type="button" data-psnav="-1" aria-label="Назад по уровням">‹</button><button class="pp-nav" type="button" data-psnav="1" aria-label="Вперёд по уровням">›</button></div></div>
-     <div class="pp-wrap"><div class="pp-side"><span>Бесплатно</span><span class="pr">${PP_CROWN}Премиум</span></div>
-       <div class="pp-track" id="psTrack"><div class="pp-cols" style="--fill:${fill}%"><i class="pp-rail" aria-hidden="true"><b></b></i>${cols}</div></div></div></section>
-   <ul class="pp-xpw"><li><b>+${p.xp.kill}</b>убийство</li><li><b>+${p.xp.hs}</b>в голову</li><li><b>+${p.xp.roundWin}</b>победа в раунде</li><li><b>+${p.xp.minute}</b>минута в игре</li><li><b>+${p.xpQuest.easy}–${p.xpQuest.week||800}</b>задания</li><li><b>${fmt(p.xpLevel)}</b>XP на уровень</li></ul>`;
-  if(scroll){const tr=$("psTrack"),c=tr&&tr.querySelector(`[data-pslv="${Math.max(1,lv-1)}"]`);if(tr&&c)tr.scrollLeft=c.offsetLeft-12}}
+  const lv=me?me.lv:0,max=me&&lv>=p.levels,pct=me?(max?100:Math.round(me.into/p.xpLevel*100)):0,nCh=Math.ceil(p.levels/10);
+  if(!PZ_SEL||PZ_SEL>p.levels){PZ_SEL=pzPick(p,me);PZ_C=Math.ceil(PZ_SEL/10)}
+  const c=Math.min(nCh,Math.max(1,PZ_C||1)),c0=(c-1)*10,curCh=Math.min(nCh,Math.max(1,Math.ceil(Math.max(1,lv)/10)));
+  const pt=s.n.split("·").map(x=>x.trim()).filter(Boolean),last=pt[pt.length-1]||s.n,title=/зим|winter/i.test(s.n)?"Winter <em>Ops</em>":`<em>${esc(last)}</em>`;
+  const peds=PZ_PT.map(([x,y],i)=>{const l=c0+i+1;if(l>p.levels)return"";const st=pzSt(l,me),fl=p.rewards.free[l-1]||[],pl=p.rewards.prem[l-1]||[];
+    const a=fl[0]?ppInfo(fl[0]):null,b=pl[0]?ppInfo(pl[0]):null,rdy=st.fr||st.pr,got=st.r&&!rdy,cur=lv===l;
+    const cls=rdy?" ready":got?" got":" lock";
+    return`<button class="pz-p${cls}${cur?" cur":""}${PZ_SEL===l?" sel":""}" type="button" data-pzlv="${l}" style="--x:${x}%;--y:${y}%;--i:${i};--rc:${a?a.rc:"#888"}" aria-label="Уровень ${l}${a?": "+esc(a.n):""}">
+      ${cur?'<i class="pz-beam" aria-hidden="true"></i>':""}<span class="pz-art">${a?pzArt(fl[0],a):""}</span>${b?`<span class="pz-pm${me&&me.prem?"":" lk"}" style="--rc:${b.rc}">${pzArt(pl[0],b)}</span>`:""}
+      <span class="pz-lv">${rdy?"Забрать":got?PZ_OK:l}</span></button>`}).join("");
+  const gate=c<nCh?`<button class="pz-gate" type="button" data-pzch="${c+1}" style="--x:${PZ_GATE[0]}%;--y:${PZ_GATE[1]}%"><small>Глава ${c+1}</small><b>${PZ_CH[c]||""}</b></button>`
+    :`<span class="pz-gate fin" style="--x:${PZ_GATE[0]}%;--y:${PZ_GATE[1]}%"><small>Финал</small><b>Уровень ${p.levels}</b></span>`;
+  const L=PZ_SEL,need=pzNeed(L,me,p),ls=pzSt(L,me);
+  const selHead=ls.fr||ls.pr?`Уровень ${L} · забери`:L===lv+1?"Следующая награда":`Уровень ${L}`;
+  const chs=Array.from({length:nCh},(_,i)=>{const n=i+1,from=i*10+1,to=Math.min(p.levels,n*10),ready=me?Array.from({length:to-from+1},(_,k)=>pzSt(from+k,me)).filter(x=>x.fr||x.pr).length:0;
+    const tk=Array.from({length:to-from+1},(_,k)=>`<i class="${lv>=from+k?"on":""}${from+k===L?" sel":""}"></i>`).join("");
+    return`<button type="button" class="pz-ch${n===c?" on":""}${lv>=to?" done":lv<from?" next":""}" data-pzch="${n}" aria-pressed="${n===c}"><small>Глава ${n} · ${from}–${to}${ready?`<em>+${ready}</em>`:""}</small><b>${PZ_CH[i]||""}</b><span class="pz-tk">${tk}</span></button>`}).join("");
+  const top=pzTop(p);
+  const still=!!box.querySelector(".pzw")&&PZ_LC===c;PZ_LC=c;
+  box.innerHTML=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="ppcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".45" stop-color="#f5c451"/><stop offset="1" stop-color="#c98a1f"/></linearGradient></defs></svg>
+  <div class="pzw${still?" still":""}"><section class="pz">
+    <div class="pz-scroll" id="psTrack"><div class="pz-map"><div class="pz-fr" style="--bg:url(img/pass/ch${c}.webp?v=1)">${peds}${gate}</div></div></div>
+    <div class="pz-hud">
+      <h1 class="pz-t">${title}</h1>
+      <div class="pz-tm"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 3h6"/></svg>${esc(s.n)} · ${days} д ${hrs} ч до конца</div>
+      <div class="pz-lvl">${ppHex(lv,pct)}<div class="pz-lt">${me?`<b>${max?"Все уровни пройдены":`${fmt(me.into)} / ${fmt(p.xpLevel)} XP`}</b><div class="pp-xp"><i style="--p:${pct}%"></i></div><span>Сегодня за игру ${fmt(me.today)} / ${fmt(p.dayCap)}</span>${psBoosts(me)}${me.unclaimed?`<button class="pz-all" type="button" id="psAll">Забрать всё · ${me.unclaimed}</button>`:""}`
+        :`<b>Войди, чтобы качать пропуск</b><button class="steam" type="button" data-login>Войти через Steam</button>`}</div></div>
+    </div>
+    <aside class="pz-side">
+      <div class="pz-nx"><h2>${esc(selHead)}</h2><div class="pz-nl">Глава ${Math.ceil(L/10)} · ${esc(PZ_CH[Math.ceil(L/10)-1]||"")}${need?`<b>ещё ${fmt(need)} XP</b>`:""}</div>${pzRow("f",L,p,me)}${pzRow("p",L,p,me)}</div>
+      ${me&&me.prem?`<div class="pz-buy on"><span class="pz-bk">${PP_CROWN}Премиум активен</span><p>Обе ветки открыты на всех ${p.levels} уровнях</p></div>`
+        :`<div class="pz-buy">${top?`<img class="pz-bimg" src="img/models/${esc(top.v)}.webp?v=3" alt="" loading="lazy" decoding="async">`:""}<span class="pz-bk">${PP_CROWN}Премиум-пропуск</span><p>Вторая ветка наград на всех ${p.levels} уровнях</p><b class="pz-pr">${fmt(p.price)} ₽</b>${me?`<button class="pz-bb" type="button" id="psBuy">Открыть премиум</button>`:`<button class="pz-bb" type="button" data-login>Войти через Steam</button>`}</div>`}
+    </aside>
+  </section>
+  <section class="pz-road"><div class="pz-chs">${chs}</div></section>
+  <ul class="pz-xpw"><li class="h">Откуда опыт</li><li><b>+${p.xp.kill}</b>убийство</li><li><b>+${p.xp.hs}</b>в голову</li><li><b>+${p.xp.roundWin}</b>победа в раунде</li><li><b>+${p.xp.minute}</b>минута в игре</li><li><b>+${p.xpQuest.easy}–${p.xpQuest.week||800}</b>задания</li><li><b>${fmt(p.xpLevel)}</b>XP на уровень</li></ul></div>`;
+  const tr=$("psTrack");if(tr&&tr.scrollWidth>tr.clientWidth+4){const e=tr.querySelector(".pz-p.sel");if(e&&(scroll||!tr.dataset.k)){tr.scrollLeft=e.offsetLeft-tr.clientWidth/2;tr.dataset.k=1}}}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-pzlv],[data-pzch]");if(!t||!$("v-pass")||!$("v-pass").contains(t))return;
+  if(t.dataset.pzlv){PZ_SEL=+t.dataset.pzlv;const k=$("psTrack")?$("psTrack").scrollLeft:0;drawPass();if($("psTrack"))$("psTrack").scrollLeft=k;if(innerWidth<=1180){const n=document.querySelector(".pz-nx");if(n)n.scrollIntoView({behavior:"smooth",block:"nearest"})}return}
+  const n=+t.dataset.pzch;PZ_C=n;const me=PS&&PS.me,lv=me?me.lv:0,from=(n-1)*10+1,to=Math.min(PS.levels,n*10);
+  let sel=0;for(let l=from;l<=Math.min(to,lv);l++){const s=pzSt(l,me);if(s.fr||s.pr){sel=l;break}}PZ_SEL=sel||Math.min(to,Math.max(from,lv+1));drawPass(true)});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-psnav]");if(!b)return;const tr=$("psTrack");if(tr)tr.scrollBy({left:+b.dataset.psnav*tr.clientWidth*0.8,behavior:"smooth"})});
 async function psClaim(body,btn){if(!needLogin())return;if(btn)btn.disabled=true;
   try{const r=await api("/api/pass/claim",body);const keep=$("psTrack")?$("psTrack").scrollLeft:0;PS=r.pass;if(r.freeCases)FREEC=r.freeCases;if(r.user){ME.tk=r.user.tk;ME.balance=r.user.balance}INV=srvItems(r.items);invSave();srvCosSet(r.cos);if(r.statuses){srvVipsSet(r.statuses);vipRedraw()}drawChip();psNav();drawPass();if($("psTrack"))$("psTrack").scrollLeft=keep;
