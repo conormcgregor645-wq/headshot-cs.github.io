@@ -4975,6 +4975,49 @@ button.sm-p{cursor:pointer}button.sm-p:hover{background:rgba(255,255,255,.04)}
   .hc-g{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hc-a,.hc-a img{height:96px}
 }
+/* ---------- Рейтинг 2: шапка с мазками, двухцветный заголовок, подиум, «Моё место», строки ---------- */
+#v-stats .rt-head{position:relative;overflow:hidden;isolation:isolate;padding:24px 26px;border-radius:18px;background:radial-gradient(60% 120% at 0% 0%,rgba(181,232,83,.10),transparent 60%),linear-gradient(160deg,#131810,#0b0d09);border:1px solid rgba(238,240,234,.07)}
+#v-stats .rt-head::before{content:"";position:absolute;z-index:-1;top:-60%;left:40%;width:16%;height:220%;background:linear-gradient(90deg,transparent,rgba(181,232,83,.14) 45%,rgba(181,232,83,.04) 60%,transparent);transform:skewX(-26deg);filter:blur(2px);pointer-events:none}
+#v-stats .rt-head::after{content:"";position:absolute;z-index:-1;top:-60%;left:47%;width:3%;height:220%;background:linear-gradient(90deg,transparent,rgba(181,232,83,.28),transparent);transform:skewX(-26deg);pointer-events:none}
+#rtTitle em{font-style:inherit;color:var(--accent);text-shadow:0 0 30px rgba(181,232,83,.25)}
+#v-stats .rt-prizes li{padding:8px 12px;border-radius:12px;background:rgba(238,240,234,.035);border:1px solid rgba(238,240,234,.06)}
+#rtMode{padding:5px;border-radius:14px;background:#0f120d;border:1px solid rgba(238,240,234,.07)}
+#rtMode{display:inline-flex!important;gap:4px!important;padding:5px!important;border-radius:14px!important;background:#0f120d!important;border:1px solid rgba(238,240,234,.07)!important}
+#rtMode button{border-radius:10px!important;border:0!important;transition:background .2s,color .2s}
+#rtMode button[aria-selected=true]{background:var(--accent)!important;color:#0b1203!important;box-shadow:0 6px 16px -8px rgba(181,232,83,.7)}
+#rtMode button[aria-selected=true]::after{display:none}
+#podM{gap:14px;margin-top:6px}
+#podM .pd{position:relative;overflow:hidden;isolation:isolate;border-radius:18px;background:radial-gradient(70% 60% at 50% 0%,color-mix(in srgb,var(--mc) 16%,transparent),transparent 70%),linear-gradient(180deg,#141711,#0c0e0a);border:1px solid color-mix(in srgb,var(--mc) 22%,rgba(238,240,234,.06));transition:transform .25s cubic-bezier(.22,1,.36,1),border-color .2s}
+#podM .pd:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--mc) 50%,transparent)}
+#podM .pd-sl{position:absolute;z-index:-1;top:-40%;right:-6%;width:30%;height:180%;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--mc) 22%,transparent) 45%,transparent);transform:skewX(-24deg);pointer-events:none}
+#podM .pd.p1{padding-top:26px;padding-bottom:26px;border-color:color-mix(in srgb,var(--mc) 45%,transparent);box-shadow:0 24px 60px -30px color-mix(in srgb,var(--mc) 70%,transparent)}
+#podM .pd.p1::before{content:"";position:absolute;z-index:-2;inset:-50%;background:repeating-conic-gradient(from 0deg at 50% 38%,color-mix(in srgb,var(--mc) 10%,transparent) 0 6deg,transparent 6deg 18deg);-webkit-mask:radial-gradient(circle at 50% 38%,#000 0,transparent 38%);mask:radial-gradient(circle at 50% 38%,#000 0,transparent 38%);animation:rtRays 40s linear infinite;pointer-events:none}
+@keyframes rtRays{to{transform:rotate(360deg)}}
+#podM .pd-av{box-shadow:0 0 0 3px color-mix(in srgb,var(--mc) 80%,transparent),0 0 28px color-mix(in srgb,var(--mc) 35%,transparent)}
+#podM .pd-num{font:italic 900 110px/1 var(--f-display);color:color-mix(in srgb,var(--mc) 14%,transparent)}
+.rt-me{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;gap:14px;margin:14px 0 2px;padding:14px 18px;border-radius:16px;background:linear-gradient(100deg,rgba(181,232,83,.10),rgba(181,232,83,.02) 45%,transparent),#0e110c;border:1px solid rgba(181,232,83,.22)}
+.rt-me[hidden]{display:none}
+.rm-sl{position:absolute;z-index:-1;top:-60%;right:14%;width:12%;height:220%;background:linear-gradient(90deg,transparent,rgba(181,232,83,.16),transparent);transform:skewX(-26deg);pointer-events:none}
+.rm-av{flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;overflow:hidden;font:900 18px var(--f-display);color:#fff;box-shadow:0 0 0 2px rgba(181,232,83,.6)}
+.rm-av img{width:100%;height:100%;object-fit:cover}
+.rm-tx{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.rm-tx small{font-size:12px;font-weight:700;color:var(--muted)}
+.rm-tx>b{font:italic 900 20px/1.15 var(--f-display);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rm-tx>b em{font-style:inherit;color:var(--accent)}
+.rm-tx>span{font-size:13px;color:#c3c8bb}
+.rm-tx>span b{color:#fff}
+.rm-z{font:800 12px var(--f-body);font-style:normal;padding:3px 8px;border-radius:7px;background:rgba(181,232,83,.14);color:var(--accent)}
+.rm-go{flex:none;height:40px;padding:0 16px;border-radius:10px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font:800 13px var(--f-body);cursor:pointer;transition:background .15s,color .15s,transform .1s}
+.rm-go:hover{background:var(--accent);color:#0b1203}.rm-go:active{transform:scale(.97)}
+.rt-row.rm-flash{animation:rmFlash 1.6s ease-out}
+@keyframes rmFlash{0%,30%{box-shadow:inset 0 0 0 2px var(--accent),0 0 24px rgba(181,232,83,.35)}100%{box-shadow:none}}
+#rtList .rt-row[data-p]{transition:transform .15s,box-shadow .15s,background .2s}
+#rtList .rt-row[data-p]:hover{box-shadow:inset 3px 0 0 var(--accent)}
+#rtList .rt-row.top .rt-pl{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:10px;font-size:18px;background:color-mix(in srgb,currentColor 14%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 40%,transparent)}
+/* граница призовой десятки: лаймовая линия под 10-м местом */
+#rtList:not(.rt-all):not(.rt-tkl):not(.rt-q) .rt-row:nth-child(11){box-shadow:inset 0 -2px 0 rgba(181,232,83,.55);margin-bottom:10px}
+@media (prefers-reduced-motion:reduce){#podM .pd.p1::before{animation:none}}
+@media (max-width:640px){#v-stats .rt-head{padding:18px 16px}.rt-me{flex-wrap:wrap;padding:12px 14px}.rm-go{width:100%}#podM .pd.p1{padding-top:18px;padding-bottom:18px}}
 </style>
 </head>
 <body>
@@ -5124,6 +5167,7 @@ button.sm-p{cursor:pointer}button.sm-p:hover{background:rgba(255,255,255,.04)}
         <button type="button" role="tab" data-m="tk" aria-selected="false">По TasherCoins</button>
       </div>
       <section class="podium-m" id="podM" aria-label="Топ-3"></section>
+      <div class="rt-me" id="rtMe" hidden></div>
       <input type="search" id="q-stats" placeholder="Найти себя или друга в рейтинге">
       <div class="rt-wrap"><div class="rt" id="rtList"></div></div>
       <p class="note" id="rtNote">Призы выдаются в первый день месяца после проверки победителей на читы. Медаль за место остаётся в профиле навсегда, повторные места складываются: x2, x3 и так далее.</p>
@@ -7786,11 +7830,19 @@ const RT_TXT={month:["Рейтинг месяца","Играй, набирай �
   tk:["Рейтинг по TasherCoins","У кого больше всего TasherCoins на балансе. Без призов."]};
 $("rtMode").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b||b.dataset.m===RT_MODE)return;RT_MODE=b.dataset.m;
   document.querySelectorAll("#rtMode [data-m]").forEach(x=>x.setAttribute("aria-selected",x===b));drawStats()});
+// «Моё место»: где ты в выбранном рейтинге и сколько не хватает до места выше (в месяце — и до призовой десятки)
+function rtMeDraw(all,mode){const el=$("rtMe");if(!el)return;if(!logged){el.hidden=true;return}
+  const i=all.findIndex(p=>p===ME||(ME.steamid&&p.sid===ME.steamid)),unit=mode==="tk"?" ТК":" очк.";el.hidden=false;
+  if(i<0){setHTML(el,`<span class="rm-av" style="background:${ME.c||"#3a3f35"}">${cosAvInner(ME.n)||ini(ME.n||"?")}</span><div class="rm-tx"><small>Твоё место</small><b>Пока нет в рейтинге</b><span>${mode==="tk"?"Заработай TasherCoins, чтобы попасть в таблицу":"Сыграй матч на сервере — очки начисляются сразу"}</span></div>`);return}
+  const v=rtVal(all[i]),up=i>0?rtVal(all[i-1])-v+1:0,ten=mode==="month"&&i>=10&&all[9]?rtVal(all[9])-v+1:0,z=mode==="month"?RPRIZE(i):null;
+  const line=i===0?"Ты на первом месте. Держи позицию!":`До ${i} места: <b>${fmt(Math.max(1,up))}${unit}</b>${ten?` · до призовой десятки: <b>${fmt(ten)}${unit}</b>`:""}`;
+  setHTML(el,`<i class="rm-sl" aria-hidden="true"></i><span class="rm-av" style="background:${ME.c||"#3a3f35"}">${cosAvInner(ME.n)||ini(ME.n||"?")}</span><div class="rm-tx"><small>Твоё место</small><b><em>#${i+1}</em> · ${mode==="tk"?fmt(v)+" ТК":fmt(v)+" очк."}${z?` <span class="rm-z">Приз: ${z.t}</span>`:""}</b><span>${line}</span></div><button type="button" class="rm-go" id="rtMeGo">Показать в таблице</button>`)}
+document.addEventListener("click",e=>{if(!e.target.closest("#rtMeGo"))return;$("q-stats").value="";drawStats();const r=document.querySelector("#rtList .rt-row.me");if(r){r.scrollIntoView({behavior:"smooth",block:"center"});r.classList.remove("rm-flash");void r.offsetWidth;r.classList.add("rm-flash")}});
 function drawStats(){const all=rtList(),q=$("q-stats").value.trim().toLowerCase(),mode=RT_MODE,month=mode==="month";
-  $("v-stats").classList.toggle("rt-nomonth",!month);$("rtTitle").textContent=RT_TXT[mode][0];$("rtLead").textContent=RT_TXT[mode][1];
-  $("rtList").classList.toggle("rt-all",mode==="all");$("rtList").classList.toggle("rt-tkl",mode==="tk");
+  $("v-stats").classList.toggle("rt-nomonth",!month);$("rtTitle").innerHTML=RT_TXT[mode][0].replace(/^(\S+)\s(.*)$/,"$1 <em>$2</em>");$("rtLead").textContent=RT_TXT[mode][1];
+  $("rtList").classList.toggle("rt-all",mode==="all");$("rtList").classList.toggle("rt-q",!!q);rtMeDraw(all,mode);$("rtList").classList.toggle("rt-tkl",mode==="tk");
   const pod=all.slice(0,3),col=["#ecc65a","#cfd6e0","#d9905e"];
-  setHTML($("podM"),[1,0,2].filter(k=>pod[k]).map(k=>{const p=pod[k],cl=clanOf(p);return`<button class="pd p${k+1}" data-p="${esc(p.n)}" style="--mc:${col[k]}"><span class="pd-num">${k+1}</span><span class="pd-av" style="--ac:${p.c}">${cosAvInner(p.n)||ini(p.n)}<i>${k+1}</i></span><b class="pd-nm">${esc(p.n)}${kingBadge(p)}</b><small class="pd-cl">${cl?`[${esc(cl.t)}] ${esc(cl.n)}`:"без клана"}</small>${mode==="tk"?tkChip(p.tkb|0,1):rtPts(rtVal(p),1)}${month?`<span class="pd-prize" data-tip="${RPRIZE(k).tip}">Приз: ${RPRIZE(k).t}</span>`:""}${(()=>{const bg=podBg(p);return bg?cosLayer(bg)+'<i class="pd-sh" aria-hidden="true"></i>':""})()}</button>`}).join(""));
+  setHTML($("podM"),[1,0,2].filter(k=>pod[k]).map(k=>{const p=pod[k],cl=clanOf(p);return`<button class="pd p${k+1}" data-p="${esc(p.n)}" style="--mc:${col[k]}"><i class="pd-sl" aria-hidden="true"></i><span class="pd-num">${k+1}</span><span class="pd-av" style="--ac:${p.c}">${cosAvInner(p.n)||ini(p.n)}<i>${k+1}</i></span><b class="pd-nm">${esc(p.n)}${kingBadge(p)}</b><small class="pd-cl">${cl?`[${esc(cl.t)}] ${esc(cl.n)}`:"без клана"}</small>${mode==="tk"?tkChip(p.tkb|0,1):rtPts(rtVal(p),1)}${month?`<span class="pd-prize" data-tip="${RPRIZE(k).tip}">Приз: ${RPRIZE(k).t}</span>`:""}${(()=>{const bg=podBg(p);return bg?cosLayer(bg)+'<i class="pd-sh" aria-hidden="true"></i>':""})()}</button>`}).join(""));
   const rows=all.map((p,i)=>({p,i})).filter(({p})=>!q||p.n.toLowerCase().includes(q));
   if(!all.length){const loading=REAL_STATS&&!month&&!(mode==="all"?RT_ALL:RT_TK);
     setHTML($("rtList"),`<div class="rt-empty">${loading?"Загружаем рейтинг…":month?"Рейтинг месяца пока пуст. Зайди на сервер — очки начисляются за убийства, хедшоты, помощь, бомбу и выигранные раунды, а за смерть отнимаются.":mode==="all"?"Пока никто не набрал очков. Зайди на сервер — очки копятся за каждую игру.":"Пока ни у кого нет TasherCoins. Они начисляются за игру на сервере."}</div>`);return}
