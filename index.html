@@ -4858,6 +4858,48 @@ button.sm-p{cursor:pointer}button.sm-p:hover{background:rgba(255,255,255,.04)}
 .ctd-act .steam,.ctd-act .ghost{justify-content:center;height:50px;width:100%;margin:0;font-size:15px}
 @media (prefers-reduced-motion:reduce){.ctd-rays,.ctd .cf.ctd-im,.ctd-raw{animation:none}}
 @media (max-width:760px){.ctd-st{height:210px}.ctd-nm b{font-size:23px}.ctd-act{grid-template-columns:1fr}}
+/* ---------- Сборка: карточка дропа 2 ---------- */
+#ctModal{transition:background .3s}
+.ct-sheet.ctd-on{width:min(520px,100%);border-radius:22px;background:#0b0e09;border:1px solid color-mix(in srgb,var(--rcd,#b5e853) 32%,#262a21);box-shadow:0 0 0 1px rgba(0,0,0,.4),0 50px 140px -30px color-mix(in srgb,var(--rcd,#b5e853) 35%,transparent),0 40px 100px -20px rgba(0,0,0,.9);animation:ctdCard .5s cubic-bezier(.23,1,.32,1) both}
+@keyframes ctdCard{from{opacity:0;transform:translateY(18px) scale(.94);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.ctd{padding:0 26px 26px}
+.ctd-bar{position:absolute;top:0;left:0;right:0;height:3px;z-index:4;background:linear-gradient(90deg,transparent,var(--rc) 25%,var(--rc) 75%,transparent);box-shadow:0 0 18px var(--rc);transform-origin:center;animation:ctdBar .8s .1s cubic-bezier(.23,1,.32,1) both}
+@keyframes ctdBar{from{transform:scaleX(0);opacity:0}}
+.ctd-st{width:calc(100% + 52px);height:290px;background:radial-gradient(46% 58% at 50% 58%,color-mix(in srgb,var(--rc) 34%,transparent),transparent 72%),radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--rc) 12%,#11150e),#0b0e09 75%)}
+.ctd-rays{opacity:0;animation:ctdFade 1s .25s ease-out forwards,ctdSpin 40s linear infinite}
+@keyframes ctdFade{to{opacity:.6}}
+.ctd-beam{position:absolute;top:-10%;left:50%;width:46%;height:120%;transform:translateX(-50%);background:linear-gradient(180deg,color-mix(in srgb,var(--rc) 38%,transparent),transparent 70%);-webkit-mask:radial-gradient(50% 100% at 50% 0,#000 30%,transparent 72%);mask:radial-gradient(50% 100% at 50% 0,#000 30%,transparent 72%);opacity:0;animation:ctdBeam 1.2s .2s cubic-bezier(.23,1,.32,1) forwards}
+@keyframes ctdBeam{from{opacity:0;transform:translateX(-50%) scaleY(.3)}to{opacity:.75;transform:translateX(-50%) scaleY(1)}}
+.ctd-floor{position:absolute;left:22%;right:22%;bottom:30px;height:26px;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,color-mix(in srgb,var(--rc) 55%,transparent),transparent 70%);filter:blur(6px);opacity:0;animation:ctdFade2 .9s .45s ease-out forwards}
+@keyframes ctdFade2{to{opacity:.8}}
+.ctd-sp{position:absolute;inset:0;pointer-events:none}
+.ctd-sp i{position:absolute;bottom:20%;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:var(--rc);box-shadow:0 0 8px var(--rc);opacity:0;animation:ctdSpark var(--t,3.2s) var(--d) ease-out infinite}
+@keyframes ctdSpark{0%{opacity:0;transform:translateY(0) scale(.6)}15%{opacity:.9}100%{opacity:0;transform:translateY(-190px) translateX(var(--dx,0)) scale(1)}}
+.ctd .cf.ctd-im{width:min(380px,80%);animation:ctdItem .9s .18s cubic-bezier(.2,1.1,.3,1) both,ctdFloat 5.5s ease-in-out 1.1s infinite}
+.ctd-raw{animation:ctdItem .9s .18s cubic-bezier(.2,1.1,.3,1) both,ctdFloat 5.5s ease-in-out 1.1s infinite}
+@keyframes ctdItem{0%{opacity:0;transform:translateY(40px) scale(.6) rotate(-6deg);filter:blur(8px) brightness(2)}60%{opacity:1;filter:blur(0) brightness(1.25)}100%{opacity:1;transform:none;filter:none}}
+@keyframes ctdFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.ctd-shine{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.16) 48%,rgba(255,255,255,.04) 54%,transparent 62%);transform:translateX(-120%);animation:ctdShine 1.3s .75s cubic-bezier(.65,0,.35,1) forwards}
+@keyframes ctdShine{to{transform:translateX(120%)}}
+.ctd-body>*{opacity:0;animation:ctdUp .55s cubic-bezier(.23,1,.32,1) forwards}
+.ctd-body .s1{animation-delay:.45s}.ctd-body .s2{animation-delay:.52s}.ctd-body .s3{animation-delay:.6s}.ctd-body .s4{animation-delay:.66s}.ctd-body .s5{animation-delay:.72s}
+@keyframes ctdUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ctd-body{display:flex;flex-direction:column;align-items:center;width:100%}
+.ctd-nm b{font-size:30px;text-shadow:0 0 28px color-mix(in srgb,var(--rc) 45%,transparent)}
+.ctd-tags .p b{font:inherit;font-variant-numeric:tabular-nums}
+.ctd-act .steam{gap:8px}
+.ctd-act .steam svg,.ctd-act .ghost svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ctd-act .ghost{display:inline-flex;align-items:center;gap:8px}
+.ctd-act button{transition:transform .12s ease-out,background .15s,border-color .15s}
+.ctd-act button:active{transform:scale(.97)}
+.ctd.sold .ctd-im,.ctd.sold .ctd-raw{animation:ctdSold .55s cubic-bezier(.55,0,1,.45) forwards}
+@keyframes ctdSold{to{opacity:0;transform:translateY(-30px) scale(.7);filter:blur(4px) brightness(1.6)}}
+.ctd-coins{position:absolute;inset:0;pointer-events:none;z-index:3}
+.ctd-coins i{position:absolute;left:50%;top:55%;width:22px;height:22px;margin:-11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7c2,#e9c24a 45%,#a8801f);box-shadow:0 0 10px rgba(233,194,74,.6);animation:ctdCoin .9s var(--d) cubic-bezier(.2,.8,.3,1) forwards;opacity:0}
+@keyframes ctdCoin{0%{opacity:0;transform:translate(0,0) scale(.4)}20%{opacity:1}100%{opacity:0;transform:translate(var(--cx),var(--cy)) scale(1)}}
+.ctd.gold .ctd-rays{animation:ctdFade 1s .25s ease-out forwards,ctdSpin 22s linear infinite}
+@media (prefers-reduced-motion:reduce){.ct-sheet.ctd-on,.ctd-bar,.ctd-rays,.ctd-beam,.ctd-floor,.ctd-sp i,.ctd .cf.ctd-im,.ctd-raw,.ctd-shine,.ctd-body>*,.ctd-coins i{animation:none!important;opacity:1}.ctd-sp,.ctd-shine,.ctd-coins{display:none}}
+@media (max-width:760px){.ctd-st{height:230px}.ctd-nm b{font-size:24px}}
 </style>
 </head>
 <body>
@@ -8362,13 +8404,18 @@ async function ctFinish(){if(!needLogin()||CT.busy||!CT.s)return;ctTake(CT.s.ful
 function ctShow(h,sub,title,drop){$("ctmT").textContent=title||"Сборка";$("ctmBody").innerHTML=h;$("ctmSub").textContent=sub||"";const sh=$("ctModal").querySelector(".sheet");sh.classList.toggle("ctd-on",!!drop);$("ctModal").hidden=false}
 // карточка дропа: скин в свете своей редкости, забрать или сразу продать
 function ctDropHTML(r){const it=r.item,col=RC[it.r]||"#b5e853",x=ctX(it.w+"|"+it.s),val=itVal(it)||0,ws=WSH[[.07,.15,.38,.45,1.01].findIndex(b=>it.wear<b)]||"";
-  return`<div class="ctd" style="--rc:${col}"><button class="x ctd-x" type="button" id="ctmClose2" aria-label="Закрыть">✕</button>
-  <div class="ctd-st"><i class="ctd-rays"></i>${x?ctFlat(x,"ctd-im"):`<span class="ctd-raw">${ctImg(it.w,it.s)}</span>`}</div>
-  <div class="ctd-kick">${r.full?"Все части совпали":"Дроп из сборки"}</div>
-  <div class="ctd-nm"><small>${esc(it.w)}</small><b>${esc(it.s)}</b></div>
-  <div class="ctd-tags"><span class="r">${RN[it.r]||""}</span>${ws?`<span>${ws}</span>`:""}<span class="p">${fmt(val)}${TKI}</span></div>
-  ${r.back?`<p class="ctd-back">Остаток +${fmt(r.back)} ТК уже на балансе</p>`:""}
-  <div class="ctd-act"><button class="steam" type="button" id="ctmOk">Забрать</button><button class="ghost" type="button" id="ctmSell" data-id="${esc(it.id)}">Продать · ${fmt(val)} ТК</button></div></div>`}
+  let sp="";for(let i=0;i<14;i++)sp+=`<i style="--x:${(8+Math.random()*84).toFixed(1)}%;--d:${(0.6+Math.random()*2.6).toFixed(2)}s;--s:${(2+Math.random()*3).toFixed(1)}px;--dx:${(Math.random()*40-20).toFixed(0)}px;--t:${(2.6+Math.random()*1.6).toFixed(2)}s"></i>`;
+  return`<div class="ctd${it.r>=5?" gold":""}" style="--rc:${col}"><i class="ctd-bar"></i><button class="x ctd-x" type="button" id="ctmClose2" aria-label="Закрыть">✕</button>
+  <div class="ctd-st"><i class="ctd-rays"></i><i class="ctd-beam"></i><i class="ctd-floor"></i><span class="ctd-sp">${sp}</span>${x?ctFlat(x,"ctd-im"):`<span class="ctd-raw">${ctImg(it.w,it.s)}</span>`}<i class="ctd-shine"></i><span class="ctd-coins" id="ctdCoins"></span></div>
+  <div class="ctd-body"><div class="ctd-kick s1">${r.full?"Все части совпали":"Дроп из сборки"}</div>
+  <div class="ctd-nm s2"><small>${esc(it.w)}</small><b>${esc(it.s)}</b></div>
+  <div class="ctd-tags s3"><span class="r">${RN[it.r]||""}</span>${ws?`<span>${ws}</span>`:""}<span class="p"><b data-cnt="${val}">0</b>${TKI}</span></div>
+  ${r.back?`<p class="ctd-back s4">Остаток +${fmt(r.back)} ТК уже на балансе</p>`:""}
+  <div class="ctd-act s5"><button class="steam" type="button" id="ctmOk"><svg viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/></svg>Забрать</button><button class="ghost" type="button" id="ctmSell" data-id="${esc(it.id)}"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10.5h4a1.5 1.5 0 010 3h-3a1.5 1.5 0 000 3h4"/></svg>Продать · ${fmt(val)} ТК</button></div></div></div>`}
+// цена на карточке дропа плавно набирается от нуля
+function ctCount(){const el=$("ctmBody").querySelector("[data-cnt]");if(!el)return;const v=+el.dataset.cnt,t0=performance.now()+600,d=800;
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){el.textContent=fmt(v);return}
+  const f=t=>{const k=Math.min(1,Math.max(0,(t-t0)/d)),e=1-Math.pow(1-k,3);el.textContent=fmt(Math.round(v*e));if(k<1&&el.isConnected)requestAnimationFrame(f)};requestAnimationFrame(f)}
 function ctHow(){const P=CT.P,n=P?P.parts.length:3;ctShow(`<ol class="ct-rules">
   <li><b>Выбери оружие.</b> Оно делится на ${n===4?"4 части":"3 части"}: ${P?P.parts.map(p=>p.l.toLowerCase()).join(", "):"ствол, корпус, рукоять"}.</li>
   <li><b>Крути части.</b> Каждая прокрутка даёт части случайный скин из списка ниже. Любую часть можно перекрутить за ту же цену.</li>
@@ -8378,10 +8425,14 @@ function ctHow(){const P=CT.P,n=P?P.parts.length:3;ctShow(`<ol class="ct-rules">
 // забрать сборку: полная — сам скин, разная — случайный скин на сумму сборки, остаток TasherCoins
 async function ctTake(pk){if(CT.busy)return;CT.busy=true;const v=$("ctVal");if(v)v.innerHTML=ctValHTML();let r;try{r=await api("/api/ctor/finish",pk?{pick:pk}:{})}catch(e){CT.busy=false;ctRefresh();toast(e.message);return}CT.busy=false;
   ME.tk=r.tk;walletSave();drawChip();
-  if(r.item){INV.push({...r.item,t:Date.now()});invSave();myDrop(r.item,null,"сборка");ctShow(ctDropHTML(r),"","Дроп",true);$("ctModal").querySelector(".sheet").style.setProperty("--rcd",RC[r.item.r]||"#b5e853");try{tone(523,.12,"sine",.03,0);tone(784,.16,"sine",.03,.1);tone(1046,.24,"sine",.03,.22)}catch(e){}}
+  if(r.item){INV.push({...r.item,t:Date.now()});invSave();myDrop(r.item,null,"сборка");ctShow(ctDropHTML(r),"","Дроп",true);ctCount();$("ctModal").querySelector(".sheet").style.setProperty("--rcd",RC[r.item.r]||"#b5e853");try{tone(523,.12,"sine",.03,0);tone(784,.16,"sine",.03,.1);tone(1046,.24,"sine",.03,.22)}catch(e){}}
   else ctShow(`<div class="ct-res"><b>+${fmt(r.back)} ТК</b><span>Подходящего скина не нашлось, сумма сборки на балансе</span><button class="steam" type="button" id="ctmOk">Понятно</button></div>`,"","Сборка");
   CT.s=null;CT.demo=CT.P.pool[CT.P.pool.length-1].k;ctDraw();ctIdleStart()}
-async function ctSell(b){const id=b.dataset.id;if(!id||b.disabled)return;b.disabled=true;try{const r=await api("/api/items/sell",{ids:[id]});ME.tk=r.tk;INV=INV.filter(x=>x.id!==id);invSave();walletSave();drawChip();$("ctModal").hidden=true;toast(`Продано: +${fmt(r.sum)} ТК`)}catch(e){b.disabled=false;toast(e.message)}}
+// продажа прямо из карточки: скин растворяется, монеты разлетаются, потом карточка закрывается
+async function ctSell(b){const id=b.dataset.id;if(!id||b.disabled)return;b.disabled=true;try{const r=await api("/api/items/sell",{ids:[id]});ME.tk=r.tk;INV=INV.filter(x=>x.id!==id);invSave();walletSave();drawChip();
+  const card=b.closest(".ctd"),co=$("ctdCoins");if(card)card.classList.add("sold");if(co){let h="";for(let i=0;i<12;i++){const a=Math.random()*Math.PI*2,d=70+Math.random()*90;h+=`<i style="--cx:${Math.cos(a)*d|0}px;--cy:${Math.sin(a)*d-40|0}px;--d:${(i*0.03).toFixed(2)}s"></i>`}co.innerHTML=h}
+  b.innerHTML=`+${fmt(r.sum)} ТК`;try{tone(988,.08,"triangle",.025,0);tone(1318,.12,"triangle",.025,.08)}catch(e){}
+  setTimeout(()=>{$("ctModal").hidden=true},matchMedia("(prefers-reduced-motion: reduce)").matches?300:1100);toast(`Продано: +${fmt(r.sum)} ТК`)}catch(e){b.disabled=false;toast(e.message)}}
 document.addEventListener("click",async e=>{if(e.target.closest("#ctmClose,#ctmClose2,#ctmOk")||e.target.id==="ctModal"){$("ctModal").hidden=true;return}
   const sl=e.target.closest("#ctmSell");if(sl){ctSell(sl);return}
   const pk=e.target.closest("[data-ctpick]");if(pk){ctTake(pk.dataset.ctpick);return}
