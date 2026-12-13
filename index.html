@@ -5460,40 +5460,6 @@ main:has(#v-pass:not([hidden])) .ny-garland{z-index:7}
 @media (max-width:1180px){.ctx-main{grid-template-columns:1fr}.ctx-side{display:grid;grid-template-columns:1fr auto;align-items:center}.ctx-opt{margin:0;border:0;padding:0}}
 @media (max-width:640px){.ctx-head{gap:12px;flex-direction:column;align-items:stretch}.ctx-h{border:0;padding:0}.ctx-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px}.ctx-tabs::-webkit-scrollbar{display:none}.ctx-t{flex:0 0 120px;width:auto}.ctx-t img{width:84px}.ctx-side{grid-template-columns:1fr}}
 .cb-c.nw .cb-sp>span,.cb-c.nw .cb-m em{display:none}.cb-c.nw .cb-m{justify-content:flex-start}
-/* ===== Профиль по макету: герой с фоном, крупный аватар с неоновым кольцом, статистика полосой ===== */
-.pf-head.pfx{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"av id bd" "st st st";align-items:center;gap:0;padding:0;min-height:0;border-radius:18px;overflow:hidden;isolation:isolate;
-  background:linear-gradient(90deg,rgba(10,11,9,.55),rgba(10,11,9,.2) 45%,rgba(10,11,9,.6)),var(--pfbg,none) center 45%/cover,#0e110c}
-.pfx::before{content:"";position:absolute;z-index:0;top:0;bottom:92px;left:214px;width:10px;background:#b5e853;transform:skewX(-24deg);box-shadow:0 0 24px rgba(181,232,83,.6);opacity:.85;pointer-events:none}
-.pfx::after{content:"";position:absolute;z-index:0;top:0;bottom:92px;right:18%;width:6px;background:#b5e853;transform:skewX(-24deg);box-shadow:0 0 20px rgba(181,232,83,.5);opacity:.7;pointer-events:none}
-.pfx>.pf-av{grid-area:av;position:relative;z-index:1;width:176px;height:176px;margin:40px 34px 40px 48px;font-size:68px;box-shadow:0 0 0 7px #0b0d09,0 0 0 11px #b5e853,0 0 40px 8px rgba(181,232,83,.45)!important}
-.pfx>.pf-id{grid-area:id;position:relative;z-index:1;gap:10px;padding:24px 20px 24px 10px;text-shadow:0 2px 14px rgba(0,0,0,.6)}
-.pfx .pf-nm h1{font-size:clamp(34px,3.6vw,54px);font-weight:900;text-transform:uppercase;letter-spacing:0;color:#b5e853}
-.pfx .pf-nm h1[style]{text-transform:uppercase}
-.pfx .pf-steam{display:inline-flex;align-items:center;gap:8px;width:auto;height:auto;padding:8px 16px;border-radius:99px;background:rgba(10,11,9,.55);box-shadow:inset 0 0 0 1.5px #b5e853;color:#b5e853;font:800 13px/1 var(--f-body);text-transform:uppercase;text-decoration:none}
-.pfx .pf-steam svg{width:18px;height:18px;fill:currentColor}
-.pfx .pf-steam:hover{background:rgba(181,232,83,.15)}
-.pfx .pf-role{font-weight:900;text-transform:uppercase}
-.pfx .pf-on,.pfx .pf-pt{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:800;font-style:italic;color:#fff}
-.pfx .pf-pt svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
-.pfx>.pf-badges{grid-area:bd;position:relative;z-index:1;align-self:end;margin:0 24px 24px 0}
-.pfx>.pf-stats{grid-area:st;position:relative;z-index:2;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;padding:18px 10px;background:#0e110c;border-top:1px solid rgba(181,232,83,.18)}
-.pfx>.pf-stats>div{background:none!important;border:0;border-radius:0;padding:4px 12px;align-items:center;text-align:center;gap:6px;position:relative}
-.pfx>.pf-stats>div+div::before{content:"";position:absolute;left:0;top:12%;bottom:12%;width:2px;background:linear-gradient(transparent,#b5e853,transparent);transform:skewX(-14deg);opacity:.75}
-.pfx>.pf-stats small{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;color:#8ea3b5}
-.pfx>.pf-stats b{justify-content:center;font:900 clamp(24px,2.6vw,38px)/1 var(--f-display);font-style:italic;color:#fff}
-.pfx>.pf-stats b svg{display:none}
-.pfx>.pf-stats>div:first-child b svg{display:block;width:.8em;height:.8em;stroke:#f5c451}
-@media (max-width:820px){
-  .pf-head.pfx{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"av id" "bd bd" "st st"}
-  .pfx::before,.pfx::after{display:none}
-  .pfx>.pf-av{width:96px;height:96px;font-size:38px;margin:22px 14px 18px 18px;box-shadow:0 0 0 4px #0b0d09,0 0 0 7px #b5e853,0 0 24px 4px rgba(181,232,83,.4)!important}
-  .pfx>.pf-id{padding:18px 16px 12px 0}
-  .pfx>.pf-badges{margin:0 0 14px 18px;justify-self:start}
-  .pfx>.pf-stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}
-  .pfx>.pf-stats>div:first-child{grid-column:1/-1}.pfx>.pf-stats>div:last-child{grid-column:auto}
-  .pfx>.pf-stats>div::before{display:none}
-  .pfx>.pf-stats b{font-size:26px}
-}
 /* ===== Кланы по макету ===== */
 .clx-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:4px 0 20px}
 .clx-head h1{margin:0;font:900 clamp(34px,3.6vw,52px)/1 var(--f-display);font-style:italic;text-transform:uppercase;color:#b5e853}
@@ -5615,6 +5581,10 @@ main:has(#v-pass:not([hidden])) .ny-garland{z-index:7}
 #upBody .up-flt button[aria-pressed="true"]{background:#b5e853;color:#0c1405;box-shadow:0 0 14px rgba(181,232,83,.45)}
 @media (max-width:1240px){#upBody .up-top{grid-template-columns:1fr 1fr}#upBody .up-mid{grid-column:1/-1;order:-1}}
 @media (max-width:640px){#upBody .up-top{grid-template-columns:1fr}#upBody .up-ring{width:250px;height:250px}#upBody .up-c b{font-size:52px}#upBody .up-go{min-width:0;width:100%}}
+.clx-img{display:block;width:100%;aspect-ratio:1;border-radius:50%;background:center/cover no-repeat;box-shadow:0 0 0 3px color-mix(in srgb,var(--cc,#b5e853) 80%,transparent),0 0 18px color-mix(in srgb,var(--cc,#b5e853) 45%,transparent)}
+.clx-p .clx-img{box-shadow:0 0 0 3px var(--pc),0 0 18px color-mix(in srgb,var(--pc) 55%,transparent)}
+.clx-p.cov{background:linear-gradient(180deg,rgba(11,13,9,.35),rgba(11,13,9,.92) 70%),var(--cov) center/cover,linear-gradient(180deg,color-mix(in srgb,var(--pc) 18%,transparent),transparent 85%)}
+.clx-my.cov{background-color:#0e110c}
 </style>
 </head>
 <body>
@@ -6741,16 +6711,18 @@ function ranked(){return[...clans].sort((a,b)=>score(b)-score(a))}
 const CPRZ=[120000,80000,50000,30000,20000];
 const clanEach=(c,k)=>Math.floor(CPRZ[k]/Math.max(1,c.members.length));
 const clanKills=c=>c.members.reduce((s,m)=>s+m.kills,0);
+function clxEmb(c){return c.ava?`<i class="clx-img" style="background-image:url(${esc(c.ava)})"></i>`:avaHTML(c)}
+function clxCov(c){return c.cover?`background-image:linear-gradient(90deg,rgba(11,13,9,.92) 25%,rgba(11,13,9,.55)),url(${esc(c.cover)});background-size:cover;background-position:center`:""}
 function clxAvs(c){return`<span class="clx-avs">${c.members.slice(0,3).map(m=>`<i style="--ac:${m.c||"#5a6"}">${cosAvInner(m.n)||esc(ini(m.n))}</i>`).join("")}</span>`}
 function drawClans(){const list=ranked();const q=$("clanQ").value.trim().toLowerCase();
   const t=$("clanTitle");if(t)t.textContent=period==="month"?"Топ кланов месяца":"Топ кланов за всё время";
-  $("clanPodium").innerHTML=[1,0,2].map(k=>{const c=list[k];if(!c)return"<div></div>";const i=clans.indexOf(c);return`<button class="clx-p p${k+1}" data-clan="${i}" style="--pc:${PLACE[k][0]};--cc:${c.c}"><span class="clx-sh-e">${avaHTML(c)}</span><b class="clx-pl">${k+1}</b><small>[${esc(c.t)}]</small><span class="clx-n">${esc(c.n)}</span><span class="clx-pts">${fmt(score(c))}<em>${plural(score(c),"очко","очка","очков")}</em></span>${period==="month"?`<span class="clx-prz">${fmt(CPRZ[k])}${TKI}</span>`:""}</button>`}).join("");
-  if(myClan){const c=myClan,k=list.indexOf(c);$("clanMine").innerHTML=`<section class="clx-my" style="--cc:${c.c}"><span class="clx-big">${avaHTML(c)}</span><div class="clx-id"><small>[${esc(c.t)}]</small><b>${esc(c.n)}</b>
+  $("clanPodium").innerHTML=[1,0,2].map(k=>{const c=list[k];if(!c)return"<div></div>";const i=clans.indexOf(c);return`<button class="clx-p p${k+1}${c.cover?" cov":""}" data-clan="${i}" style="--pc:${PLACE[k][0]};--cc:${c.c}${c.cover?`;--cov:url(${esc(c.cover)})`:""}"><span class="clx-sh-e">${clxEmb(c)}</span><b class="clx-pl">${k+1}</b><small>[${esc(c.t)}]</small><span class="clx-n">${esc(c.n)}</span><span class="clx-pts">${fmt(score(c))}<em>${plural(score(c),"очко","очка","очков")}</em></span>${period==="month"?`<span class="clx-prz">${fmt(CPRZ[k])}${TKI}</span>`:""}</button>`}).join("");
+  if(myClan){const c=myClan,k=list.indexOf(c);$("clanMine").innerHTML=`<section class="clx-my${c.cover?" cov":""}" style="--cc:${c.c};${clxCov(c)}"><span class="clx-big">${clxEmb(c)}</span><div class="clx-id"><small>[${esc(c.t)}]</small><b>${esc(c.n)}</b>
     <dl><div><dt>Участники</dt><dd>${ICO_USERS}${c.members.length} / ${c.slots||30}</dd></div><div><dt>Место</dt><dd>${ICO_CROWN}#${k+1}</dd></div><div><dt>Казна</dt><dd>${fmt(CB.bank||0)} ₽</dd></div></dl></div>
     <div class="clx-act"><button class="clx-btn" data-clan="${clans.indexOf(c)}">Открыть клан</button></div></section>`}
   else $("clanMine").innerHTML=`<section class="clx-my none"><div class="clx-id"><b>У тебя нет клана</b><p>Создай свой за 50 000 TasherCoins или подай заявку в любой клан из рейтинга. Кланы с 1 по 5 место получают призовой фонд каждый месяц.</p></div><div class="clx-act"><button class="clx-btn" id="newClanBtn2">Создать клан</button></div></section>`;
   const rows=list.map((c,k)=>[c,k]).filter(([c,k])=>q?c.n.toLowerCase().includes(q)||c.t.toLowerCase().includes(q):k>=3);
-  $("clanGrid").innerHTML=rows.length?rows.map(([c,k])=>`<div class="clx-r${c===myClan?" me":""}" data-clan="${clans.indexOf(c)}" tabindex="0" role="button" style="--cc:${c.c}"><span class="clx-k">${k+1}</span><span class="clx-e">${avaHTML(c)}</span><span class="clx-nm"><small>[${esc(c.t)}]</small><b>${esc(c.n)}</b></span><span class="clx-c"><small>Участники</small>${c.members.length}/${c.slots||30}</span><span class="clx-c"><small>Очки</small>${fmt(score(c))}${period==="month"&&k<5?`<span class="clx-prz">приз ${fmt(CPRZ[k])}${TKI}</span>`:""}</span>${clxAvs(c)}<span class="clx-go">${c===myClan?'<span class="clx-me">Твой</span>':`<span class="clx-ap">${myClan?"Открыть":"Вступить"}</span>`}</span></div>`).join(""):`<p class="clx-empty">${q?"Ничего не нашли":"Пока в рейтинге только топ-3"}</p>`;
+  $("clanGrid").innerHTML=rows.length?rows.map(([c,k])=>`<div class="clx-r${c===myClan?" me":""}" data-clan="${clans.indexOf(c)}" tabindex="0" role="button" style="--cc:${c.c}"><span class="clx-k">${k+1}</span><span class="clx-e">${clxEmb(c)}</span><span class="clx-nm"><small>[${esc(c.t)}]</small><b>${esc(c.n)}</b></span><span class="clx-c"><small>Участники</small>${c.members.length}/${c.slots||30}</span><span class="clx-c"><small>Очки</small>${fmt(score(c))}${period==="month"&&k<5?`<span class="clx-prz">приз ${fmt(CPRZ[k])}${TKI}</span>`:""}</span>${clxAvs(c)}<span class="clx-go">${c===myClan?'<span class="clx-me">Твой</span>':`<span class="clx-ap">${myClan?"Открыть":"Вступить"}</span>`}</span></div>`).join(""):`<p class="clx-empty">${q?"Ничего не нашли":"Пока в рейтинге только топ-3"}</p>`;
   const nb=$("newClanBtn");if(nb)nb.onclick=tryNewClan;const nb2=$("newClanBtn2");if(nb2)nb2.onclick=tryNewClan}
 function clanCard(c,k,preview){const pc=k<3?PLACE[k][0]:c.c;return`<div class="ccard" ${preview?"":`data-clan="${clans.indexOf(c)}" tabindex="0" role="button"`} style="--pc:${pc}"><span class="cov ${c.cover?"":"gen"}" style="${c.cover?`background-image:url(${c.cover})`:`--cc:${c.c}`}"></span><span class="ava" style="${avaStyle(c)}">${avaHTML(c)}</span><span class="pl">#${k+1}</span><span class="cn"><span>${esc(c.n)}</span><span class="tagchip">${esc(c.t)}</span></span><span class="crow">Игроков<b>${ICO_USERS}${c.members.length}/${c.slots||30}</b></span><span class="crow">Рейтинг<b>${ICO_CROWN}${fmt(score(c))}</b></span></div>`}
 document.querySelectorAll("#clanPeriod button").forEach(b=>b.onclick=()=>{period=b.dataset.p;document.querySelectorAll("#clanPeriod button").forEach(x=>x.setAttribute("aria-pressed",x===b));drawClans()});
@@ -6905,10 +6877,10 @@ function pfHTML(p,own){const st=statusOf(p),cl=clanOf(p)||(own?myClan:null),on=i
   const tabs=own?[["info","Информация","info"],["skins","Надето","gun"],["mine","Мои вещи","brush"],["serv","Услуги","star"],["pay","Пополнения","wallet"],["set","Настройки","gear"]]:[["info","Информация","info"],["skins","Скины","gun"],["serv","Услуги","star"]];
   const cur=own?pfTab:pfTabO;
   const hb=own?cosEq("bg"):profBg(p);
-  return`<section class="pf-head pfx${hb?cosBgCls(hb):""}" style="${MAPIMG.Dust2?`--pfbg:url(${MAPIMG.Dust2})`:""};${hb?cosBg(hb):""}">${hb?cosLayer(hb):""}<div class="pf-av${cosFrame(p.n)}${cosAvInner(p.n)?" hasav":""}" style="--ac:${p.c}">${cosAvInner(p.n)||ini(p.n)}</div>
-  <div class="pf-id"><div class="pf-nm"><h1${cosNick(p.n)}>${esc(p.n)}</h1>${cosBadge(p.n,p)}<span title="Очки рейтинга за месяц">${rtPts(monthPts(p))}</span>${/^\d{17}$/.test(sidOfP(p))?`<a class="pf-steam" href="https://steamcommunity.com/profiles/${sidOfP(p)}" target="_blank" rel="noopener noreferrer" title="Профиль в Steam" aria-label="Профиль ${esc(p.n)} в Steam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-9.96 9.1l5.36 2.22a2.82 2.82 0 0 1 1.6-.49h.15l2.39-3.46v-.05a3.78 3.78 0 1 1 3.78 3.78h-.09l-3.4 2.43v.13a2.84 2.84 0 0 1-5.62.58L2.4 14.8A10 10 0 1 0 12 2zM8.28 17.17l-1.23-.51a2.13 2.13 0 1 0 1.16-2.9l1.27.52a1.57 1.57 0 1 1-1.2 2.89zm9.3-7.7a2.52 2.52 0 1 0-2.52 2.52 2.52 2.52 0 0 0 2.52-2.52zm-4.4 0a1.89 1.89 0 1 1 1.89 1.89 1.89 1.89 0 0 1-1.9-1.89z"/></svg><span>Профиль Steam</span></a>`:""}</div>
+  return`<section class="pf-head${hb?cosBgCls(hb):""}" style="${MAPIMG.Dust2?`--pfbg:url(${MAPIMG.Dust2})`:""};${hb?cosBg(hb):""}">${hb?cosLayer(hb):""}<div class="pf-av${cosFrame(p.n)}${cosAvInner(p.n)?" hasav":""}" style="--ac:${p.c}">${cosAvInner(p.n)||ini(p.n)}</div>
+  <div class="pf-id"><div class="pf-nm"><h1${cosNick(p.n)}>${esc(p.n)}</h1>${cosBadge(p.n,p)}<span title="Очки рейтинга за месяц">${rtPts(monthPts(p))}</span>${/^\d{17}$/.test(sidOfP(p))?`<a class="pf-steam" href="https://steamcommunity.com/profiles/${sidOfP(p)}" target="_blank" rel="noopener noreferrer" title="Профиль в Steam" aria-label="Профиль ${esc(p.n)} в Steam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-9.96 9.1l5.36 2.22a2.82 2.82 0 0 1 1.6-.49h.15l2.39-3.46v-.05a3.78 3.78 0 1 1 3.78 3.78h-.09l-3.4 2.43v.13a2.84 2.84 0 0 1-5.62.58L2.4 14.8A10 10 0 1 0 12 2zM8.28 17.17l-1.23-.51a2.13 2.13 0 1 0 1.16-2.9l1.27.52a1.57 1.57 0 1 1-1.2 2.89zm9.3-7.7a2.52 2.52 0 1 0-2.52 2.52 2.52 2.52 0 0 0 2.52-2.52zm-4.4 0a1.89 1.89 0 1 1 1.89 1.89 1.89 1.89 0 0 1-1.9-1.89z"/></svg></a>`:""}</div>
   ${st||cl?`<div class="pf-tags">${st?`<span class="pf-role" style="--tc:${TCOL(st.t)}"><i></i>${st.t}</span>`:""}${cl?`<button class="pf-role" data-clan="${clans.indexOf(cl)}"><i style="background:${cl.c}"></i>[${esc(cl.t)}] ${esc(cl.n)}</button>`:""}</div>`:""}
-  <span class="pf-on ${on?"on":""}">${on?"В сети":"Был в сети "+dts(lastIn(p),1)}</span>${p.pt?`<span class="pf-pt"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>на сервере ${ptStr(p.pt)}</span>`:""}</div>
+  <span class="pf-on ${on?"on":""}">${on?"В сети":"Был в сети "+dts(lastIn(p),1)}</span></div>
   ${pfBadges(p)}
   <div class="pf-stats">${tkOf(p)==null?`<div><small>В игре</small><b>${svgI(PI.info)}<span>${ptStr(p.pt).replace(/ /g,"\u00a0")}</span></b></div>`:`<div><small>TasherCoins</small><b>${svgI(PI.tk)}${fmt(tkOf(p))}</b></div>`}<div><small>Убийств</small><b>${svgI(PI.kill)}${fmt(p.kills)}</b></div><div><small>Смертей</small><b>${svgI(PI.skull)}${fmt(p.deaths)}</b></div><div><small>Хедшотов</small><b>${svgI(PI.hs)}${p.hs}%</b></div><div><small>У/С</small><b>${p.kd.toFixed(2)}</b></div></div></section>
   <div class="pf-tabs" role="tablist">${tabs.map(([k,n,ic])=>`<button role="tab" data-pft="${k}" aria-selected="${k===cur}">${svgI(PI[ic])}<span>${n}</span></button>`).join("")}</div>
