@@ -4900,6 +4900,12 @@ button.sm-p{cursor:pointer}button.sm-p:hover{background:rgba(255,255,255,.04)}
 .ctd.gold .ctd-rays{animation:ctdFade 1s .25s ease-out forwards,ctdSpin 22s linear infinite}
 @media (prefers-reduced-motion:reduce){.ct-sheet.ctd-on,.ctd-bar,.ctd-rays,.ctd-beam,.ctd-floor,.ctd-sp i,.ctd .cf.ctd-im,.ctd-raw,.ctd-shine,.ctd-body>*,.ctd-coins i{animation:none!important;opacity:1}.ctd-sp,.ctd-shine,.ctd-coins{display:none}}
 @media (max-width:760px){.ctd-st{height:230px}.ctd-nm b{font-size:24px}}
+/* ---------- Кейс: шапка без фоновой коробки ---------- */
+.cz-top{background:none;border:0;box-shadow:none;border-radius:0;overflow:visible;padding:18px 0 22px}
+.cz-top::before{display:none}
+.cz-top::after{inset:-30px -4%;background:radial-gradient(26% 62% at 34% 52%,color-mix(in srgb,var(--cc) 20%,transparent),transparent 72%);filter:blur(4px);pointer-events:none}
+.cz-top .cz-art::before{content:"";position:absolute;left:12%;right:12%;bottom:6%;height:22px;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.55),transparent 72%);z-index:-1}
+@media (max-width:640px){.cz-top{padding:10px 0 16px}.cz-top::after{background:radial-gradient(55% 40% at 50% 28%,color-mix(in srgb,var(--cc) 20%,transparent),transparent 72%)}}
 </style>
 </head>
 <body>
