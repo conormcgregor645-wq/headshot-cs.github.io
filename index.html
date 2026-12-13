@@ -4906,6 +4906,72 @@ button.sm-p{cursor:pointer}button.sm-p:hover{background:rgba(255,255,255,.04)}
 .cz-top::after{inset:-30px -4%;background:radial-gradient(26% 62% at 34% 52%,color-mix(in srgb,var(--cc) 20%,transparent),transparent 72%);filter:blur(4px);pointer-events:none}
 .cz-top .cz-art::before{content:"";position:absolute;left:12%;right:12%;bottom:6%;height:22px;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.55),transparent 72%);z-index:-1}
 @media (max-width:640px){.cz-top{padding:10px 0 16px}.cz-top::after{background:radial-gradient(55% 40% at 50% 28%,color-mix(in srgb,var(--cc) 20%,transparent),transparent 72%)}}
+/* ---------- Главная 2: баннер во всю ширину, горизонтальные режимы, кейсы + топ, лаймовые мазки ---------- */
+.hm-ban{aspect-ratio:auto;height:clamp(240px,26vw,370px);margin-top:6px}
+.hm-ban::after{content:"";position:absolute;z-index:3;pointer-events:none;top:-40%;right:4%;width:22%;height:180%;background:linear-gradient(90deg,transparent,rgba(181,232,83,.16) 45%,rgba(181,232,83,.05) 60%,transparent);transform:skewX(-26deg);mix-blend-mode:screen;filter:blur(3px)}
+.hb-tx h2 em{font-style:inherit;color:var(--accent);text-shadow:0 4px 0 rgba(0,0,0,.35),0 0 36px rgba(181,232,83,.28)}
+.hm-modes{margin-top:12px}
+.hm-m{height:190px;background:#0b0d09}
+.hm-art{left:36%;background-position:50% 16%;clip-path:polygon(24% 0,100% 0,100% 100%,0 100%);transition:transform .6s cubic-bezier(.22,1,.36,1),filter .3s}
+.hm-m:hover .hm-art{transform:scale(1.05)}
+.hm-m::after{background:linear-gradient(90deg,#0b0d09 0%,#0b0d09 34%,rgba(11,13,9,0) 58%),linear-gradient(0deg,rgba(7,8,6,.55),transparent 40%)}
+.hm-m::before{display:none}
+.hm-sl{position:absolute;z-index:0;top:0;bottom:0;left:36%;width:15.36%;pointer-events:none;background:linear-gradient(to bottom right,transparent calc(50% - 14px),rgba(181,232,83,.10) calc(50% - 6px),rgba(181,232,83,.95) 50%,rgba(181,232,83,.10) calc(50% + 6px),transparent calc(50% + 14px));filter:drop-shadow(0 0 6px rgba(181,232,83,.5));transition:opacity .3s}
+.hm-m.soon .hm-sl{opacity:.35}
+.hm-sel{padding:18px 20px;gap:6px}
+.hm-sel b{font-size:24px;padding-right:0}
+.hm-ft{left:20px;right:auto;bottom:16px;width:44%;gap:12px;align-items:flex-start;pointer-events:auto}
+.hm-ft p{margin:0;opacity:1;transform:none;font-size:12.5px;color:#b9bfb1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hm-ft>*{opacity:1!important;transform:none!important}
+.hm-qp{width:auto;padding:9px 16px;background:transparent;border:1.5px solid var(--accent);color:var(--accent);border-radius:10px;pointer-events:auto;transition:background .15s,color .15s,transform .1s}
+.hm-qp:hover:not(:disabled){background:var(--accent);color:#0b1203}
+.hm-qp.off{background:transparent;border-color:rgba(238,240,234,.2);color:#9aa092;backdrop-filter:none}
+.hm-cnt{text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.hm-cs{position:relative;border-radius:16px;padding:16px;background:#0c0d0a;border:1px solid rgba(238,240,234,.08);min-width:0}
+.hc-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.hc-hd h3{margin:0;display:flex;align-items:center;gap:8px;font:italic 900 19px/1 var(--f-display)}
+.hc-hd h3 svg{width:20px;height:20px;fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round}
+.hc-hd a{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700;color:var(--muted);text-decoration:none}
+.hc-hd a:hover{color:var(--accent)}
+.hc-hd a svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2}
+.hc-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.hc-c{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 10px 14px;border-radius:14px;border:1px solid rgba(238,240,234,.06);background:radial-gradient(80% 60% at 50% 100%,color-mix(in srgb,var(--cc) 22%,transparent),transparent 72%),#10120e;color:var(--fg);cursor:pointer;min-width:0;transition:transform .2s cubic-bezier(.22,1,.36,1),border-color .2s}
+.hc-c:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--cc) 55%,transparent)}
+.hc-c:active{transform:scale(.98)}
+.hc-c:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hc-a{display:grid;place-items:center;width:100%;height:160px}
+.hc-a img,.hc-a svg{width:100%;height:160px;object-fit:contain;transition:transform .35s cubic-bezier(.22,1,.36,1);filter:drop-shadow(0 10px 14px rgba(0,0,0,.55))}
+.hc-c:hover .hc-a img{transform:scale(1.06) rotate(-2deg)}
+.hc-c b{font:italic 900 15px/1.1 var(--f-display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.hc-p{display:inline-flex;align-items:center;gap:5px;font:800 14px var(--f-body);color:var(--accent)}
+#mainnav a.on{background:var(--accent)!important;color:#0b1203!important;box-shadow:0 6px 18px -8px rgba(181,232,83,.7)!important}
+#mainnav a.on .nv-ic{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+#mainnav a.on svg,#mainnav a.on .nv-ic svg{stroke:#0b1203!important;color:#0b1203!important;filter:none!important}
+#mainnav a.on .nv-t{color:#0b1203!important}
+#mainnav a.on .nv-qn{background:rgba(11,18,3,.15)!important;color:#0b1203!important}
+.rail-cm{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;gap:8px;margin-bottom:10px;padding:14px;border-radius:14px;background:linear-gradient(160deg,#151b11,#0c0f0a);border:1px solid rgba(181,232,83,.16)}
+.rail-cm .rc-sl{position:absolute;z-index:-1;top:-40%;right:-18%;width:55%;height:180%;background:linear-gradient(90deg,transparent,rgba(181,232,83,.28) 45%,rgba(181,232,83,.06) 62%,transparent);transform:skewX(-24deg);filter:blur(2px)}
+.rail-cm b{font:italic 900 21px/.95 var(--f-display);letter-spacing:-.01em;color:#fff}
+.rail-cm b em{font-style:inherit;color:var(--accent)}
+.rail-cm span{font-size:12px;line-height:1.4;color:var(--muted)}
+.rc-go{display:flex;align-items:center;justify-content:center;gap:7px;height:36px;border:0;border-radius:10px;background:var(--accent);color:#0b1203;font:800 13px var(--f-body);cursor:pointer;transition:background .15s,transform .1s}
+.rc-go:hover{background:#c4f06a}.rc-go:active{transform:scale(.97)}
+.rc-go svg{width:12px;height:12px;fill:currentColor}
+@media (min-width:1181px){.hm-top{contain:none;overflow:visible}.ht-list{grid-template-rows:repeat(5,auto);flex:0 0 auto}.ht-r{min-height:40px;padding-block:5px}}
+.hm-ft{width:42%}.hm-ft p{-webkit-line-clamp:2}.hm-qp{white-space:nowrap}
+.hm-cs{display:flex;flex-direction:column}.hc-g{flex:1}.hc-c{justify-content:center}
+@media (max-width:640px){.hm-ft{width:56%}.hm-ft p{font-size:12px}}
+@media (max-width:1180px){.hc-g{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:640px){
+  .hm-ban{height:auto;min-height:300px}
+  .hm-modes{grid-template-columns:1fr;overflow:visible;margin-inline:0;padding-inline:0}
+  .hm-m{height:170px}
+  .hm-art{left:40%}
+  .hm-sl{left:40%;width:14.4%}
+  .hm-ft{width:52%}
+  .hc-g{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hc-a,.hc-a img{height:96px}
+}
 </style>
 </head>
 <body>
@@ -4940,6 +5006,7 @@ button.sm-p{cursor:pointer}button.sm-p:hover{background:rgba(255,255,255,.04)}
       <a href="#market" data-v="market"><i class="nv-ic"><svg viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 13v7h14v-7"/></svg></i><span class="nv-t">Площадка</span></a>
     </nav>
     <div class="rail-foot">
+      <div class="rail-cm"><i class="rc-sl" aria-hidden="true"></i><b>Играй<br><em>с нами</em></b><span>Заходи на сервер, качай пропуск, забирай призы</span><button type="button" class="rc-go" data-lbq="public"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Играть</button></div>
       <a class="adm-link own-link" href="#tickets" data-v="tickets" hidden><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4z"/><path d="M14 5v14" stroke-dasharray="2 2"/></svg>Тикеты<span class="cnt" id="tkCnt"></span></a>
       <a class="adm-link" href="#admin" data-v="admin"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 14.1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 3.1V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Админ-панель</a>
       <div class="socials"><button data-s="DS" data-n="Discord" title="Discord">DS</button><button data-s="VK" data-n="VK" title="VK">VK</button><button data-s="TG" data-n="Telegram" title="Telegram">TG</button></div>
@@ -4963,9 +5030,10 @@ button.sm-p{cursor:pointer}button.sm-p:hover{background:rgba(255,255,255,.04)}
       <!-- лобби: режимы слева (режим сервера — по названию, см. MODES), выбранный режим с картами и серверами, внизу игрок и «Найти игру» -->
       <!-- главная: режимы карточками, баннер + топ игроков, цифры проекта, затем сервера выбранного режима -->
       <h1 class="sr-only">TASHER — сервера CS2 Public с рейтингом, кейсами и пропуском</h1>
+      <section class="hm-ban" id="hmBan" aria-roledescription="карусель" aria-label="Главное на сайте"></section>
       <section class="hm-modes" id="hmModes" aria-label="Режимы"></section>
       <div class="hm-mid">
-        <section class="hm-ban" id="hmBan" aria-roledescription="карусель" aria-label="Главное на сайте"></section>
+        <section class="hm-cs" id="hmCs" aria-label="Кейсы"></section>
         <aside class="hm-top" id="hmTop" aria-label="Топ игроков"></aside>
       </div>
       <section class="hm-stats" aria-label="Цифры проекта">
@@ -5825,16 +5893,17 @@ const lbBest=l=>l.filter(s=>s.on!==false&&s.cur<s.max-1).sort((a,b)=>b.cur-a.cur
 function drawLobby(){const box=$("hmModes");if(!box)return;
   const by=k=>SERVERS.filter(s=>modeOf(s).k===k);
   setHTML(box,MODES.map(m=>{const l=by(m.k),live=l.length>0,n=lbOn(l),best=lbBest(l);
-    return`<div class="hm-m${live?"":" soon"}"><i class="hm-art" style="background-image:url(${m.art})" aria-hidden="true"></i>
+    return`<div class="hm-m${live?"":" soon"}"><i class="hm-art" style="background-image:url(${m.art})" aria-hidden="true"></i><i class="hm-sl" aria-hidden="true"></i>
       <a class="hm-sel" href="#public"${live?"":` aria-disabled="true" tabindex="-1"`}><b>${m.n}</b><span class="hm-on">${live?`<i></i>${fmt(n)} в игре`:`<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>скоро`}</span></a>
       ${live?`<span class="hm-cnt" title="${l.length} ${plural(l.length,"сервер","сервера","серверов")}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/></svg>${l.length}</span>`:""}
-      <div class="hm-ft"><p>${esc(m.d)}</p>${live?`<button type="button" class="hm-qp" data-lbq="${m.k}"${best?"":" disabled"}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>${best?"Быстрая игра":"Все сервера заняты"}</button>`:`<span class="hm-qp off">Скоро открытие</span>`}</div></div>`}).join(""));
+      <div class="hm-ft"><p>${esc(m.d)}</p>${live?`<button type="button" class="hm-qp" data-lbq="${m.k}"${best?"":" disabled"}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>${best?"Играть":"Все сервера заняты"}</button>`:`<span class="hm-qp off">Скоро открытие</span>`}</div></div>`}).join(""));
+  try{hmCsDraw()}catch(e){}
   {const live=SERVERS.filter(s=>s.on!==false);const a=$("ssNow"),b=$("ssSrv");if(a)a.textContent=fmt(lbOn(live));if(b)b.textContent=fmt(live.length)}
   try{hmTopDraw()}catch(e){}
 }
 // ---------- главная: баннер-карусель и топ игроков ----------
 const HM_SL=[
-  {t:"Зимний<br>пропуск",d:"Новогодние модели, ножи и легендарное оружие за уровни. Каждый матч приближает награду.",b:"Открыть пропуск",h:"pass",img:"img/home/pass.webp?v=5",wide:1},
+  {t:"Зимний<br>пропуск",d:"Новогодние модели, ножи и легендарное оружие за уровни. Каждый матч приближает награду.",b:"Открыть пропуск",h:"pass",img:"img/home/pass.webp?v=6",wide:1},
   {t:"Модели<br>оружия",d:"Аниме-скины на калаш, пистолеты и ножи. Видно всем на сервере.",b:"В магазин",h:"shop",tab:"models",img:"img/home/models.webp?v=1",wide:1},
   {t:"Кейсы",d:"Скины за TasherCoins: открывай, апгрейдь, продавай на площадке.",b:"К кейсам",h:"skins",img:"img/home/cases.webp?v=3",wide:1},
   {t:"Рейтинг<br>месяца",d:"Топ-3 месяца забирают призы. Очки за фраги, помощь и хедшоты.",b:"Смотреть рейтинг",h:"stats",img:"img/home/rating.webp?v=1",wide:1}
@@ -5846,7 +5915,7 @@ function hmLoad(el){el.querySelectorAll(".hb-s").forEach((x,i)=>{if(hmNear(i)&&!
 // анимации на сайте не отключаем даже при выключенных эффектах в системе (так попросил владелец): все движения мягкие
 const hmRM=()=>false;
 function hmBanDraw(){const el=$("hmBan");if(!el)return;
-  el.innerHTML=HM_SL.map((x,i)=>`<div class="hb-s${i===hmI?" on":""}${x.wide?" wide":""}" role="group" aria-roledescription="слайд" aria-label="${i+1} из ${HM_SL.length}"${i===hmI?"":" aria-hidden=\"true\""}${hmNear(i)?` style="--bi:url(${x.img})"`:""}>${x.art?`<i class="hb-art" style="background-image:url(${x.art})" aria-hidden="true"></i>`:""}<div class="hb-tx"><h2>${x.t}</h2><p>${x.d}</p><a class="hb-go" href="#${x.h}" data-hgo="${x.h}"${x.tab?` data-tab="${x.tab}"`:""}${i===hmI?"":" tabindex=\"-1\""}>${x.b}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div></div>`).join("")
+  el.innerHTML=HM_SL.map((x,i)=>`<div class="hb-s${i===hmI?" on":""}${x.wide?" wide":""}" role="group" aria-roledescription="слайд" aria-label="${i+1} из ${HM_SL.length}"${i===hmI?"":" aria-hidden=\"true\""}${hmNear(i)?` style="--bi:url(${x.img})"`:""}>${x.art?`<i class="hb-art" style="background-image:url(${x.art})" aria-hidden="true"></i>`:""}<div class="hb-tx"><h2>${x.t.replace(/<br>([\s\S]*)$/,"<br><em>$1</em>")}</h2><p>${x.d}</p><a class="hb-go" href="#${x.h}" data-hgo="${x.h}"${x.tab?` data-tab="${x.tab}"`:""}${i===hmI?"":" tabindex=\"-1\""}>${x.b}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div></div>`).join("")
     +`<div class="hb-nav"><button type="button" class="hb-ar" data-hb="-1" aria-label="Предыдущий слайд"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><span class="hb-dots">${HM_SL.map((_,i)=>`<i class="${i===hmI?"on":""}"></i>`).join("")}</span><button type="button" class="hb-ar" data-hb="1" aria-label="Следующий слайд"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>`}
 let hmPrevT=0;
 function hmGo(d){const old=hmI;hmI=(hmI+d+HM_SL.length)%HM_SL.length;const el=$("hmBan");if(!el||old===hmI)return;
@@ -5860,6 +5929,12 @@ function hmAuto(){if(hmT)return;hmT=1;const el=$("hmBan");if(!el)return;el.addEv
   setInterval(()=>{if(!hmRM()||document.hidden||curView!=="play"||el.matches(":hover,:focus-within"))return;hmGo(1)},7000)}
 document.addEventListener("click",e=>{if(e.target.closest(".hm-sel[aria-disabled]")){e.preventDefault();return}const a=e.target.closest("[data-hb]");if(a){hmGo(+a.dataset.hb);return}
   const g=e.target.closest("[data-hgo]");if(g){e.preventDefault();if(g.dataset.tab)shopTab=g.dataset.tab;go(g.dataset.hgo)}});
+// кейсы на главной: четыре самых эффектных по обложке (разные цвета), клик открывает страницу кейса
+const HM_CS=["cblackpearl","cfade","croyal","ctigertooth"];
+function hmCsDraw(){const el=$("hmCs");if(!el||typeof CASES==="undefined")return;let l=HM_CS.map(k=>CASES.findIndex(c=>c.k===k)).filter(i=>i>=0).map(i=>[CASES[i],i]);if(l.length<4)l=CASES.map((c,i)=>[c,i]).filter(([c])=>c.sec!=="chance").slice(0,4);
+  el.innerHTML=`<div class="hc-hd"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-4 9 4v9l-9 4-9-4zM3 8l9 4 9-4M12 12v9"/></svg>Кейсы</h3><a href="#skins" data-hgo="skins">Все кейсы<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>
+  <div class="hc-g">${l.map(([c,i])=>`<button type="button" class="hc-c" style="--cc:${c.c}" data-hcs="${i}"><span class="hc-a">${caseArt(c)}</span><b>${esc(c.n)}</b><span class="hc-p">${c.p?`${fmt(c.p)}${TKI}`:"Бесплатно"}</span></button>`).join("")}</div>`}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-hcs]");if(b)openCasePage(+b.dataset.hcs)});
 let hmTopM="month";
 const hmAv=p=>{const a=cosAvInner(p.n)||(/^https:\/\//.test(p.av||"")?`<img src="${esc(p.av)}" alt="" referrerpolicy="no-referrer" loading="lazy" data-i="${ini(p.n)}" onerror="this.replaceWith(this.dataset.i)">`:"");return`<i class="av${a?" hasav":""}" style="background:${p.c}">${a||ini(p.n)}</i>`};
 function hmTopDraw(){const el=$("hmTop");if(!el)return;let l=[],val;
