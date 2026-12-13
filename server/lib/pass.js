@@ -12,36 +12,37 @@ const XP = { kill: 10, killBot: 2, hs: 3, assist: 5, plant: 10, defuse: 15, roun
 const XP_QUEST = { easy: 150, medium: 300, hard: 500, all: 300, week: 800 };
 const MSK = 3 * 3600e3;
 const SEASONS = [
-  { id: "s1", n: "Сезон 1 · Зима", from: Date.UTC(2026, 10, 19, 21), to: Date.UTC(2027, 0, 31, 21) }, // 20.11.2026 00:00 — 01.02.2027 00:00 МСК
+  { id: "s1", n: "Зимний фронт", from: Date.UTC(2026, 10, 19, 21), to: Date.UTC(2027, 0, 31, 21) }, // 20.11.2026 00:00 — 01.02.2027 00:00 МСК
 ];
 const mskDay = t => new Date(t + MSK).toISOString().slice(0, 10);
 
 // награды по уровням: t — tk | case | cos | status | boost (k: tk2 — ×2 TasherCoins за игру, xp2 — ×2 опыт пропуска; h — часов)
-// Бесплатная ветка — кейсы подешевле, обычное оформление из магазина и VIP на 3 дня в конце; премиум — дорогие кейсы,
-// все эксклюзивы сезона (Winter Ops)
-// (ножи, перчатки, Prime/«цветные» люксы) и немного статусов (ELITE/LEGEND на 3 дня, KING на 7). Все кейсы — из server/data/cases.json,
-// оформление — из cosmetics.json; уже купленное оформление конвертируется в TasherCoins через give().
+// Обновление 13.12.2026: на каждом чётном уровне в обеих ветках кейс, кейсы дорожают к 50 уровню; TasherCoins — только
+// на нечётных уровнях без другой награды и меньше, чем раньше. Модели персонажей и оружия — на 14 дней.
+// Награды переносились только на более высокие уровни: кто уже забрал уровень, ничего не теряет.
+// Все кейсы — из server/data/cases.json, оформление — из cosmetics.json; уже купленное оформление конвертируется в TasherCoins через give().
+const MODEL_DAYS = 14;
 function rewards() {
   const C = k => ({ t: "case", k }), O = (id, d) => (d ? { t: "cos", id, d } : { t: "cos", id }), S = (tier, d) => ({ t: "status", tier, d }), B = (k, h) => ({ t: "boost", k, h });
-  // Обычная ветка: в основном TasherCoins, редкие недорогие кейсы и оформление, VIP на 3 дня в конце.
-  const FREE = {
-    3: O("nk_2"), 5: C("pistol"), 6: B("xp2", 24), 10: O("sm_0"), 12: C("cblackandwhite"), 15: C("cgreen"), 16: B("tk2", 24), 20: C("pistol"), 23: O("tc_1"),
-    25: B("tk2", 48), 28: C("cblue"), 30: O("tr_4"), 35: C("cblue"), 38: O("pt_lime"), 40: C("pistol"), 42: B("xp2", 24), 45: C("cgreen"), 48: C("forb"), 49: S("ELITE", 3),
-    // оружие: эпический AK на 7 дней (танцы убраны 09.12.2026 — на их уровнях TasherCoins)
-    33: O("wm_aklaffey", 7),
-  };
-  // Премиум: модель «Санта» на 30 дней уже на 5 уровне, эксклюзивы Winter Ops, несколько сильных кейсов, статусы.
-  const PREM = {
-    2: C("fire"), 5: O("md_santa", 7), 6: B("xp2", 48), 8: C("sniper"), 10: C("tasher"), 12: C("cvanilla"), 13: O("tr_neon"), 15: S("ELITE", 3), 18: O("tr_wops"), 20: C("cpremium1"),
-    22: O("nk_wops"), 24: O("pt_aurora"), 25: C("knife"), 27: C("ccasehardened"), 28: O("tc_flame"), 30: C("cpremium3"), 32: O("kl_storm"), 33: O("sm_wops"), 35: S("LEGEND", 3), 37: O("bg_i_wops"),
-    38: O("tc_wops"), 40: C("cpremium5"), 42: C("cdoppler"), 43: O("sm_rainbow"), 45: C("gloves"), 46: O("fr_wops"), 48: O("fr_winter"), 49: S("KING", 7),
-    // оружие: легендарные AK и нож на 7 дней (танцы убраны 09.12.2026 — на их уровнях TasherCoins)
-    44: O("wm_akhina", 7), 36: O("wm_bayonetice", 7),
-  };
+  const M = id => O(id, MODEL_DAYS);
+  // кейсы чётных уровней 2, 4 … 50 — по возрастанию цены
+  const FREE_CASES = ["pistol", "pistol", "cblackandwhite", "cblackandwhite", "cgreen", "cgreen", "cblue", "cblue", "cagents", "forb", "forb", "cyellow", "secret",
+    "desert", "cred", "fire", "fire", "tasher", "cpremium1", "sniper", "cpremium2", "cvanilla", "cdamascussteel", "cultraviolet", "knife"];
+  const PREM_CASES = ["fire", "tasher", "cpremium1", "sniper", "cpremium2", "cvanilla", "cdamascussteel", "cultraviolet", "cpremium3", "ctigertooth", "knife", "ccasehardened", "ccrimsonweb",
+    "cpremium4", "cfade", "cdoppler", "clore", "cpremium5", "cluxurygloves", "gloves", "gloves", "king", "king", "king", "csapphire"];
+  // нечётные уровни: оформление, бусты, статусы, модели
+  const FREE = { 3: [O("nk_2")], 7: [B("xp2", 24)], 11: [O("sm_0")], 17: [B("tk2", 24)], 23: [O("tc_1")], 25: [B("tk2", 48)], 31: [O("tr_4")], 33: [M("wm_aklaffey")], 39: [O("pt_lime")], 43: [B("xp2", 24)], 49: [S("ELITE", 3)] };
+  const PREM = { 5: [M("md_santa")], 7: [B("xp2", 48)], 13: [O("tr_neon")], 15: [S("ELITE", 3)], 19: [O("tr_wops")], 23: [O("nk_wops")], 25: [O("pt_aurora")], 29: [O("tc_flame")],
+    33: [O("kl_storm"), O("sm_wops")], 35: [S("LEGEND", 3)], 37: [O("bg_i_wops"), M("wm_bayonetice")], 39: [O("tc_wops")], 43: [O("sm_rainbow")], 45: [M("wm_akhina")], 47: [O("fr_wops")], 49: [S("KING", 7), O("fr_winter")] };
   const free = [], prem = [];
   for (let lv = 1; lv <= LEVELS; lv++) {
-    free.push(lv === 50 ? [O("md_jokechrist", 7)] : [FREE[lv] || { t: "tk", v: 100 + 10 * lv }]);
-    prem.push(lv === 50 ? [O("md_mikuxmas", 7)] : [PREM[lv] || { t: "tk", v: 200 + 20 * lv }]);
+    if (lv % 2 === 0) {
+      free.push([C(FREE_CASES[lv / 2 - 1]), ...(lv === 50 ? [M("md_jokechrist")] : [])]);
+      prem.push([C(PREM_CASES[lv / 2 - 1]), ...(lv === 50 ? [M("md_mikuxmas")] : [])]);
+    } else {
+      free.push(FREE[lv] || [{ t: "tk", v: 50 + 5 * lv }]);
+      prem.push(PREM[lv] || [{ t: "tk", v: 100 + 10 * lv }]);
+    }
   }
   return { free, prem };
 }

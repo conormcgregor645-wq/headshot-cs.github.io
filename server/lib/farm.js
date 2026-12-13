@@ -10,16 +10,16 @@
 
 // w — потребление, Вт (как у настоящих карт)
 const GPUS = [
-  // баланс декабрь 2026: топовые карты больше не дают кратно больше — разница между картами мягче
+  // баланс 13.12.2026: GTX 1660 убрана (у кого была — заменена на RTX 3060), место в стойке на добычу больше не влияет,
+  // поэтому добыча карт ниже: полная стойка 8 × RTX 5090 даёт 24 в час, как раньше
   { k: "gt1030", n: "GT 1030", rate: 0.8, p: 300, w: 30 },
-  { k: "gtx1660", n: "GTX 1660", rate: 1.4, p: 800, w: 120 },
-  { k: "rtx3060", n: "RTX 3060", rate: 2.2, p: 1500, w: 170 },
-  { k: "rtx3080", n: "RTX 3080", rate: 3, p: 3000, w: 320 },
-  { k: "rtx4090", n: "RTX 4090", rate: 3.8, p: 6000, w: 450 },
-  { k: "rtx5090", n: "RTX 5090", rate: 4.5, p: 12000, w: 575 },
+  { k: "rtx3060", n: "RTX 3060", rate: 1.6, p: 1500, w: 170 },
+  { k: "rtx3080", n: "RTX 3080", rate: 2.2, p: 3000, w: 320 },
+  { k: "rtx4090", n: "RTX 4090", rate: 2.7, p: 6000, w: 450 },
+  { k: "rtx5090", n: "RTX 5090", rate: 3, p: 12000, w: 575 },
 ];
-// каждая следующая карта в стойке добывает меньше (карты считаются от самой мощной): 100%, 90%, 80%…
-const POS_MULT = [1, 0.9, 0.8, 0.7, 0.6, 0.5, 0.45, 0.4];
+// место в стойке на добычу не влияет: каждая карта добывает полностью
+const POS_MULT = [1];
 // разгон одной карты: больше добыча, быстрее износ, больше ватт
 const OC_RATE = 1.25, OC_WEAR = 2, OC_WATT = 1.3;
 // блоки питания: уровень 0 стоит у всех, следующие — за Хэши
@@ -74,7 +74,7 @@ const seedOf = s => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7)
 const tasksFor = day => ["easy", "medium", "hard"].map((lv, i) => { const pool = TASKS[lv]; return { ...pool[(seedOf(day) >> (i * 3)) % pool.length], lv, rew: TASK_REW[lv] }; });
 const cardRate = g => GPU.get(g.model).rate * (g.oc ? OC_RATE : 1);
 // добыча всей стойки в час: карты по убыванию, каждая следующая с меньшим множителем
-const rackRate = list => list.map(cardRate).sort((a, b) => b - a).reduce((s, r, i) => s + r * (POS_MULT[i] ?? POS_MULT[POS_MULT.length - 1]), 0);
+const rackRate = list => list.reduce((s, g) => s + cardRate(g), 0);
 const cardWatt = g => Math.round(GPU.get(g.model).w * (g.oc ? OC_WATT : 1));
 
 function makeFarm({ db, tx, addMoney, bad, giveCos = () => {}, ownsCos = () => false, addGrant = () => {}, giveModel = () => {}, now = Date.now }) {
@@ -111,6 +111,8 @@ function makeFarm({ db, tx, addMoney, bad, giveCos = () => {}, ownsCos = () => f
     return { list, all: TASK_ALL, allDone: !!(sid && row.get(sid, day, "all")) };
   }
 
+  // GTX 1660 убрана из магазина: у кого она стояла, получают RTX 3060 с тем же износом (бесплатно)
+  try { db.prepare("UPDATE farm_gpu SET model='rtx3060' WHERE model='gtx1660'").run(); } catch (e) { /* таблиц ещё нет */ }
   // старые фермы: если карты уже не влезают в блок питания — бесплатно ставим нужный блок, а если и максимального мало — снимаем разгон
   (function fixPower() {
     try {
@@ -165,14 +167,12 @@ function makeFarm({ db, tx, addMoney, bad, giveCos = () => {}, ownsCos = () => f
     const dayH = f.day === mskDay(t) ? f.day_h : 0;
     const list = sid ? gpus(sid) : [];
     // место карты в стойке → множитель (сломанные не считаются)
-    const posOf = new Map(list.filter(g => g.used < LIFE_H && GPU.has(g.model)).sort((a, b) => cardRate(b) - cardRate(a)).map((g, i) => [g.id, POS_MULT[i] ?? POS_MULT[POS_MULT.length - 1]]));
     return {
       hash: Math.floor(f.hash * 10) / 10, slots: f.slots, maxSlots: MAX_SLOTS, cool: !!f.cool, dayH: Math.floor(dayH * 10) / 10, cap: DAY_CAP,
       mining: !!f.last_mine && t - f.last_mine < 3 * 60e3,
       rate: r2(rackRate(list.filter(g => g.used < LIFE_H && GPU.has(g.model))) * ((f.boost_until || 0) > t ? BOOST_MULT : 1)),
       boostUntil: (f.boost_until || 0) > t ? f.boost_until : 0,
-      gpus: list.filter(g => GPU.has(g.model)).map(g => ({ id: g.id, k: g.model, used: r2(g.used), broken: g.used >= LIFE_H, repair: g.used > 0 ? repairCost(g) : 0, sell: sellPrice(g), oc: !!g.oc, w: cardWatt(g), rate: r2(cardRate(g)), pos: posOf.get(g.id) || 0, eff: r2(cardRate(g) * (posOf.get(g.id) || 0)) })),
-      posMult: POS_MULT,
+      gpus: list.filter(g => GPU.has(g.model)).map(g => ({ id: g.id, k: g.model, used: r2(g.used), broken: g.used >= LIFE_H, repair: g.used > 0 ? repairCost(g) : 0, sell: sellPrice(g), oc: !!g.oc, w: cardWatt(g), rate: r2(cardRate(g)), pos: 1, eff: r2(cardRate(g)) })),
       power: { used: load(list), cap: cap(f), lv: f.psu || 0, levels: PSU.map(p => p.w), next: (f.psu || 0) < PSU.length - 1 ? PSU[(f.psu || 0) + 1] : null },
       oc: { rate: OC_RATE, wear: OC_WEAR, watt: OC_WATT },
       tasks: tasks(sid, t),
