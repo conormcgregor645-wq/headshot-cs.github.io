@@ -5589,6 +5589,59 @@ main:has(#v-pass:not([hidden])) .ny-garland{z-index:7}
 .ctx-main .cb-c::before,.ctx-main .cb-c::after{display:none}
 .ctx-main .cb-c.on .cb-it{border-color:color-mix(in srgb,var(--rc) 55%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--rc) 10%,transparent),rgba(255,255,255,.02))}
 .cb-c.cbn .cb-h svg{display:none}.cb-c.cbn .cb-h{font-size:12px;overflow:visible}
+/* ===== Крипторынок: одна сетка, карточки одной высоты ===== */
+.fmx-grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))!important;gap:16px!important;margin-top:4px}
+.fmx-grid .fmk-it{position:relative;display:flex;flex-direction:column;border-radius:16px;overflow:hidden;border:0;background:linear-gradient(180deg,#0f1a1c,#0c0f0b 60%);box-shadow:inset 0 0 0 1px rgba(61,224,255,.18);transition:transform .2s cubic-bezier(.23,1,.32,1),box-shadow .2s}
+.fmx-grid .fmk-it:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1.5px rgba(61,224,255,.55),0 16px 34px -18px rgba(61,224,255,.6)}
+.fmx-grid .fmk-pv{height:170px;display:grid;place-items:center;position:relative;isolation:isolate;background:radial-gradient(55% 60% at 50% 55%,rgba(61,224,255,.16),transparent 70%)}
+.fmx-grid .fmk-pv::after{content:"";position:absolute;left:50%;bottom:16px;width:58%;height:16px;transform:translateX(-50%);z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(61,224,255,.35),transparent)}
+.fmx-grid .fmk-wm .fmk-pv{height:170px;padding:0}
+.fmx-grid .fmk-wm .fmk-pv img{height:100%;width:100%;object-fit:cover}
+.fmx-grid .fmk-tx{flex:1;padding:14px 16px 4px;border-top:1px solid rgba(61,224,255,.14)}
+.fmx-grid .fmk-cat{display:inline-block;margin-bottom:6px;padding:3px 8px;border-radius:6px;background:rgba(61,224,255,.1);font-size:11px;font-weight:800;color:#3de0ff}
+.fmx-grid .fmk-tx b{display:block;font:900 18px/1.15 var(--f-display);font-style:italic;color:#fff}
+.fmx-grid .fmk-tx small{display:block;margin-top:4px;font-size:13px;line-height:1.4;color:#8ea3b5}
+.fmx-grid .fmk-ft{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px 16px}
+.fmx-grid .fmk-pr,.fmx-grid .fmk-st{font:900 20px/1 var(--f-display);color:#3de0ff;display:inline-flex;align-items:center;gap:5px}
+.fmx-grid .fmk-st.on{color:#b5e853;font-size:14px}
+.fmx-grid .fmk-b{height:40px;padding:0 20px;border-radius:99px;border:0;background:#3de0ff;color:#04161b;font:900 14px/1 var(--f-display);text-transform:uppercase;cursor:pointer;box-shadow:0 8px 20px -8px rgba(61,224,255,.7)}
+.fmx-grid .fmk-b.ghost{background:none;color:#3de0ff;box-shadow:inset 0 0 0 1.5px #3de0ff}
+.fmx-grid .fmk-b[data-poor]{opacity:1;background:none!important;color:#3de0ff!important;box-shadow:inset 0 0 0 1.5px rgba(61,224,255,.5)!important}
+/* ===== Топ майнеров ===== */
+.fmt-sw2{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 26px}
+.fmt-sw2 button{height:40px;padding:0 20px;border-radius:99px;border:1px solid rgba(255,255,255,.16);background:none;cursor:pointer;font:900 14px/1 var(--f-display);text-transform:uppercase;color:#dfe9f2}
+.fmt-sw2 button[aria-pressed="true"]{background:#3de0ff;border-color:#3de0ff;color:#04161b}
+.fmt-sw2 span{margin-left:auto;font-size:13px;color:#8ea3b5}
+.fmx-pod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:end;max-width:900px;margin:30px auto 26px}
+.fmx-pod .fmt-pod{position:relative;display:grid;justify-items:center;gap:6px;padding:52px 14px 20px;border-radius:18px;text-align:center;background:linear-gradient(180deg,color-mix(in srgb,var(--pc) 16%,#0f120d),#0c0e0a);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--pc) 55%,transparent);border:0}
+.fmx-pod .p1{--pc:#f5c451;padding-top:64px;min-height:260px;box-shadow:inset 0 0 0 2px #f5c451,0 0 40px -12px rgba(245,196,81,.6)}
+.fmx-pod .p2{--pc:#c9d3df;min-height:220px}.fmx-pod .p3{--pc:#d98a5f;min-height:200px}
+.fmx-pod .fmt-av{position:absolute;top:-36px;width:72px;height:72px;font-size:26px;box-shadow:0 0 0 4px #0b0d09,0 0 0 6px var(--pc)}
+.fmx-pod .p1 .fmt-av{width:88px;height:88px;top:-44px}
+.fmt-cr{position:absolute;top:-74px;width:40px;height:30px;fill:#f5c451;filter:drop-shadow(0 4px 10px rgba(245,196,81,.6))}
+.fmx-pod .fmt-n{font:900 34px/1 var(--f-display);font-style:italic;color:var(--pc)}
+.fmx-pod b{font:900 17px/1.15 var(--f-display);color:#fff;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fmx-pod .fmt-h{font:900 24px/1 var(--f-display);color:#3de0ff;display:inline-flex;align-items:center;gap:5px}
+.fmx-pod em{font-style:normal;font-size:12px;font-weight:800;color:var(--pc);display:inline-flex;align-items:center;gap:4px}
+.fmx-pod .me{box-shadow:inset 0 0 0 2px #b5e853}
+.fmt-av{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;overflow:hidden;font:900 15px/1 var(--f-display);font-style:normal;color:#fff;background:var(--ac)}
+.fmt-av img{width:100%;height:100%;object-fit:cover}
+.fmt-list{list-style:none;margin:0 auto;padding:0;max-width:900px;display:grid;gap:8px}
+.fmt-list li{display:grid;grid-template-columns:40px auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:12px 16px;border-radius:14px;background:#0e110c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.fmt-list li.me{box-shadow:inset 0 0 0 1.5px #b5e853;background:rgba(181,232,83,.06)}
+.fmt-list .fmt-pl{font:900 20px/1 var(--f-display);color:#8ea3b5;text-align:center}
+.fmt-list li.p1 .fmt-pl{color:#f5c451}.fmt-list li.p2 .fmt-pl{color:#c9d3df}.fmt-list li.p3 .fmt-pl{color:#d98a5f}
+.fmt-tg{display:grid;place-items:center;min-width:48px;height:32px;padding:0 6px;border-radius:8px;font:900 12px/1 var(--f-display);font-style:normal;color:#fff;background:color-mix(in srgb,var(--cc) 35%,#0e110c);box-shadow:inset 0 0 0 1px var(--cc)}
+.fmt-nm{display:grid;gap:6px;min-width:0}
+.fmt-nm b{font-size:15px;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fmt-nm b em{font-style:normal;font-size:12px;color:#b5e853;margin-left:6px}
+.fmt-nm small{font-size:12px;color:#8ea3b5}
+.fmt-bar{display:block;height:5px;border-radius:99px;background:rgba(255,255,255,.06);overflow:hidden}
+.fmt-bar i{display:block;width:var(--w);height:100%;border-radius:inherit;background:linear-gradient(90deg,#3de0ff,#b5e853)}
+.fmt-list .fmt-h{font:900 18px/1 var(--f-display);color:#3de0ff;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.fmt-you{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;max-width:900px;margin:16px auto 0;padding:16px 20px;border-radius:14px;background:rgba(61,224,255,.06);box-shadow:inset 0 0 0 1px rgba(61,224,255,.3)}
+.fmt-you span{font-weight:800;color:#dfe9f2}.fmt-you b{display:inline-flex;align-items:center;gap:5px;font:900 22px/1 var(--f-display);color:#3de0ff}.fmt-you small{color:#8ea3b5;font-size:13px}
+@media (max-width:640px){.fmx-pod{gap:8px;margin-top:40px}.fmx-pod .fmt-pod{padding:44px 6px 14px}.fmx-pod .fmt-av{width:54px;height:54px;top:-28px}.fmx-pod .p1 .fmt-av{width:64px;height:64px;top:-32px}.fmt-cr{top:-58px}.fmx-pod b{font-size:13px}.fmx-pod .fmt-h{font-size:17px}.fmx-pod em{font-size:10px}.fmt-list li{gap:10px;padding:10px 12px}.fmt-sw2 span{margin-left:0;width:100%}.fmx-grid{grid-template-columns:1fr!important}}
 </style>
 </head>
 <body>
@@ -7765,20 +7818,22 @@ function fmTasksHtml(f,where){const T=f&&f.tasks;if(!T)return"";const g=!(f.gpus
    ${where==="quests"?`<p class="qx-wn">Все три задания фермы за день — ещё +${T.all}${HSI}${T.allDone&&logged?" (уже получено)":""}.</p>`:T.allDone&&logged?'<p class="fm-note">Все задания фермы на сегодня выполнены. Новые — в полночь по Москве.</p>':""}</section>`}
 const fmCat=k=>FM&&FM.catalog.find(g=>g.k===k);
 function fmGpu(k){const c=fmCat(k);return`<div class="fm-gpu" style="--gc:${FM_C[k]}"><img src="img/farm/${k}.webp?v=2" alt="${c?c.n:""}" loading="lazy" decoding="async" width="768" height="512"></div>`}
-function fmTop(f){const L=FMTOP?FMTOP.list:null,aw=FMTOP?FMTOP.awards:[500,300,150],me=r=>logged&&r.sid===ME.steamid?" me":"";
-  const sw=`<div class="seg fmt-sw" role="group" aria-label="Чей топ"><button type="button" data-fmtm="p" aria-pressed="${fmTopM==="p"}">Игроки</button><button type="button" data-fmtm="c" aria-pressed="${fmTopM==="c"}">Кланы</button></div>`;
+function fmAv(r){const p=typeof P==="function"?P(r.n):null,c=(p&&p.c)||"#3de0ff";let im="";try{im=cosAvInner(r.n)}catch(_){}return`<i class="fmt-av" style="--ac:${c}">${im||esc(ini(r.n||"?"))}</i>`}
+function fmTop(f){const L=FMTOP?FMTOP.list:null,aw=FMTOP?FMTOP.awards:[500,300,150],isMe=r=>logged&&r.sid===ME.steamid,me=r=>isMe(r)?" me":"";
+  const sw=`<div class="fmt-sw2" role="group" aria-label="Чей топ"><button type="button" data-fmtm="p" aria-pressed="${fmTopM==="p"}">Игроки</button><button type="button" data-fmtm="c" aria-pressed="${fmTopM==="c"}">Кланы</button><span>Награды топ-3 — 1-го числа</span></div>`;
   if(!L)return sw+'<p class="fm-note">Загружаю…</p>';
-  if(fmTopM==="c"){const C=FMTOP.clans||[],ca=FMTOP.clanAwards||[15000,10000,5000],my=FMTOP.myClan;
-    return sw+(C.length?`<ol class="fmt-clans">${C.map(c=>`<li class="${my&&c.id===my?"me":""}${c.place<=3?" p"+c.place:""}" style="--cc:${/^#[0-9a-f]{6}$/i.test(c.color||"")?c.color:"#3de0ff"}"><span class="fmt-pl">${c.place}</span>
-      <div class="fmt-cn"><b><i class="fmt-tag">${esc(c.tag)}</i>${esc(c.name)}</b><small>${c.n} ${plural(c.n,"майнер","майнера","майнеров")}${c.place<=3?` · приз ${fmt(ca[c.place-1])}${TKI}`:""}</small></div><span class="fmt-h">${fmH(c.h)}${HSI}</span></li>`).join("")}</ol>`
+  if(fmTopM==="c"){const C=FMTOP.clans||[],ca=FMTOP.clanAwards||[15000,10000,5000],my=FMTOP.myClan,mx=C.length?C[0].h:1;
+    return sw+(C.length?`<ol class="fmt-list">${C.map(c=>`<li class="${my&&c.id===my?"me":""}${c.place<=3?" p"+c.place:""}" style="--cc:${/^#[0-9a-f]{6}$/i.test(c.color||"")?c.color:"#3de0ff"};--w:${Math.max(3,c.h/mx*100)}%"><span class="fmt-pl">${c.place}</span><i class="fmt-tg">${esc(c.tag)}</i>
+      <div class="fmt-nm"><b>${esc(c.name)}</b><small>${c.n} ${plural(c.n,"майнер","майнера","майнеров")}${c.place<=3?` · приз ${fmt(ca[c.place-1])}${TKI}`:""}</small><span class="fmt-bar"><i></i></span></div><span class="fmt-h">${fmH(c.h)}${HSI}</span></li>`).join("")}</ol>`
       :`<div class="fmt-empty"><b>Кланы в этом месяце ещё не майнили</b><span>Хэши участников клана складываются в общий пул.</span></div>`)+
       `<p class="fm-note">Хэши участников клана за месяц складываются. Топ-3 клана 1-го числа получают ${ca.map(fmt).join(" / ")}${TKI}: приз делится поровну между теми, кто майнил.${my?"":" Ты пока не в клане — <a href=\"#clans\" data-v=\"clans\">найти клан</a>."}</p>`}
   if(!L.length)return sw+`<div class="fmt-empty"><b>В этом месяце ещё никто не майнил</b><span>Поставь карту и заходи на сервер — первое место свободно.</span></div>`;
   const pod=[L[1],L[0],L[2]].map((r,k)=>{const pl=[2,1,3][k];if(!r)return`<div class="fmt-pod p${pl} none"></div>`;
-    return`<div class="fmt-pod p${pl}${me(r)}"><span class="fmt-n">${pl}</span><b>${esc(r.n)}</b><span class="fmt-h">${fmH(r.h)}${HSI}</span><em>+${fmt(aw[pl-1])}${HSI}</em></div>`}).join("");
-  return sw+`<section class="fmt-podium">${pod}</section>
-   ${L.length>3?`<ol class="fmt-rows" start="4">${L.slice(3).map(r=>`<li class="${me(r)}"><span>${r.place}</span><b>${esc(r.n)}</b><span class="fmt-h">${fmH(r.h)}${HSI}</span></li>`).join("")}</ol>`:""}
-   <p class="fm-note">Награды топ-3 приходят 1-го числа. Ты в этом месяце: <b>${fmH(f.month||0)}${HSI}</b></p>`}
+    return`<div class="fmt-pod p${pl}${me(r)}">${pl===1?'<svg class="fmt-cr" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg>':""}${fmAv(r)}<span class="fmt-n">${pl}</span><b>${esc(r.n)}</b><span class="fmt-h">${fmH(r.h)}${HSI}</span><em>Награда +${fmt(aw[pl-1])}${HSI}</em></div>`}).join("");
+  const mx=L[0].h||1,mine=logged?L.find(isMe):null;
+  return sw+`<section class="fmt-podium fmx-pod">${pod}</section>
+   ${L.length>3?`<ol class="fmt-list">${L.slice(3).map(r=>`<li class="${me(r)}" style="--w:${Math.max(3,r.h/mx*100)}%"><span class="fmt-pl">${r.place}</span>${fmAv(r)}<div class="fmt-nm"><b>${esc(r.n)}${isMe(r)?" <em>это ты</em>":""}</b><span class="fmt-bar"><i></i></span></div><span class="fmt-h">${fmH(r.h)}${HSI}</span></li>`).join("")}</ol>`:""}
+   ${logged&&!mine?`<div class="fmt-you"><span>Ты в этом месяце</span><b>${fmH(f.month||0)}${HSI}</b><small>${L.length>=10?`до 10-го места: ${fmH(Math.max(0,L[L.length-1].h-(f.month||0)))} Хэш`:"попади в топ — майни на сервере"}</small></div>`:""}`}
 function fmAdmHtml(){const a=FMADM;if(!a)return'<div class="fm-note">Открой, чтобы загрузить…</div>';const n=k=>(fmCat(k)||{n:k}).n;
   return`<div class="fma-g"><div><small>Ферм</small><b>${fmt(a.farms)}</b></div><div><small>Майнили за неделю</small><b>${fmt(a.activeWeek)}</b></div><div><small>Стартовых карт</small><b>${fmt(a.starters)}</b></div><div><small>Намайнено всего</small><b>${fmt(a.minedTotal)}${HSI}</b></div><div><small>За месяц</small><b>${fmt(a.minedMonth)}${HSI}</b></div><div><small>Лежит на балансах</small><b>${fmt(a.onBalances)}${HSI}</b></div><div><small>Потрачено Хэшей</small><b>${fmt(a.hashSpent)}${HSI}</b></div><div><small>ТК на ферму всего</small><b>${fmt(a.tkSpent)}${TKI}</b></div><div><small>ТК за неделю</small><b>${fmt(a.tkWeek)}${TKI}</b></div><div><small>Вся сеть за неделю</small><b>${fmH(a.week||0)}${HSI}</b></div><div><small>Карт в разгоне</small><b>${fmt(a.oc||0)}</b></div><div><small>Заданий фермы сегодня</small><b>${fmt(a.tasksToday||0)}</b></div></div>
    <div class="fma-l"><div><b>Карты</b>${a.gpus.map(g=>`<span>${n(g.k)}: ${g.n}${g.broken?` (сломано ${g.broken})`:""}</span>`).join("")||"<span>нет</span>"}</div>${a.psu?`<div><b>Блоки питания</b>${a.psu.map(x=>`<span>${x.w} Вт: ${x.n}</span>`).join("")}</div>`:""}<div><b>Крипторынок</b>${a.market.map(m=>`<span>${esc(((FM&&FM.shop||[]).find(s=>s.k===m.k)||{n:m.k}).n)}: ${m.n}</span>`).join("")||"<span>покупок нет</span>"}</div></div>`}
@@ -7803,10 +7858,9 @@ function fmMarket(f){const me=logged?ME.n:"Player";
     return`<article class="fmk-it k-${x.k}${x.own?" own":""}"><div class="fmk-pv">${pv[x.k]||""}</div>
       <div class="fmk-tx"><span class="fmk-cat">${CAT[x.k]||""}</span><b>${esc(ttl(x))}</b><small>${DSC[x.k]||""}</small></div>
       <div class="fmk-ft">${st}${btn}</div></article>`};
-  return`<h2 class="fmk-h">Оформление</h2><section class="fmk-grid">${f.shop.filter(x=>x.t==="cos").map(card).join("")}</section>
-   <h2 class="fmk-h">Модели оружия</h2><section class="fmk-grid">${f.shop.filter(x=>x.t==="wmodel").map(card).join("")}</section>
-   <h2 class="fmk-h">Бонусы</h2><section class="fmk-grid">${f.shop.filter(x=>x.t!=="cos"&&x.t!=="wmodel").map(card).join("")}</section>
-   <p class="fm-note">Хэши майнит ферма, на ТК они не меняются.</p>`}
+  const ord=x=>x.t==="wmodel"?0:x.t==="cos"?1:2;
+  return`<section class="fmk-grid fmx-grid">${f.shop.slice().sort((a,b)=>ord(a)-ord(b)).map(card).join("")}</section>
+   <p class="fm-note">Всё здесь продаётся только за Хэши — их майнит твоя ферма, на TasherCoins они не меняются.</p>`}
 function fmSet(f){if(f&&f.catalog)FM=f;const d=$("fmDot");if(d)d.hidden=!(FM&&FM.mining);if(curView==="farm")drawFarm();else if(curView==="quests")drawQuests()}
 async function fmLoad(){try{fmSet(await api("/api/farm"))}catch(e){}}
 function drawFarm(first){const el=$("fmBody");if(!el)return;
