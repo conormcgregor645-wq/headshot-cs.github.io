@@ -5647,6 +5647,7 @@ main:has(#v-pass:not([hidden])) .ny-garland{z-index:7}
 .tcs-slide[data-pos=l],.tcs-slide[data-pos=r],.tcs-slide[data-pos=hl],.tcs-slide[data-pos=hr]{opacity:0!important;filter:none!important;pointer-events:none}
 .tcs-slide[data-pos=l],.tcs-slide[data-pos=hl]{transform:translateX(-14%) scale(.97)!important}
 .tcs-slide[data-pos=r],.tcs-slide[data-pos=hr]{transform:translateX(14%) scale(.97)!important}
+.as-sw{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.as-sw button{padding:8px 14px;border-radius:99px;border:1px solid rgba(181,232,83,.3);background:none;color:#dfe9f2;font:700 13px var(--f-body);cursor:pointer}.as-sw button.on{background:#b5e853;border-color:#b5e853;color:#0b0d09}
 </style>
 </head>
 <body>
@@ -7054,20 +7055,22 @@ $("fVip").onsubmit=e=>{e.preventDefault();if(SRV){srvVipSubmit(e);return}const n
   {const r=VIPS.find(v=>v[1]===sid);if(r&&(r[1]===ME_SID||r[0]===ME.n)){r[0]=ME.n;ME.vip={tier:r[2],until:r[3],from:ME.vip&&ME.vip.tier===r[2]?ME.vip.from:new Date(today)};vipRedraw()}}
   e.target.reset();$("vDays").value="30";drawAdmin()};
 // ---------- управление сервером (только на настоящем сайте) ----------
-let ASRV=null,asBusy=false;
+let ASRV=null,asBusy=false,ASI=0;
 async function srvAdmServer(){if(!SRV||!isStaff()||asBusy)return;const box=$("asPlayers");asBusy=true;
-  try{const d=await api("/api/admin/server");ASRV=d;const s=d.server,sel=$("mapSel");
+  try{const d=await api("/api/admin/server?srv="+ASI);ASRV=d;const s=d.server,sel=$("mapSel");
     if(sel.dataset.k!==d.maps.join()){sel.innerHTML=d.maps.map(m=>`<option value="${esc(m)}">${esc(m)}</option>`).join("");sel.dataset.k=d.maps.join();if(s&&d.maps.includes(s.map))sel.value=s.map}
     const head=`<div class="ai"><div><b>${esc(s?s.name:"Сервер")}</b><small>${s?(s.online?`${esc(s.map)} · игроков ${s.players}/${s.max}${s.bots?` · ботов ${s.bots}`:""}`:"не отвечает"):"нет данных"}</small></div><button type="button" data-asr="1">Обновить</button></div>`;
     const rows=d.players.map(p=>`<div class="ai"><div><b>${esc(p.n)}${p.bot?" · бот":""}</b><small>#${p.id}${p.bot?"":" · "+ptStr(p.t)}${p.sid?" · "+esc(p.sid):""}</small></div><span class="btns2"><button type="button" data-askick="${p.id}" data-n="${esc(p.n)}">Кик</button>${p.bot?"":`<button type="button" data-asmute="${p.id}">Мут</button><button type="button" data-asban="${p.id}">Бан</button>`}</span></div>`);
-    box.innerHTML=head+(rows.join("")||'<div class="note">На сервере сейчас никого нет</div>')}
+    const sw=(d.servers||[]).length>1?`<div class="as-sw">${d.servers.map(x=>`<button type="button" data-assrv="${x.i}" class="${x.i===d.srv?"on":""}">${esc(x.name)}</button>`).join("")}</div>`:"";
+    box.innerHTML=sw+head+(rows.join("")||'<div class="note">На сервере сейчас никого нет</div>')}
   catch(e){box.innerHTML=`<div class="ai"><div><b>Сервер не отвечает</b><small>${esc(e.message)}</small></div><button type="button" data-asr="1">Обновить</button></div>`}
   finally{asBusy=false}}
 // опасные кнопки срабатывают со второго нажатия
 function armed(b,label){if(b.dataset.armed==="1")return true;const old=b.textContent;b.dataset.armed="1";b.textContent=label||"Точно?";setTimeout(()=>{b.dataset.armed="";b.textContent=old},3500);return false}
-async function srvAct(body,msgId){try{const r=await api("/api/admin/server",body);if(msgId)formMsg(msgId,r.msg||"Готово",1);else toast(r.msg||"Готово");setTimeout(srvAdmServer,1500);return true}catch(e){if(msgId)formMsg(msgId,e.message);else toast(e.message);return false}}
+async function srvAct(body,msgId){try{const r=await api("/api/admin/server",{...body,srv:ASI});if(msgId)formMsg(msgId,r.msg||"Готово",1);else toast(r.msg||"Готово");setTimeout(srvAdmServer,1500);return true}catch(e){if(msgId)formMsg(msgId,e.message);else toast(e.message);return false}}
 $("asPlayers").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b||b.disabled)return;
   if(b.dataset.asr){srvAdmServer();return}
+  if(b.dataset.assrv){ASI=+b.dataset.assrv;srvAdmServer();return}
   if(b.dataset.askick){if(!armed(b,"Выгнать?"))return;b.disabled=true;await srvAct({act:"kick",id:+b.dataset.askick,n:b.dataset.n,reason:"Кик администратором"});b.disabled=false;return}
   if(b.dataset.asban||b.dataset.asmute){const p=ASRV&&ASRV.players.find(x=>x.id===+(b.dataset.asban||b.dataset.asmute));if(!p)return;
     document.querySelector('#admTabs [data-t="bans"]').click();$("bKind").value=b.dataset.asmute?"silence":"ban";bTermFill();$("bNick").value=p.n;$("bSid").value=p.sid||p.n;formMsg("bMsg","Выбери причину и срок",1);$("bReason").focus()}});

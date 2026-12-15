@@ -1,5 +1,6 @@
 "use strict";
-// Чтение консоли игрового сервера из системного журнала (journalctl -u cs2.service -f -o json).
+// Чтение консоли игровых серверов из системного журнала (journalctl -u cs2.service -u cs2-2.service -f -o json).
+// unit — одна служба или несколько через запятую; onLine получает номер службы в этом списке (номер сервера).
 // Место чтения (курсор) сохраняется, поэтому после перезапуска сайта строки не теряются и не считаются дважды.
 const { spawn } = require("node:child_process");
 
@@ -8,7 +9,8 @@ function follow({ unit, bin = "journalctl", cursor = "", since = "-24h", onLine,
   const timer = setInterval(() => { if (cur && cur !== saved) { saved = cur; try { onCursor(cur); } catch (e) {} } }, 3000);
   timer.unref();
   function start() {
-    const args = ["-u", unit, "-o", "json", "-f", "--no-pager"];
+    const units = String(unit).split(",").map(x => x.trim()).filter(Boolean);
+    const args = [...units.flatMap(u => ["-u", u]), "-o", "json", "-f", "--no-pager"];
     if (cur) args.push("--after-cursor=" + cur); else args.push("--since=" + since);
     child = spawn(bin, args, { stdio: ["ignore", "pipe", "pipe"] });
     let buf = "";
@@ -21,7 +23,8 @@ function follow({ unit, bin = "journalctl", cursor = "", since = "-24h", onLine,
         let msg = j.MESSAGE; if (Array.isArray(msg)) msg = Buffer.from(msg).toString("utf8");
         if (typeof msg === "string") {
           const t = Math.floor(Number(j.__REALTIME_TIMESTAMP) / 1000) || Date.now();
-          try { onLine(msg.replace(/\r$/, ""), t, j.SYSLOG_IDENTIFIER === "systemd"); } catch (e) { log.error("[журнал] ошибка разбора:", e.message); }
+          const sys = j.SYSLOG_IDENTIFIER === "systemd", srv = Math.max(0, units.indexOf(sys ? j.UNIT : j._SYSTEMD_UNIT));
+          try { onLine(msg.replace(/\r$/, ""), t, sys, srv); } catch (e) { log.error("[журнал] ошибка разбора:", e.message); }
         }
         if (j.__CURSOR) cur = j.__CURSOR;
       }

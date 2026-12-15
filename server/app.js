@@ -94,9 +94,13 @@ const SKILL = SKILLM.makeSkill({ db, onLeague: () => { if (styleT) return; style
 { const fix = db.prepare("UPDATE users SET name=? WHERE id=?"); for (const r of db.prepare("SELECT id, name FROM users").all()) { const c = cleanNick(r.name); if (c !== r.name) fix.run(c, r.id); } }
 // статусы -> VIP-плагин в игре (та же база, что и скины; после записи игроку на сервере статус применяется сразу)
 let vipSync = () => null, styleSync = () => null;
+// команда RCON на все игровые серверы (плагины и настройки у них общие); ответ — первого, кто ответил
+const rconAll = cmd => CFG.gameServers.length && CFG.gameRcon
+  ? Promise.allSettled(CFG.gameServers.map(sv => A2S.rconExec(sv, CFG.gameRcon, cmd, 3000))).then(rs => { const ok = rs.find(r => r.status === "fulfilled"); if (ok) return ok.value; throw rs[0].reason; })
+  : null;
 const CTL = makeControl({ db, tx: fn => tx(db, fn), stats: STATS, month: GL.month, rcon: { pass: CFG.gameRcon, exec: A2S.rconExec, parseStatus: RCON.parseStatus }, servers: CFG.gameServers, maps: CFG.gameMaps, onStatusChange: () => { vipSync(); styleSync(); }, payRub: (sid, rub, what) => { const u = db.prepare("SELECT id FROM users WHERE steamid=?").get(sid); if (!u) return false; addMoney(u.id, "rub", rub, "award", "rating", { what }); return true; }, onSanction: () => infoSoon(true) });
 vipSync = VIP.makeVipSync({ cnf: CFG.wpCnf, bin: CFG.mysqlBin, getStatuses: () => CTL.statuses(),
-  reload: sid => CFG.gameServers.length && CFG.gameRcon ? A2S.rconExec(CFG.gameServers[0], CFG.gameRcon, "css_reload_vip_player " + sid, 3000) : null });
+  reload: sid => rconAll("css_reload_vip_player " + sid) });
 if (CFG.wpCnf && require.main === module) { setTimeout(() => vipSync(), 3000).unref(); setInterval(() => vipSync(), 60e3).unref(); } // раз в минуту: истёкшие статусы и выдачи, сделанные пока сервер был недоступен
 const mskDay = (t = now()) => new Date(t + 3 * 3600e3).toISOString().slice(0, 10);
 const sha = s => crypto.createHash("sha256").update(s).digest("hex");
@@ -523,10 +527,13 @@ async function pollServers() {
   if (!CFG.gameServers.length) return;
   try {
     // забаненный на сервере (например, бан выдан, пока сервер был недоступен) — выгоняем
-    const r = await A2S.poll(CFG.gameServers, 1500, CFG.gameRcon, (s, st) => { for (const p of st) if (!p.bot) { const sid = STATS.sidByName(p.n); if (sid) CTL.enforce(sid, p.id); } });
-    // счёт на карте и сторона игрока — из журнала (журнал у нас один: первого сервера)
-    for (const s of r) for (const p of s.list) { const x = STATS.liveScore(p.n); if (x) { p.k = x.k; p.d = x.d; } }
-    if (r[0] && r[0].online && CFG.gameLogUnit) { for (const p of r[0].list) p.team = STATS.teamOf(p.n); r[0].score = STATS.match(); }
+    const r = await A2S.poll(CFG.gameServers, 1500, CFG.gameRcon, (s, st) => { const si = CFG.gameServers.indexOf(s); for (const p of st) if (!p.bot) { const sid = STATS.sidByName(p.n); if (sid) CTL.enforce(sid, p.id, si); } });
+    // счёт на карте и сторона игрока — из журнала своего сервера (GAME_LOG_UNIT — службы в том же порядке, что GAME_SERVERS)
+    const logged = CFG.gameLogUnit ? CFG.gameLogUnit.split(",").filter(x => x.trim()).length : 0;
+    r.forEach((s, i) => {
+      for (const p of s.list) { const x = STATS.liveScore(p.n, i); if (x) { p.k = x.k; p.d = x.d; } }
+      if (s.online && i < logged) { for (const p of s.list) p.team = STATS.teamOf(p.n, i); s.score = STATS.match(i); }
+    });
     // аватарки игроков на сервере (Steam, как в рейтинге)
     try { const sidOf = new Map(); for (const s of r) for (const p of s.list) if (!p.bot) { const sid = STATS.sidByName(p.n); if (sid) sidOf.set(p, sid); }
       const av = steamAvatars([...new Set(sidOf.values())]); for (const [p, sid] of sidOf) if (av.get(sid)) p.av = av.get(sid); } catch (e) {}
@@ -608,12 +615,13 @@ if (CFG.gameLogUnit && require.main === module) {
   const curRow = db.prepare("SELECT v FROM meta WHERE k='jcursor'").get();
   const saveCur = db.prepare("INSERT OR REPLACE INTO meta(k,v) VALUES('jcursor',?)");
   JOURNAL.follow({ unit: CFG.gameLogUnit, bin: CFG.journalBin, cursor: curRow ? curRow.v : "", onCursor: c => saveCur.run(c),
-    onLine: (msg, t, sys) => {
-      if (sys) { if (/^(Stopped|Stopping|Started|Starting) |Main process exited|Failed with result/.test(msg)) STATS.serverStop(t); return; }
+    onLine: (msg, t, sys, srv = 0) => {
+      if (sys) { if (/^(Stopped|Stopping|Started|Starting) |Main process exited|Failed with result/.test(msg)) STATS.serverStop(t, srv); return; }
+      const FUN = funOf(srv);
       // строка плагина TasherStyle: итог особого раунда
-      if (msg.startsWith("TASHERFUN ")) { try { FUN.marker(msg.trim(), t, STATS.state.warm); } catch (e) { console.error("[fun]", e.message); } return; }
+      if (msg.startsWith("TASHERFUN ")) { try { FUN.marker(msg.trim(), t, STATS.stateOf(srv).warm); } catch (e) { console.error("[fun]", e.message); } return; }
       if (msg.charCodeAt(0) !== 76 /* L */) return;
-      const ev = GL.parseLine(msg), warm = STATS.state.warm; STATS.apply(ev);
+      const ev = GL.parseLine(msg), warm = STATS.stateOf(srv).warm; STATS.apply(ev, srv);
       // TasherCoins за игру (разминку не считаем)
       try {
         EARN.apply(ev, warm);
@@ -623,7 +631,7 @@ if (CFG.gameLogUnit && require.main === module) {
         PASS.apply(ev, warm);
         FUN.apply(ev, warm);
         if (ev && ev.e === "round" && !warm) {
-          const inGame = [...STATS.state.team].filter(([sid, team]) => team && STATS.state.sess.has(sid));
+          const inGame = STATS.inGame(srv);
           const winners = inGame.filter(([, team]) => team === ev.win).map(([sid]) => sid), losers = inGame.filter(([, team]) => team !== ev.win).map(([sid]) => sid);
           EARN.roundWin(winners, ev.t || t); QUESTS.roundWin(winners, ev.t || t); if (LEAGUES_ENABLED) SKILL.round(winners, losers); PASS.roundWin(winners, ev.t || t);
         }
@@ -631,7 +639,7 @@ if (CFG.gameLogUnit && require.main === module) {
       // зашёл игрок — данные для !rank/!tk/!quests нужны ему сразу
       if (ev && (ev.e === "enter" || ev.e === "connect") && now() - t < 120e3) infoSoon();
       // забаненный зашёл — выгоняем (только по свежим строкам, не при перечитывании старого журнала)
-      if (ev && ev.e !== "leave" && now() - t < 120e3) for (const p of [ev.a, ev.v]) if (p && p.sid) CTL.enforce(p.sid, p.uid);
+      if (ev && ev.e !== "leave" && now() - t < 120e3) for (const p of [ev.a, ev.v]) if (p && p.sid) CTL.enforce(p.sid, p.uid, srv);
     } });
 }
 
@@ -657,13 +665,17 @@ try { seasonCheck(); } catch (e) { console.error("[season]", e.message); }
 if (require.main === module) setInterval(() => { try { seasonCheck(); } catch (e) {} }, 3600e3).unref();
 // ---------- игровые бонусы: первая кровь, эйс, особые раунды ----------
 // сообщения в чат игры — по очереди, чтобы не перепутался порядок
-const gameSay = (() => { let q = Promise.resolve(); return m => {
+// srv — номер сервера (сообщение только туда), без него — на все серверы
+const gameSay = (() => { let q = Promise.resolve(); return (m, srv) => {
   if (!CFG.gameServers.length || !CFG.gameRcon || require.main !== module) return;
-  q = q.then(() => A2S.rconExec(CFG.gameServers[0], CFG.gameRcon, "say " + require("./lib/control").consoleText(m, 180), 3000)).catch(() => {});
+  const list = srv == null ? CFG.gameServers : [CFG.gameServers[srv]].filter(Boolean), cmd = "say " + require("./lib/control").consoleText(m, 180);
+  q = q.then(() => Promise.allSettled(list.map(sv => A2S.rconExec(sv, CFG.gameRcon, cmd, 3000)))).catch(() => {});
 }; })();
-const FUN = makeFun({ db, tx: fn => tx(db, fn), addMoney, addXp: (sid, v, t) => PASS.addXp(sid, v, t), eventMult: t => EVENTS.mult("tk", t),
-  inGame: () => [...STATS.state.team].filter(([sid, team]) => team && STATS.state.sess.has(sid)), say: gameSay });
-get("/api/fun", () => FUN.info());
+// первая кровь, эйс и особые раунды считаются внутри раунда — у каждого сервера свой счётчик
+const FUNS = new Map();
+const funOf = srv => { let f = FUNS.get(srv); if (!f) FUNS.set(srv, f = makeFun({ db, tx: fn => tx(db, fn), addMoney, addXp: (sid, v, t) => PASS.addXp(sid, v, t), eventMult: t => EVENTS.mult("tk", t),
+  inGame: () => STATS.inGame(srv), say: m => gameSay(m, srv) })); return f; };
+get("/api/fun", () => funOf(0).info());
 // ---------- ферма ----------
 get("/api/farm", ctx => FARM.state(ctx.user ? ctx.user.steamid : null));
 const farmOut = u => { try { ACH.check(u.steamid); } catch (e) {} const fresh = db.prepare("SELECT * FROM users WHERE id=?").get(u.id); return { farm: FARM.state(u.steamid), user: pubUser(fresh) }; };
@@ -714,7 +726,7 @@ async function eventTick() {
   evPrev = ids;
   if (!say.length || !CFG.gameServers.length || !CFG.gameRcon) return;
   evRemind = now();
-  for (const m of say) { try { await A2S.rconExec(CFG.gameServers[0], CFG.gameRcon, "say " + require("./lib/control").consoleText(m, 180), 3000); } catch (e) {} }
+  for (const m of say) { try { await rconAll("say " + require("./lib/control").consoleText(m, 180)); } catch (e) {} }
 }
 if (require.main === module) { setTimeout(eventTick, 3000).unref(); setInterval(eventTick, 30e3).unref(); }
 const EARN = makeEarn({ db, tx: fn => tx(db, fn), addMoney, statusOf: statusTier, eventMult: t => EVENTS.mult("tk", t), boostMult: (sid, t) => PASS.boostMult(sid, "tk2", t) });
@@ -774,7 +786,7 @@ function infoRows() {
   return { players, top: top.slice(0, 10).map(p => ({ sid: p.sid, n: p.n, pts: p.pts, k: p.mk, d: p.md })), sanctions: CTL.activeSanctions() };
 }
 const infoSync = INFO.makeInfoSync({ cnf: CFG.wpCnf, bin: CFG.mysqlBin, collect: infoRows,
-  reload: () => CFG.gameServers.length && CFG.gameRcon ? A2S.rconExec(CFG.gameServers[0], CFG.gameRcon, "css_tasher_style_reload", 3000) : null });
+  reload: () => rconAll("css_tasher_style_reload") });
 let infoT = null;
 // fast — мут или гег: применить в игре почти сразу
 function infoSoon(fast) {
@@ -872,7 +884,7 @@ function emoteRows() {
   return [...m].map(([sid, keys]) => ({ sid, keys }));
 }
 styleSync = STYLE.makeStyleSync({ cnf: CFG.wpCnf, bin: CFG.mysqlBin, collect: styleRows, emotes: emoteRows,
-  reload: () => CFG.gameServers.length && CFG.gameRcon ? A2S.rconExec(CFG.gameServers[0], CFG.gameRcon, "css_tasher_style_reload", 3000) : null });
+  reload: () => rconAll("css_tasher_style_reload") });
 if (CFG.wpCnf && require.main === module) { setTimeout(() => styleSync(), 4000).unref(); setInterval(() => styleSync(), 60e3).unref(); }
 
 // ---------- магазин: статусы и оформление профиля за рубли с баланса ----------
@@ -1385,7 +1397,8 @@ post("/api/admin/revoke", ctx => { const a = needAdmin(ctx); return ctlOut(CTL.r
 const rconOk = () => { if (!CFG.gameServers.length || !CFG.gameRcon) bad("Управление сервером не настроено (нет RCON)", 503); };
 get("/api/admin/server", async ctx => {
   needAdmin(ctx); rconOk();
-  try { return { ...(await CTL.serverInfo()), server: (GS || [])[0] || null }; } catch (e) { bad("Сервер не отвечает: " + e.message, 502); }
+  const si = Math.max(0, Math.min(CFG.gameServers.length - 1, Number(ctx.query.get("srv")) || 0));
+  try { return { ...(await CTL.serverInfo(si)), server: (GS || [])[si] || null }; } catch (e) { bad("Сервер не отвечает: " + e.message, 502); }
 });
 post("/api/admin/server", async ctx => {
   const a = needAdmin(ctx); rconOk(); rateLimit("srv:" + a.id, 20, 60e3);
