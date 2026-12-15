@@ -1,13 +1,15 @@
 // Особые раунды (15.12.2026): аим, паутинка, радархак, телепорт по метке, смертельные флешки.
 // «Все с ВХ» — в Fun.cs (AddGlow). Оружие у всех обычное, режим только добавляет правило на один раунд.
-//  • aim   — пока игрок держит выстрел, прицел доводится до головы ближайшего противника в конусе 25° перед ним;
+//  • aim   — пока игрок держит выстрел, прицел плавно доводится до головы ближайшего видимого противника в конусе 25°;
 //  • web   — зажал E — паутина тянет туда, куда смотрел (не дольше 3 секунд; во время разминирования не работает);
 //  • radar — все игроки отмечены на радаре у всех;
-//  • tp    — метка (колёсико мыши / клавиша метки) переносит игрока на неё, раз в 4 секунды;
+//  • tp    — метка (колёсико мыши / клавиша метки) переносит игрока на неё; перезарядка — как у обычных меток в CS2;
 //  • flash — у всех по 2 флешки (бросил — через 2 секунды новая), ослеплённый противник сразу погибает.
 using System.Drawing;
 using CounterStrikeSharp.API;
 using CounterStrikeSharp.API.Core;
+using CounterStrikeSharp.API.Modules.Cvars;
+using CounterStrikeSharp.API.Modules.Memory;
 using CounterStrikeSharp.API.Modules.Timers;
 using CounterStrikeSharp.API.Modules.Utils;
 
@@ -87,25 +89,56 @@ public partial class TasherStyle
     }
 
     // ---------- аим ----------
+    // Цель — только противник, которого игрок сейчас видит: движок сам отмечает, кого видит каждый игрок
+    // (m_bSpottedByMask — то же, по чему рисуется радар), поэтому сквозь стены аим не наводится.
+    // Наводка — на центр головы (на 4 юнита ниже глаз цели), с поправкой на отдачу: пули летят по углу взгляда
+    // плюс отдача (×2, weapon_recoil_scale), поэтому отдачу вычитаем — иначе очередь уходит выше головы.
+    // Поворот плавный: за тик проходим 55% оставшегося угла — без рывков, но за 3–4 тика прицел уже на голове.
+    private const float AimSmooth = 0.55f, AimHeadDrop = 4f;
+
+    private static bool SeenBy(CCSPlayerPawn target, int slot)
+    {
+        try
+        {
+            var mask = target.EntitySpottedState.SpottedByMask;
+            int i = slot / 32; if (i < 0 || i >= mask.Length) return false;
+            return (mask[i] & (1u << (slot % 32))) != 0;
+        }
+        catch { return false; }
+    }
+
+    // отдача (m_aimPunchAngle) — через схему: в этой версии CounterStrikeSharp у пешки нет готового свойства
+    private static QAngle? AimPunch(CCSPlayerPawn pawn)
+    {
+        foreach (var cls in new[] { "CCSPlayerPawn", "CCSPlayerPawnBase" })
+        {
+            try { var a = Schema.GetDeclaredClass<QAngle>(pawn.Handle, cls, "m_aimPunchAngle"); if (a != null) return a; } catch { }
+        }
+        return null;
+    }
+
+    private static float AngleDiff(float a, float b) { var d = (a - b) % 360f; if (d > 180f) d -= 360f; if (d < -180f) d += 360f; return d; }
+
     private void AimTick()
     {
         var players = Utilities.GetPlayers();
         double cone = Math.Cos(AimCone * Math.PI / 180);
+        float recoil = 2f; try { var rc = ConVar.Find("weapon_recoil_scale"); if (rc != null) recoil = rc.GetPrimitiveValue<float>(); } catch { }
         foreach (var p in players)
         {
             if (p is not { IsValid: true, IsBot: false } || (p.Buttons & PlayerButtons.Attack) == 0) continue;
             var pawn = AlivePawnOf(p); if (pawn == null) continue;
             var w = pawn.WeaponServices?.ActiveWeapon.Value?.DesignerName ?? "";
             if (w.Length == 0 || w.Contains("knife") || w.Contains("bayonet") || w.Contains("grenade") || w.Contains("flashbang") || w.Contains("molotov")
-                || w.Contains("incgrenade") || w.Contains("decoy") || w.Contains("c4") || w.Contains("taser")) continue;
+                || w.Contains("decoy") || w.Contains("c4") || w.Contains("taser")) continue;
             var eye = EyeOf(pawn); var f = Fwd(pawn.EyeAngles);
             Vector? best = null; double bestCos = cone;
             foreach (var q in players)
             {
                 if (q == null || q.Slot == p.Slot || q.Team == p.Team) continue;
-                var qp = AlivePawnOf(q); if (qp == null) continue;
+                var qp = AlivePawnOf(q); if (qp == null || !SeenBy(qp, p.Slot)) continue;
                 var o = qp.AbsOrigin!;
-                var head = new Vector(o.X, o.Y, o.Z + qp.ViewOffset.Z - 2f);
+                var head = new Vector(o.X, o.Y, o.Z + qp.ViewOffset.Z - AimHeadDrop);
                 float dx = head.X - eye.X, dy = head.Y - eye.Y, dz = head.Z - eye.Z;
                 var len = MathF.Sqrt(dx * dx + dy * dy + dz * dz); if (len < 1f || len > AimRange) continue;
                 double c = (dx * f.X + dy * f.Y + dz * f.Z) / len;
@@ -114,7 +147,12 @@ public partial class TasherStyle
             if (best == null) continue;
             float ex = best.X - eye.X, ey = best.Y - eye.Y, ez = best.Z - eye.Z;
             float yaw = MathF.Atan2(ey, ex) * 180f / MathF.PI, pitch = -MathF.Atan2(ez, MathF.Sqrt(ex * ex + ey * ey)) * 180f / MathF.PI;
-            try { pawn.Teleport(null, new QAngle(pitch, yaw, 0), null); } catch { }
+            var punch = AimPunch(pawn);
+            if (punch != null) { pitch -= punch.X * recoil; yaw -= punch.Y * recoil; }
+            var cur = pawn.EyeAngles;
+            float np = cur.X + AngleDiff(pitch, cur.X) * AimSmooth, ny = cur.Y + AngleDiff(yaw, cur.Y) * AimSmooth;
+            np = Math.Clamp(np, -89f, 89f);
+            try { pawn.Teleport(null, new QAngle(np, ny, 0), null); } catch { }
         }
     }
 
@@ -197,9 +235,8 @@ public partial class TasherStyle
     {
         if (_specialKind != "tp" || e.Userid is not { IsValid: true } p) return HookResult.Continue;
         var pawn = AlivePawnOf(p); if (pawn == null) return HookResult.Continue;
-        var now = DateTime.UtcNow;
-        if (_tpAt.TryGetValue(p.Slot, out var last) && (now - last).TotalSeconds < 4) { p.PrintToCenter("Телепорт перезаряжается"); return HookResult.Continue; }
-        _tpAt[p.Slot] = now;
+        // своей перезарядки нет: событие приходит только на поставленную метку, а частоту меток ограничивает сама игра
+        // (несколько меток подряд, потом её обычная перезарядка)
         // чуть ближе к игроку и чуть выше точки метки — чтобы не застрять в стене или полу
         var o = pawn.AbsOrigin!;
         float dx = o.X - e.X, dy = o.Y - e.Y, d = MathF.Sqrt(dx * dx + dy * dy);

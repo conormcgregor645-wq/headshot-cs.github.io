@@ -5649,6 +5649,7 @@ main:has(#v-pass:not([hidden])) .ny-garland{z-index:7}
 .tcs-slide[data-pos=r],.tcs-slide[data-pos=hr]{transform:translateX(14%) scale(.97)!important}
 .as-sw{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.as-sw button{padding:8px 14px;border-radius:99px;border:1px solid rgba(181,232,83,.3);background:none;color:#dfe9f2;font:700 13px var(--f-body);cursor:pointer}.as-sw button.on{background:#b5e853;border-color:#b5e853;color:#0b0d09}
 .mh2-st[hidden],#mapFilter[hidden]{display:none!important}
+#v-public .mh2-act{justify-self:end;margin:0}@media (max-width:640px){#v-public .mh2-act{justify-self:stretch}}
 </style>
 </head>
 <body>
@@ -5729,10 +5730,6 @@ main:has(#v-pass:not([hidden])) .ny-garland{z-index:7}
         <div class="mh2-tx">
           <h1>Public</h1>
           
-          <div class="mh2-act">
-            <button class="steam" id="quickBtn"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="7 4 20 12 7 20"/></svg>Быстрая игра</button>
-            <button class="ghost" id="cmdsBtn"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>Команды режима</button>
-          </div>
         </div>
         <dl class="mh2-st" hidden>
           <div><dt>Играют</dt><dd><i class="live-dot" aria-hidden="true"></i><span id="pmOnline">0</span></dd></div>
@@ -5740,6 +5737,10 @@ main:has(#v-pass:not([hidden])) .ny-garland{z-index:7}
           <div><dt>Свободных мест</dt><dd id="pmFree">0</dd></div>
           <div><dt>Тикрейт</dt><dd>128</dd></div>
         </dl>
+        <div class="mh2-act">
+            <button class="steam" id="quickBtn"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="7 4 20 12 7 20"/></svg>Быстрая игра</button>
+            <button class="ghost" id="cmdsBtn"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>Команды режима</button>
+          </div>
       </section>
 
       <div class="filters">
