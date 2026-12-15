@@ -92,7 +92,7 @@ run_server() {
     l=$(grep -E '^ExecStart=/' "$f" | tail -1 || true); [ -n "$l" ] && line=$l
   done
   [ -n "$line" ] || die "не нашёл команду запуска в cs2.service"
-  [ -n "${GSLT2:-}" ] || die "нет GSLT2 в $CS2ENV — запусти second-server.sh от root"
+  [ -n "${GSLT2:-}" ] || die "нет GSLT2 в $CS2ENV — запусти second-server.sh от root, затем systemctl restart cs2-2"
   line=${line#ExecStart=}
   line=$(printf '%s' "$line" | sed -E "s#$S1/#$S2/#g; s/ -port [0-9]+/ -port $PORT2/; s/ \+map [^ ]+/ +map $MAP2/; s/ \+host_workshop_map [0-9]+//g; s/ \+tv_port [0-9]+//g")
   line=${line//'${GSLT}'/$GSLT2}
@@ -134,8 +134,8 @@ site_remove() {
 case "$MODE" in
 sync) sync_files; exit 0 ;;
 run)
-  # shellcheck disable=SC1090
-  . "$CS2ENV"; run_server ;;
+  # GSLT2 приходит из EnvironmentFile службы: сам файл cs2.env читается только root, а сервер работает от cs2
+  run_server ;;
 post)
   # после запуска первого сервера: CS2 обновился — второй перезапускаем, чтобы версии совпадали
   if [ -d "$S2" ] && [ "$(cat "$S2/.buildid" 2>/dev/null)" != "$(buildid)" ]; then systemctl --no-block restart cs2-2.service || true; fi
