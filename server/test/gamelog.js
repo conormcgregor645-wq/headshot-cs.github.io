@@ -61,7 +61,7 @@ const evs = REAL.split("\n").map(GL.parseLine);
 ok(evs.filter(e => e && e.e === "kill").length === 5 && evs.filter(e => e && e.e === "kill" && e.hs).length === 4, "разбор: 5 убийств, 4 в голову", evs.filter(e => e && e.e === "kill").map(e => [e.a.n, e.v.n, e.w, e.hs]));
 const k1 = evs.find(e => e && e.e === "kill"); ok(k1.a.sid === ME && k1.a.team === "t" && k1.v.bot && k1.v.team === "ct", "SteamID64 и команды из журнала", k1);
 const u = evs.find(e => e && e.e === "enter" && e.a.n === "Игрок Тест"); ok(u && u.a.sid === P2, "ник с пробелом и кириллицей", u);
-evs.forEach(ST.apply);
+evs.forEach(e => ST.apply(e));
 const me = ST.player(ME), p2 = ST.player(P2);
 ok(me.k === 4 && me.hs === 3 && me.d === 0, "разминка не считается: 4 убийства, 3 хедшота", me);
 ok(me.pt === 317 && p2.pt > 0, "время в игре: вход 23:52:29 — выход 23:57:46 = 5 мин 17 с; у того, кто ещё в игре, время идёт", [me.pt, p2.pt]);
@@ -75,11 +75,11 @@ ok(top.length === 2 && top[0].sid === ME && top[0].n === "-NaiFF1337", "рейт
 ok(ST.liveScore("-NaiFF1337") === null, "после выхода счёт на карте сброшен");
 // перезапуск сервера: пауза в журнале закрывает сессии, а не считает простой как игру
 const db2 = new DatabaseSync(":memory:"), S2 = GL.makeStats(db2);
-["L 11/18/2026 - 10:00:00: \"A<2><[U:1:5]><CT>\" entered the game", "L 11/18/2026 - 10:10:00: \"A<2><[U:1:5]><CT>\" triggered \"Planted_The_Bomb\"", "L 11/18/2026 - 15:00:00: World triggered \"Match_Start\" on \"de_dust2\""].map(GL.parseLine).forEach(S2.apply);
+["L 11/18/2026 - 10:00:00: \"A<2><[U:1:5]><CT>\" entered the game", "L 11/18/2026 - 10:10:00: \"A<2><[U:1:5]><CT>\" triggered \"Planted_The_Bomb\"", "L 11/18/2026 - 15:00:00: World triggered \"Match_Start\" on \"de_dust2\""].map(GL.parseLine).forEach(e => S2.apply(e));
 ok(S2.player(String(76561197960265728n + 5n)).pt === 600, "долгая тишина в журнале: время не накручивается", S2.player(String(76561197960265728n + 5n)).pt);
 // игрок молча стоит 20 минут — время идёт; затем сервер остановлен (сообщение systemd)
 const db3 = new DatabaseSync(":memory:"), S3 = GL.makeStats(db3), sid3 = String(76561197960265728n + 7n);
-["L 11/18/2026 - 10:00:00: \"B<2><[U:1:7]><CT>\" entered the game", "L 11/18/2026 - 10:20:00: \"B<2><[U:1:7]><CT>\" triggered \"Planted_The_Bomb\""].map(GL.parseLine).forEach(S3.apply);
+["L 11/18/2026 - 10:00:00: \"B<2><[U:1:7]><CT>\" entered the game", "L 11/18/2026 - 10:20:00: \"B<2><[U:1:7]><CT>\" triggered \"Planted_The_Bomb\""].map(GL.parseLine).forEach(e => S3.apply(e));
 S3.serverStop(new Date(2026, 10, 18, 10, 25).getTime());
 ok(S3.player(sid3).pt === 25 * 60, "пауза 20 минут не обрывает время, остановка сервера закрывает сессию", S3.player(sid3).pt);
 // номер игрока на сервере (для кика) и подключение до входа в игру
@@ -122,5 +122,21 @@ ok(GL.parseLine("garbage") === null && GL.parseLine("L 11/18/2026 - 23:55:12: so
   kill("B", "A"); ok(pts(A) === 1, "смерть отнимает 3 очка", pts(A));
   kill("B", "A"); ok(pts(A) === 0, "очки не уходят в минус", pts(A));
   kill("A", "B"); ok(pts(A) === 2, "после нуля убийство сразу даёт очки", pts(A));
+}
+// два сервера: у каждого своя разминка, свои стороны и счёт, а статистика игрока общая
+{
+  const d = new DatabaseSync(":memory:"), X = GL.makeStats(d), L = l => GL.parseLine(l);
+  X.apply(L('L 11/18/2026 - 10:00:00: World triggered "Warmup_Start"'), 1);
+  X.apply(L('L 11/18/2026 - 10:00:01: "A<2><[U:1:5]><CT>" entered the game'), 0);
+  X.apply(L('L 11/18/2026 - 10:00:02: "C<3><[U:1:9]><TERRORIST>" entered the game'), 1);
+  X.apply(L('L 11/18/2026 - 10:00:05: "A<2><[U:1:5]><CT>" [0 0 0] killed "Bot<4><BOT><TERRORIST>" [0 0 0] with "ak47"'), 0);
+  X.apply(L('L 11/18/2026 - 10:00:06: "C<3><[U:1:9]><TERRORIST>" [0 0 0] killed "Bot2<5><BOT><CT>" [0 0 0] with "ak47"'), 1);
+  const A = String(76561197960265728n + 5n), C = String(76561197960265728n + 9n);
+  ok(X.player(A).k === 1 && X.player(C).k === 0, "разминка на втором сервере не мешает первому", [X.player(A).k, X.player(C).k]);
+  ok(X.stateOf(0).warm === false && X.stateOf(1).warm === true, "разминка у каждого сервера своя");
+  ok(X.inGame(0).map(x => x[0]).join() === A && X.inGame(1).map(x => x[0]).join() === C, "игроки в игре — по серверам", [X.inGame(0), X.inGame(1)]);
+  ok(X.state.sess.size === 2 && X.sidByName("C") === C, "общий список: оба игрока на сайте");
+  X.serverStop(Date.UTC(2026, 10, 18, 10, 5), 1);
+  ok(X.state.sess.size === 1 && X.inGame(0).length === 1, "остановка второго сервера не трогает первый");
 }
 console.log(fails ? `\nОШИБОК: ${fails}` : "\nСтатистика считается верно"); process.exit(fails ? 1 : 0);

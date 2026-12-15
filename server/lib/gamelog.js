@@ -94,14 +94,19 @@ function makeStats(db, { bots = true } = {}) {
 
   // состояние текущей карты (в памяти): разминка, команды, сессии, счёт на карте для списка игроков
   // nteam: ник -> сторона для всех на сервере (и ботов) — для окна сервера на сайте; score — счёт текущего матча
-  const S = { warm: false, team: new Map(), sess: new Map(), live: new Map(), lastT: 0, uid: new Map(), nteam: new Map(), score: { ct: 0, t: 0 } };
+  // у каждого игрового сервера своё состояние (srv — номер сервера в GAME_SERVERS); запись в базу общая
+  const SRV = new Map();
+  const fresh = () => ({ warm: false, team: new Map(), sess: new Map(), live: new Map(), lastT: 0, uid: new Map(), nteam: new Map(), score: { ct: 0, t: 0 } });
+  const of = srv => { let x = SRV.get(srv); if (!x) SRV.set(srv, x = fresh()); return x; };
+  let S = of(0);
   const resetMatch = () => { S.score = { ct: 0, t: 0 }; };
   const live = p => { const k = p.sid || "bot:" + p.n; let x = S.live.get(k); if (!x) S.live.set(k, x = { n: p.n, k: 0, d: 0 }); x.n = p.n; return x; };
   function closeSess(sid, t) { const st = S.sess.get(sid); if (st == null) return; S.sess.delete(sid); add(sid, "pt", Math.round(Math.min(Math.max(0, t - st), MAX_SESSION) / 1000), t); }
   function closeAll(t) { for (const sid of [...S.sess.keys()]) closeSess(sid, t); }
 
-  function apply(ev) {
+  function apply(ev, srv = 0) {
     if (!ev) return;
+    S = of(srv);
     const t = ev.t;
     // большая пауза в журнале — сервер перезапускался: закрываем сессии временем последней строки
     if (S.lastT && t - S.lastT > GAP) { closeAll(S.lastT); S.warm = false; }
@@ -136,7 +141,8 @@ function makeStats(db, { bots = true } = {}) {
   }
 
   // время текущей (ещё не закрытой) сессии — чтобы «время в игре» шло, пока игрок на сервере
-  const openSec = sid => { const st = S.sess.get(sid); return st == null ? 0 : Math.round(Math.min(Math.max(0, Date.now() - st), MAX_SESSION) / 1000); };
+  const sessOf = sid => { for (const x of SRV.values()) if (x.sess.has(sid)) return x.sess.get(sid); return null; };
+  const openSec = sid => { const st = sessOf(sid); return st == null ? 0 : Math.round(Math.min(Math.max(0, Date.now() - st), MAX_SESSION) / 1000); };
   // очки рейтинга: убийство +2, хедшот +1, помощь +1, бомба +2, разминирование +3, победа в раунде +1, смерть −3, тимкилл −5
   function top(period, limit = 200) {
     const rows = db.prepare(`SELECT m.sid, p.name, p.last_seen, m.k mk, m.d md, m.hs mhs, m.a ma, m.pt mpt, ${PTS.replace(/\b(rpt|k|hs|a|pl|df|rw|tk)\b/g, "m.$1")} pts,
@@ -160,15 +166,23 @@ function makeStats(db, { bots = true } = {}) {
       ...(wa => ({ w: wa.slice(0, 4), wa }))(db.prepare("SELECT w, k FROM gweapons WHERE sid=? ORDER BY k DESC").all(sid).map(x => [x.w, x.k])) };
   }
   // остановка/запуск сервера (из системного журнала): закрываем сессии, счёт на карте сбрасываем
-  function serverStop(t) { closeAll(Math.max(S.lastT || t, Math.min(t, (S.lastT || t) + MAX_SESSION))); S.live.clear(); S.team.clear(); S.uid.clear(); S.nteam.clear(); resetMatch(); S.warm = false; S.lastT = Math.max(S.lastT, t); }
+  function serverStop(t, srv = 0) { S = of(srv); closeAll(Math.max(S.lastT || t, Math.min(t, (S.lastT || t) + MAX_SESSION))); S.live.clear(); S.team.clear(); S.uid.clear(); S.nteam.clear(); resetMatch(); S.warm = false; S.lastT = Math.max(S.lastT, t); }
   // для окна сервера: сторона игрока по нику и счёт матча
-  const teamOf = name => S.nteam.get(name) || "";
-  const match = () => ({ ct: S.score.ct, t: S.score.t, warm: S.warm });
-  const liveScore = name => { for (const x of S.live.values()) if (x.n === name) return { k: x.k, d: x.d }; return null; };
+  const teamOf = (name, srv = 0) => of(srv).nteam.get(name) || "";
+  const match = (srv = 0) => { const x = of(srv); return { ct: x.score.ct, t: x.score.t, warm: x.warm }; };
+  const liveScore = (name, srv = 0) => { for (const x of of(srv).live.values()) if (x.n === name) return { k: x.k, d: x.d }; return null; };
+  // общий вид по всем серверам: кто сейчас в игре, стороны, сессии (игрок одновременно бывает только на одном сервере)
+  const merged = k => { const m = new Map(); for (const x of SRV.values()) for (const [a, b] of x[k]) m.set(a, b); return m; };
+  const state = {
+    get warm() { return of(0).warm; }, get lastT() { let t = 0; for (const x of SRV.values()) t = Math.max(t, x.lastT); return t; },
+    get team() { return merged("team"); }, get sess() { return merged("sess"); }, get uid() { return merged("uid"); }, get nteam() { return merged("nteam"); },
+  };
   // кто из игроков сейчас на сервере (по журналу): SteamID -> {uid, n}
-  const online = () => S.uid;
-  const sidByName = name => { let f = null; for (const [sid, x] of S.uid) if (x.n === name) { if (f) return null; f = sid; } return f; };
-  return { apply, serverStop, top, player, liveScore, online, sidByName, teamOf, match, state: S, month };
+  const online = () => state.uid;
+  const sidByName = name => { let f = null; for (const [sid, x] of state.uid) if (x.n === name) { if (f) return null; f = sid; } return f; };
+  // кто сейчас в игре на одном сервере: [[sid, сторона]]
+  const inGame = (srv = 0) => { const x = of(srv); return [...x.team].filter(([sid, team]) => team && x.sess.has(sid)); };
+  return { apply, serverStop, top, player, liveScore, online, sidByName, teamOf, match, inGame, state, stateOf: of, month };
 }
 
 module.exports = { parseLine, weaponName, makeStats, month, who, PTS };

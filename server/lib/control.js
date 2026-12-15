@@ -31,7 +31,7 @@ const consoleText = (v, max) => String(v == null ? "" : v).replace(/[\u0000-\u00
 
 function makeControl({ db, tx, stats, month, rcon, servers, maps, log = console, now = Date.now, onStatusChange = () => {}, onSanction = () => {}, payRub = null }) {
   const MAPS = (maps && maps.length ? maps : DEFAULT_MAPS).filter(m => /^[a-z0-9_]{3,40}$/.test(m));
-  const srv0 = () => servers[0] || null;
+  const srvAt = i => servers[Number(i) || 0] || null;
 
   // ---------- имена ----------
   function nameOf(sid) {
@@ -80,35 +80,39 @@ function makeControl({ db, tx, stats, month, rcon, servers, maps, log = console,
   }
   const listBans = (limit = 300) => db.prepare("SELECT * FROM bans ORDER BY id DESC LIMIT ?").all(limit).map(pubBan);
 
-  async function rconCmd(cmd) {
-    const s = srv0(); if (!s || !rcon.pass) throw new Error("RCON не настроен");
+  // si — номер сервера в GAME_SERVERS
+  async function rconCmd(cmd, si = 0) {
+    const s = srvAt(si); if (!s || !rcon.pass) throw new Error("RCON не настроен");
     return rcon.exec(s, rcon.pass, cmd, 3000);
   }
-  async function status() { return rcon.parseStatus(await rconCmd("status")); }
+  async function status(si = 0) { return rcon.parseStatus(await rconCmd("status", si)); }
 
   // выгнать игрока по SteamID: номер на сервере берём из status по нику (точнее всего), иначе из журнала
   const lastKick = new Map();
-  async function kickSid(sid, msg, hintUid) {
+  async function kickSid(sid, msg, hintUid, hintSrv = 0) {
     const on = stats.online().get(sid);
     const name = on ? on.n : nameOf(sid);
-    let id = null;
-    try { const st = (await status()).filter(p => !p.bot && p.n === name); if (st.length === 1) id = st[0].id; } catch (e) {}
-    if (id == null) id = Number.isInteger(hintUid) ? hintUid : on ? on.uid : null;
+    // ищем игрока по нику на каждом сервере; не нашли — номер из журнала, на первом сервере
+    let id = null, si = 0;
+    for (let i = 0; i < servers.length && id == null; i++) {
+      try { const st = (await status(i)).filter(p => !p.bot && p.n === name); if (st.length === 1) { id = st[0].id; si = i; } } catch (e) {}
+    }
+    if (id == null) { id = Number.isInteger(hintUid) ? hintUid : on ? on.uid : null; si = Number(hintSrv) || 0; }
     if (id == null) return false;
-    const out = await rconCmd(`kickid ${id} "${consoleText(msg, 120)}"`);
+    const out = await rconCmd(`kickid ${id} "${consoleText(msg, 120)}"`, si);
     if (/unknown command/i.test(out)) throw new Error("сервер не знает команду kickid");
     log.log(`[ban] выгнан ${name || sid} (${sid}), номер ${id}`);
     return true;
   }
   // забаненный появился в журнале или в списке игроков — выгоняем (не чаще раза в 5 секунд на игрока:
   // подключение и вход в игру идут друг за другом, а переподключение после кика занимает дольше)
-  async function enforce(sid, hintUid) {
+  async function enforce(sid, hintUid, hintSrv = 0) {
     if (!sid || !rcon.pass) return false;
     const b = activeBan(sid); if (!b) return false;
     const t = now(); if (t - (lastKick.get(sid) || 0) < 5e3) return false;
     lastKick.set(sid, t);
     const left = b.until ? `до ${new Date(b.until + 3 * 3600e3).toISOString().slice(0, 16).replace("T", " ")} МСК` : "навсегда";
-    try { return await kickSid(sid, `Бан ${left}. Причина: ${b.reason}. tashercs.ru/#bans`, hintUid); }
+    try { return await kickSid(sid, `Бан ${left}. Причина: ${b.reason}. tashercs.ru/#bans`, hintUid, hintSrv); }
     catch (e) { log.error("[ban] не удалось выгнать:", e.message); return false; }
   }
   setInterval(() => { const t = now(); for (const [k, v] of lastKick) if (t - v > 60e3) lastKick.delete(k); }, 60e3).unref();
@@ -250,12 +254,14 @@ function makeControl({ db, tx, stats, month, rcon, servers, maps, log = console,
   const listAwards = () => db.prepare("SELECT period, place, sid, name n, pts FROM awards ORDER BY period DESC, place LIMIT 240").all();
 
   // ---------- команды сервера ----------
-  async function serverInfo() {
-    const st = await status();
-    return { players: st.map(p => ({ id: p.id, n: p.n, t: p.t, bot: p.bot, sid: p.bot ? null : stats.sidByName(p.n) })), maps: MAPS };
+  async function serverInfo(si = 0) {
+    const st = await status(si);
+    return { srv: Number(si) || 0, servers: servers.map((x, i) => ({ i, name: x.name, addr: x.addr })), players: st.map(p => ({ id: p.id, n: p.n, t: p.t, bot: p.bot, sid: p.bot ? null : stats.sidByName(p.n) })), maps: MAPS };
   }
   async function serverAct(admin, body) {
     const by = admin.name || ("Player" + admin.id);
+    const si = Number(body.srv) || 0; if (!srvAt(si)) return { error: "Нет такого сервера" };
+    const status = () => statusAt(si), rconCmd = cmd => rconAt(cmd, si);
     switch (body.act) {
       case "kick": {
         const id = Number(body.id); if (!Number.isInteger(id) || id < 0 || id > 255) return { error: "Неверный игрок" };
@@ -297,6 +303,8 @@ function makeControl({ db, tx, stats, month, rcon, servers, maps, log = console,
     return { error: "Неизвестное действие" };
   }
 
+  function statusAt(si) { return status(si); }
+  function rconAt(cmd, si) { return rconCmd(cmd, si); }
   return { PRIZE, addGrant, tiersOf, switchTier, resolve, activeBan, activeMute, activeGag, activeSanctions, listBans, ban, unban, enforce, statuses, grant, revoke, runAwards, listAwards, serverInfo, serverAct, MAPS };
 }
 
