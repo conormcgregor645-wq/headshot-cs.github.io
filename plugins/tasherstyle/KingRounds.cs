@@ -21,7 +21,7 @@ public partial class TasherStyle
     public static readonly PluginCapability<Func<CCSPlayerController, string, string>> SpecialRequestCap = new("tasher:special_request");
 
     // режимы, которые может заказать KING (порядок — как в меню)
-    private static readonly string[] KingModes = { "wh", "scout", "invisall", "knife", "deagle", "awp", "hs", "bhop", "vampire", "ammo", "onehp", "nades", "zeus" };
+    private static readonly string[] KingModes = { "wh", "aim", "web", "radar", "tp", "flash" };
 
     private void RegisterSpecialCaps()
     {
@@ -41,6 +41,12 @@ public partial class TasherStyle
         if (Rules() is { WarmupPeriod: true }) return "Во время разминки особые раунды не заказываются";
         if (_forcedSpecial != null && SpecialModes.TryGetValue(_forcedSpecial, out var q))
             return _forcedBy.Length > 0 ? $"Следующий раунд уже заказан: {q.Name} ({_forcedBy})" : $"Следующий раунд уже особый: {q.Name}";
+        // после любого особого раунда (чей угодно заказ или случайный) — минимум 2 обычных
+        if (Rules() is { } rr)
+        {
+            int next = rr.TotalRoundsPlayed + 2, wait = _specialRound + 3 - next;
+            if (wait > 0) return wait == 1 ? "Особый раунд можно заказать через 1 раунд" : $"Особый раунд можно заказать через {wait} раунда";
+        }
         // заказал в раунде N → особый раунд N+1, следующий заказ можно с раунда N+3 (особый — N+4): раз в 3 раунда
         if (_kingRoundAt.TryGetValue(p.SteamID, out var next) && _roundNo < next)
         {

@@ -4,6 +4,7 @@
 #   bash /opt/tasher/server/deploy/second-server.sh          — установить или обновить (спросит второй токен GSLT)
 #   bash /opt/tasher/server/deploy/second-server.sh status   — состояние обоих серверов
 #   bash /opt/tasher/server/deploy/second-server.sh off      — убрать второй сервер
+#   bash /opt/tasher/server/deploy/second-server.sh names    — названия серверов (HOST1, HOST2 ниже) и перезапуск обоих
 #
 # Как устроено. Игра не копируется: /home/cs2/server2 — жёсткие ссылки на файлы первого сервера (место на диске
 # не тратится). Своё у второго только: server.cfg (название), gameinfo.gi и конфиги режима с правилами «только Mirage».
@@ -21,8 +22,11 @@ C1=$S1/game/csgo
 C2=$S2/game/csgo
 PORT2=27016
 MAP2=de_mirage
-HOST2='TASHER #2 | Mirage | tashercs.ru'
-NAME2='TASHER #2 Mirage'
+# названия на карточках сайта берутся из названия сервера (без «TASHER» и «tashercs.ru»)
+HOST1='TASHER | Новогодний сервер | tashercs.ru'
+HOST2='TASHER | Любители Миража | tashercs.ru'
+NAME1='TASHER · Новогодний сервер'   # в GAME_SERVERS — пока сервер не ответил; «|» там разделитель
+NAME2='TASHER · Любители Миража'
 UNIT=/etc/systemd/system/cs2-2.service
 HOOK=/etc/systemd/system/cs2.service.d/second-server.conf
 CS2ENV=/etc/tasher/cs2.env
@@ -112,10 +116,9 @@ getenv() { grep "^$1=" "$ENVF" 2>/dev/null | head -1 | cut -d= -f2-; }
 site_add() {
   [ -f "$ENVF" ] || { echo "нет $ENVF — сайт на этой машине не настроен, пропускаю"; return 0; }
   local ip gs lu; ip=$(curl -fsS -4 --connect-timeout 10 ifconfig.me 2>/dev/null || hostname -I | cut -d' ' -f1)
-  gs=$(getenv GAME_SERVERS)
-  if ! printf '%s' "$gs" | grep -q ":$PORT2"; then
-    setenv GAME_SERVERS "${gs:+$gs;}$NAME2|$ip:$PORT2|127.0.0.1:$PORT2"
-  fi
+  # имя первого сервера — как в NAME1, запись второго — заново (адрес и название)
+  gs=$(getenv GAME_SERVERS | tr ';' '\n' | grep -v ":$PORT2" | awk -F'|' -v n="$NAME1" 'BEGIN{OFS="|"} NF>=2 && $2 ~ /:27015$/ {$1=n} {print}' | paste -sd ';' -)
+  setenv GAME_SERVERS "${gs:+$gs;}$NAME2|$ip:$PORT2|127.0.0.1:$PORT2"
   lu=$(getenv GAME_LOG_UNIT)
   if [ -n "$lu" ] && ! printf '%s' "$lu" | grep -q 'cs2-2.service'; then setenv GAME_LOG_UNIT "$lu,cs2-2.service"; fi
   systemctl restart tasher 2>/dev/null || true
@@ -131,8 +134,20 @@ site_remove() {
   systemctl restart tasher 2>/dev/null || true
 }
 
+# название первого сервера в его server.cfg (второй берёт HOST2 при каждом запуске)
+set_host1() {
+  [ -f "$C1/cfg/server.cfg" ] || return 0
+  { grep -v '^[[:space:]]*hostname[[:space:]]' "$C1/cfg/server.cfg"; printf 'hostname "%s"\n' "$HOST1"; } >"$C1/cfg/server.cfg.tmp"
+  cat "$C1/cfg/server.cfg.tmp" >"$C1/cfg/server.cfg"; rm -f "$C1/cfg/server.cfg.tmp"
+}
+
 case "$MODE" in
 sync) sync_files; exit 0 ;;
+names)
+  [ "$(id -u)" = 0 ] || die "запусти от root"
+  set_host1; site_add
+  echo "названия: «$HOST1» и «$HOST2». Перезапускаю оба сервера (игроков выкинет на минуту)…"
+  systemctl restart cs2; sleep 90; bash "$SELF" status; exit 0 ;;
 run)
   # GSLT2 приходит из EnvironmentFile службы: сам файл cs2.env читается только root, а сервер работает от cs2
   run_server ;;
@@ -186,6 +201,7 @@ if [ -z "${GSLT2:-}" ]; then
 fi
 
 log "3/5 Файлы второго сервера"
+set_host1
 sync_files
 
 log "4/5 Служба cs2-2"

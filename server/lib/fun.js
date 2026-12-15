@@ -11,10 +11,9 @@ const FIRST_BLOOD = { human: 20, bot: 5 };
 const ACE = { kills: 5, tk: 100, tkBots: 30, xp: 100, minHumans: 2 };
 const SPECIAL = { tk: 50, xp: 30 };
 const DAY_CAP = 0; // лимита на бонусы в сутки нет (0 — без лимита; было 1500)
+// режимы особых раундов — как в плагине (plugins/tasherstyle/Fun.cs)
 const MODES = {
-  knife: "Только ножи", deagle: "Дуэль на Deagle", awp: "Только AWP", scout: "Скауты в низкой гравитации",
-  zeus: "Только Zeus", onehp: "1 HP: пистолеты", nades: "Война гранат", invisall: "Невидимки с оружием",
-  wh: "Все с ВХ", hs: "Только в голову", bhop: "Распрыжка", vampire: "Вампиры", ammo: "Бесконечные патроны",
+  wh: "Все с ВХ", aim: "У всех аим", web: "Паутинка у всех", radar: "Радархак", tp: "Телепорт по метке", flash: "Смертельные флешки",
 };
 const MSK = 3 * 3600e3;
 const mskDay = t => new Date(t + MSK).toISOString().slice(0, 10);
