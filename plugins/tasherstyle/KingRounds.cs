@@ -44,7 +44,7 @@ public partial class TasherStyle
         // после любого особого раунда (чей угодно заказ или случайный) — минимум 2 обычных
         if (Rules() is { } rr)
         {
-            int next = rr.TotalRoundsPlayed + 2, wait = _specialRound + 3 - next;
+            int nextRound = rr.TotalRoundsPlayed + 2, wait = _specialRound + 3 - nextRound;
             if (wait > 0) return wait == 1 ? "Особый раунд можно заказать через 1 раунд" : $"Особый раунд можно заказать через {wait} раунда";
         }
         // заказал в раунде N → особый раунд N+1, следующий заказ можно с раунда N+3 (особый — N+4): раз в 3 раунда
