@@ -33,7 +33,7 @@ public partial class TasherStyle
         ["aim"] = new("У всех аим", "пока стреляешь, прицел сам доводится до головы ближайшего противника", Array.Empty<string>(), Array.Empty<ushort>(), false, Free: true),
         ["web"] = new("Паутинка у всех", "зажми E — паутина тянет туда, куда смотришь", Array.Empty<string>(), Array.Empty<ushort>(), false, Free: true),
         ["radar"] = new("Радархак", "все противники видны на радаре", Array.Empty<string>(), Array.Empty<ushort>(), false, Free: true),
-        ["tp"] = new("Телепорт по метке", "поставь метку (колёсико мыши) — перенесёшься на неё, раз в 4 секунды", Array.Empty<string>(), Array.Empty<ushort>(), false, Free: true),
+        ["tp"] = new("Телепорт по метке", "поставь метку (колёсико мыши) — перенесёшься на неё", Array.Empty<string>(), Array.Empty<ushort>(), false, Free: true),
         ["flash"] = new("Смертельные флешки", "у всех флешки, ослеплённый противник сразу погибает", Array.Empty<string>(), Array.Empty<ushort>(), false, Free: true),
     };
     private const ushort DefC4 = 49, DefHe = 44;
