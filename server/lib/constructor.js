@@ -10,9 +10,9 @@ const CFG = require("../data/ctor.json");
 
 const EDGE = 1.0;                        // прокрутка стоит ровно среднюю стоимость части; доход сайта — штраф за разные части
 const PEN_ALL_DIFF = 0.20, PEN_SOME = 0.08; // все разные −20%, есть совпадения −8%, все одинаковые — без штрафа
-const MIN_SPIN = 5, ALPHA = 1.0;          // 14.12.2026: дорогие скины чуть реже — прокрутка дешевле
+const MIN_SPIN = 5, ALPHA = 1.5;          // 15.12.2026: без плохих камуфляжей, дешёвые из оставшихся чаще — прокрутка дешевле
 // самые некрасивые камуфляжи не выпадают в сборке (их почти никто не хочет)
-const BAD_SKINS = new Set(["Safari Mesh", "Boreal Forest", "Forest DDPAT", "Urban Masked", "Scorched"]);
+const BAD_SKINS = new Set(["Safari Mesh", "Boreal Forest", "Forest DDPAT", "Urban Masked", "Scorched", "Rust Coat", "Stained", "Night", "Black Laminate", "Blue Steel"]);
 const IW = 360, IH = 270;                // размер картинок скинов (img/sk)
 
 const aspectOf = bb => ((bb[2] - bb[0]) * IW) / ((bb[3] - bb[1]) * IH);
