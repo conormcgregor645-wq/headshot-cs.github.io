@@ -9,6 +9,7 @@ using System.Drawing;
 using CounterStrikeSharp.API;
 using CounterStrikeSharp.API.Core;
 using CounterStrikeSharp.API.Modules.Cvars;
+using CounterStrikeSharp.API.Modules.Memory;
 using CounterStrikeSharp.API.Modules.Timers;
 using CounterStrikeSharp.API.Modules.Utils;
 
@@ -106,6 +107,16 @@ public partial class TasherStyle
         catch { return false; }
     }
 
+    // отдача (m_aimPunchAngle) — через схему: в этой версии CounterStrikeSharp у пешки нет готового свойства
+    private static QAngle? AimPunch(CCSPlayerPawn pawn)
+    {
+        foreach (var cls in new[] { "CCSPlayerPawn", "CCSPlayerPawnBase" })
+        {
+            try { var a = Schema.GetDeclaredClass<QAngle>(pawn.Handle, cls, "m_aimPunchAngle"); if (a != null) return a; } catch { }
+        }
+        return null;
+    }
+
     private static float AngleDiff(float a, float b) { var d = (a - b) % 360f; if (d > 180f) d -= 360f; if (d < -180f) d += 360f; return d; }
 
     private void AimTick()
@@ -136,8 +147,8 @@ public partial class TasherStyle
             if (best == null) continue;
             float ex = best.X - eye.X, ey = best.Y - eye.Y, ez = best.Z - eye.Z;
             float yaw = MathF.Atan2(ey, ex) * 180f / MathF.PI, pitch = -MathF.Atan2(ez, MathF.Sqrt(ex * ex + ey * ey)) * 180f / MathF.PI;
-            var punch = pawn.AimPunchAngle;
-            pitch -= punch.X * recoil; yaw -= punch.Y * recoil;
+            var punch = AimPunch(pawn);
+            if (punch != null) { pitch -= punch.X * recoil; yaw -= punch.Y * recoil; }
             var cur = pawn.EyeAngles;
             float np = cur.X + AngleDiff(pitch, cur.X) * AimSmooth, ny = cur.Y + AngleDiff(yaw, cur.Y) * AimSmooth;
             np = Math.Clamp(np, -89f, 89f);
