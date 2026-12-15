@@ -5648,6 +5648,7 @@ main:has(#v-pass:not([hidden])) .ny-garland{z-index:7}
 .tcs-slide[data-pos=l],.tcs-slide[data-pos=hl]{transform:translateX(-14%) scale(.97)!important}
 .tcs-slide[data-pos=r],.tcs-slide[data-pos=hr]{transform:translateX(14%) scale(.97)!important}
 .as-sw{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.as-sw button{padding:8px 14px;border-radius:99px;border:1px solid rgba(181,232,83,.3);background:none;color:#dfe9f2;font:700 13px var(--f-body);cursor:pointer}.as-sw button.on{background:#b5e853;border-color:#b5e853;color:#0b0d09}
+.mh2-st[hidden],#mapFilter[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -5727,13 +5728,13 @@ main:has(#v-pass:not([hidden])) .ny-garland{z-index:7}
         <a class="mh2-back" href="#play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Все режимы</a>
         <div class="mh2-tx">
           <h1>Public</h1>
-          <p>Классика 5×5: террористы закладывают бомбу, спецназ защищает точки. Рейтинг, очки и TasherCoins считаются на всех серверах режима.</p>
+          
           <div class="mh2-act">
             <button class="steam" id="quickBtn"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="7 4 20 12 7 20"/></svg>Быстрая игра</button>
             <button class="ghost" id="cmdsBtn"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>Команды режима</button>
           </div>
         </div>
-        <dl class="mh2-st">
+        <dl class="mh2-st" hidden>
           <div><dt>Играют</dt><dd><i class="live-dot" aria-hidden="true"></i><span id="pmOnline">0</span></dd></div>
           <div><dt>Серверов</dt><dd id="pmServers">0</dd></div>
           <div><dt>Свободных мест</dt><dd id="pmFree">0</dd></div>
@@ -5742,7 +5743,7 @@ main:has(#v-pass:not([hidden])) .ny-garland{z-index:7}
       </section>
 
       <div class="filters">
-        <div class="seg" id="mapFilter" role="group" aria-label="Карта"></div>
+        <div class="seg" id="mapFilter" role="group" aria-label="Карта" hidden></div>
         <label class="switch"><input type="checkbox" id="hideFull"><span></span>Скрыть заполненные</label>
       </div>
       <div id="srvList"></div>

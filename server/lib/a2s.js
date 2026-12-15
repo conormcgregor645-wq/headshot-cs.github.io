@@ -61,7 +61,7 @@ function parse(cfg) {
   return String(cfg || "").split(";").map(x => x.trim()).filter(Boolean).map(x => {
     const [name, pub, q] = x.split("|").map(y => (y || "").trim());
     const qa = (q || pub || "").split(":");
-    return { name: name || "Сервер", addr: pub, host: qa[0], port: +(qa[1] || 27015) };
+    return { name: name || "", addr: pub, host: qa[0], port: +(qa[1] || 27015) };
   }).filter(s => s.addr && s.host && s.port > 0 && s.port < 65536);
 }
 
@@ -89,9 +89,10 @@ async function poll(list, timeout = 1500, rconPass = "", onStatus = null) {
       let pl = [];
       if (rconPass && i.players > i.bots) { try { const st = RCON.parseStatus(await rconStatus(s, rconPass, timeout + 1000)); if (onStatus) { try { onStatus(s, st); } catch (e) {} } pl = st.map(p => (p.bot ? { n: p.n, t: 0, bot: 1 } : { n: p.n, t: p.t })); } catch (e) { pl = []; } }
       else if (!rconPass) { try { pl = await players(s.host, s.port, timeout); } catch (e) {} }
-      return { name: i.name || s.name, addr: s.addr, map: i.map, players: Math.max(0, i.players - i.bots), bots: i.bots, max: i.max, online: true, list: pl };
+      // название из GAME_SERVERS важнее названия в игре: так его можно поменять без перезапуска сервера
+      return { name: s.name || i.name || "Сервер", addr: s.addr, map: i.map, players: Math.max(0, i.players - i.bots), bots: i.bots, max: i.max, online: true, list: pl };
     } catch (e) {
-      return { name: s.name, addr: s.addr, map: "", players: 0, bots: 0, max: 0, online: false, list: [] };
+      return { name: s.name || "Сервер", addr: s.addr, map: "", players: 0, bots: 0, max: 0, online: false, list: [] };
     }
   }));
 }
