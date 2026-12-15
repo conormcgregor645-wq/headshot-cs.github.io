@@ -17,7 +17,7 @@ const SEASONS = [
 const mskDay = t => new Date(t + MSK).toISOString().slice(0, 10);
 
 // награды по уровням: t — tk | case | cos | status | boost (k: tk2 — ×2 TasherCoins за игру, xp2 — ×2 опыт пропуска; h — часов)
-// Обновление 13.12.2026: на каждом чётном уровне в обеих ветках кейс, кейсы дорожают к 50 уровню; TasherCoins — только
+// Обновление 13.12.2026 (15.12 — кейсы без повторов): на чётных уровнях кейсы, кейсы дорожают к 50 уровню; TasherCoins — только
 // на нечётных уровнях без другой награды и меньше, чем раньше. Модели персонажей и оружия — на 14 дней.
 // Награды переносились только на более высокие уровни: кто уже забрал уровень, ничего не теряет.
 // Все кейсы — из server/data/cases.json, оформление — из cosmetics.json; уже купленное оформление конвертируется в TasherCoins через give().
@@ -25,12 +25,13 @@ const MODEL_DAYS = 14;
 function rewards() {
   const C = k => ({ t: "case", k }), O = (id, d) => (d ? { t: "cos", id, d } : { t: "cos", id }), S = (tier, d) => ({ t: "status", tier, d }), B = (k, h) => ({ t: "boost", k, h });
   const M = id => O(id, MODEL_DAYS);
-  // кейсы чётных уровней 2, 4 … 50 — по возрастанию цены
-  const FREE_CASES = ["pistol", "pistol", "cblackandwhite", "cblackandwhite", "cgreen", "cgreen", "cblue", "cblue", "cagents", "forb", "forb", "cyellow", "secret",
-    "desert", "cred", "fire", "fire", "tasher", "cpremium1", "sniper", "cpremium2", "cvanilla", "cdamascussteel", "cultraviolet", "knife"];
-  // премиум урезан 13.12.2026: дорогие кейсы только ближе к концу, на 50 уровне «Перчаточный»
-  const PREM_CASES = ["fire", "fire", "fire", "tasher", "tasher", "tasher", "cpremium1", "cpremium1", "sniper", "sniper", "cpremium2", "cpremium2", "cvanilla",
-    "cvanilla", "cdamascussteel", "cdamascussteel", "cultraviolet", "cultraviolet", "cpremium3", "cpremium3", "knife", "knife", "ccasehardened", "cfade", "gloves"];
+  // кейсы чётных уровней 2, 4 … 50 — по возрастанию цены, в каждой ветке без повторов (15.12.2026);
+  // null — уровень без кейса (TasherCoins): разных недорогих кейсов на все 25 чётных уровней обычной ветки не хватает
+  const FREE_CASES = ["pistol", "cblackandwhite", "cgreen", "cblue", "cagents", null, "forb", "cyellow", "secret", "desert", "cred", null, "fire", "tasher",
+    "cpremium1", "sniper", "cpremium2", null, "cvanilla", "cdamascussteel", "cultraviolet", null, "cpremium3", "ctigertooth", "knife"];
+  // премиум: на каждом чётном уровне кейс дороже, чем в обычной ветке на том же уровне; на 50 уровне «Перчаточный»
+  const PREM_CASES = ["cblue", "cagents", "forb", "cyellow", "secret", "desert", "cred", "fire", "tasher", "cpremium1", "sniper", "cpremium2", "cvanilla",
+    "cdamascussteel", "cultraviolet", "cpremium3", "ctigertooth", "knife", "ccasehardened", "ccrimsonweb", "cpremium4", "cfade", "cdoppler", "clore", "gloves"];
   // нечётные уровни: оформление, бусты, статусы, модели
   const FREE = { 3: [O("nk_2")], 7: [B("xp2", 24)], 11: [O("sm_0")], 17: [B("tk2", 24)], 23: [O("tc_1")], 25: [B("tk2", 48)], 31: [O("tr_4")], 33: [M("wm_aklaffey")], 39: [O("pt_lime")], 43: [B("xp2", 24)], 49: [S("ELITE", 3)] };
   const PREM = { 5: [M("md_santa")], 7: [B("xp2", 48)], 13: [O("tr_neon")], 15: [S("ELITE", 3)], 19: [O("tr_wops")], 23: [O("nk_wops")], 25: [O("pt_aurora")], 29: [O("tc_flame")],
@@ -38,8 +39,10 @@ function rewards() {
   const free = [], prem = [];
   for (let lv = 1; lv <= LEVELS; lv++) {
     if (lv % 2 === 0) {
-      free.push([C(FREE_CASES[lv / 2 - 1]), ...(lv === 50 ? [M("md_jokechrist")] : [])]);
-      prem.push([C(PREM_CASES[lv / 2 - 1]), ...(lv === 50 ? [M("md_mikuxmas")] : [])]);
+      // 50 уровень: сначала модель (её и видно на карте пропуска), потом кейс
+      const fc = FREE_CASES[lv / 2 - 1];
+      free.push([...(lv === 50 ? [M("md_jokechrist")] : []), fc ? C(fc) : { t: "tk", v: 10 * lv }]);
+      prem.push([...(lv === 50 ? [M("md_mikuxmas")] : []), C(PREM_CASES[lv / 2 - 1])]);
     } else {
       free.push(FREE[lv] || [{ t: "tk", v: 50 + 5 * lv }]);
       prem.push(PREM[lv] || [{ t: "tk", v: 100 + 10 * lv }]);
