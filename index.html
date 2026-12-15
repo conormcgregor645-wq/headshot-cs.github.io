@@ -6626,8 +6626,11 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-lbm],[data
   if(t.dataset.lbc!=null){connect(+t.dataset.lbc);return}
   const best=lbBest(SERVERS.filter(s=>modeOf(s).k===lbSel));if(best)connect(SERVERS.indexOf(best))});
 $("quickBtn").onclick=()=>{const best=SERVERS.filter(s=>s.cur<s.max-1).sort((a,b)=>b.cur-a.cur)[0];if(best)connect(SERVERS.indexOf(best))};
-const CMDS=[["!menu","меню сервера (то же, что !vip): привилегия, настройки эффектов, рейтинг, задания"],["!rank","твои очки и место в рейтинге"],["!top","топ-10 сервера"],["!tk","баланс TasherCoins"],["!rs","обнулить счёт за карту"],["!rtv","голосовать за смену карты"],["!nominate","предложить карту"],["!ws","скины оружия, бесплатно (или раздел «Скины» на сайте)"],["!knife","выбор ножа, бесплатно"],["!vip","меню привилегии"],["!medic","аптечка +40 HP (ELITE и выше)"],["!guns","меню оружия (LEGEND и выше)"],["!calladmin","позвать администратора"],["!report","пожаловаться на игрока"]];
-if(window.TSRV)CMDS.splice(0,CMDS.length,["!ws","где выбрать скины: инвентарь на сайте tashercs.ru"],["!wp","обновить скины вручную (обычно не нужно: они ставятся сами)"]);
+// команды, которые есть на серверах (плагины TASHER Style, VIPCore, WeaponPaints) — 15.12.2026
+const CMDS=[["!menu","меню сервера (то же, что !vip): привилегия, скины, модели, настройки, рейтинг"],["!rank","твои очки и место в рейтинге месяца"],["!top","топ-10 игроков месяца"],
+  ["!tk","баланс TasherCoins"],["!pass","боевой пропуск: уровень и награды"],["!quests","задания дня (то же, что !daily)"],["!farm","твоя ферма"],
+  ["!ws","надеть скины из инвентаря на сайте"],["!wp","обновить скины вручную (обычно не нужно: они ставятся сами)"],
+  ["!respawn","KING: возродиться — раз за раунд, после смерти"],["!kinground","KING: заказать особый раунд (или через !menu → Привилегия)"]];
 $("cmdList").innerHTML=CMDS.map(([c,d])=>`<div><code>${c}</code><span>${d}</span></div>`).join("");
 $("cmdsBtn").onclick=()=>{$("cmdModal").hidden=false;$("cmClose").focus()};
 $("cmClose").onclick=()=>$("cmdModal").hidden=true;
