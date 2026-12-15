@@ -295,8 +295,8 @@ const call = async (cookie, p, body, h = {}) => { const r = await fetch(B + p, b
     r = await call(O2, "/api/admin/server", { act: "kick", id: 3, n: "Victim", reason: "afk" }); ok(r.s === 200 && RCMDS.includes('kickid 3 "afk"'), "кик из админки", r);
     r = await call(O2, "/api/admin/server", { act: "map", map: "de_nuke" }); ok(r.s === 200 && RCMDS.includes("changelevel de_nuke"), "смена карты", r);
     r = await call(O2, "/api/admin/server", { act: "map", map: "quit" }); ok(r.s === 400, "карта не из списка", r);
-    r = await call(O2, "/api/admin/server", { act: "special", kind: "awp" }); ok(r.s === 200 && RCMDS.includes("css_special awp") && /Только AWP/.test(r.j.msg), "особый раунд из админки", [r, RCMDS.slice(-2)]);
-    { const n = RCMDS.length; r = await call(O2, "/api/admin/server", { act: "special", kind: "awp; quit" }); ok(r.s === 400 && RCMDS.length === n, "особый раунд: чужой режим не уходит на сервер", r); }
+    r = await call(O2, "/api/admin/server", { act: "special", kind: "radar" }); ok(r.s === 200 && RCMDS.includes("css_special radar") && /Радархак/.test(r.j.msg), "особый раунд из админки", [r, RCMDS.slice(-2)]);
+    { const n = RCMDS.length; r = await call(O2, "/api/admin/server", { act: "special", kind: "radar; quit" }); ok(r.s === 400 && RCMDS.length === n, "особый раунд: чужой режим не уходит на сервер", r); }
   }
   // магазин: статус за рубли с баланса уходит в VIP-плагин игры
   {
@@ -414,12 +414,12 @@ const call = async (cookie, p, body, h = {}) => { const r = await fetch(B + p, b
     jadd(lnow() + '"Funny<7><[U:1:222]><>" entered the game'); jadd(lnow() + '"Funny<7><[U:1:222]>" switched from team <Unassigned> to <CT>');
     jadd(lnow() + 'World triggered "Round_Start"');
     for (let i = 0; i < 6; i++) jadd(lnow() + `${F} [1 2 3] killed ${bot(i)} [4 5 6] with "ak47"`);
-    jadd("TASHERFUN special_win invisall ct");
+    jadd("TASHERFUN special_win wh ct");
     await new Promise(z => setTimeout(z, 1500));
     const says = RCMDS.filter(c => /^say /.test(c));
-    ok(says.length === 1 && /^say \[TASHER\] Особый раунд «Невидимки с оружием» выиграл спецназ: \+50 TasherCoins каждому игроку команды$/.test(says[0]), "в чат игры — только итог особого раунда (эйс и серии молча)", RCMDS);
+    ok(says.length === 1 && /^say \[TASHER\] Особый раунд «Все с ВХ» выиграл спецназ: \+50 TasherCoins каждому игроку команды$/.test(says[0]), "в чат игры — только итог особого раунда (эйс и серии молча)", RCMDS);
     const fu = (await call("", "/api/fun")).j;
-    ok(fu.modes.wh === "Все с ВХ" && Object.keys(fu.modes).length === 13 && fu.ace.tk === 100 && !fu.bounties && !fu.bounty, "/api/fun: правила бонусов, награды за голову нет", fu);
+    ok(fu.modes.wh === "Все с ВХ" && Object.keys(fu.modes).length === 6 && fu.ace.tk === 100 && !fu.bounties && !fu.bounty, "/api/fun: правила бонусов, награды за голову нет", fu);
   }
   // владельцы берутся из настроек: после перезапуска с другим списком роли меняются
   await new Promise(z => { srv.once("exit", z); srv.kill(); }); srv = start("76561190000000002"); await up();

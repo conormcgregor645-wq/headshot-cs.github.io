@@ -1,7 +1,7 @@
 // Особые раунды и звуки серий убийств.
-// Особый раунд — раз в 2–3 раунда (не в разминку, не в пистолетный и не в овертайм). Режимы двух видов:
-//  • одинаковое оружие у всех (ножи, Deagle, AWP, скауты, Zeus, 1 HP, гранаты, невидимки с ножами) — закупка и подбор чужого запрещены;
-//  • правило поверх обычной игры (все с ВХ, только в голову, распрыжка, вампиры, бесконечные патроны) — закупка как обычно.
+// Особый раунд — после него минимум 2 обычных (не в разминку, не в пистолетный и не в овертайм).
+// Режимы (15.12.2026): все с ВХ, аим, паутинка, радархак, телепорт по метке, смертельные флешки — оружие и закупка обычные,
+// режим добавляет правило на один раунд (SpecialExtra.cs).
 // Итог раунда плагин пишет в консоль строкой «TASHERFUN special_win <режим> <ct|t>» — сайт читает журнал и начисляет TasherCoins победителям.
 // UPD: дополнительных звуков в игре нет (ни серий, ни начала особого раунда) — слышен только купленный звук убийства (Effects.cs).
 // Первая кровь и эйс по-прежнему дают TasherCoins и опыт пропуска — их считает сайт по журналу (server/lib/fun.js).
@@ -26,21 +26,15 @@ public partial class TasherStyle
     // Free — оружие обычное (закупка разрешена), режим меняет только правила.
     private sealed record SpecialMode(string Name, string Hint, string[] Give, ushort[] Allow, bool Armor, int Hp = 0, float Gravity = 0f, bool Free = false, string NeedCvar = "");
 
+    // 15.12.2026: оставлены только эти режимы; у всех оружие обычное, режим меняет только правила (SpecialExtra.cs)
     private static readonly Dictionary<string, SpecialMode> SpecialModes = new()
     {
-        ["knife"] = new("Только ножи", "закупки нет, у всех только нож", Array.Empty<string>(), Array.Empty<ushort>(), false),
-        ["deagle"] = new("Дуэль на Deagle", "у всех Desert Eagle и броня", new[] { "weapon_deagle" }, new ushort[] { 1 }, true),
-        ["awp"] = new("Только AWP", "у всех AWP и броня", new[] { "weapon_awp" }, new ushort[] { 9 }, true),
-        ["scout"] = new("Скауты в низкой гравитации", "у всех SSG 08, гравитация снижена", new[] { "weapon_ssg08" }, new ushort[] { 40 }, true, 0, 300f),
-        ["zeus"] = new("Только Zeus", "у всех Zeus и нож", new[] { "weapon_taser" }, new ushort[] { 31 }, false),
-        ["onehp"] = new("1 HP: пистолеты", "у всех P250 и 1 HP — любое попадание смертельно", new[] { "weapon_p250" }, new ushort[] { 36 }, false, 1),
-        ["nades"] = new("Война гранат", "у всех бесконечные HE-гранаты и броня", new[] { "weapon_hegrenade" }, new ushort[] { 44 }, true),
-        ["invisall"] = new("Невидимки с оружием", "игроков не видно, видно только их оружие; закупка обычная", Array.Empty<string>(), Array.Empty<ushort>(), false, Free: true),
         ["wh"] = new("Все с ВХ", "все видят всех сквозь стены, оружие обычное", Array.Empty<string>(), Array.Empty<ushort>(), false, Free: true),
-        ["hs"] = new("Только в голову", "урон проходит только в голову, оружие обычное", Array.Empty<string>(), Array.Empty<ushort>(), false, Free: true, NeedCvar: "mp_damage_headshot_only"),
-        ["bhop"] = new("Распрыжка", "зажми пробел — прыжки сами, оружие обычное", Array.Empty<string>(), Array.Empty<ushort>(), false, Free: true, NeedCvar: "sv_autobunnyhopping"),
-        ["vampire"] = new("Вампиры", "нанесённый урон лечит тебя (до 150 HP), оружие обычное", Array.Empty<string>(), Array.Empty<ushort>(), false, Free: true),
-        ["ammo"] = new("Бесконечные патроны", "перезаряжаться не нужно, оружие обычное", Array.Empty<string>(), Array.Empty<ushort>(), false, Free: true),
+        ["aim"] = new("У всех аим", "пока стреляешь, прицел сам доводится до головы ближайшего противника", Array.Empty<string>(), Array.Empty<ushort>(), false, Free: true),
+        ["web"] = new("Паутинка у всех", "зажми E — паутина тянет туда, куда смотришь", Array.Empty<string>(), Array.Empty<ushort>(), false, Free: true),
+        ["radar"] = new("Радархак", "все противники видны на радаре", Array.Empty<string>(), Array.Empty<ushort>(), false, Free: true),
+        ["tp"] = new("Телепорт по метке", "поставь метку (колёсико мыши) — перенесёшься на неё, раз в 4 секунды", Array.Empty<string>(), Array.Empty<ushort>(), false, Free: true),
+        ["flash"] = new("Смертельные флешки", "у всех флешки, ослеплённый противник сразу погибает", Array.Empty<string>(), Array.Empty<ushort>(), false, Free: true),
     };
     private const ushort DefC4 = 49, DefHe = 44;
     private static readonly ushort[] AlwaysAllowed = { DefC4, 50, 51, 55 }; // бомба, броня, броня со шлемом, щипцы
@@ -54,7 +48,8 @@ public partial class TasherStyle
     private ulong _forcedBySid; // SteamID KING, чей заказ стоит на следующий раунд (0 — заказ админа или нет заказа)
     private readonly Dictionary<ulong, int> _kingRoundAt = new(); // SteamID → с какого раунда (счётчик _roundNo из Balance.cs) KING снова может заказать особый раунд
     private DateTime _specialAt;
-    private int _sinceSpecial, _specialGap = 2;
+    private int _sinceSpecial, _specialGap = 3;
+    private int _specialRound = -100; // номер раунда (TotalRoundsPlayed + 1) последнего особого: после него минимум 2 обычных
     private bool _acqHooked;
     private readonly Dictionary<string, string> _cvarOrig = new();
     private readonly Dictionary<int, (CBaseModelEntity R, CBaseModelEntity G)> _glows = new();
@@ -64,6 +59,7 @@ public partial class TasherStyle
     private void LoadFun()
     {
         _specialGap = NextGap();
+        LoadSpecialExtra();
         RegisterEventHandler<EventRoundStart>(FunRoundStart);
         RegisterEventHandler<EventRoundFreezeEnd>((_, _) => { if (_special is { Free: false }) foreach (var p in Utilities.GetPlayers()) ArmPlayer(p, false); return HookResult.Continue; });
         RegisterEventHandler<EventRoundEnd>(FunRoundEnd);
@@ -82,51 +78,10 @@ public partial class TasherStyle
             { var slot = p.Slot; AddTimer(0.1f, () => { var x = Utilities.GetPlayerFromSlot(slot); if (x != null) ArmPlayer(x, false); }, TimerFlags.STOP_ON_MAPCHANGE); }
             return HookResult.Continue;
         });
-        RegisterEventHandler<EventGrenadeThrown>((e, _) =>
-        {
-            // «Война гранат»: бросил — через секунду новая
-            if (_specialKind == "nades" && e.Userid is { IsValid: true } p && e.Weapon == "hegrenade")
-            {
-                var slot = p.Slot;
-                AddTimer(1.0f, () =>
-                {
-                    var x = Utilities.GetPlayerFromSlot(slot);
-                    if (_specialKind != "nades" || x is not { IsValid: true } || !IsAlive(x) || Has(x, DefHe)) return;
-                    x.GiveNamedItem("weapon_hegrenade");
-                }, TimerFlags.STOP_ON_MAPCHANGE);
-            }
-            return HookResult.Continue;
-        });
-        RegisterEventHandler<EventPlayerHurt>((e, _) =>
-        {
-            // «Вампиры»: нанесённый урон возвращается здоровьем
-            if (_specialKind != "vampire" || e.DmgHealth <= 0) return HookResult.Continue;
-            var a = e.Attacker; var v = e.Userid;
-            if (a is not { IsValid: true } || v is not { IsValid: true } || a.Slot == v.Slot || a.Team == v.Team || !IsAlive(a)) return HookResult.Continue;
-            var pawn = a.PlayerPawn.Value!;
-            var hp = Math.Min(150, pawn.Health + e.DmgHealth);
-            if (hp > pawn.Health) { pawn.Health = hp; Utilities.SetStateChanged(pawn, "CBaseEntity", "m_iHealth"); }
-            return HookResult.Continue;
-        });
-        RegisterEventHandler<EventWeaponFire>((e, _) =>
-        {
-            // «Бесконечные патроны»: после выстрела возвращаем патрон в магазин
-            if (_specialKind != "ammo" || e.Userid is not { IsValid: true } p) return HookResult.Continue;
-            var w = p.PlayerPawn.Value?.WeaponServices?.ActiveWeapon.Value;
-            if (w is not { IsValid: true }) return HookResult.Continue;
-            var n = w.DesignerName;
-            if (n.Contains("knife") || n.Contains("bayonet") || n.Contains("grenade") || n.Contains("flashbang") || n.Contains("molotov") || n.Contains("decoy") || n.Contains("taser") || n.Contains("c4")) return HookResult.Continue;
-            Server.NextFrame(() =>
-            {
-                if (_specialKind != "ammo" || !w.IsValid) return;
-                w.Clip1 += 1; Utilities.SetStateChanged(w, "CBasePlayerWeapon", "m_iClip1");
-            });
-            return HookResult.Continue;
-        });
         RegisterListener<Listeners.OnMapStart>(_ =>
         {
             _glows.Clear(); // сущности прошлой карты уже удалены
-            RestoreSpecial(); _forcedSpecial = null; _forcedBy = ""; _forcedBySid = 0; _kingRoundAt.Clear(); _resetNext.Clear(); _sinceSpecial = 0; _specialGap = NextGap(); _rulesProxy = null;
+            RestoreSpecial(); _forcedSpecial = null; _forcedBy = ""; _forcedBySid = 0; _kingRoundAt.Clear(); _resetNext.Clear(); _sinceSpecial = 0; _specialGap = NextGap(); _rulesProxy = null; _specialRound = -100;
         });
         AddCommand("css_special", "Следующий раунд — особый: css_special <режим|random|off>", CmdSpecial);
         // запрет закупки и подбора чужого оружия на время особого раунда
@@ -146,7 +101,8 @@ public partial class TasherStyle
 
     private int NextGap()
     {
-        int a = Math.Clamp(Config.SpecialEveryMin, 1, 50), b = Math.Clamp(Config.SpecialEveryMax, a, 50);
+        // особый раунд не чаще чем через 2 обычных (3 — особый и два обычных после него)
+        int a = Math.Clamp(Config.SpecialEveryMin, 3, 50), b = Math.Clamp(Config.SpecialEveryMax, a, 50);
         return Random.Shared.Next(a, b + 1);
     }
 
@@ -228,17 +184,19 @@ public partial class TasherStyle
         if (_forcedSpecial != null) { kind = _forcedSpecial; _forcedSpecial = null; _forcedBy = ""; _forcedBySid = 0; }
         if (kind == null && !Config.FunEnabled) return HookResult.Continue;
         int round = rules.TotalRoundsPlayed + 1, max = ConInt("mp_maxrounds", 24), half = max / 2;
+        if (round == 1) _specialRound = -100; // новый матч
         _sinceSpecial++;
         if (kind != null) { }
-        else if (round != 1 && round != half + 1 && (max <= 0 || round <= max) && _sinceSpecial >= _specialGap && HumansInTeams() >= Math.Max(1, Config.SpecialMinHumans))
+        else if (round != 1 && round != half + 1 && (max <= 0 || round <= max) && _sinceSpecial >= _specialGap && round >= _specialRound + 3 && HumansInTeams() >= Math.Max(1, Config.SpecialMinHumans))
         {
-            var all = Config.SpecialModes.Where(k => SpecialModes.TryGetValue(k, out var x) && ModeReady(x)).Distinct().ToList();
+            // список из настроек сервера мог остаться со старыми режимами — берём все текущие
+            var all = SpecialModes.Where(x => ModeReady(x.Value)).Select(x => x.Key).ToList();
             var pool = all.Where(k => k != _lastSpecial).ToList();
             if (pool.Count == 0) pool = all;
             if (pool.Count > 0) kind = pool[Random.Shared.Next(pool.Count)];
         }
         if (kind == null || !SpecialModes.TryGetValue(kind, out var m)) return HookResult.Continue;
-        _sinceSpecial = 0; _specialGap = NextGap(); _lastSpecial = kind;
+        _sinceSpecial = 0; _specialGap = NextGap(); _lastSpecial = kind; _specialRound = round;
         StartSpecial(kind, m);
         return HookResult.Continue;
     }
@@ -247,8 +205,6 @@ public partial class TasherStyle
     {
         _special = m; _specialKind = kind; _specialAt = DateTime.UtcNow;
         if (m.Gravity > 0) SetCvar("sv_gravity", m.Gravity.ToString(CultureInfo.InvariantCulture), "800");
-        if (kind == "hs") SetCvar("mp_damage_headshot_only", "1", "0");
-        if (kind == "bhop") { SetCvar("sv_autobunnyhopping", "1", "0"); SetCvar("sv_enablebunnyhopping", "1", "0"); }
         Server.PrintToChatAll($"{Prefix}{ChatColors.Gold}ОСОБЫЙ РАУНД: {m.Name}!{ChatColors.Default} {m.Hint}. Победившей команде — бонус TasherCoins");
         foreach (var p in Utilities.GetPlayers())
             if (p is { IsValid: true, IsBot: false, IsHLTV: false }) p.PrintToCenter($"ОСОБЫЙ РАУНД: {m.Name}");
@@ -291,8 +247,8 @@ public partial class TasherStyle
             pawn.ArmorValue = 0; Utilities.SetStateChanged(pawn, "CCSPlayerPawn", "m_ArmorValue");
         }
         if (!force) return;
-        if (_specialKind == "invisall") SetAlpha(pawn, 0);
         if (_specialKind == "wh") AddGlow(p);
+        if (_specialKind == "flash") GiveFlashes(p);
     }
 
     private static void SetAlpha(CCSPlayerPawn pawn, int alpha)
@@ -369,9 +325,7 @@ public partial class TasherStyle
         foreach (var (k, v) in _cvarOrig) Server.ExecuteCommand($"{k} {v}");
         _cvarOrig.Clear();
         foreach (var s in _glows.Keys.ToArray()) RemoveGlow(s);
-        if (_specialKind == "invisall")
-            foreach (var p in Utilities.GetPlayers())
-                if (p is { IsValid: true } && p.PlayerPawn.Value is { IsValid: true } pawn) SetAlpha(pawn, 255);
+        StopSpecialExtra();
         _special = null; _specialKind = "";
     }
 

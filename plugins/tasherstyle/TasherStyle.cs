@@ -70,10 +70,10 @@ public class StyleConfig : BasePluginConfig
     [JsonPropertyName("MaxBeams")] public int MaxBeams { get; set; } = 320;
     // особые раунды и серии убийств
     [JsonPropertyName("FunEnabled")] public bool FunEnabled { get; set; } = false; // особые раунды выключены (25.11.2026)
-    [JsonPropertyName("SpecialEveryMin")] public int SpecialEveryMin { get; set; } = 2;
+    [JsonPropertyName("SpecialEveryMin")] public int SpecialEveryMin { get; set; } = 3;
     [JsonPropertyName("SpecialEveryMax")] public int SpecialEveryMax { get; set; } = 3;
     [JsonPropertyName("SpecialMinHumans")] public int SpecialMinHumans { get; set; } = 1;
-    [JsonPropertyName("SpecialModes")] public List<string> SpecialModes { get; set; } = new() { "knife", "deagle", "awp", "scout", "zeus", "onehp", "nades", "invisall", "wh", "hs", "bhop", "vampire", "ammo" };
+    [JsonPropertyName("SpecialModes")] public List<string> SpecialModes { get; set; } = new() { "wh", "aim", "web", "radar", "tp", "flash" }; // не используется: берутся все режимы из Fun.cs
     // Длинная карта: до стольких побед одной из команд, без смены сторон; потом счёт обнуляется (0 — обычный матч)
     [JsonPropertyName("WinScore")] public int WinScore { get; set; } = 100;
     // общий голосовой чат: обе команды слышат друг друга, живые не слышат мёртвых
