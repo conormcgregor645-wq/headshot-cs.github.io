@@ -385,13 +385,16 @@ const bal = u => db.prepare("SELECT tk, rub FROM users WHERE id=?").get(u.id);
   const COS = new Map(JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "cosmetics.json"), "utf8")).map(x => [x.id, x]));
   const gi = (uid, it, src, ref) => { db.prepare("INSERT INTO items(id,user_id,w,s,r,wear,st,sv,sp,fx,seed,src,src_ref,state,created_at) VALUES(?,?,?,?,?,?,0,0,NULL,0,?,?,?,'inv',?)").run(it.id, uid, it.w, it.s, it.r, it.wear, it.seed || 0, src, ref || null, T1); return it; };
   const P = PM.makePass({ db, tx: T, addMoney, giveItem: gi, rollCase: G.rollCase, caseByK: k => G.CASE_BY_K.get(k), cosById: id => COS.get(id), addGrant: (...a) => grants.push(a), onGrant: () => ong++, eventMult: () => xpm, now: () => T1, log: { log() {} } });
-  { const cp = l => l.filter(x => x[0].t === "case").map(x => G.CASE_BY_K.get(x[0].k).p), asc = a => a.every((v, i) => !i || v >= a[i - 1]);
+  { const cs = l => l.map(x => x.find(r => r.t === "case")).filter(Boolean), cp = l => cs(l).map(r => G.CASE_BY_K.get(r.k).p), asc = a => a.every((v, i) => !i || v >= a[i - 1]);
+    const uniq = l => new Set(cs(l).map(r => r.k)).size === cs(l).length;
   ok(PM.REWARDS.free[2][0].id === "nk_2" && PM.REWARDS.free[10][0].id === "sm_0" && PM.REWARDS.prem[4][0].id === "md_santa" && PM.REWARDS.prem[4][0].d === 14
-    && PM.REWARDS.free.every((l, i) => (i % 2 === 1) === (l[0].t === "case")) && PM.REWARDS.prem.every((l, i) => (i % 2 === 1) === (l[0].t === "case"))
+    && PM.REWARDS.free.every((l, i) => i % 2 === 1 || !l.some(r => r.t === "case")) && PM.REWARDS.prem.every((l, i) => (i % 2 === 1) === l.some(r => r.t === "case"))
+    && cs(PM.REWARDS.free).length === 21 && uniq(PM.REWARDS.free) && uniq(PM.REWARDS.prem)
+    && PM.REWARDS.prem.every((l, i) => { const a = l.find(r => r.t === "case"), b = PM.REWARDS.free[i].find(r => r.t === "case"); return !a || !b || (a.k !== b.k && G.CASE_BY_K.get(a.k).p >= G.CASE_BY_K.get(b.k).p); })
     && asc(cp(PM.REWARDS.free)) && asc(cp(PM.REWARDS.prem)) && cp(PM.REWARDS.prem)[0] >= cp(PM.REWARDS.free)[0]
     && PM.REWARDS.free[32][0].id === "wm_aklaffey" && PM.REWARDS.prem[44][0].id === "wm_akhina" && PM.REWARDS.prem[36][1].id === "wm_bayonetice"
-    && [...PM.REWARDS.free, ...PM.REWARDS.prem].flat().filter(r => /^em_/.test(r.id || "")).length === 0 && PM.REWARDS.prem[49][1].id === "md_mikuxmas" && PM.REWARDS.free[49][1].id === "md_jokechrist"
-    && [...PM.REWARDS.free, ...PM.REWARDS.prem].flat().filter(r => r.t === "cos" && r.d).every(r => r.d === 14), "кейс на каждом чётном уровне обеих веток, по возрастанию; модели на 14 дней"); }
+    && [...PM.REWARDS.free, ...PM.REWARDS.prem].flat().filter(r => /^em_/.test(r.id || "")).length === 0 && PM.REWARDS.prem[49][0].id === "md_mikuxmas" && PM.REWARDS.free[49][0].id === "md_jokechrist"
+    && [...PM.REWARDS.free, ...PM.REWARDS.prem].flat().filter(r => r.t === "cos" && r.d).every(r => r.d === 14), "кейсы без повторов, по возрастанию, премиум дороже обычной; модели на 14 дней"); }
   ok(PM.REWARDS.free.length === 50 && PM.REWARDS.prem.length === 50 && [...PM.REWARDS.free, ...PM.REWARDS.prem].flat().every(r => r.t === "tk" ? r.v > 0 : r.t === "case" ? !!G.CASE_BY_K.get(r.k) : r.t === "cos" ? COS.has(r.id) : r.t === "status" ? ["VIP", "PREMIUM", "ELITE", "LEGEND", "TITAN", "KING"].includes(r.tier) && r.d > 0 : r.t === "boost" ? ["tk2", "xp2"].includes(r.k) && r.h > 0 : false), "50 уровней: все награды существуют (кейсы, оформление, статусы)");
   const u = user(801, 0, 1000), sid = u.steamid;
   ok(P.season().id === "s1" && P.state(sid).me.lv === 0, "идёт сезон 1");
@@ -410,11 +413,11 @@ const bal = u => db.prepare("SELECT tk, rub FROM users WHERE id=?").get(u.id);
   const tk0 = bal(u).tk;
   let r = P.claim(u, { track: "f", lv: 1 }); ok(r.got[0].txt === "55 TasherCoins" && bal(u).tk === tk0 + 55, "забрал уровень 1: 55 ТК", r);
   ok(thr(() => P.claim(u, { track: "f", lv: 1 }), /Уже получено/), "дважды не забрать");
-  r = P.claim(u, { all: true }); ok(r.got.length === 4 && r.got.some(g => g.lv === 2 && /Кейс «Пистолетный»/.test(g.txt)) && db.prepare("SELECT n FROM case_free WHERE user_id=? AND k='pistol'").get(u.id).n === 2 && db.prepare("SELECT COUNT(*) n FROM items WHERE user_id=? AND src='pass'").get(u.id).n === 0, "«Забрать всё»: ТК и кейс копится для бесплатного открытия", r.got);
+  r = P.claim(u, { all: true }); ok(r.got.length === 4 && r.got.some(g => g.lv === 2 && /Кейс «Пистолетный»/.test(g.txt)) && db.prepare("SELECT n FROM case_free WHERE user_id=? AND k='pistol'").get(u.id).n === 1 && db.prepare("SELECT COUNT(*) n FROM items WHERE user_id=? AND src='pass'").get(u.id).n === 0, "«Забрать всё»: ТК и кейс копится для бесплатного открытия", r.got);
   ok(P.state(sid).me.unclaimed === 0, "всё получено");
   r = P.buyPremium(u); ok(r.balance === 1000 - PM.PREMIUM_PRICE && P.state(sid).me.prem && P.state(sid).me.unclaimed === 5, "премиум куплен — открылись премиум-награды пройденных уровней", P.state(sid).me);
   ok(thr(() => P.buyPremium(u), /уже куплен/), "дважды не купить");
-  r = P.claim(u, { all: true }); ok(r.got.length === 5 && r.got.some(g => g.track === "p" && /Кейс «Огненный»/.test(g.txt)), "премиум-награды получены", r.got);
+  r = P.claim(u, { all: true }); ok(r.got.length === 5 && r.got.some(g => g.track === "p" && /Кейс «Синий»/.test(g.txt)), "премиум-награды получены", r.got);
   ok(r.got.some(g => g.txt === "Модель «Санта» на 14 дней") && db.prepare("SELECT until FROM cos_own WHERE user_id=? AND item_id='md_santa'").get(u.id).until === T1 + 14 * 864e5, "премиум ур. 5: модель «Санта» на 14 дней", r.got);
   // статус и оформление
   db.prepare("UPDATE pass SET xp=? WHERE sid=?").run(50 * PM.XP_LEVEL + 9999, sid);
@@ -423,7 +426,7 @@ const bal = u => db.prepare("SELECT tk, rub FROM users WHERE id=?").get(u.id);
   const t1 = bal(u).tk; ong = 0; grants.length = 0;
   r = P.claim(u, { track: "p", lv: 49 });
   ok(grants.length === 1 && grants[0][1] === "KING" && grants[0][2] === 7 && ong === 1 && r.got.some(g => /2990 TasherCoins вместо «Зима 2026»/.test(g.txt)) && bal(u).tk === t1 + 2990, "уровень 49: KING на 7 дней и уже купленная рамка — ТК", r.got);
-  ok(PM.REWARDS.free[49].length === 2 && PM.REWARDS.prem[49].length === 2 && PM.REWARDS.free[49][0].t === "case" && PM.REWARDS.prem[49][0].t === "case" && PM.REWARDS.free[49][1].t === "cos" && PM.REWARDS.prem[49][1].t === "cos", "на 50 уровне кейс и модель");
+  ok(PM.REWARDS.free[49].length === 2 && PM.REWARDS.prem[49].length === 2 && PM.REWARDS.free[49][1].t === "case" && PM.REWARDS.prem[49][1].t === "case" && PM.REWARDS.free[49][0].t === "cos" && PM.REWARDS.prem[49][0].t === "cos", "на 50 уровне модель и кейс");
   r = P.claim(u, { track: "f", lv: 11 }); ok(db.prepare("SELECT 1 FROM cos_own WHERE user_id=? AND item_id='sm_0'").get(u.id) && r.got[0].txt === "«Лайм»", "оформление из пропуска — в «Моих вещах»");
   // бусты: ×2 опыт на 24 ч (ур. 7), повторный буст продлевает срок; ×2 ТК — множитель для заработка за игру
   ok(P.boostMult(sid, "xp2", T1) === 1, "до буста множитель 1");
