@@ -104,7 +104,8 @@ run_server() {
   exec "$@"
 }
 
-setenv() { if grep -q "^$1=" "$ENVF"; then sed -i "s|^$1=.*|$1=$2|" "$ENVF"; else echo "$1=$2" >>"$ENVF"; fi; }
+# без sed: в списке серверов есть «|», который sed принимает за разделитель
+setenv() { { grep -v "^$1=" "$ENVF" || true; printf '%s=%s\n' "$1" "$2"; } >"$ENVF.tmp"; cat "$ENVF.tmp" >"$ENVF"; rm -f "$ENVF.tmp"; }
 getenv() { grep "^$1=" "$ENVF" 2>/dev/null | head -1 | cut -d= -f2-; }
 
 # список серверов на сайте и журнал второго сервера для статистики
@@ -229,7 +230,13 @@ command -v ufw >/dev/null && ufw status | grep -q "Status: active" && { ufw allo
 T0=$(date '+%Y-%m-%d %H:%M:%S')
 systemctl restart cs2-2.service
 printf 'запуск второго сервера'
-for _ in $(seq 1 48); do journalctl -u cs2-2 --since "$T0" --no-pager -o cat | grep -q "Finished loading plugin TASHER Style" && break; sleep 5; printf '.'; done; echo
+UP=0
+for _ in $(seq 1 48); do journalctl -u cs2-2 --since "$T0" --no-pager -o cat | grep -q "Finished loading plugin TASHER Style" && { UP=1; break; }; sleep 5; printf '.'; done; echo
+if [ "$UP" = 0 ]; then
+  echo "ВНИМАНИЕ: второй сервер за 4 минуты не загрузил плагины. Состояние: $(systemctl is-active cs2-2 || true)"
+  echo "--- последние строки второго сервера ---"
+  journalctl -u cs2-2 --since "$T0" --no-pager -o cat | grep -viE "steamclient|steamnetworking" | tail -40 | cut -c1-220 || true
+fi
 
 log "5/5 Сайт"
 site_add
