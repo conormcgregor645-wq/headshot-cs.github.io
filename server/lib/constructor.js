@@ -75,22 +75,29 @@ function offersFor(budget, n = 24) {
   return out;
 }
 
-const CD_MS = 3 * 3600e3; // перерыв после того, как сборку забрали: 3 часа
-const hm = ms => { const m = Math.ceil(ms / 60e3), h = Math.floor(m / 60); return h ? `${h} ч ${m % 60} мин` : `${m} мин`; };
+// на сборку 3 часа с первой прокрутки; не успел забрать — сборка закрывается сама:
+// собранные части зачисляются TasherCoins по стоимости сборки (если собраны не все части — сумма частей −20%)
+const LIMIT_MS = 3 * 3600e3;
 function makeConstructor({ db, tx, addMoney, giveItem, bad, now }) {
   const get = uid => db.prepare("SELECT * FROM ctor WHERE user_id=?").get(uid);
-  // сколько осталось до новой сборки (мс, 0 — можно)
-  const cdLeft = uid => Math.max(0, ((db.prepare("SELECT until FROM ctor_cd WHERE user_id=?").get(uid) || {}).until || 0) - now());
+
   // сборка по оружию, которого больше нет (старый формат): возвращаем потраченное и закрываем
   function clean(uid) {
-    const r = get(uid); if (!r || POOLS.has(r.w)) return r;
+    const r = get(uid);
+    if (r && POOLS.has(r.w) && r.spins > 0 && now() - r.t > LIMIT_MS) {
+      const P = POOLS.get(r.w); let parts = JSON.parse(r.parts); if (parts.length !== P.parts.length) parts = P.parts.map(() => null);
+      const e = evalParts(P, parts), pay = e.pen == null ? Math.floor(e.sum * (1 - PEN_ALL_DIFF)) : e.value;
+      tx(() => { if (pay > 0) addMoney(uid, "tk", pay, "ctor", null, { w: r.w, expired: 1 }); db.prepare("DELETE FROM ctor WHERE user_id=?").run(uid); });
+      return null;
+    }
+    if (!r || POOLS.has(r.w)) return r;
     tx(() => { if (r.spent > 0) addMoney(uid, "tk", r.spent, "ctor", null, { refund: 1 }); db.prepare("DELETE FROM ctor WHERE user_id=?").run(uid); });
     return null;
   }
   const pub = r => {
     if (!r) return null; const P = POOLS.get(r.w); if (!P) return null;
     let parts = JSON.parse(r.parts); if (parts.length !== P.parts.length) parts = P.parts.map(() => null);
-    return { w: r.w, parts, spent: r.spent, spins: r.spins, cost: P.cost, ...evalParts(P, parts) };
+    return { w: r.w, parts, spent: r.spent, spins: r.spins, cost: P.cost, left: r.spins ? Math.max(0, r.t + LIMIT_MS - now()) : LIMIT_MS, ...evalParts(P, parts) };
   };
   function weapons() {
     return [...POOLS.values()].map(P => ({ id: P.id, n: P.n, cost: P.cost, min: Math.min(...P.cost), top: P.pool[P.pool.length - 1].k, cnt: P.pool.length }));
@@ -106,8 +113,9 @@ function makeConstructor({ db, tx, addMoney, giveItem, bad, now }) {
     clean(uid);
     return tx(() => {
       let r = get(uid);
+      if (r && !r.spins) db.prepare("UPDATE ctor SET t=? WHERE user_id=?").run(now(), uid); // часы идут с первой прокрутки
       if (r && r.w !== id) { if (r.spins) bad("Сначала забери текущую сборку"); db.prepare("DELETE FROM ctor WHERE user_id=?").run(uid); r = null; }
-      if (!r) { const left = cdLeft(uid); if (left > 0) bad(`Новую сборку можно начать через ${hm(left)}`); db.prepare("INSERT INTO ctor(user_id,w,parts,t) VALUES(?,?,?,?)").run(uid, id, JSON.stringify(P.parts.map(() => null)), now()); r = get(uid); }
+      if (!r) { db.prepare("INSERT INTO ctor(user_id,w,parts,t) VALUES(?,?,?,?)").run(uid, id, JSON.stringify(P.parts.map(() => null)), now()); r = get(uid); }
       const cost = P.cost[j];
       addMoney(uid, "tk", -cost, "ctor", null, { w: id, part: j });
       const x = pick(P, G.rnd());
@@ -147,12 +155,11 @@ function makeConstructor({ db, tx, addMoney, giveItem, bad, now }) {
       }
       if (back > 0) addMoney(uid, "tk", back, "ctor", null, { w: r.w, back: 1 });
       db.prepare("DELETE FROM ctor WHERE user_id=?").run(uid);
-      db.prepare("INSERT INTO ctor_cd(user_id,until) VALUES(?,?) ON CONFLICT(user_id) DO UPDATE SET until=excluded.until").run(uid, now() + CD_MS);
       const tk = db.prepare("SELECT tk FROM users WHERE id=?").get(uid).tk;
-      return { item, back, value: s.value, full: s.full, tk, cd: CD_MS };
+      return { item, back, value: s.value, full: s.full, tk };
     });
   }
-  return { weapons, pool, state, spin, reset, offers, finish, cdLeft };
+  return { weapons, pool, state, spin, reset, offers, finish };
 }
 
-module.exports = { CD_MS, makeConstructor, POOLS, EDGE, PEN_ALL_DIFF, PEN_SOME, evalParts, offersFor, pick };
+module.exports = { LIMIT_MS, makeConstructor, POOLS, EDGE, PEN_ALL_DIFF, PEN_SOME, evalParts, offersFor, pick };

@@ -5650,7 +5650,7 @@ main:has(#v-pass:not([hidden])) .ny-garland{z-index:7}
 .as-sw{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.as-sw button{padding:8px 14px;border-radius:99px;border:1px solid rgba(181,232,83,.3);background:none;color:#dfe9f2;font:700 13px var(--f-body);cursor:pointer}.as-sw button.on{background:#b5e853;border-color:#b5e853;color:#0b0d09}
 .mh2-st[hidden],#mapFilter[hidden]{display:none!important}
 #v-public .mh2-act{justify-self:end;margin:0}@media (max-width:640px){#v-public .mh2-act{justify-self:stretch}}
-.ct-go.ct-cdb,.ct-go.ct-cdb:disabled{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 2px rgba(181,232,83,.55);opacity:1;cursor:default}.ct-go.ct-cdb small{color:#fff;font-variant-numeric:tabular-nums}
+#ctVal .ct-left{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 6px}#ctVal .ct-left span{color:var(--muted);font:700 13px Montserrat,sans-serif}#ctVal .ct-left b{margin:0;color:#f5c451;font:900 18px/1 var(--f-display);font-style:italic;font-variant-numeric:tabular-nums}
 .ct-spent{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 4px;padding:10px 0 2px;border-top:1px dashed rgba(181,232,83,.3)}.ct-spent span{color:var(--muted);font:700 13px Montserrat,sans-serif}.ct-spent b{color:#fff;font:900 italic 18px Montserrat,sans-serif;font-variant-numeric:tabular-nums;display:inline-flex;align-items:center;gap:4px}
 /* цель апгрейда: заголовок с метками рядом, мягкий подиум, имя скина главное, множитель отдельно */
 #upBody .up-card>h3{display:flex;align-items:center;justify-content:center;gap:12px}
@@ -9255,7 +9255,7 @@ const ctParts=()=>CT.P?(CT.s&&CT.s.w===CT.id?CT.s.parts:CT.P.parts.map(()=>null)
 const ctX=k=>CT.by[k];
 const ctNm=x=>x?(x.w===CT.P.n||/^(AK|AWP|M4|Glock|USP|Desert)/.test(x.w)?x.s:x.w+" | "+x.s):"";
 async function ctOpen(){if(!SRV){$("ctBody").innerHTML=`<div class="up-empty">Сборка работает только на сайте tashercs.ru</div>`;return}
-  try{const d=await api("/api/ctor");CT.list=d.weapons;CT.s=d.s;CT.cdEnd=d.cd?Date.now()+d.cd:0;if(CT.s)CT.id=CT.s.w;else if(!CT.list.some(x=>x.id===CT.id))CT.id=CT.list[0].id}catch(e){toast(e.message);return}
+  try{const d=await api("/api/ctor");CT.list=d.weapons;CT.s=d.s;if(CT.s)CT.id=CT.s.w;else if(!CT.list.some(x=>x.id===CT.id))CT.id=CT.list[0].id}catch(e){toast(e.message);return}
   await ctLoad(CT.id);ctDraw();ctIdleStart()}
 async function ctLoad(id){try{const P=await api("/api/ctor/pool?w="+encodeURIComponent(id));P.knife=!P.bb;
   const top=P.pool[P.pool.length-1],tsk=ctSk(top.w,top.s),trot=P.knife?top.rot:P.rot;
@@ -9277,7 +9277,7 @@ function ctSegHTML(){const P=CT.P,pr=ctParts();let fl=0,h="";const n=P.parts.len
 function ctCardHTML(j){const P=CT.P,p=P.parts[j],k=ctParts()[j],x=ctX(k),e=!x,sp=CT.spinning.has(j);
   return`<li class="cb-c${e?" e":" on"}${sp?" spin":""}" style="${x?`--rc:${RC[x.r]}`:""}"><header class="cb-h"><svg viewBox="0 0 24 24">${CT_IC[p.l]||""}</svg><span>${p.l}</span></header><div class="cb-band"></div>
     <div class="cb-it"><span class="cb-th">${ctFlat(x)}</span><b title="${x?esc(x.w+" | "+x.s):""}">${x?esc(ctNm(x)):"Пусто"}</b><span class="cb-m"><em>${x?WSH[x.i]:Math.round(p.f*100)+"% цены"}</em><strong>${x?fmt(Math.round(x.p*p.f))+TKI:""}</strong></span></div>
-    <button class="cb-sp${e?" go":""}" type="button" data-cts="${j}" ${CT.busy||ctLock()?"disabled":""}>${CT_RE}<span>${e?"Крутить":"Ещё раз"}</span><strong>${fmt(P.cost[j])}${TKI}</strong></button></li>`}
+    <button class="cb-sp${e?" go":""}" type="button" data-cts="${j}" ${CT.busy?"disabled":""}>${CT_RE}<span>${e?"Крутить":"Ещё раз"}</span><strong>${fmt(P.cost[j])}${TKI}</strong></button></li>`}
 function ctBoardHTML(){const P=CT.P;return`<div class="cb${CT.s&&CT.s.full&&CT.s.w===CT.id?" cb-won":""}" id="ctBoard" style="--a:${P.aspect}${P.aspect<1.8?";--bh:clamp(130px,19vw,230px)":P.knife?";--bh:clamp(140px,22vw,260px);--mw:700px":""}"><div class="cb-in" style="--cols:${P.parts.map(p=>p.w+"fr").join(" ")}"><ul class="cb-row" id="ctRow">${P.parts.map((_,j)=>ctCardHTML(j)).join("")}</ul><div class="cb-wp" id="ctWp">${ctSegHTML()}</div></div></div>`}
 function ctValHTML(){const P=CT.P,s=CT.s&&CT.s.w===CT.id?CT.s:null,pr=ctParts(),empty=pr.map((x,j)=>x?0:P.cost[j]).reduce((a,b)=>a+b,0);
   let lab,val,sub="";
@@ -9286,12 +9286,13 @@ function ctValHTML(){const P=CT.P,s=CT.s&&CT.s.w===CT.id?CT.s:null,pr=ctParts(),
   else{lab=s.full?"Скин собран":"Стоимость сборки";val=s.value;sub=s.full?`<em class="ok">${esc(ctNm(ctX(s.parts[0])))} без штрафа</em>`:`Части ${fmt(s.sum)}${TKI} · <em>${s.same>1?"есть совпадения −8%":"все разные −20%"}</em>`}
   const done=s&&s.pen!=null,got=pr.filter(Boolean),same=got.length?Math.max(...got.map(k=>got.filter(x=>x===k).length)):0;
   return`<small>${lab}</small><b>${fmt(val)}${TKI}</b><p>${sub}</p><div class="ctx-m"><span>Совпадает частей: <em>${same} из ${P.parts.length}</em></span><i style="--p:${same/P.parts.length*100}%"></i></div>
-  <div class="ct-spent"><span>Потрачено на эту сборку</span><b>${fmt((s&&s.w===CT.id&&s.spent)||0)}${TKI}</b></div>
-  ${ctLock()?`<button class="ct-go ct-cdb" type="button" id="ctGo" disabled>Новая сборка<small id="ctCdT">через ${ctCdTxt()}</small></button>`:`<button class="ct-go" type="button" id="ctGo" ${CT.busy?"disabled":""}>${CT.busy?"Крутим…":done?(s.full?"Забрать скин":"Забрать"):`Собрать<small>${pr.some(Boolean)?"Докрутить пустые":"Все части"} · ${fmt(empty)}${TKI}</small>`}</button>`}`}
-// перерыв 3 часа после того, как сборку забрали: новую не начать, текущую докрутить можно
-function ctLock(){return(!CT.s||!CT.s.spins)&&(CT.cdEnd||0)>Date.now()}
-function ctCdTxt(){const t=Math.max(0,Math.ceil(((CT.cdEnd||0)-Date.now())/1e3)),h=Math.floor(t/3600),m=Math.floor(t%3600/60),c=t%60;return`${h}:${String(m).padStart(2,"0")}:${String(c).padStart(2,"0")}`}
-setInterval(()=>{if(curView!=="ctor"||!CT.cdEnd)return;const e=$("ctCdT");if(CT.cdEnd<=Date.now()){CT.cdEnd=0;if(CT.P&&!CT.busy)ctRefresh();return}if(e)e.textContent="через "+ctCdTxt()},1000);
+  <div class="ct-spent"><span>Потрачено на эту сборку</span><b>${fmt((s&&s.w===CT.id&&s.spent)||0)}${TKI}</b></div>${s&&s.w===CT.id&&s.spins?`<div class="ct-left" title="Не успел — сборка закроется сама: части зачислятся TasherCoins (если собраны не все, −20%)"><span>Закончи сборку за</span><b id="ctLeftT">${ctLeftTxt()}</b></div>`:""}
+  <button class="ct-go" type="button" id="ctGo" ${CT.busy?"disabled":""}>${CT.busy?"Крутим…":done?(s.full?"Забрать скин":"Забрать"):`Собрать<small>${pr.some(Boolean)?"Докрутить пустые":"Все части"} · ${fmt(empty)}${TKI}</small>`}</button>`}
+// на сборку 3 часа с первой прокрутки; потом сервер закрывает её сам и зачисляет TasherCoins
+function ctEnd(){if(CT.s!==CT._sref){CT._sref=CT.s;CT.endAt=CT.s&&CT.s.spins&&CT.s.left!=null?Date.now()+CT.s.left:0}return CT.endAt||0}
+function ctLeftTxt(){const t=Math.max(0,Math.ceil((ctEnd()-Date.now())/1e3)),h=Math.floor(t/3600),m=Math.floor(t%3600/60),c=t%60;return`${h}:${String(m).padStart(2,"0")}:${String(c).padStart(2,"0")}`}
+setInterval(()=>{if(curView!=="ctor"||!CT.s||!ctEnd()||CT.busy)return;const e=$("ctLeftT");if(ctEnd()>Date.now()){if(e)e.textContent=ctLeftTxt();return}
+  CT.endAt=0;CT._sref=null;api("/api/ctor").then(d=>{CT.s=d.s;if(!CT.s){toast("Время вышло: сборка зачислена TasherCoins");srvSync()}ctDraw()}).catch(()=>{})},1000);
 function ctWList(){return(CT.list||[]).map(x=>{const t=ctX(x.top)||(()=>{const[w,s]=x.top.split("|");return{w,s}})();return`<button type="button" role="option" data-ctw="${x.id}" aria-selected="${x.id===CT.id}">${ctImg(t.w,t.s)}<span><b>${esc(x.n)}</b><small>от ${fmt(x.min)}${TKI}</small></span>${x.id===CT.id?"<i>✓</i>":""}</button>`}).join("")}
 function ctPoolHTML(){const P=CT.P;return P.pool.slice().reverse().map(x=>`<div class="ct-pi" style="--rc:${RC[x.r]}" title="Шанс выпасть в одной прокрутке: ${(x.ch*100).toFixed(x.ch<.01?2:1).replace(".",",")}%">${ctFlat(x)}<small>${esc(x.w)}</small><b>${esc(x.s)}</b></div>`).join("")}
 function ctTabs(){return(CT.list||[]).map(x=>{const t=ctX(x.top)||(()=>{const[w,s]=x.top.split("|");return{w,s}})();return`<button type="button" class="ctx-t" data-ctw="${x.id}" aria-pressed="${x.id===CT.id}">${ctImg(t.w,t.s)}<b>${esc(x.n)}</b><small>от ${fmt(x.min)}${TKI}</small></button>`}).join("")}
@@ -9318,7 +9319,6 @@ function ctRoll(j,k,fast){return new Promise(res=>{const g=$("ctG"+j);if(g)g.cla
     let r;do{r=Math.random()<.35?P[Math.floor(Math.random()*P.length)].k:ctPick()}while(r===last&&P.length>1);last=r;ctSwap(j,r,false);try{tone(1250-j*80,.025,"square",.005,0)}catch(e){}
     const t=i/n;setTimeout(step,(fast?45:55)+(fast?110:290)*Math.pow(t,2.2))};step()})}
 async function ctSpin(js){if(!needLogin()||CT.busy||!CT.P)return;const P=CT.P;
-  if(ctLock()){toast("Новую сборку можно начать через "+ctCdTxt());return}
   if(CT.s&&CT.s.w!==CT.id&&CT.s.spins){toast("Сначала забери сборку: "+(CT.list.find(x=>x.id===CT.s.w)||{}).n);return}
   const cost=js.reduce((a,j)=>a+P.cost[j],0);if(ME.tk<cost){toast("Не хватает TasherCoins");return}
   CT.busy=true;ctIdleStop();js.forEach(j=>CT.spinning.add(j));
@@ -9358,7 +9358,7 @@ function ctHow(){const P=CT.P,n=P?P.parts.length:3;ctShow(`<ol class="ct-rules">
   <li><b>Шансы честные.</b> У каждого скина в списке указан шанс выпасть в одной прокрутке: чем дороже скин, тем реже.</li></ol>`,"","Как работает сборка")}
 // забрать сборку: полная — сам скин, разная — случайный скин на сумму сборки, остаток TasherCoins
 async function ctTake(pk){if(CT.busy)return;CT.busy=true;const v=$("ctVal");if(v)v.innerHTML=ctValHTML();let r;try{r=await api("/api/ctor/finish",pk?{pick:pk}:{})}catch(e){CT.busy=false;ctRefresh();toast(e.message);return}CT.busy=false;
-  ME.tk=r.tk;walletSave();drawChip();if(r.cd)CT.cdEnd=Date.now()+r.cd;
+  ME.tk=r.tk;walletSave();drawChip();
   if(r.item){INV.push({...r.item,t:Date.now()});invSave();myDrop(r.item,null,"сборка");ctShow(ctDropHTML(r),"","Дроп",true);ctCount();$("ctModal").querySelector(".sheet").style.setProperty("--rcd",RC[r.item.r]||"#b5e853");try{tone(523,.12,"sine",.03,0);tone(784,.16,"sine",.03,.1);tone(1046,.24,"sine",.03,.22)}catch(e){}}
   else ctShow(`<div class="ct-res"><b>+${fmt(r.back)}${TKI}</b><span>Подходящего скина не нашлось, сумма сборки на балансе</span><button class="steam" type="button" id="ctmOk">Понятно</button></div>`,"","Сборка");
   CT.s=null;CT.demo=CT.P.pool[CT.P.pool.length-1].k;ctDraw();ctIdleStart()}
