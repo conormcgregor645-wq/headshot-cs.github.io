@@ -1,90 +1,58 @@
 // Вид от третьего лица для скриншотов (только админ @css/root).
-//   !3rd          — включить/выключить: камера сзади
-//   !3rd front    — камера спереди, смотрит на тебя (для скринов модели)
-//   !3rd <число>  — расстояние камеры (40–400, по умолчанию 90), можно вместе: !3rd front 80
-// Камера — невидимый prop_dynamic, на него переключается вид игрока (CameraServices.ViewEntity).
-// Двигаешь мышью — камера ходит вокруг. Выключается сама при смерти, новом раунде и выходе.
-using System.Drawing;
+// Камера — родная камера игры (команда thirdperson): плавная, без мигания. Чтобы игра её разрешила,
+// сервер «показывает» только этому игроку sv_cheats 1 (ReplicateConVar). На сервере sv_cheats остаётся 0,
+// поэтому серверные читы (noclip, god и т. п.) не работают ни у кого.
+//   !3rd        — включить / выключить
+//   !3rd front  — камера спереди (cam_idealyaw 180), !3rd back — снова сзади
+//   !3rd 150    — расстояние камеры (40–400)
+// Если игра не дала серверу переключить камеру сама, в чат придёт подсказка, что ввести в консоль (~).
 using CounterStrikeSharp.API;
 using CounterStrikeSharp.API.Core;
-using CounterStrikeSharp.API.Modules.Utils;
 
 namespace TasherStyle;
 
 public partial class TasherStyle
 {
-    private readonly Dictionary<int, (CDynamicProp Cam, bool Front, float Dist)> _cams = new();
+    private readonly HashSet<int> _third = new();
 
     private void LoadThirdPerson()
     {
-        AddCommand("css_3rd", "Вид от 3-го лица (админ): css_3rd [front] [расстояние]", (p, info) =>
+        AddCommand("css_3rd", "Вид от 3-го лица (админ): css_3rd [front|back] [расстояние]", (p, info) =>
         {
             if (p == null || !p.IsValid) return;
             if (!CounterStrikeSharp.API.Modules.Admin.AdminManager.PlayerHasPermissions(p, "@css/root")) { info.ReplyToCommand("[TASHER] Нет доступа"); return; }
-            bool front = false; float dist = 90f; bool args = false;
+            string? yaw = null; float dist = 0; bool args = false;
             for (int i = 1; i < info.ArgCount; i++)
             {
                 var a = info.GetArg(i).Trim().ToLowerInvariant();
-                if (a is "front" or "f" or "перед") { front = true; args = true; }
-                else if (a is "back" or "b") { args = true; }
+                if (a is "front" or "f") { yaw = "180"; args = true; }
+                else if (a is "back" or "b") { yaw = "0"; args = true; }
                 else if (float.TryParse(a, out var d)) { dist = Math.Clamp(d, 40f, 400f); args = true; }
             }
-            if (_cams.ContainsKey(p.Slot) && !args) { StopCam(p.Slot); info.ReplyToCommand("[TASHER] Вид от 1-го лица"); return; }
-            if (!p.PawnIsAlive || p.PlayerPawn.Value is not { IsValid: true } pawn || pawn.CameraServices == null) { info.ReplyToCommand("[TASHER] Сначала возродись"); return; }
-            if (_cams.TryGetValue(p.Slot, out var cur)) { _cams[p.Slot] = (cur.Cam, front, dist); info.ReplyToCommand($"[TASHER] Камера: {(front ? "спереди" : "сзади")}, {dist:0}"); return; }
-            var cam = Utilities.CreateEntityByName<CDynamicProp>("prop_dynamic");
-            if (cam == null) { info.ReplyToCommand("[TASHER] Камера не создалась"); return; }
-            cam.Spawnflags = 256u;
-            cam.RenderMode = RenderMode_t.kRenderTransAlpha;
-            cam.Render = Color.FromArgb(0, 255, 255, 255);
-            cam.DispatchSpawn();
-            _cams[p.Slot] = (cam, front, dist);
-            MoveCam(p.Slot);
-            pawn.CameraServices.ViewEntity.Raw = cam.EntityHandle.Raw;
-            Utilities.SetStateChanged(pawn, "CBasePlayerPawn", "m_pCameraServices");
-            info.ReplyToCommand($"[TASHER] Вид от 3-го лица ({(front ? "спереди" : "сзади")}). Выключить: !3rd. Камера спереди: !3rd front. Дальше/ближе: !3rd 200");
-        });
-        RegisterListener<Listeners.OnTick>(() => { foreach (var s in _cams.Keys.ToList()) MoveCam(s); });
-        RegisterEventHandler<EventPlayerDeath>((e, _) => { if (e.Userid is { IsValid: true } p) StopCam(p.Slot); return HookResult.Continue; });
-        RegisterEventHandler<EventRoundStart>((_, _) => { foreach (var s in _cams.Keys.ToList()) StopCam(s); return HookResult.Continue; });
-        RegisterListener<Listeners.OnClientDisconnect>(slot => StopCam(slot));
-        RegisterListener<Listeners.OnMapStart>(_ => _cams.Clear());
-    }
-
-    private void MoveCam(int slot)
-    {
-        if (!_cams.TryGetValue(slot, out var c)) return;
-        var p = Utilities.GetPlayerFromSlot(slot);
-        if (p is not { IsValid: true, PawnIsAlive: true } || p.PlayerPawn.Value is not { IsValid: true } pawn || pawn.AbsOrigin == null || !c.Cam.IsValid) { StopCam(slot); return; }
-        var a = pawn.EyeAngles; var o = pawn.AbsOrigin;
-        float pr = a.X * MathF.PI / 180f, yr = a.Y * MathF.PI / 180f;
-        float fx = MathF.Cos(pr) * MathF.Cos(yr), fy = MathF.Cos(pr) * MathF.Sin(yr), fz = -MathF.Sin(pr);
-        float ex = o.X, ey = o.Y, ez = o.Z + (pawn.ViewOffset?.Z ?? 64f) - 8f;
-        float k = c.Front ? c.Dist : -c.Dist;
-        var pos = new Vector(ex + fx * k, ey + fy * k, ez + fz * k + (c.Front ? 0f : 12f));
-        var ang = c.Front ? new QAngle(-a.X, a.Y + 180f, 0) : new QAngle(a.X, a.Y, 0);
-        c.Cam.Teleport(pos, ang, new Vector(0, 0, 0));
-        // вид каждый тик заново: иначе клиент через кадр возвращается в глаза (мигает между двумя видами)
-        if (pawn.CameraServices != null)
-        {
-            pawn.CameraServices.ViewEntity.Raw = c.Cam.EntityHandle.Raw;
-            Utilities.SetStateChanged(pawn, "CBasePlayerPawn", "m_pCameraServices");
-        }
-    }
-
-    private void StopCam(int slot)
-    {
-        if (!_cams.Remove(slot, out var c)) return;
-        try
-        {
-            var p = Utilities.GetPlayerFromSlot(slot);
-            if (p is { IsValid: true } && p.PlayerPawn.Value is { IsValid: true } pawn && pawn.CameraServices != null)
+            var cmds = new List<string>();
+            if (_third.Contains(p.Slot) && !args)
             {
-                pawn.CameraServices.ViewEntity.Raw = uint.MaxValue;
-                Utilities.SetStateChanged(pawn, "CBasePlayerPawn", "m_pCameraServices");
+                _third.Remove(p.Slot);
+                Client(p, "firstperson");
+                AddTimer(0.3f, () => { if (p.IsValid) p.ReplicateConVar("sv_cheats", "0"); });
+                info.ReplyToCommand("[TASHER] Вид от 1-го лица");
+                return;
             }
-        }
-        catch { }
-        try { if (c.Cam.IsValid) c.Cam.Remove(); } catch { }
+            p.ReplicateConVar("sv_cheats", "1");
+            _third.Add(p.Slot);
+            if (yaw != null) cmds.Add("cam_idealyaw " + yaw);
+            if (dist > 0) cmds.Add("cam_idealdist " + dist.ToString("0", System.Globalization.CultureInfo.InvariantCulture));
+            cmds.Add("thirdperson");
+            AddTimer(0.2f, () => { if (p.IsValid) foreach (var c in cmds) Client(p, c); });
+            info.ReplyToCommand("[TASHER] Вид от 3-го лица. Спереди: !3rd front, сзади: !3rd back, дальше: !3rd 200, выключить: !3rd");
+            info.ReplyToCommand("[TASHER] Если камера не переключилась — открой консоль (~) и введи: " + string.Join("; ", cmds));
+        });
+        RegisterListener<Listeners.OnClientDisconnect>(slot => _third.Remove(slot));
+        RegisterListener<Listeners.OnMapStart>(_ => _third.Clear());
+    }
+
+    private static void Client(CCSPlayerController p, string cmd)
+    {
+        try { p.ExecuteClientCommand(cmd); } catch { }
     }
 }

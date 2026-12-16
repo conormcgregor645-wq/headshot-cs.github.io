@@ -276,6 +276,8 @@ function open(file) {
      CREATE TABLE farm_clan_award(month TEXT NOT NULL, place INTEGER NOT NULL, clan_id INTEGER NOT NULL, tag TEXT NOT NULL, name TEXT NOT NULL, h REAL NOT NULL, prize INTEGER NOT NULL, t INTEGER NOT NULL, PRIMARY KEY(month, place));`,
     // 32: сборка — текущая сборка игрока (оружие и три части)
     `CREATE TABLE ctor(user_id INTEGER PRIMARY KEY, w TEXT NOT NULL, parts TEXT NOT NULL DEFAULT '[null,null,null]', spent INTEGER NOT NULL DEFAULT 0, spins INTEGER NOT NULL DEFAULT 0, t INTEGER NOT NULL);`,
+    // 33: перерыв между сборками (до какого времени нельзя начать новую)
+    `CREATE TABLE ctor_cd(user_id INTEGER PRIMARY KEY, until INTEGER NOT NULL);`
   ];
   for (let v = ver; v < MIG.length; v++) {
     db.exec("BEGIN");

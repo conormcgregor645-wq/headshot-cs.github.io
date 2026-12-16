@@ -8,6 +8,8 @@
 using System.Drawing;
 using CounterStrikeSharp.API;
 using CounterStrikeSharp.API.Core;
+using CounterStrikeSharp.API.Modules.Cvars;
+using CounterStrikeSharp.API.Modules.Memory;
 using CounterStrikeSharp.API.Modules.Timers;
 using CounterStrikeSharp.API.Modules.Utils;
 
@@ -83,8 +85,8 @@ public partial class TasherStyle
     // ---------- аим ----------
     // Цель — только противник, которого игрок сейчас видит: движок сам отмечает, кого видит каждый игрок
     // (m_bSpottedByMask — то же, по чему рисуется радар), поэтому сквозь стены аим не наводится.
-    // На время раунда выключены отдача и разброс (weapon_recoil_scale 0, weapon_accuracy_nospread 1, Fun.cs):
-    // пуля летит точно туда, куда смотрит прицел, а прицел ставим в центр головы цели.
+    // На время раунда выключен разброс (weapon_accuracy_nospread 1, Fun.cs), а отдачу аим вычитает сам (AimPunch):
+    // пуля летит точно в центр головы цели.
     // Угол наклона движок хранит и как -89…89, и как 271…360 (взгляд вверх) — приводим к -180…180, иначе прицел
     // «падал» вниз. Поворот плавный: 60% оставшегося угла за тик, мелочь меньше 0,3° не трогаем.
     private const float AimSmooth = 0.6f, AimHeadDrop = 3f;
@@ -98,6 +100,23 @@ public partial class TasherStyle
             return (mask[i] & (1u << (slot % 32))) != 0;
         }
         catch { return false; }
+    }
+
+    // отдача (m_aimPunchAngle): игра сама поднимает ствол на punch × weapon_recoil_scale — вычитаем её,
+    // иначе при зажатой стрельбе прицел «уезжал» вверх
+    private static QAngle? AimPunch(CCSPlayerPawn pawn)
+    {
+        foreach (var cls in new[] { "CCSPlayerPawn", "CCSPlayerPawnBase" })
+        {
+            try { var a = Schema.GetDeclaredClass<QAngle>(pawn.Handle, cls, "m_aimPunchAngle"); if (a != null) return a; } catch { }
+        }
+        return null;
+    }
+
+    private static float RecoilScale()
+    {
+        try { var cv = ConVar.Find("weapon_recoil_scale"); if (cv != null) return cv.GetPrimitiveValue<float>(); } catch { }
+        return 2f;
     }
 
     private static float Norm(float a) { a %= 360f; if (a > 180f) a -= 360f; if (a < -180f) a += 360f; return a; }
@@ -132,6 +151,8 @@ public partial class TasherStyle
             if (best == null) continue;
             float ex = best.X - eye.X, ey = best.Y - eye.Y, ez = best.Z - eye.Z;
             float yaw = MathF.Atan2(ey, ex) * 180f / MathF.PI, pitch = -MathF.Atan2(ez, MathF.Sqrt(ex * ex + ey * ey)) * 180f / MathF.PI;
+            var punch = AimPunch(pawn);
+            if (punch != null) { var rs = RecoilScale(); pitch -= Norm(punch.X) * rs; yaw -= Norm(punch.Y) * rs; }
             float dp = Norm(pitch - cp), dyaw = Norm(yaw - cy);
             if (MathF.Abs(dp) < 0.3f && MathF.Abs(dyaw) < 0.3f) continue;
             float np = Math.Clamp(cp + dp * AimSmooth, -89f, 89f), ny = Norm(cy + dyaw * AimSmooth);
