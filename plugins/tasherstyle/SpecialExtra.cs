@@ -4,12 +4,10 @@
 //  • web   — зажал E — паутина тянет туда, куда смотрел (не дольше 3 секунд; во время разминирования не работает);
 //  • radar — все игроки отмечены на радаре у всех;
 //  • tp    — метка (колёсико мыши / клавиша метки) переносит игрока на неё; перезарядка — как у обычных меток в CS2;
-//  • flash — у всех по 2 флешки (бросил — через 2 секунды новая), ослеплённый противник сразу погибает.
+//  • flash — у всех только 2 флешки, без ножа (бросил — через 2 секунды новая), ослеплённый противник сразу погибает.
 using System.Drawing;
 using CounterStrikeSharp.API;
 using CounterStrikeSharp.API.Core;
-using CounterStrikeSharp.API.Modules.Cvars;
-using CounterStrikeSharp.API.Modules.Memory;
 using CounterStrikeSharp.API.Modules.Timers;
 using CounterStrikeSharp.API.Modules.Utils;
 
@@ -30,14 +28,14 @@ public partial class TasherStyle
         RegisterEventHandler<EventPlayerBlind>(OnSpecialBlind);
         RegisterEventHandler<EventGrenadeThrown>((e, _) =>
         {
-            // «Смертельные флешки»: бросил — через 2 секунды новая
+            // «Смертельные флешки»: бросил — через 2 секунды новая (больше двух игра сама не даст)
             if (_specialKind == "flash" && e.Userid is { IsValid: true } p && e.Weapon == "flashbang")
             {
                 var slot = p.Slot;
                 AddTimer(2.0f, () =>
                 {
                     var x = Utilities.GetPlayerFromSlot(slot);
-                    if (_specialKind != "flash" || x is not { IsValid: true } || !IsAlive(x) || Has(x, DefFlash)) return;
+                    if (_specialKind != "flash" || x is not { IsValid: true } || !IsAlive(x)) return;
                     x.GiveNamedItem("weapon_flashbang");
                 }, TimerFlags.STOP_ON_MAPCHANGE);
             }
@@ -50,12 +48,6 @@ public partial class TasherStyle
     {
         foreach (var s in _webs.Keys.ToArray()) WebRelease(s);
         _tpAt.Clear();
-    }
-
-    private void GiveFlashes(CCSPlayerController p)
-    {
-        if (!Has(p, DefFlash)) p.GiveNamedItem("weapon_flashbang");
-        p.GiveNamedItem("weapon_flashbang");
     }
 
     private static Vector EyeOf(CCSPlayerPawn pawn)
@@ -91,10 +83,11 @@ public partial class TasherStyle
     // ---------- аим ----------
     // Цель — только противник, которого игрок сейчас видит: движок сам отмечает, кого видит каждый игрок
     // (m_bSpottedByMask — то же, по чему рисуется радар), поэтому сквозь стены аим не наводится.
-    // Наводка — на центр головы (на 4 юнита ниже глаз цели), с поправкой на отдачу: пули летят по углу взгляда
-    // плюс отдача (×2, weapon_recoil_scale), поэтому отдачу вычитаем — иначе очередь уходит выше головы.
-    // Поворот плавный: за тик проходим 55% оставшегося угла — без рывков, но за 3–4 тика прицел уже на голове.
-    private const float AimSmooth = 0.55f, AimHeadDrop = 4f;
+    // На время раунда выключены отдача и разброс (weapon_recoil_scale 0, weapon_accuracy_nospread 1, Fun.cs):
+    // пуля летит точно туда, куда смотрит прицел, а прицел ставим в центр головы цели.
+    // Угол наклона движок хранит и как -89…89, и как 271…360 (взгляд вверх) — приводим к -180…180, иначе прицел
+    // «падал» вниз. Поворот плавный: 60% оставшегося угла за тик, мелочь меньше 0,3° не трогаем.
+    private const float AimSmooth = 0.6f, AimHeadDrop = 3f;
 
     private static bool SeenBy(CCSPlayerPawn target, int slot)
     {
@@ -107,23 +100,12 @@ public partial class TasherStyle
         catch { return false; }
     }
 
-    // отдача (m_aimPunchAngle) — через схему: в этой версии CounterStrikeSharp у пешки нет готового свойства
-    private static QAngle? AimPunch(CCSPlayerPawn pawn)
-    {
-        foreach (var cls in new[] { "CCSPlayerPawn", "CCSPlayerPawnBase" })
-        {
-            try { var a = Schema.GetDeclaredClass<QAngle>(pawn.Handle, cls, "m_aimPunchAngle"); if (a != null) return a; } catch { }
-        }
-        return null;
-    }
-
-    private static float AngleDiff(float a, float b) { var d = (a - b) % 360f; if (d > 180f) d -= 360f; if (d < -180f) d += 360f; return d; }
+    private static float Norm(float a) { a %= 360f; if (a > 180f) a -= 360f; if (a < -180f) a += 360f; return a; }
 
     private void AimTick()
     {
         var players = Utilities.GetPlayers();
         double cone = Math.Cos(AimCone * Math.PI / 180);
-        float recoil = 2f; try { var rc = ConVar.Find("weapon_recoil_scale"); if (rc != null) recoil = rc.GetPrimitiveValue<float>(); } catch { }
         foreach (var p in players)
         {
             if (p is not { IsValid: true, IsBot: false } || (p.Buttons & PlayerButtons.Attack) == 0) continue;
@@ -131,7 +113,10 @@ public partial class TasherStyle
             var w = pawn.WeaponServices?.ActiveWeapon.Value?.DesignerName ?? "";
             if (w.Length == 0 || w.Contains("knife") || w.Contains("bayonet") || w.Contains("grenade") || w.Contains("flashbang") || w.Contains("molotov")
                 || w.Contains("decoy") || w.Contains("c4") || w.Contains("taser")) continue;
-            var eye = EyeOf(pawn); var f = Fwd(pawn.EyeAngles);
+            var eye = EyeOf(pawn);
+            var cur = pawn.EyeAngles;
+            float cp = Norm(cur.X), cy = Norm(cur.Y);
+            var f = Fwd(new QAngle(cp, cy, 0));
             Vector? best = null; double bestCos = cone;
             foreach (var q in players)
             {
@@ -147,11 +132,9 @@ public partial class TasherStyle
             if (best == null) continue;
             float ex = best.X - eye.X, ey = best.Y - eye.Y, ez = best.Z - eye.Z;
             float yaw = MathF.Atan2(ey, ex) * 180f / MathF.PI, pitch = -MathF.Atan2(ez, MathF.Sqrt(ex * ex + ey * ey)) * 180f / MathF.PI;
-            var punch = AimPunch(pawn);
-            if (punch != null) { pitch -= punch.X * recoil; yaw -= punch.Y * recoil; }
-            var cur = pawn.EyeAngles;
-            float np = cur.X + AngleDiff(pitch, cur.X) * AimSmooth, ny = cur.Y + AngleDiff(yaw, cur.Y) * AimSmooth;
-            np = Math.Clamp(np, -89f, 89f);
+            float dp = Norm(pitch - cp), dyaw = Norm(yaw - cy);
+            if (MathF.Abs(dp) < 0.3f && MathF.Abs(dyaw) < 0.3f) continue;
+            float np = Math.Clamp(cp + dp * AimSmooth, -89f, 89f), ny = Norm(cy + dyaw * AimSmooth);
             try { pawn.Teleport(null, new QAngle(np, ny, 0), null); } catch { }
         }
     }
