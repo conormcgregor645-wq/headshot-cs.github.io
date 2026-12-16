@@ -176,6 +176,7 @@ public partial class TasherStyle : BasePlugin, IPluginConfig<StyleConfig>
         LoadMatch();
         LoadDamage();
         LoadModels();
+        LoadThirdPerson();
         LoadBalance();
         LoadWeaponModels();
         LoadAdverts();
