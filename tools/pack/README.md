@@ -16,3 +16,8 @@
    (откат: `bash /opt/tasher/server/deploy/pack-addon.sh undo`).
 
 Новые модели оружия дальше добавлять в `tasher_pack`: `Build-Weapons.ps1 -Addon tasher_pack`, затем Workshop Manager → Update.
+
+## Купленные модели (собранные файлы *_c)
+`Add-Models.ps1` копирует модели из «Загрузки\characters» в `game\csgo_addons\tasher_pack` вместе со всем, на что они ссылаются
+(материалы, текстуры, эффекты, мимика). Список моделей — в начале скрипта. После `Build-Pack.ps1` его нужно запустить снова.
+Дальше Workshop Manager → TASHER Pack → Re-Upload, на сервере — `model-add.sh` для каждой модели, примерить в игре: `!tmodel <ключ>` (админ).

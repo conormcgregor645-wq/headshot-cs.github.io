@@ -30,6 +30,25 @@ public partial class TasherStyle
             }
             return HookResult.Continue;
         });
+        // Проверка новой модели админом, без покупки на сайте: !tmodel <ключ> — надеть до смерти, !tmodel — список ключей
+        AddCommand("css_tmodel", "Примерить модель (админ): css_tmodel <ключ>", (p, info) =>
+        {
+            if (p == null || !p.IsValid) return;
+            if (!CounterStrikeSharp.API.Modules.Admin.AdminManager.PlayerHasPermissions(p, "@css/root")) { info.ReplyToCommand("[TASHER] Нет доступа"); return; }
+            var key = info.ArgCount > 1 ? info.GetArg(1).Trim().ToLowerInvariant() : "";
+            if (key.Length == 0 || !Config.Models.TryGetValue(key, out var m))
+            {
+                info.ReplyToCommand("[TASHER] Модели: " + string.Join(", ", Config.Models.Keys.OrderBy(k => k)));
+                return;
+            }
+            if (!p.PawnIsAlive || p.PlayerPawn.Value is not { IsValid: true } pawn) { info.ReplyToCommand("[TASHER] Сначала возродись"); return; }
+            var path = p.TeamNum == 2 ? (m.T.Length > 0 ? m.T : m.Ct) : (m.Ct.Length > 0 ? m.Ct : m.T);
+            if (!IsSafeModel(path)) { info.ReplyToCommand("[TASHER] Плохой путь модели"); return; }
+            try { pawn.SetModel(path); } catch (Exception ex) { info.ReplyToCommand("[TASHER] Ошибка: " + ex.Message); return; }
+            _modelOn.Add(p.SteamID);
+            StripGloves(pawn);
+            info.ReplyToCommand($"[TASHER] Надета модель {m.Name} ({key}) — до смерти. Путь: {path}");
+        });
         // Жёсткое правило: пока на игроке кастомная модель, перчатки не держатся (даже если надел их командой).
         AddTimer(1f, () =>
         {
