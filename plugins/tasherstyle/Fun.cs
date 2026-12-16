@@ -234,7 +234,7 @@ public partial class TasherStyle
     {
         _special = m; _specialKind = kind; _specialAt = DateTime.UtcNow;
         if (m.Gravity > 0) SetCvar("sv_gravity", m.Gravity.ToString(CultureInfo.InvariantCulture), "800");
-        if (kind == "aim") { SetCvar("weapon_recoil_scale", "0", "2"); SetCvar("weapon_accuracy_nospread", "1", "0"); }
+        if (kind == "aim") SetCvar("weapon_accuracy_nospread", "1", "0"); // отдачу не выключаем: клиент её всё равно предсказывает, аим её вычитает
         // объявление — карточкой на экране (не в чате), 6 секунд
         ShowSpecialCard(kind, m);
         AddTimer(0.3f, () => { if (_special == m) foreach (var p in Utilities.GetPlayers()) ArmPlayer(p, true); }, TimerFlags.STOP_ON_MAPCHANGE);

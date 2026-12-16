@@ -75,8 +75,12 @@ function offersFor(budget, n = 24) {
   return out;
 }
 
+const CD_MS = 3 * 3600e3; // перерыв после того, как сборку забрали: 3 часа
+const hm = ms => { const m = Math.ceil(ms / 60e3), h = Math.floor(m / 60); return h ? `${h} ч ${m % 60} мин` : `${m} мин`; };
 function makeConstructor({ db, tx, addMoney, giveItem, bad, now }) {
   const get = uid => db.prepare("SELECT * FROM ctor WHERE user_id=?").get(uid);
+  // сколько осталось до новой сборки (мс, 0 — можно)
+  const cdLeft = uid => Math.max(0, ((db.prepare("SELECT until FROM ctor_cd WHERE user_id=?").get(uid) || {}).until || 0) - now());
   // сборка по оружию, которого больше нет (старый формат): возвращаем потраченное и закрываем
   function clean(uid) {
     const r = get(uid); if (!r || POOLS.has(r.w)) return r;
@@ -103,7 +107,7 @@ function makeConstructor({ db, tx, addMoney, giveItem, bad, now }) {
     return tx(() => {
       let r = get(uid);
       if (r && r.w !== id) { if (r.spins) bad("Сначала забери текущую сборку"); db.prepare("DELETE FROM ctor WHERE user_id=?").run(uid); r = null; }
-      if (!r) { db.prepare("INSERT INTO ctor(user_id,w,parts,t) VALUES(?,?,?,?)").run(uid, id, JSON.stringify(P.parts.map(() => null)), now()); r = get(uid); }
+      if (!r) { const left = cdLeft(uid); if (left > 0) bad(`Новую сборку можно начать через ${hm(left)}`); db.prepare("INSERT INTO ctor(user_id,w,parts,t) VALUES(?,?,?,?)").run(uid, id, JSON.stringify(P.parts.map(() => null)), now()); r = get(uid); }
       const cost = P.cost[j];
       addMoney(uid, "tk", -cost, "ctor", null, { w: id, part: j });
       const x = pick(P, G.rnd());
@@ -143,11 +147,12 @@ function makeConstructor({ db, tx, addMoney, giveItem, bad, now }) {
       }
       if (back > 0) addMoney(uid, "tk", back, "ctor", null, { w: r.w, back: 1 });
       db.prepare("DELETE FROM ctor WHERE user_id=?").run(uid);
+      db.prepare("INSERT INTO ctor_cd(user_id,until) VALUES(?,?) ON CONFLICT(user_id) DO UPDATE SET until=excluded.until").run(uid, now() + CD_MS);
       const tk = db.prepare("SELECT tk FROM users WHERE id=?").get(uid).tk;
-      return { item, back, value: s.value, full: s.full, tk };
+      return { item, back, value: s.value, full: s.full, tk, cd: CD_MS };
     });
   }
-  return { weapons, pool, state, spin, reset, offers, finish };
+  return { weapons, pool, state, spin, reset, offers, finish, cdLeft };
 }
 
-module.exports = { makeConstructor, POOLS, EDGE, PEN_ALL_DIFF, PEN_SOME, evalParts, offersFor, pick };
+module.exports = { CD_MS, makeConstructor, POOLS, EDGE, PEN_ALL_DIFF, PEN_SOME, evalParts, offersFor, pick };

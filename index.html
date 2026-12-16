@@ -5650,6 +5650,41 @@ main:has(#v-pass:not([hidden])) .ny-garland{z-index:7}
 .as-sw{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.as-sw button{padding:8px 14px;border-radius:99px;border:1px solid rgba(181,232,83,.3);background:none;color:#dfe9f2;font:700 13px var(--f-body);cursor:pointer}.as-sw button.on{background:#b5e853;border-color:#b5e853;color:#0b0d09}
 .mh2-st[hidden],#mapFilter[hidden]{display:none!important}
 #v-public .mh2-act{justify-self:end;margin:0}@media (max-width:640px){#v-public .mh2-act{justify-self:stretch}}
+.ct-go.ct-cdb,.ct-go.ct-cdb:disabled{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 2px rgba(181,232,83,.55);opacity:1;cursor:default}.ct-go.ct-cdb small{color:#fff;font-variant-numeric:tabular-nums}
+.ct-spent{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 4px;padding:10px 0 2px;border-top:1px dashed rgba(181,232,83,.3)}.ct-spent span{color:var(--muted);font:700 13px Montserrat,sans-serif}.ct-spent b{color:#fff;font:900 italic 18px Montserrat,sans-serif;font-variant-numeric:tabular-nums;display:inline-flex;align-items:center;gap:4px}
+/* цель апгрейда: заголовок с метками рядом, мягкий подиум, имя скина главное, множитель отдельно */
+#upBody .up-card>h3{display:flex;align-items:center;justify-content:center;gap:12px}
+#upBody .up-card>h3::before,#upBody .up-card>h3::after{position:static;flex:none;width:3px;height:18px;top:auto}
+#upBody .up-target{gap:2px}
+#upBody .up-target .pic{margin-bottom:14px}
+#upBody .up-target .pic::after{bottom:-4%;width:70%;height:16%;box-shadow:none;background:radial-gradient(closest-side,color-mix(in srgb,var(--rc) 50%,transparent),transparent)}
+#upBody .up-target b{font:700 13px/1.2 Montserrat,sans-serif;color:var(--muted);letter-spacing:.02em}
+#upBody .up-target .nm{font:900 22px/1.15 var(--f-display);font-style:italic;color:var(--rc);text-wrap:balance}
+#upBody .up-target em{font-size:12px;margin-top:2px}
+#upBody .up-tpr{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+#upBody .up-target .up-tpr .pr{margin-top:0}
+#upBody .up-xm{padding:8px 12px;border-radius:12px;font:900 18px/1 var(--f-display);font-style:italic;color:#b5e853;box-shadow:inset 0 0 0 1.5px rgba(181,232,83,.45);font-variant-numeric:tabular-nums}
+/* круг шанса: свечение мягче и не обрезается по краям */
+#upBody .up-ring{filter:drop-shadow(0 0 14px rgba(181,232,83,.12))}
+#upBody .up-ring svg{overflow:visible}
+#upBody .up-ring .win{filter:none;stroke-width:14;opacity:.92}
+#upBody .up-ring .bg{stroke-width:14}
+/* карточка выигрыша апгрейда */
+.upx-card{gap:2px;min-width:320px;padding:22px 34px 20px;border-radius:20px;border:0;background:radial-gradient(70% 55% at 50% 38%,color-mix(in srgb,var(--rc) 22%,transparent),transparent 72%),#0e110c;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,transparent),0 30px 70px rgba(0,0,0,.65)}
+.upx-card::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--rc)}
+.upx-card small{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;color:#b5e853;font:800 12px/1 Montserrat,sans-serif;letter-spacing:.06em;box-shadow:inset 0 0 0 1.5px rgba(181,232,83,.5)}
+.upx-card small svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.upx-card .pic{position:relative;isolation:isolate;margin:6px 0 14px}
+.upx-card .pic::after{content:"";position:absolute;left:50%;bottom:-2%;width:70%;height:16%;transform:translateX(-50%);z-index:-1;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--rc) 55%,transparent),transparent)}
+.upx-card b{font:700 13px/1.2 Montserrat,sans-serif;font-style:normal;color:var(--muted);letter-spacing:.02em}
+.upx-card .nm{font:900 26px/1.1 var(--f-display);font-style:italic;color:var(--rc)}
+.upx-card .upx-wr{font-style:normal;font-size:12px;color:var(--muted);margin-top:2px}
+.upx-card em{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:9px 18px;border-radius:12px;color:#fff;font:900 22px/1 var(--f-display);font-style:italic;font-variant-numeric:tabular-nums;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--rc) 65%,transparent)}
+.upx-card .upx-hint{margin-top:12px;font-size:11px;color:var(--muted);opacity:.8}
+#ctVal .ct-spent b{font:900 18px/1 var(--f-display);font-style:italic;color:#fff;margin:0;display:inline-flex;align-items:center;gap:5px}
+#ctVal .ct-spent b .tki{width:18px;height:18px}
+#ctVal .ct-spent span{font-size:13px}
+#ctBody .cb-sp:disabled{opacity:.4;cursor:not-allowed;filter:grayscale(.5)}
 </style>
 </head>
 <body>
@@ -7481,7 +7516,7 @@ function upFxEnd(win,t){return new Promise(res=>{const top=document.querySelecto
   if(win){upPart(ring,cx,cy,"#d4f58a",40,rr.width*1.1,8,1300,40);upPart(ring,cx,cy,col,30,rr.width*.9,7,1200,30);upPart(ring,cx,cy,"#fff",14,rr.width*.6,4,900,0);upConfetti(["#d4f58a","#b5e853",col,"#ffffff","#3ddc97"]);
     if(tg)tg.classList.add("upx-won");
     // карточка выигрыша
-    const ov=document.createElement("div");ov.className="upx-reveal";ov.style.setProperty("--rc",col);ov.innerHTML=`<div class="upx-rays"></div><div class="upx-card"><span class="pic">${art(t.w,t.sk,WBR[t.i][0]+.01)}</span><small>Апгрейд удался</small><b>${esc(t.w.n)}</b><span class="nm">${esc(t.sk[0]==="Vanilla"?"Обычный":t.sk[0])}</span><em>${fmt(t.p)}${TKI}</em></div>`;
+    const ov=document.createElement("div");ov.className="upx-reveal";ov.style.setProperty("--rc",col);ov.innerHTML=`<div class="upx-rays"></div><div class="upx-card"><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Апгрейд удался</small><span class="pic">${art(t.w,t.sk,WBR[t.i][0]+.01)}</span><b>${esc(t.w.n)}</b><span class="nm">${esc(t.sk[0]==="Vanilla"?"Обычный":t.sk[0])}</span><i class="upx-wr">${t.van?"Без износа":wearName(WBR[t.i][0]+.01)}</i><em>${fmt(t.p)}${TKI}</em><span class="upx-hint">Скин уже в инвентаре · нажми, чтобы закрыть</span></div>`;
     document.body.appendChild(ov);const close=()=>{if(!ov.isConnected)return;ov.classList.add("out");setTimeout(()=>ov.remove(),350)};ov.onclick=close;setTimeout(close,2600);setTimeout(res,450)}
   else{upPart(ring,cx,cy,"#eb4b4b",22,rr.width*.7,6,900,60);upPart(ring,cx,cy,"#3a2a2f",16,rr.width*.6,8,1000,80);
     if(tg){tg.classList.add("upx-lost");const cr=document.createElement("i");cr.className="upx-crack";tg.appendChild(cr)}
@@ -7514,7 +7549,7 @@ function upRing(ch){const C=2*Math.PI*90;return`<svg viewBox="0 0 200 200" aria-
 function drawUp(){UP.sel=UP.sel.filter(id=>{const it=INV.find(x=>x.id===id);return it&&!isOnIt(it)});if(UP.tk>ME.tk)UP.tk=Math.max(0,ME.tk);
   const s=upStake(),ch=upChance(),t=UP.t,r=UP.res;
   const slots=Array.from({length:6},(_,k)=>{const id=UP.sel[k],it=id&&INV.find(x=>x.id===id);if(!it)return`<div class="up-slot">${k===0?"Выбери скины ниже":""}</div>`;const w=invW(it),sk=invSk(it);return`<div class="up-slot on" data-upi="${it.id}" style="--rc:${RC[it.r]}" title="Убрать">${art(w,sk,it.wear)}<small>${fmt(itDust(it))}</small></div>`}).join("");
-  const tgt=t?`<div class="up-target" style="--rc:${RC[t.sk[5]]}"><span class="pic">${art(t.w,t.sk,WBR[t.i][0]+.01)}</span><b>${itPre(t)}${t.w.n}</b><span class="nm">${t.sk[0]==="Vanilla"?"Обычный":t.sk[0]}</span><em>${t.van?"Без износа":wearName(WBR[t.i][0]+.01)}${t.sp?` · <span class="sp-t">✦ ${SP[t.sp].n}</span>`:""}</em><span class="pr">${fmt(t.p)}${TKI}${s?` · ×${(t.p/s).toFixed(2)}`:""}</span></div>`:`<div class="up-target"><div class="up-empty">Выбери скин, который хочешь получить</div></div>`;
+  const tgt=t?`<div class="up-target" style="--rc:${RC[t.sk[5]]}"><span class="pic">${art(t.w,t.sk,WBR[t.i][0]+.01)}</span><b>${itPre(t)}${t.w.n}</b><span class="nm">${t.sk[0]==="Vanilla"?"Обычный":t.sk[0]}</span><em>${t.van?"Без износа":wearName(WBR[t.i][0]+.01)}${t.sp?` · <span class="sp-t">✦ ${SP[t.sp].n}</span>`:""}</em><div class="up-tpr"><span class="pr">${fmt(t.p)}${TKI}</span>${s?`<span class="up-xm">×${(t.p/s).toFixed(2)}</span>`:""}</div></div>`:`<div class="up-target"><div class="up-empty">Выбери скин, который хочешь получить</div></div>`;
   const cen=r&&!UP.busy?`<div class="up-c ${r.win?"win":"lose"}"><b>${r.win?"Есть!":"Мимо"}</b><small>${r.win?"Скин в инвентаре":"Ставка сгорела"}</small></div>`:`<div class="up-c"><b>${ch?ch.toFixed(ch<10?2:1):"0"}%</b><small>Шанс</small></div>`;
   $("upBody").className="up-s-"+UP.st;$("upBody").innerHTML=`<section class="up-top">
    <div class="up-card upx-l"><h3>Твои скины</h3><div class="up-stake">${slots}</div>
@@ -9220,7 +9255,7 @@ const ctParts=()=>CT.P?(CT.s&&CT.s.w===CT.id?CT.s.parts:CT.P.parts.map(()=>null)
 const ctX=k=>CT.by[k];
 const ctNm=x=>x?(x.w===CT.P.n||/^(AK|AWP|M4|Glock|USP|Desert)/.test(x.w)?x.s:x.w+" | "+x.s):"";
 async function ctOpen(){if(!SRV){$("ctBody").innerHTML=`<div class="up-empty">Сборка работает только на сайте tashercs.ru</div>`;return}
-  try{const d=await api("/api/ctor");CT.list=d.weapons;CT.s=d.s;if(CT.s)CT.id=CT.s.w;else if(!CT.list.some(x=>x.id===CT.id))CT.id=CT.list[0].id}catch(e){toast(e.message);return}
+  try{const d=await api("/api/ctor");CT.list=d.weapons;CT.s=d.s;CT.cdEnd=d.cd?Date.now()+d.cd:0;if(CT.s)CT.id=CT.s.w;else if(!CT.list.some(x=>x.id===CT.id))CT.id=CT.list[0].id}catch(e){toast(e.message);return}
   await ctLoad(CT.id);ctDraw();ctIdleStart()}
 async function ctLoad(id){try{const P=await api("/api/ctor/pool?w="+encodeURIComponent(id));P.knife=!P.bb;
   const top=P.pool[P.pool.length-1],tsk=ctSk(top.w,top.s),trot=P.knife?top.rot:P.rot;
@@ -9241,17 +9276,22 @@ function ctSegHTML(){const P=CT.P,pr=ctParts();let fl=0,h="";const n=P.parts.len
   fl=0;P.parts.forEach((p,j)=>{if(j){h+=`<i class="cb-sm${pr[j-1]&&pr[j-1]===pr[j]?" on":""}" style="left:${fl*100}%"><span>${CT_LOCK}</span></i>`}fl+=p.w});return h}
 function ctCardHTML(j){const P=CT.P,p=P.parts[j],k=ctParts()[j],x=ctX(k),e=!x,sp=CT.spinning.has(j);
   return`<li class="cb-c${e?" e":" on"}${sp?" spin":""}" style="${x?`--rc:${RC[x.r]}`:""}"><header class="cb-h"><svg viewBox="0 0 24 24">${CT_IC[p.l]||""}</svg><span>${p.l}</span></header><div class="cb-band"></div>
-    <div class="cb-it"><span class="cb-th">${ctFlat(x)}</span><b title="${x?esc(x.w+" | "+x.s):""}">${x?esc(ctNm(x)):"Пусто"}</b><span class="cb-m"><em>${x?WSH[x.i]:Math.round(p.f*100)+"% цены"}</em><strong>${x?fmt(Math.round(x.p*p.f))+" ТК":""}</strong></span></div>
-    <button class="cb-sp${e?" go":""}" type="button" data-cts="${j}" ${CT.busy?"disabled":""}>${CT_RE}<span>${e?"Крутить":"Ещё раз"}</span><strong>${fmt(P.cost[j])}${TKI}</strong></button></li>`}
+    <div class="cb-it"><span class="cb-th">${ctFlat(x)}</span><b title="${x?esc(x.w+" | "+x.s):""}">${x?esc(ctNm(x)):"Пусто"}</b><span class="cb-m"><em>${x?WSH[x.i]:Math.round(p.f*100)+"% цены"}</em><strong>${x?fmt(Math.round(x.p*p.f))+TKI:""}</strong></span></div>
+    <button class="cb-sp${e?" go":""}" type="button" data-cts="${j}" ${CT.busy||ctLock()?"disabled":""}>${CT_RE}<span>${e?"Крутить":"Ещё раз"}</span><strong>${fmt(P.cost[j])}${TKI}</strong></button></li>`}
 function ctBoardHTML(){const P=CT.P;return`<div class="cb${CT.s&&CT.s.full&&CT.s.w===CT.id?" cb-won":""}" id="ctBoard" style="--a:${P.aspect}${P.aspect<1.8?";--bh:clamp(130px,19vw,230px)":P.knife?";--bh:clamp(140px,22vw,260px);--mw:700px":""}"><div class="cb-in" style="--cols:${P.parts.map(p=>p.w+"fr").join(" ")}"><ul class="cb-row" id="ctRow">${P.parts.map((_,j)=>ctCardHTML(j)).join("")}</ul><div class="cb-wp" id="ctWp">${ctSegHTML()}</div></div></div>`}
 function ctValHTML(){const P=CT.P,s=CT.s&&CT.s.w===CT.id?CT.s:null,pr=ctParts(),empty=pr.map((x,j)=>x?0:P.cost[j]).reduce((a,b)=>a+b,0);
   let lab,val,sub="";
   if(!s||!s.spins){const x=ctX(CT.demo);lab="Пример стоимости сборки";val=x?x.p:0;sub="Все части одного скина — забираешь его целиком"}
   else if(s.pen==null){lab="Собрано частей на";val=s.sum;sub=`Осталось частей: ${pr.filter(x=>!x).length}`}
-  else{lab=s.full?"Скин собран":"Стоимость сборки";val=s.value;sub=s.full?`<em class="ok">${esc(ctNm(ctX(s.parts[0])))} без штрафа</em>`:`Части ${fmt(s.sum)} ТК · <em>${s.same>1?"есть совпадения −8%":"все разные −20%"}</em>`}
+  else{lab=s.full?"Скин собран":"Стоимость сборки";val=s.value;sub=s.full?`<em class="ok">${esc(ctNm(ctX(s.parts[0])))} без штрафа</em>`:`Части ${fmt(s.sum)}${TKI} · <em>${s.same>1?"есть совпадения −8%":"все разные −20%"}</em>`}
   const done=s&&s.pen!=null,got=pr.filter(Boolean),same=got.length?Math.max(...got.map(k=>got.filter(x=>x===k).length)):0;
   return`<small>${lab}</small><b>${fmt(val)}${TKI}</b><p>${sub}</p><div class="ctx-m"><span>Совпадает частей: <em>${same} из ${P.parts.length}</em></span><i style="--p:${same/P.parts.length*100}%"></i></div>
-  <button class="ct-go" type="button" id="ctGo" ${CT.busy?"disabled":""}>${CT.busy?"Крутим…":done?(s.full?"Забрать скин":"Забрать"):`Собрать<small>${pr.some(Boolean)?"Докрутить пустые":"Все части"} · ${fmt(empty)} ТК</small>`}</button>`}
+  <div class="ct-spent"><span>Потрачено на эту сборку</span><b>${fmt((s&&s.w===CT.id&&s.spent)||0)}${TKI}</b></div>
+  ${ctLock()?`<button class="ct-go ct-cdb" type="button" id="ctGo" disabled>Новая сборка<small id="ctCdT">через ${ctCdTxt()}</small></button>`:`<button class="ct-go" type="button" id="ctGo" ${CT.busy?"disabled":""}>${CT.busy?"Крутим…":done?(s.full?"Забрать скин":"Забрать"):`Собрать<small>${pr.some(Boolean)?"Докрутить пустые":"Все части"} · ${fmt(empty)}${TKI}</small>`}</button>`}`}
+// перерыв 3 часа после того, как сборку забрали: новую не начать, текущую докрутить можно
+function ctLock(){return(!CT.s||!CT.s.spins)&&(CT.cdEnd||0)>Date.now()}
+function ctCdTxt(){const t=Math.max(0,Math.ceil(((CT.cdEnd||0)-Date.now())/1e3)),h=Math.floor(t/3600),m=Math.floor(t%3600/60),c=t%60;return`${h}:${String(m).padStart(2,"0")}:${String(c).padStart(2,"0")}`}
+setInterval(()=>{if(curView!=="ctor"||!CT.cdEnd)return;const e=$("ctCdT");if(CT.cdEnd<=Date.now()){CT.cdEnd=0;if(CT.P&&!CT.busy)ctRefresh();return}if(e)e.textContent="через "+ctCdTxt()},1000);
 function ctWList(){return(CT.list||[]).map(x=>{const t=ctX(x.top)||(()=>{const[w,s]=x.top.split("|");return{w,s}})();return`<button type="button" role="option" data-ctw="${x.id}" aria-selected="${x.id===CT.id}">${ctImg(t.w,t.s)}<span><b>${esc(x.n)}</b><small>от ${fmt(x.min)}${TKI}</small></span>${x.id===CT.id?"<i>✓</i>":""}</button>`}).join("")}
 function ctPoolHTML(){const P=CT.P;return P.pool.slice().reverse().map(x=>`<div class="ct-pi" style="--rc:${RC[x.r]}" title="Шанс выпасть в одной прокрутке: ${(x.ch*100).toFixed(x.ch<.01?2:1).replace(".",",")}%">${ctFlat(x)}<small>${esc(x.w)}</small><b>${esc(x.s)}</b></div>`).join("")}
 function ctTabs(){return(CT.list||[]).map(x=>{const t=ctX(x.top)||(()=>{const[w,s]=x.top.split("|");return{w,s}})();return`<button type="button" class="ctx-t" data-ctw="${x.id}" aria-pressed="${x.id===CT.id}">${ctImg(t.w,t.s)}<b>${esc(x.n)}</b><small>от ${fmt(x.min)}${TKI}</small></button>`}).join("")}
@@ -9278,6 +9318,7 @@ function ctRoll(j,k,fast){return new Promise(res=>{const g=$("ctG"+j);if(g)g.cla
     let r;do{r=Math.random()<.35?P[Math.floor(Math.random()*P.length)].k:ctPick()}while(r===last&&P.length>1);last=r;ctSwap(j,r,false);try{tone(1250-j*80,.025,"square",.005,0)}catch(e){}
     const t=i/n;setTimeout(step,(fast?45:55)+(fast?110:290)*Math.pow(t,2.2))};step()})}
 async function ctSpin(js){if(!needLogin()||CT.busy||!CT.P)return;const P=CT.P;
+  if(ctLock()){toast("Новую сборку можно начать через "+ctCdTxt());return}
   if(CT.s&&CT.s.w!==CT.id&&CT.s.spins){toast("Сначала забери сборку: "+(CT.list.find(x=>x.id===CT.s.w)||{}).n);return}
   const cost=js.reduce((a,j)=>a+P.cost[j],0);if(ME.tk<cost){toast("Не хватает TasherCoins");return}
   CT.busy=true;ctIdleStop();js.forEach(j=>CT.spinning.add(j));
@@ -9317,9 +9358,9 @@ function ctHow(){const P=CT.P,n=P?P.parts.length:3;ctShow(`<ol class="ct-rules">
   <li><b>Шансы честные.</b> У каждого скина в списке указан шанс выпасть в одной прокрутке: чем дороже скин, тем реже.</li></ol>`,"","Как работает сборка")}
 // забрать сборку: полная — сам скин, разная — случайный скин на сумму сборки, остаток TasherCoins
 async function ctTake(pk){if(CT.busy)return;CT.busy=true;const v=$("ctVal");if(v)v.innerHTML=ctValHTML();let r;try{r=await api("/api/ctor/finish",pk?{pick:pk}:{})}catch(e){CT.busy=false;ctRefresh();toast(e.message);return}CT.busy=false;
-  ME.tk=r.tk;walletSave();drawChip();
+  ME.tk=r.tk;walletSave();drawChip();if(r.cd)CT.cdEnd=Date.now()+r.cd;
   if(r.item){INV.push({...r.item,t:Date.now()});invSave();myDrop(r.item,null,"сборка");ctShow(ctDropHTML(r),"","Дроп",true);ctCount();$("ctModal").querySelector(".sheet").style.setProperty("--rcd",RC[r.item.r]||"#b5e853");try{tone(523,.12,"sine",.03,0);tone(784,.16,"sine",.03,.1);tone(1046,.24,"sine",.03,.22)}catch(e){}}
-  else ctShow(`<div class="ct-res"><b>+${fmt(r.back)} ТК</b><span>Подходящего скина не нашлось, сумма сборки на балансе</span><button class="steam" type="button" id="ctmOk">Понятно</button></div>`,"","Сборка");
+  else ctShow(`<div class="ct-res"><b>+${fmt(r.back)}${TKI}</b><span>Подходящего скина не нашлось, сумма сборки на балансе</span><button class="steam" type="button" id="ctmOk">Понятно</button></div>`,"","Сборка");
   CT.s=null;CT.demo=CT.P.pool[CT.P.pool.length-1].k;ctDraw();ctIdleStart()}
 // продажа прямо из карточки: скин растворяется, монеты разлетаются, потом карточка закрывается
 async function ctSell(b){const id=b.dataset.id;if(!id||b.disabled)return;b.disabled=true;try{const r=await api("/api/items/sell",{ids:[id]});ME.tk=r.tk;INV=INV.filter(x=>x.id!==id);invSave();walletSave();drawChip();
