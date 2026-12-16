@@ -1,7 +1,7 @@
 // Вид от третьего лица для скриншотов (только админ @css/root).
 //   !3rd          — включить/выключить: камера сзади
 //   !3rd front    — камера спереди, смотрит на тебя (для скринов модели)
-//   !3rd <число>  — расстояние камеры (40–400, по умолчанию 110), можно вместе: !3rd front 80
+//   !3rd <число>  — расстояние камеры (40–400, по умолчанию 90), можно вместе: !3rd front 80
 // Камера — невидимый prop_dynamic, на него переключается вид игрока (CameraServices.ViewEntity).
 // Двигаешь мышью — камера ходит вокруг. Выключается сама при смерти, новом раунде и выходе.
 using System.Drawing;
@@ -21,7 +21,7 @@ public partial class TasherStyle
         {
             if (p == null || !p.IsValid) return;
             if (!CounterStrikeSharp.API.Modules.Admin.AdminManager.PlayerHasPermissions(p, "@css/root")) { info.ReplyToCommand("[TASHER] Нет доступа"); return; }
-            bool front = false; float dist = 110f; bool args = false;
+            bool front = false; float dist = 90f; bool args = false;
             for (int i = 1; i < info.ArgCount; i++)
             {
                 var a = info.GetArg(i).Trim().ToLowerInvariant();
@@ -64,6 +64,12 @@ public partial class TasherStyle
         var pos = new Vector(ex + fx * k, ey + fy * k, ez + fz * k + (c.Front ? 0f : 12f));
         var ang = c.Front ? new QAngle(-a.X, a.Y + 180f, 0) : new QAngle(a.X, a.Y, 0);
         c.Cam.Teleport(pos, ang, new Vector(0, 0, 0));
+        // вид каждый тик заново: иначе клиент через кадр возвращается в глаза (мигает между двумя видами)
+        if (pawn.CameraServices != null)
+        {
+            pawn.CameraServices.ViewEntity.Raw = c.Cam.EntityHandle.Raw;
+            Utilities.SetStateChanged(pawn, "CBasePlayerPawn", "m_pCameraServices");
+        }
     }
 
     private void StopCam(int slot)

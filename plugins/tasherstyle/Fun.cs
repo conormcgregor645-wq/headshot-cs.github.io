@@ -161,6 +161,8 @@ public partial class TasherStyle
             var cur = ReadCvar(name);
             _cvarOrig[name] = cur == null || cur == value ? fallback : cur;
         }
+        // weapon_recoil_scale и weapon_accuracy_nospread — «читерские» переменные: без снятия флага сервер их не меняет
+        try { var cv = ConVar.Find(name); if (cv != null && (cv.Flags & ConVarFlags.FCVAR_CHEAT) != 0) cv.Flags &= ~ConVarFlags.FCVAR_CHEAT; } catch { }
         Server.ExecuteCommand($"{name} {value}");
     }
 
