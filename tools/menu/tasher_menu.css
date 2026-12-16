@@ -1542,3 +1542,146 @@
 }
 .tw-close Label { horizontal-align: center; vertical-align: center; font-size: 18px; font-weight: bold; color: #ffffff; }
 .tw-close:hover { background-color: #e5484d; }
+
+/* ---------- карточка особого раунда (панель tm_special) ----------
+   Поверх игры, вверху по центру, мышь не перехватывает. Ширина фиксирована: длинное название и описание
+   ужимаются (text-overflow: shrink), а не вылезают за карточку. */
+.ts-root
+{
+	width: 100%;
+	height: 100%;
+}
+
+.ts-card
+{
+	width: 600px;
+	horizontal-align: center;
+	margin-top: 140px;
+	flow-children: right;
+	padding: 16px 20px 16px 16px;
+	background-color: #0e0f0df2;
+	border: 1px solid #b5e8533d;
+	border-radius: 16px;
+	box-shadow: #000000a8 0px 18px 50px 0px;
+	opacity: 1;
+	transform: translateY(0px);
+	transition-property: opacity, transform;
+	transition-duration: 0.28s;
+	transition-timing-function: ease-out;
+}
+
+.ts-root.TmHidden .ts-card
+{
+	opacity: 0;
+	transform: translateY(-18px);
+}
+
+.ts-tile
+{
+	width: 64px;
+	height: 64px;
+	vertical-align: center;
+	background-color: #b5e8531f;
+	border: 1px solid #b5e85340;
+	border-radius: 14px;
+}
+
+.ts-ic
+{
+	width: 34px;
+	height: 34px;
+	horizontal-align: center;
+	vertical-align: center;
+	background-size: 100% 100%;
+	wash-color: #b5e853;
+}
+
+.si-wh .ts-ic { background-image: url( "s2r://panorama/images/custom_game/tasher_menu/tracer.vsvg" ); }
+.si-aim .ts-ic { background-image: url( "s2r://panorama/images/custom_game/tasher_menu/target.vsvg" ); }
+.si-web .ts-ic { background-image: url( "s2r://panorama/images/custom_game/tasher_menu/web.vsvg" ); }
+.si-radar .ts-ic { background-image: url( "s2r://panorama/images/custom_game/tasher_menu/rank.vsvg" ); }
+.si-tp .ts-ic { background-image: url( "s2r://panorama/images/custom_game/tasher_menu/speed.vsvg" ); }
+.si-flash .ts-ic { background-image: url( "s2r://panorama/images/custom_game/tasher_menu/flash.vsvg" ); }
+
+.ts-body
+{
+	width: fill-parent-flow( 1.0 );
+	margin-left: 16px;
+	vertical-align: center;
+	flow-children: down;
+}
+
+.ts-kick
+{
+	font-family: Stratum2;
+	font-weight: bold;
+	font-size: 13px;
+	letter-spacing: 2px;
+	color: #b5e853;
+}
+
+.ts-name
+{
+	width: 100%;
+	margin-top: 2px;
+	font-family: 'Stratum2 Black Italic', Stratum2;
+	font-size: 32px;
+	color: #ffffff;
+	white-space: nowrap;
+	text-overflow: shrink;
+}
+
+.ts-hint
+{
+	width: 100%;
+	margin-top: 2px;
+	font-family: Stratum2;
+	font-size: 17px;
+	color: #c9d2db;
+	white-space: nowrap;
+	text-overflow: shrink;
+}
+
+.ts-prize
+{
+	vertical-align: center;
+	margin-left: 14px;
+	padding: 8px 12px;
+	flow-children: down;
+	background-color: #ffffff0d;
+	border-radius: 12px;
+}
+
+.ts-for
+{
+	horizontal-align: center;
+	font-family: Stratum2;
+	font-size: 12px;
+	color: #8c959e;
+}
+
+.ts-sum
+{
+	horizontal-align: center;
+	margin-top: 2px;
+	flow-children: right;
+}
+
+.ts-coin
+{
+	width: 22px;
+	height: 22px;
+	vertical-align: center;
+	margin-right: 6px;
+	background-image: url( "s2r://panorama/images/custom_game/tasher_menu/coin.vsvg" );
+	background-size: 100% 100%;
+	wash-color: #f5c451;
+}
+
+.ts-tk
+{
+	vertical-align: center;
+	font-family: 'Stratum2 Black Italic', Stratum2;
+	font-size: 26px;
+	color: #f5c451;
+}

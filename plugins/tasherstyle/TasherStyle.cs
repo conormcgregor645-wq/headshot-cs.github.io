@@ -71,6 +71,7 @@ public class StyleConfig : BasePluginConfig
     // особые раунды и серии убийств
     [JsonPropertyName("FunEnabled")] public bool FunEnabled { get; set; } = false; // особые раунды выключены (25.11.2026)
     [JsonPropertyName("SpecialEveryMin")] public int SpecialEveryMin { get; set; } = 3;
+    [JsonPropertyName("SpecialWinTk")] public int SpecialWinTk { get; set; } = 50; // бонус победителям особого раунда — показывается на карточке; держать равным SPECIAL.tk в server/lib/fun.js
     [JsonPropertyName("SpecialEveryMax")] public int SpecialEveryMax { get; set; } = 3;
     [JsonPropertyName("SpecialMinHumans")] public int SpecialMinHumans { get; set; } = 1;
     [JsonPropertyName("SpecialModes")] public List<string> SpecialModes { get; set; } = new() { "wh", "aim", "web", "radar", "tp", "flash" }; // не используется: берутся все режимы из Fun.cs

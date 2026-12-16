@@ -56,6 +56,10 @@ public class Plugin(IServiceProvider serviceProvider, Config<VipConfig> coreConf
         RegisterAllAttributes(serviceProvider.GetRequiredService<CommandsService>());
 
         Capabilities.RegisterPluginCapability(IVipCoreApi.Capability, () => _api);
+        // TASHER: карточка особого раунда (TasherStyle) — только когда включено меню-аддон (вид 2)
+        Func<CCSPlayerController, string, string, string, int, bool> specialCard = (p, kind, name, hint, tk) =>
+            MenuMode == 2 && VIPCore.Menus.TasherHud.ShowSpecial(this, p, kind, name, hint, tk);
+        Capabilities.RegisterPluginCapability(VIPCore.Menus.TasherHud.SpecialCardCap, () => specialCard);
 
         Task.Run(database.CreateTablesAsync);
 

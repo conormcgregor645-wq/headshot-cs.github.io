@@ -9,6 +9,7 @@ using System.Drawing;
 using System.Globalization;
 using CounterStrikeSharp.API;
 using CounterStrikeSharp.API.Core;
+using CounterStrikeSharp.API.Core.Capabilities;
 using CounterStrikeSharp.API.Modules.Admin;
 using CounterStrikeSharp.API.Modules.Commands;
 using CounterStrikeSharp.API.Modules.Cvars;
@@ -29,12 +30,12 @@ public partial class TasherStyle
     // 15.12.2026: оставлены только эти режимы; у всех оружие обычное, режим меняет только правила (SpecialExtra.cs)
     private static readonly Dictionary<string, SpecialMode> SpecialModes = new()
     {
-        ["wh"] = new("Все с ВХ", "все видят всех сквозь стены, оружие обычное", Array.Empty<string>(), Array.Empty<ushort>(), false, Free: true),
-        ["aim"] = new("У всех аим", "пока стреляешь, прицел сам доводится до головы ближайшего противника", Array.Empty<string>(), Array.Empty<ushort>(), false, Free: true),
-        ["web"] = new("Паутинка у всех", "зажми E — паутина тянет туда, куда смотришь", Array.Empty<string>(), Array.Empty<ushort>(), false, Free: true),
-        ["radar"] = new("Радархак", "все противники видны на радаре", Array.Empty<string>(), Array.Empty<ushort>(), false, Free: true),
-        ["tp"] = new("Телепорт по метке", "поставь метку (колёсико мыши) — перенесёшься на неё", Array.Empty<string>(), Array.Empty<ushort>(), false, Free: true),
-        ["flash"] = new("Смертельные флешки", "у всех только флешки, ослеплённый противник сразу погибает", new[] { "weapon_flashbang", "weapon_flashbang" }, new ushort[] { 43 }, false, NoKnife: true),
+        ["wh"] = new("Все с ВХ", "все видят всех сквозь стены", Array.Empty<string>(), Array.Empty<ushort>(), false, Free: true),
+        ["aim"] = new("У всех аим", "прицел сам ведёт в голову", Array.Empty<string>(), Array.Empty<ushort>(), false, Free: true),
+        ["web"] = new("Паутинка у всех", "зажми E — летишь паутиной", Array.Empty<string>(), Array.Empty<ushort>(), false, Free: true),
+        ["radar"] = new("Радархак", "все противники на радаре", Array.Empty<string>(), Array.Empty<ushort>(), false, Free: true),
+        ["tp"] = new("Телепорт по метке", "ставь метку — телепорт на неё", Array.Empty<string>(), Array.Empty<ushort>(), false, Free: true),
+        ["flash"] = new("Смертельные флешки", "только флешки: ослепил — убил", new[] { "weapon_flashbang", "weapon_flashbang" }, new ushort[] { 43 }, false, NoKnife: true),
     };
     private const ushort DefC4 = 49, DefHe = 44;
     private static readonly ushort[] AlwaysAllowed = { DefC4, 50, 51, 55 }; // бомба, броня, броня со шлемом, щипцы
@@ -201,22 +202,39 @@ public partial class TasherStyle
         return HookResult.Continue;
     }
 
-    // карточка особого раунда в стиле сайта: лаймовая плашка, крупное название, описание, бонус голубым (цвет Хэша)
-    private static string SpecialCard(SpecialMode m) =>
-        "<font class='fontSize-s fontWeight-Bold' color='#b5e853'>━━━  ОСОБЫЙ РАУНД  ━━━</font><br>" +
-        $"<font class='fontSize-xl fontWeight-Bold' color='#ffffff'>{m.Name.ToUpperInvariant()}</font><br>" +
-        $"<font class='fontSize-m' color='#c9d2db'>{char.ToUpperInvariant(m.Hint[0]) + m.Hint[1..]}</font><br>" +
-        "<font class='fontSize-s fontWeight-Bold' color='#b5e853'>Победителям — бонус TasherCoins</font>";
+    // Карточка начала раунда — панель меню-аддона (VIPCore, возможность tasher:special_card); если аддона нет —
+    // запасная надпись по центру экрана. Бонус за победу — Config.SpecialWinTk (как SPECIAL.tk в server/lib/fun.js).
+    private static readonly PluginCapability<Func<CCSPlayerController, string, string, string, int, bool>> SpecialCardCap = new("tasher:special_card");
+
+    private static string Cap1(string s) => s.Length == 0 ? s : char.ToUpperInvariant(s[0]) + s[1..];
+
+    private string SpecialCardHtml(SpecialMode m) =>
+        "<font class='fontSize-s fontWeight-Bold' color='#b5e853'>ОСОБЫЙ РАУНД</font><br>" +
+        $"<font class='fontSize-xl fontWeight-Bold' color='#ffffff'>{m.Name}</font><br>" +
+        $"<font class='fontSize-m' color='#c9d2db'>{Cap1(m.Hint)}</font><br>" +
+        $"<font class='fontSize-m fontWeight-Bold' color='#f5c451'>за победу +{Config.SpecialWinTk} ТК</font>";
+
+    private void ShowSpecialCard(string kind, SpecialMode m)
+    {
+        Func<CCSPlayerController, string, string, string, int, bool>? card = null;
+        try { card = SpecialCardCap.Get(); } catch { }
+        var html = SpecialCardHtml(m);
+        foreach (var p in Utilities.GetPlayers())
+        {
+            if (p is not { IsValid: true, IsBot: false, IsHLTV: false }) continue;
+            var shown = false;
+            try { shown = card?.Invoke(p, kind, m.Name, Cap1(m.Hint), Config.SpecialWinTk) == true; } catch { }
+            if (!shown) p.PrintToCenterHtml(html, 6);
+        }
+    }
 
     private void StartSpecial(string kind, SpecialMode m)
     {
         _special = m; _specialKind = kind; _specialAt = DateTime.UtcNow;
         if (m.Gravity > 0) SetCvar("sv_gravity", m.Gravity.ToString(CultureInfo.InvariantCulture), "800");
         if (kind == "aim") { SetCvar("weapon_recoil_scale", "0", "2"); SetCvar("weapon_accuracy_nospread", "1", "0"); }
-        // объявление — карточкой по центру экрана (не в чате), 6 секунд
-        var card = SpecialCard(m);
-        foreach (var p in Utilities.GetPlayers())
-            if (p is { IsValid: true, IsBot: false, IsHLTV: false }) p.PrintToCenterHtml(card, 6);
+        // объявление — карточкой на экране (не в чате), 6 секунд
+        ShowSpecialCard(kind, m);
         AddTimer(0.3f, () => { if (_special == m) foreach (var p in Utilities.GetPlayers()) ArmPlayer(p, true); }, TimerFlags.STOP_ON_MAPCHANGE);
         Logger.LogInformation("Особый раунд: {Kind}", kind);
     }

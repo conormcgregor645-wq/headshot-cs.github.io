@@ -814,5 +814,25 @@
 			</Button>
 		</Panel>
 	</Panel>
+		<Panel id="tm_special" class="ts-root TmHidden" hittest="false">
+		<!-- карточка начала особого раунда (TasherHud.ShowSpecial): {s:ts_name}, {s:ts_hint}, {s:ts_tk}, иконка — класс si-<режим> -->
+			<Panel class="ts-card" hittest="false">
+				<Panel class="ts-tile" hittest="false">
+					<Panel class="ts-ic" hittest="false" />
+				</Panel>
+				<Panel class="ts-body" hittest="false">
+					<Label class="ts-kick" hittest="false" text="ОСОБЫЙ РАУНД" />
+					<Label class="ts-name" hittest="false" text="{s:ts_name}" />
+					<Label class="ts-hint" hittest="false" text="{s:ts_hint}" />
+				</Panel>
+				<Panel class="ts-prize" hittest="false">
+					<Label class="ts-for" hittest="false" text="за победу" />
+					<Panel class="ts-sum" hittest="false">
+						<Panel class="ts-coin" hittest="false" />
+						<Label class="ts-tk" hittest="false" text="{s:ts_tk}" />
+					</Panel>
+				</Panel>
+			</Panel>
+		</Panel>
 </Panel>
 </root>

@@ -816,6 +816,40 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
     // Танцы, покупка и запуск — в TASHER Style (Emotes.cs, возможности tasher:dances / dance_play / dance_stop).
     // Разметка — панель tm_wheel в том же аддоне: кнопки tw_s0…7 (картинка — класс dn-<ключ>, tasher_models.css), tw_prev/next, tw_stop, tw_close.
     private const string WheelPanel = "tm_wheel";
+    // ---------- карточка особого раунда ----------
+    // Панель tm_special в том же аддоне: {s:ts_name}, {s:ts_hint}, {s:ts_tk}; иконка режима — класс si-<режим>.
+    // Плагин TasherStyle зовёт её через возможность tasher:special_card; без аддона (вид меню не 2) — false,
+    // и TasherStyle показывает обычную надпись по центру экрана.
+    private const string SpecialPanel = "tm_special";
+    private static readonly string[] SpecialIcons = ["wh", "aim", "web", "radar", "tp", "flash"];
+    private static readonly Dictionary<int, int> SpecialVer = new();
+    public static readonly PluginCapability<Func<CCSPlayerController, string, string, string, int, bool>> SpecialCardCap = new("tasher:special_card");
+
+    public static bool ShowSpecial(BasePlugin plugin, CCSPlayerController p, string kind, string name, string hint, int tk, float seconds = 6f)
+    {
+        if (p is not { IsValid: true } || p.IsBot || p.IsHLTV) return false;
+        Hook(plugin);
+        var ent = Entity(p.Slot);
+        if (ent is null) return false;
+        try
+        {
+            ent.SetDialogVariableString(SpecialPanel, "ts_name", name);
+            ent.SetDialogVariableString(SpecialPanel, "ts_hint", hint);
+            ent.SetDialogVariableString(SpecialPanel, "ts_tk", "+" + tk);
+            foreach (var k in SpecialIcons) ent.SetHasClass(SpecialPanel, "si-" + k, k == kind);
+            ent.SetHasClass(SpecialPanel, "TmHidden", false);
+        }
+        catch { return false; }
+        var slot = p.Slot;
+        var ver = SpecialVer[slot] = (SpecialVer.TryGetValue(slot, out var v) ? v : 0) + 1;
+        plugin.AddTimer(seconds, () =>
+        {
+            if (!SpecialVer.TryGetValue(slot, out var now) || now != ver) return;
+            if (EntOf(slot) is { } e) { try { e.SetHasClass(SpecialPanel, "TmHidden", true); } catch { } }
+        }, CounterStrikeSharp.API.Modules.Timers.TimerFlags.STOP_ON_MAPCHANGE);
+        return true;
+    }
+
     private static readonly PluginCapability<Func<CCSPlayerController, (string Key, string Name)[]>> DancesCap = new("tasher:dances");
     private static readonly PluginCapability<Func<CCSPlayerController, string, string>> DancePlayCap = new("tasher:dance_play");
     private static readonly PluginCapability<Action<CCSPlayerController>> DanceStopCap = new("tasher:dance_stop");
