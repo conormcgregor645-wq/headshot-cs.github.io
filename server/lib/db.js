@@ -277,7 +277,9 @@ function open(file) {
     // 32: сборка — текущая сборка игрока (оружие и три части)
     `CREATE TABLE ctor(user_id INTEGER PRIMARY KEY, w TEXT NOT NULL, parts TEXT NOT NULL DEFAULT '[null,null,null]', spent INTEGER NOT NULL DEFAULT 0, spins INTEGER NOT NULL DEFAULT 0, t INTEGER NOT NULL);`,
     // 33: перерыв между сборками (до какого времени нельзя начать новую)
-    `CREATE TABLE ctor_cd(user_id INTEGER PRIMARY KEY, until INTEGER NOT NULL);`
+    `CREATE TABLE ctor_cd(user_id INTEGER PRIMARY KEY, until INTEGER NOT NULL);`,
+    // 34: на сборку 3 часа с первой прокрутки — уже начатым сборкам часы пускаем с момента обновления
+    `UPDATE ctor SET t = CAST(strftime('%s','now') AS INTEGER) * 1000;`
   ];
   for (let v = ver; v < MIG.length; v++) {
     db.exec("BEGIN");

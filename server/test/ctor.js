@@ -37,15 +37,22 @@ const st = C.state(1), of = C.offers(1);
 if (st.full) { const f = C.finish(1); ok(f.item && f.item.w === "Керамбит", "полная сборка дала скин"); }
 else { const before = tk(), f = C.finish(1); ok((f.item ? f.back <= st.value * 0.15 + 1 : f.back === st.value) && tk() === before + f.back && f.back >= 0, "случайный предмет на сумму сборки, остаток ТК", { f, st }); }
 ok(!C.state(1), "после забора сборка закрыта");
-ok(C.cdLeft(1) === 3 * 3600e3 && throws(() => C.spin(1, "butterfly", 0), /через 3 ч/), "новая сборка — только через 3 часа", C.cdLeft(1));
-db.prepare("DELETE FROM ctor_cd").run();
+
 for (const k of [0, 1, 2]) C.spin(1, "butterfly", k);
-const s2 = C.state(1), b2 = tk(); C.finish(1, "tk"); db.prepare("DELETE FROM ctor_cd").run();
+const s2 = C.state(1), b2 = tk(); C.finish(1, "tk");
 ok(tk() === b2 + s2.value, "забрать сборку TasherCoins");
 C.spin(1, "m9", 0); const U = POOLS.get("m9").pool;
 db.prepare("UPDATE ctor SET parts=? WHERE user_id=1").run(JSON.stringify([U[0].k, U[1].k, U[2].k]));
 ok(throws(() => C.finish(1, "Керамбит|Doppler Black Pearl|0|0"), /дороже|из списка/), "нельзя взять предмет дороже сборки");
 db.prepare("DELETE FROM ctor").run();
+{ // 3 часа на сборку: не забрал — закрылась сама, части зачислены TasherCoins (−20%, если собраны не все)
+  let T = 1000; const C2 = makeConstructor({ db, tx: fn => tx(db, fn), addMoney, giveItem, bad, now: () => T });
+  C2.spin(1, "karambit", 0); const s0 = C2.state(1);
+  ok(s0.left === 3 * 3600e3, "таймер 3 часа с первой прокрутки", s0.left);
+  T += 3600e3; ok(C2.state(1).left === 2 * 3600e3, "таймер идёт");
+  const b = tk(); T += 2 * 3600e3 + 1;
+  ok(!C2.state(1) && tk() === b + Math.floor(s0.sum * 0.8), "через 3 часа сборка закрылась, части зачислены −20%", { b, now: tk(), sum: s0.sum });
+}
 // старая сборка (формат по имени оружия) возвращает потраченное
 db.prepare("INSERT INTO ctor(user_id,w,parts,spent,spins,t) VALUES(1,'AK-47','[null,null,null]',500,1,0)").run();
 const b3 = tk(); ok(C.state(1) === null && tk() === b3 + 500, "старая сборка закрыта, ТК вернулись");
