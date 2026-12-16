@@ -24,7 +24,7 @@ public partial class TasherStyle
 {
     // Allow — номера предметов (item definition index), которые можно держать и подбирать, кроме ножа, бомбы, брони и щипцов.
     // Free — оружие обычное (закупка разрешена), режим меняет только правила.
-    private sealed record SpecialMode(string Name, string Hint, string[] Give, ushort[] Allow, bool Armor, int Hp = 0, float Gravity = 0f, bool Free = false, string NeedCvar = "");
+    private sealed record SpecialMode(string Name, string Hint, string[] Give, ushort[] Allow, bool Armor, int Hp = 0, float Gravity = 0f, bool Free = false, string NeedCvar = "", bool NoKnife = false);
 
     // 15.12.2026: оставлены только эти режимы; у всех оружие обычное, режим меняет только правила (SpecialExtra.cs)
     private static readonly Dictionary<string, SpecialMode> SpecialModes = new()
@@ -34,12 +34,12 @@ public partial class TasherStyle
         ["web"] = new("Паутинка у всех", "зажми E — паутина тянет туда, куда смотришь", Array.Empty<string>(), Array.Empty<ushort>(), false, Free: true),
         ["radar"] = new("Радархак", "все противники видны на радаре", Array.Empty<string>(), Array.Empty<ushort>(), false, Free: true),
         ["tp"] = new("Телепорт по метке", "поставь метку (колёсико мыши) — перенесёшься на неё", Array.Empty<string>(), Array.Empty<ushort>(), false, Free: true),
-        ["flash"] = new("Смертельные флешки", "у всех флешки, ослеплённый противник сразу погибает", Array.Empty<string>(), Array.Empty<ushort>(), false, Free: true),
+        ["flash"] = new("Смертельные флешки", "у всех только флешки, ослеплённый противник сразу погибает", new[] { "weapon_flashbang", "weapon_flashbang" }, new ushort[] { 43 }, false, NoKnife: true),
     };
     private const ushort DefC4 = 49, DefHe = 44;
     private static readonly ushort[] AlwaysAllowed = { DefC4, 50, 51, 55 }; // бомба, броня, броня со шлемом, щипцы
     private static bool IsKnifeDef(ushort d) => d is 41 or 42 or 59 or 80 || d is >= 500 and < 600;
-    private static bool AllowedIn(SpecialMode m, ushort d) => m.Free || IsKnifeDef(d) || Array.IndexOf(AlwaysAllowed, d) >= 0 || Array.IndexOf(m.Allow, d) >= 0;
+    private static bool AllowedIn(SpecialMode m, ushort d) => m.Free || (IsKnifeDef(d) && !m.NoKnife) || Array.IndexOf(AlwaysAllowed, d) >= 0 || Array.IndexOf(m.Allow, d) >= 0;
 
     private SpecialMode? _special;
     private string _specialKind = "", _lastSpecial = "";
@@ -201,14 +201,22 @@ public partial class TasherStyle
         return HookResult.Continue;
     }
 
+    // карточка особого раунда в стиле сайта: лаймовая плашка, крупное название, описание, бонус голубым (цвет Хэша)
+    private static string SpecialCard(SpecialMode m) =>
+        "<font class='fontSize-s fontWeight-Bold' color='#b5e853'>━━━  ОСОБЫЙ РАУНД  ━━━</font><br>" +
+        $"<font class='fontSize-xl fontWeight-Bold' color='#ffffff'>{m.Name.ToUpperInvariant()}</font><br>" +
+        $"<font class='fontSize-m' color='#c9d2db'>{char.ToUpperInvariant(m.Hint[0]) + m.Hint[1..]}</font><br>" +
+        "<font class='fontSize-s fontWeight-Bold' color='#b5e853'>Победителям — бонус TasherCoins</font>";
+
     private void StartSpecial(string kind, SpecialMode m)
     {
         _special = m; _specialKind = kind; _specialAt = DateTime.UtcNow;
         if (m.Gravity > 0) SetCvar("sv_gravity", m.Gravity.ToString(CultureInfo.InvariantCulture), "800");
-        Server.PrintToChatAll($"{Prefix}{ChatColors.Gold}ОСОБЫЙ РАУНД: {m.Name}!{ChatColors.Default} {m.Hint}. Победившей команде — бонус TasherCoins");
+        if (kind == "aim") { SetCvar("weapon_recoil_scale", "0", "2"); SetCvar("weapon_accuracy_nospread", "1", "0"); }
+        // объявление — карточкой по центру экрана (не в чате), 6 секунд
+        var card = SpecialCard(m);
         foreach (var p in Utilities.GetPlayers())
-            if (p is { IsValid: true, IsBot: false, IsHLTV: false }) p.PrintToCenter($"ОСОБЫЙ РАУНД: {m.Name}");
-        // UPD: без звука начала особого раунда — объявление только в чате и по центру экрана.
+            if (p is { IsValid: true, IsBot: false, IsHLTV: false }) p.PrintToCenterHtml(card, 6);
         AddTimer(0.3f, () => { if (_special == m) foreach (var p in Utilities.GetPlayers()) ArmPlayer(p, true); }, TimerFlags.STOP_ON_MAPCHANGE);
         Logger.LogInformation("Особый раунд: {Kind}", kind);
     }
@@ -231,11 +239,11 @@ public partial class TasherStyle
                     var d = w.AttributeManager.Item.ItemDefinitionIndex;
                     if (d == DefC4) hasC4 = true; else if (!AllowedIn(m, d)) extra = true; else have.Add(d);
                 }
-            var missing = m.Allow.Any(a => !have.Contains(a)) && _specialKind != "nades"; // гранаты бросают — их отсутствие не повод всё перевыдавать
+            var missing = m.Allow.Any(a => !have.Contains(a)) && _specialKind != "flash"; // флешки бросают — их отсутствие не повод всё перевыдавать
             if (force || extra || missing)
             {
                 p.RemoveWeapons();
-                p.GiveNamedItem(p.Team == CsTeam.Terrorist ? "weapon_knife_t" : "weapon_knife");
+                if (!m.NoKnife) p.GiveNamedItem(p.Team == CsTeam.Terrorist ? "weapon_knife_t" : "weapon_knife");
                 foreach (var g in m.Give) p.GiveNamedItem(g);
                 if (hasC4) p.GiveNamedItem("weapon_c4");
             }
@@ -248,7 +256,6 @@ public partial class TasherStyle
         }
         if (!force) return;
         if (_specialKind == "wh") AddGlow(p);
-        if (_specialKind == "flash") GiveFlashes(p);
     }
 
     private static void SetAlpha(CCSPlayerPawn pawn, int alpha)
