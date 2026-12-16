@@ -25,13 +25,13 @@ $ErrorActionPreference = "Stop"
 $Models = [ordered]@{
     "sancta"    = "characters/models/aquaz/hoshistar/aquaz_sancta/aquaz_sancta.vmdl"
     "lily"      = "characters/models/aquaz/hoshistar/aquaz_lily/aquaz_lily.vmdl"
-    "erika"     = "characters/models/exg/ruiyiwelkin/erika/erika.vmdl"
     "dori"      = "characters/models/exg/ruiyiwelkin/dori/dori.vmdl"
     "mafuyu"    = "characters/models/mafuyu/mafuyu.vmdl"
     "limewitch" = "characters/models/exg/chrisan/lime_witch/lime_witch.vmdl"
     "limee"     = "characters/models/exg/chrisan/lime_e/lime_e.vmdl"
     "selestia2" = "characters/models/cs2ze/selestia/selestia.vmdl"
     "chiffon"   = "characters/models/exg/nimiki/chiffon_coaster/chiffon_coaster.vmdl"
+    "rurune"    = "characters/models/exg/chrisan/rurune/rurune.vmdl"
 }
 
 function Say($ok, $msg) { if ($ok) { Write-Host "  OK  $msg" -ForegroundColor Green } else { Write-Host "  !!  $msg" -ForegroundColor Red } }
@@ -53,6 +53,11 @@ if (-not (Test-Path "$Src\characters")) { Say $false "нет папки $Src\cha
 if (-not (Test-Path $Dest)) { Say $false "нет аддона $Dest — сначала Build-Pack.ps1 (или укажи -Into / -CS2Path)"; exit 1 }
 Write-Host "  CS2:   $CS2Path" -ForegroundColor DarkGray
 Write-Host "  аддон: $Dest`n" -ForegroundColor DarkGray
+
+# убранные модели: стереть из пака, чтобы не занимали место
+foreach ($old in @("characters\models\exg\ruiyiwelkin\erika")) {
+    if (Test-Path -LiteralPath "$Dest\$old") { Remove-Item -LiteralPath "$Dest\$old" -Recurse -Force; Write-Host "  убрано: $old" -ForegroundColor DarkGray }
+}
 
 # ссылки внутри собранных файлов: characters/... materials/... particles/... models/... с расширением ресурса
 $re = [regex]'(?:characters|materials|particles|models)/[^\x00-\x1f"<>|*?:]*?\.(?:vmat|vtex|vpcf|vmdl|vmorf|vsnd|vsndevts)'
