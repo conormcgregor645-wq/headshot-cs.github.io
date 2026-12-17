@@ -1008,7 +1008,7 @@ function userCos(u) {
 // ---- свои картинки для рейтинга: «Свой фон рейтинга» (подиум) и «Своя полоска» (строка таблицы) ----
 // Размер строго как у картинок магазина — сайт сам предлагает обрезать и сжимает в JPEG этого размера.
 // Новая картинка ждёт проверки админом: до одобрения её видит только владелец, остальные — без фона.
-const COS_IMG = { rbg: { w: 1200, h: 800, item: "rbg_custom" }, rrow: { w: 1400, h: 240, item: "rr_custom" } };
+const COS_IMG = { rbg: { w: 1200, h: 660, item: "rbg_custom" }, rrow: { w: 1400, h: 240, item: "rr_custom" } };
 function cosImgState(sid) {
   const o = {}; if (!sid) return o;
   for (const r of db.prepare("SELECT cat, status, at FROM cos_img WHERE sid=?").all(sid)) o[r.cat] = { status: r.status, at: r.at };
