@@ -125,7 +125,8 @@ public partial class TasherStyle
         }
     }
 
-    // --- трассеры пуль: луч от глаз стрелка до места попадания; видят стрелок и наблюдающие за ним ---
+    // --- трассеры пуль: цветная «пуля» — короткий светящийся отрезок летит от ствола до места попадания
+    //     (а не сплошная линия на весь путь); видят стрелок и наблюдающие за ним ---
     private HookResult OnBulletImpact(EventBulletImpact e, GameEventInfo info)
     {
         var p = e.Userid;
@@ -145,7 +146,20 @@ public partial class TasherStyle
         if (len < 48f) return HookResult.Continue;
         var k = 24f / len; // начинаем чуть впереди и ниже глаз, чтобы луч не закрывал прицел
         // трассер видит сам стрелок и те, кто за ним наблюдает (как эффект убийства)
-        Frame(0, p.SteamID, () => Beam(ex + dx * k, ey + dy * k, ez + dz * k - 3f, e.X, e.Y, e.Z, c, 0.9f, 0.12f));
+        float sx = ex + dx * k, sy = ey + dy * k, sz = ez + dz * k - 3f;
+        float ux = (e.X - sx) / len, uy = (e.Y - sy) / len, uz = (e.Z - sz) / len, path = len * (1f - k);
+        var dur = Math.Clamp(path / 6500f, 0.06f, 0.22f); // скорость «пули» ~6500 юнитов/с
+        var core = Mix(c, Color.White, 0.55f);
+        var prev = _killFxOwner; _killFxOwner = p.SteamID;
+        try
+        {
+            Fx(2, dur, (t, i) =>
+            {
+                var head = path * t; var l = i == 0 ? 34f : 14f; var tail = Math.Max(0f, head - l);
+                return new Seg(sx + ux * tail, sy + uy * tail, sz + uz * tail, sx + ux * head, sy + uy * head, sz + uz * head, i == 0 ? c : core, i == 0 ? 2.6f : 1.1f);
+            }, 48);
+        }
+        finally { _killFxOwner = prev; }
         return HookResult.Continue;
     }
 
@@ -222,10 +236,10 @@ public partial class TasherStyle
     private static float Env(float t, float fadeIn, float fadeOut) => Math.Clamp(Math.Min(fadeIn <= 0 ? 1f : t / fadeIn, fadeOut <= 0 ? 1f : (1f - t) / fadeOut), 0f, 1f);
 
     // n лучей живут dur секунд; f(t, i) — луч i в момент t (0..1), null — луч сейчас не виден
-    private void Fx(int n, float dur, Func<float, int, Seg?> f)
+    private void Fx(int n, float dur, Func<float, int, Seg?> f, int maxAnims = 16)
     {
         if (!_fxHooked) { _fxHooked = true; RegisterListener<Listeners.OnTick>(FxTick); RegisterListener<Listeners.OnMapStart>(_ => _fx.Clear()); }
-        if (_fx.Count >= 16 || _beams + n > Math.Max(50, Config.MaxBeams)) return;
+        if (_fx.Count >= maxAnims || _beams + n > Math.Max(50, Config.MaxBeams)) return;
         var a = new FxAnim { B = new CBeam?[n], Start = Server.CurrentTime, Dur = dur, F = f };
         var owner = _killFxOwner;
         for (var i = 0; i < n; i++)
