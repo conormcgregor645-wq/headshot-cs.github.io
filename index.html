@@ -5993,7 +5993,7 @@ main:has(#v-pass:not([hidden])) .ny-garland{z-index:7}
 .rx-tabs button[aria-selected="true"]{background:var(--rl);color:#0a1204}.rx-tabs button:hover:not([aria-selected="true"]){background:rgba(255,255,255,.05);color:#fff}
 .rx-tabs svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .rx-ban{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:clamp(206px,16.8vw,272px);padding:24px 2.4%;border-radius:19px;border:1px solid rgba(189,237,89,.18);background:#090d08}
-.rx-ban::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0b1109 0%,rgba(11,17,9,.9) 15%,rgba(10,16,9,.38) 38%,transparent 55%,transparent 64%,rgba(11,16,9,.73) 77%,#0b1009 94%),url(img/home/hero-rating.webp?v=1) 39% 12%/cover no-repeat #0b1009;animation:rxPan 14s ease both}
+.rx-ban::before{content:"";position:absolute;inset:-1px;z-index:-1;background:linear-gradient(90deg,#060b06f5 0%,#060b06ae 24%,transparent 43% 58%,#060b06cb 78%,#060b06f5),url(img/rate/banner.webp?v=1) center 53%/auto 142% no-repeat #090d08}
 @keyframes rxPan{from{transform:scale(1.05)}}
 .rx-eb{display:flex;align-items:center;gap:8px;color:var(--rl);font-size:10px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}
 .rx-eb::before{content:"";width:19px;height:10px;transform:skew(-20deg);background:repeating-linear-gradient(90deg,var(--rl) 0 4px,transparent 4px 7px)}
@@ -6061,7 +6061,7 @@ main:has(#v-pass:not([hidden])) .ny-garland{z-index:7}
 @media (max-width:680px){
  .rx-tabs.rt-modes{width:100%;margin-bottom:12px}.rx-tabs button{flex:1;justify-content:center;padding:0 5px;font-size:11px}.rx-tabs svg{display:none}
  .rx-ban{display:block;padding:19px 15px 13px;border-radius:15px}
- .rx-ban::before{background:linear-gradient(0deg,#090e08 12%,transparent 45%),linear-gradient(90deg,#080c08 2%,rgba(8,13,8,.65) 35%,transparent 69%),url(img/home/hero-rating.webp?v=1) 62% 0/auto 78% no-repeat}
+ .rx-ban::before{background:linear-gradient(0deg,#090e08 19%,transparent 42%),linear-gradient(90deg,#080c08 2%,#080d08c9 41%,transparent 65%),url(img/rate/banner.webp?v=1) calc(50% + 25vw) -22px/auto 93% no-repeat #090d08}
  #v-stats .rx-ban h2{font-size:clamp(28px,7.8vw,38px)}.rx-txt p{font-size:11px;max-width:24ch}.rx-eb{font-size:8px}
  .rx-time{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;min-width:0;margin-top:15px;text-align:left}.rx-tl{display:none!important}
  .rx-timer{margin:0;gap:4px}.rx-timer>div{min-width:24px;text-align:center}.rx-timer b,.rx-timer>i{font-size:16px}.rx-timer small{font-size:8px}
@@ -6104,6 +6104,51 @@ header.top{position:relative;z-index:30}
 .co-pvpod2.rx-pod h3{font-size:22px}.co-pvpod2.empty{background:radial-gradient(80% 70% at 70% 40%,rgba(245,205,100,.18),transparent 70%),#15151a;border-style:dashed}
 .co-pvpod2 .co-pvph{position:absolute;top:auto;bottom:12px;right:12px;left:auto;font-size:11px;color:var(--muted)}
 .rx-pod>.pbx .pbx-im{position:absolute;inset:0;background-size:cover;background-position:center 40%}
+
+/* ===== Верхнее меню ===== */
+.tn,.tn-find{display:none}
+@media (min-width:821px){
+ .app{grid-template-columns:minmax(0,1fr)}
+ .app>.rail{display:none}
+ main>header.top{position:sticky;top:0;z-index:40;margin:-20px calc(-1*max(28px,env(safe-area-inset-right,0px))) 0!important;padding:12px max(28px,env(safe-area-inset-right,0px));min-height:76px;flex-wrap:nowrap;gap:10px;background:rgba(11,12,10,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.07)}
+ main>header.top .spacer{flex:1}
+ .ny-garland{z-index:41}
+ .tn{display:flex;align-items:center;gap:4px;min-width:0}
+ .tn-find{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:rgba(16,18,15,.92);color:var(--fg);cursor:pointer;order:2}
+ .tn-find:hover{border-color:var(--accent);color:var(--accent)}
+ .tn-find svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+ main>header.top .spacer{order:1}main>header.top .tb-acts{order:3}main>header.top #steamSlot{order:4}
+}
+.tn-logo{font-family:var(--f-display,inherit);font-size:24px;font-weight:900;font-style:italic;letter-spacing:-.06em;color:#fff;text-decoration:none;margin-right:14px;white-space:nowrap}
+.tn-logo i{color:var(--accent);font-style:italic;letter-spacing:-.12em;margin-left:.06em}
+.tn-play{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 19px;margin-right:6px;border-radius:12px;background:var(--accent);color:var(--on-accent,#101609);font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.02em;font-size:14px;text-decoration:none;white-space:nowrap;box-shadow:0 4px 22px rgba(181,232,83,.18);transition:transform .2s cubic-bezier(.23,1,.32,1),filter .2s}
+.tn-play:hover{filter:brightness(1.08);transform:translateY(-1px);color:var(--on-accent,#101609)}.tn-play svg{width:16px;height:16px;fill:currentColor}
+.tn-a,.tn-t{position:relative;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-radius:10px;border:1px solid transparent;background:none;color:#d8ddd4;font-size:13px;font-weight:700;font-family:inherit;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .15s,color .15s}
+.tn-a:hover,.tn-t:hover,.tn-t[aria-expanded="true"]{background:rgba(255,255,255,.05);color:#fff}
+.tn>.tn-a.on{background:rgba(181,232,83,.1);border-color:rgba(181,232,83,.28);color:var(--accent)}
+.tn>.tn-a.on::after{content:"";position:absolute;left:24%;right:24%;bottom:-1px;height:2px;border-radius:2px;background:var(--accent)}
+.tn-dd:has(a.on)>.tn-t{color:var(--accent)}
+.tn-a .nv-ic{display:grid;place-items:center;width:18px;height:18px}.tn-a .nv-ic svg,.tn-a>svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tn-a .nv-dot,.tn-a .nv-qn{margin-left:2px}
+.tn-dn{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.tn-t[aria-expanded="true"] .tn-dn{transform:rotate(180deg)}
+.tn-dd{position:relative}
+.tn-fly{position:absolute;top:calc(100% + 8px);left:0;min-width:214px;display:none;flex-direction:column;gap:2px;padding:7px;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:rgba(18,21,17,.97);backdrop-filter:blur(16px);box-shadow:0 18px 44px rgba(0,0,0,.55);z-index:50}
+.tn-t[aria-expanded="true"]+.tn-fly{display:flex;animation:tnIn .18s cubic-bezier(.23,1,.32,1)}
+@keyframes tnIn{from{opacity:0;transform:translateY(-4px)}}
+.tn-fly .tn-a,.tn-res .tn-a{width:100%;justify-content:flex-start}
+.tn-fly .tn-a.on,.tn-res .tn-a.on{background:rgba(181,232,83,.1);color:var(--accent)}
+.tn-adm:empty{display:none}.tn-adm{border-top:1px solid var(--line);margin-top:4px;padding-top:4px}.tn-adm .cnt{margin-left:auto}
+.tn-dlg{width:min(460px,92vw);padding:14px;border-radius:18px;border:1px solid rgba(255,255,255,.12);background:#141713;color:#fff}
+.tn-dlg::backdrop{background:rgba(3,6,3,.7);backdrop-filter:blur(6px)}
+.tn-q{display:flex;align-items:center;gap:10px;height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--accent);background:#0e110d}
+.tn-q svg{width:18px;height:18px;flex:none;fill:none;stroke:#a8afa5;stroke-width:1.9;stroke-linecap:round}
+.tn-q input{all:unset;flex:1;min-width:0;font-size:14px;color:#fff}.tn-q kbd{font-size:10px;color:#a8afa5;border:1px solid var(--line);border-radius:5px;padding:2px 6px;font-family:inherit}
+.tn-res{display:flex;flex-direction:column;gap:2px;margin-top:10px;max-height:min(60vh,430px);overflow:auto}
+.tn-none{margin:10px 6px;color:var(--muted);font-size:13px}
+@media (min-width:821px) and (max-width:1180px){.tn-a .nv-ic{display:none}.tn-logo{font-size:20px;margin-right:6px}.tn-play{padding:0 13px}.tn-a,.tn-t{padding:0 9px}}
+@media (min-width:821px) and (max-width:1180px){main>header.top #meBtn .nm{display:none}}
+@media (min-width:821px) and (max-width:1060px){.tn>.tn-a[data-v="quests"]{display:none}main>header.top .tb-acts{gap:5px}}
 </style>
 </head>
 <body>
@@ -6148,6 +6193,8 @@ header.top{position:relative;z-index:30}
   <main id="main" tabindex="-1">
     <div class="ny-garland" id="nyGarland" aria-hidden="true"></div>
     <header class="top">
+      <div class="tn" id="tn" role="navigation" aria-label="Основное меню"></div>
+      <button type="button" class="tn-find" id="tnFind" aria-label="Найти раздел" title="Найти раздел (Ctrl K)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5"/></svg></button>
       <div class="now" hidden><div class="pulse" aria-hidden="true"></div><span>Сейчас играют</span><b id="online">0</b></div>
       <div class="spacer"></div>
       <div class="tb-acts"><a class="tb-ic tb-wh" href="#wheel" data-v="wheel" title="Фортуна" aria-label="Фортуна"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.2"/><path d="M12 3v6.8M12 14.2V21M3 12h6.8M14.2 12H21M5.6 5.6l4.8 4.8M13.6 13.6l4.8 4.8M18.4 5.6l-4.8 4.8M10.4 13.6l-4.8 4.8"/></svg></a>
@@ -6782,6 +6829,7 @@ header.top{position:relative;z-index:30}
 </div>
 <div class="scrim" id="scrim" hidden></div>
 <aside class="drawer" id="drawer" hidden aria-label="Профиль игрока"></aside>
+<dialog class="tn-dlg" id="tnDlg" aria-label="Найти раздел"><label class="tn-q"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5"/></svg><input id="tnQ" placeholder="Название раздела" aria-label="Название раздела" autocomplete="off"><kbd>Esc</kbd></label><div class="tn-res" id="tnRes"></div></dialog>
 
 <div class="modal" id="pdModal" hidden>
   <div class="sheet pd-sheet" role="dialog" aria-modal="true" aria-labelledby="pdT">
@@ -8139,6 +8187,36 @@ $("stkSave").onclick=async()=>{if(!needLogin())return;if(stkIt){const it=stkIt,c
     it.stk=sts.some(Boolean)?sts:null;invSave();if(c.cost)toast(`Наклейки: −${fmt(c.cost)} ТК`);if(isOnIt(it)){[SKST.sets,SKST.setsT].forEach(m=>{const x=m&&m[it.w];if(x&&x.inv===it.id)x.stk=it.stk});syncActive()}closeStk();drawInv();const n=sts.filter(Boolean).length;toast(n?`${it.w} | ${it.s}: ${n} ${plural(n,"наклейка","наклейки","наклеек")}`:`${it.w}: наклейки сняты`);return}const s=SKST.sets[stw.n]||(SKST.sets[stw.n]={name:null,wear:.01,seed:0,tag:"",st:false});s.stk=sts.some(Boolean)?sts:null;if(!s.name&&!s.stk)delete SKST.sets[stw.n];syncActive();closeStk();drawSkGrid();drawCols();const n=sts.filter(Boolean).length;toast(n?`${stw.n}: ${n} ${plural(n,"наклейка","наклейки","наклеек")}, применится после возрождения`:`${stw.n}: наклейки сняты`)};
 
 // ---------- меню: бургер, «Ещё», соцсети ----------
+
+
+// ===== верхнее меню (на широких экранах вместо бокового)
+(function(){const tn=$("tn");if(!tn)return;
+  const A=v=>{const a=document.querySelector(`#mainnav a[data-v="${v}"]`);if(!a)return"";const c=a.cloneNode(true);c.querySelectorAll("[id]").forEach(x=>x.remove());c.className="tn-a";c.removeAttribute("id");return c.outerHTML};
+  const IC={me:'<i class="nv-ic"><svg viewBox="0 0 24 24"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 8 0 0 1 16 0"/></svg></i>',quests:'<i class="nv-ic"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M12 1v6m0 10v6M1 12h6m10 0h6"/></svg></i>'};
+  const DN='<svg class="tn-dn" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  const dd=(n,vs,extra="")=>`<div class="tn-dd"><button type="button" class="tn-t" aria-expanded="false" aria-haspopup="true">${n}${DN}</button><div class="tn-fly">${vs.map(A).join("")}${extra}</div></div>`;
+  tn.innerHTML=`<a class="tn-logo" href="#play" aria-label="TASHER — на главную">TASHER<i>//</i></a><a class="tn-play" href="#play" data-v="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8z"/></svg>Играть</a>
+    <a class="tn-a" href="#me" data-v="me">${IC.me}<span class="nv-t">Профиль</span></a><a class="tn-a" href="#quests" data-v="quests">${IC.quests}<span class="nv-t">Задания</span></a>
+    ${dd("Игра",["stats","pass","farm","clans"])}${dd("Скины",["skins","upgrade","ctor","jackpot"])}${dd("Ещё",["shop","inventory","market"],'<div class="tn-adm" id="tnAdm"></div>')}`;
+  const close=()=>tn.querySelectorAll(".tn-t[aria-expanded=true]").forEach(b=>b.setAttribute("aria-expanded","false"));
+  tn.addEventListener("click",e=>{const t=e.target.closest(".tn-t");if(t){const o=t.getAttribute("aria-expanded")==="true";close();t.setAttribute("aria-expanded",!o);
+      if(!o&&t.parentElement.querySelector("#tnAdm"))$("tnAdm").innerHTML=[...document.querySelectorAll(".rail-foot .adm-link:not([hidden])")].map(a=>{const c=a.cloneNode(true);c.className="tn-a";c.querySelectorAll("[id]").forEach(x=>x.removeAttribute("id"));return c.outerHTML}).join("");return}
+    if(e.target.closest("a"))close()});
+  tn.addEventListener("mouseover",e=>{const d=e.target.closest(".tn-dd");if(d&&matchMedia("(hover:hover)").matches&&tn.querySelector(".tn-t[aria-expanded=true]")){const t=d.querySelector(".tn-t");if(t.getAttribute("aria-expanded")!=="true"){close();t.click()}}});
+  document.addEventListener("click",e=>{if(!e.target.closest("#tn"))close()});
+  // поиск раздела
+  const dlg=$("tnDlg"),q=$("tnQ"),res=$("tnRes");
+  const all=()=>{const seen=new Set();return[...document.querySelectorAll("#mainnav a[data-v],#tn a[data-v],.rail-foot .adm-link:not([hidden])")].filter(a=>{const v=a.dataset.v;if(seen.has(v))return false;seen.add(v);return true})};
+  const draw=()=>{const t=q.value.trim().toLowerCase();const l=all().filter(a=>a.textContent.trim().toLowerCase().includes(t));
+    res.innerHTML=l.map(a=>{const c=a.cloneNode(true);c.className="tn-a";c.querySelectorAll("[id]").forEach(x=>x.removeAttribute("id"));return c.outerHTML}).join("")||'<p class="tn-none">Раздел не найден</p>'};
+  const open=()=>{close();q.value="";draw();dlg.showModal();q.focus()};
+  $("tnFind").onclick=open;q.oninput=draw;
+  q.onkeydown=e=>{if(e.key==="Enter"){const a=res.querySelector("a");if(a){a.click();dlg.close()}}};
+  res.addEventListener("click",e=>{if(e.target.closest("a"))dlg.close()});
+  dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")close();if((e.ctrlKey||e.metaKey)&&e.code==="KeyK"&&!dlg.open){e.preventDefault();open()}});
+})();
+
 $("burger").onclick=()=>{const r=document.querySelector(".rail");const o=r.classList.toggle("open");$("burger").setAttribute("aria-expanded",o)};
 const SOCIAL={DS:"",VK:"",TG:""}; // ссылки на сообщества; пустые кнопки скрываются
 document.querySelectorAll(".socials button").forEach(b=>{const u=SOCIAL[b.dataset.s];if(!u){b.hidden=true;return}b.onclick=()=>window.open(u,"_blank","noopener")});
@@ -9683,7 +9761,7 @@ function route(forced){try{closeProfile()}catch(e){}["modal","srvModal","cmdModa
   let v=viewFrom(h);if(v==="player"&&!PFN)v="stats";if(v==="clan"&&CLN==null)v="clans";if(v==="case"&&CZ==null)v="skins";if(v==="tickets"&&!isOwner())v="404";curView=v;
   VIEWS.forEach(x=>$("v-"+x).hidden=x!==v);animIn($("v-"+v));
   {const el=$("v-"+v);el.classList.remove("enter");void el.offsetWidth;el.classList.add("enter");setTimeout(()=>el.classList.remove("enter"),900);let k=0;el.querySelectorAll(".t6,.srv,.a3,.tc,.ccard,.wcard,.hn,.nw,.mode-card,.pm").forEach(c=>{c.style.setProperty("--i",Math.min(k++,14))})}
-  document.querySelectorAll("#mainnav a,.adm-link,.tb-ic[data-v]").forEach(a=>a.classList.toggle("on",a.dataset.v===(v==="public"?"play":v==="case"?"skins":v)));
+  document.querySelectorAll("#mainnav a,.adm-link,.tb-ic[data-v],#tn a[data-v],#tnRes a[data-v]").forEach(a=>a.classList.toggle("on",a.dataset.v===(v==="public"?"play":v==="case"?"skins":v)));
   try{closeUm()}catch(e){}
   if(v==="me")try{drawMe()}catch(e){}
   if(v==="play")try{drawLobby()}catch(e){console.error(e)}
