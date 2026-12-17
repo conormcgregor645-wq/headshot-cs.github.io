@@ -6149,6 +6149,119 @@ header.top{position:relative;z-index:30}
 @media (min-width:821px) and (max-width:1180px){.tn-a .nv-ic{display:none}.tn-logo{font-size:20px;margin-right:6px}.tn-play{padding:0 13px}.tn-a,.tn-t{padding:0 9px}}
 @media (min-width:821px) and (max-width:1180px){main>header.top #meBtn .nm{display:none}}
 @media (min-width:821px) and (max-width:1060px){.tn>.tn-a[data-v="quests"]{display:none}main>header.top .tb-acts{gap:5px}}
+/* ===== Ферма v2 ===== */
+#v-farm{--fl:#b9ef58;--fln:rgba(255,255,255,.08)}
+#v-farm svg{stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#v-farm .hsi svg{fill:none}
+.fx2-tabs{display:flex;gap:3px;width:fit-content;padding:4px;margin-bottom:16px;border-radius:13px;border:1px solid var(--fln);background:#0c0e0c}
+.fx2-tabs button{display:inline-flex;align-items:center;gap:9px;height:39px;padding:0 16px;border:0;border-radius:9px;background:none;color:#bfc5be;font:inherit;font-size:13px;font-weight:750;cursor:pointer;transition:background .2s,color .2s}
+.fx2-tabs button:hover{background:rgba(255,255,255,.05);color:#fff}
+.fx2-tabs button[aria-selected="true"]{background:var(--fl);color:#101609}
+.fx2-tabs svg{width:18px;height:18px}
+.fx2-hero{position:relative;isolation:isolate;overflow:hidden;border-radius:21px;border:1px solid rgba(181,237,82,.18);background:#0b0e09;padding:clamp(23px,2.2vw,44px) 3.4%}
+.fx2-hero::before,.fx2-hero::after{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#070b09f5 0%,#080d0ac7 28%,transparent 60%),url(img/farm/rig.webp?v=1) center 52%/cover}
+.fx2-hero::after{z-index:-1;background:linear-gradient(0deg,#070b09a8,transparent 37%)}
+.fx2-kick{display:flex;align-items:center;gap:10px;font-size:11px;text-transform:uppercase;letter-spacing:2px;font-weight:850;color:var(--fl)}
+.fx2-kick::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor;animation:fx2P 2.6s ease-in-out infinite}
+.fx2-kick.off{color:#c5cbc1}.fx2-kick.off::before{animation:none;box-shadow:none;background:#8b918a}
+@keyframes fx2P{50%{opacity:.45}}
+#v-farm .fx2-hero h1{margin:12px 0 16px;font-size:clamp(36px,3.75vw,72px);line-height:1.1;font-weight:900;font-style:italic;letter-spacing:-.05em;text-transform:uppercase;color:#fff}
+.fx2-bal{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.fx2-bal .hsi{width:34px;height:36px;color:var(--fl)}.fx2-bal .hsi svg{width:100%;height:100%}
+.fx2-bal b{font-size:clamp(26px,2.15vw,42px);font-weight:850;letter-spacing:-1px;color:#fff}
+.fx2-sp{padding:7px 11px;border-radius:8px;border:1px solid rgba(184,246,83,.2);background:rgba(184,246,83,.1);font-size:14px;font-weight:750;color:var(--fl)}
+.fx2-st{display:flex;margin:19px 0 0}.fx2-st div{padding:0 23px;border-left:1px solid rgba(255,255,255,.2)}.fx2-st div:first-child{padding-left:0;border:0}
+.fx2-st dt{font-size:12px;color:#c1c7be}.fx2-st dd{margin:5px 0 0;font-size:16px;font-weight:800;color:#fff}
+.fx2-go{position:absolute;right:26px;bottom:24px;display:inline-flex;align-items:center;gap:10px;height:45px;padding:0 18px;border:0;border-radius:9px;background:var(--fl);color:#101609;font:inherit;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 4px 20px rgba(0,0,0,.4);transition:transform .2s,background .2s}
+.fx2-go:hover{background:#d2ff85;transform:translateY(-1px)}.fx2-go svg{width:18px;height:18px}
+.fx2-lay{display:grid;grid-template-columns:1.95fr 1fr;gap:18px;margin-top:20px}
+.fx2-panel{min-width:0;padding:20px;border-radius:18px;border:1px solid var(--fln);background:#111411}
+#v-farm .fx2-panel h2{margin:0;font-size:clamp(20px,1.6vw,32px);font-weight:900;font-style:italic;letter-spacing:-.04em;text-transform:none;white-space:nowrap}
+#v-farm .fx2-panel h2 small{margin-left:8px;font-size:13px;font-style:normal;font-weight:700;letter-spacing:0;color:#a7ada7}
+.fx2-ph{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.fx2-ph>small,.fx2-ph>span{font-size:12px;color:#c1c7be}.fx2-ph>span b{color:var(--fl)}
+.fx2-link{display:inline-flex;align-items:center;gap:8px;border:0;background:none;padding:0;color:var(--fl);font:inherit;font-size:12px;font-weight:750;cursor:pointer}
+.fx2-link svg{width:16px;height:16px}.fx2-link .tki{width:15px;height:15px}
+.fx2-m{display:block;height:6px;border-radius:8px;overflow:hidden;background:rgba(255,255,255,.09)}
+.fx2-m i{display:block;height:100%;width:var(--v);border-radius:inherit;background:var(--col,var(--fl));transition:width .3s}
+.fx2-pw{display:grid;grid-template-columns:1fr auto auto;gap:15px;align-items:center;margin:17px 0}
+.fx2-pl{display:flex;justify-content:space-between;margin-bottom:9px;font-size:12px}.fx2-pl span{display:flex;align-items:center;gap:6px}.fx2-pl svg{width:17px;height:17px}
+.fx2-box{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:44px;padding:0 12px;border-radius:9px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);color:#f2f5ec;font:inherit;font-size:12px;font-weight:750;white-space:nowrap;cursor:pointer;transition:border-color .2s,color .2s,background .2s}
+.fx2-box:hover:not(:disabled){border-color:rgba(185,239,88,.33);color:var(--fl)}
+.fx2-box:disabled,.fx2-box.dis{opacity:.55;cursor:default}
+.fx2-box svg{width:16px;height:16px}.fx2-box .hsi,.fx2-box .tki{width:15px;height:15px}
+.fx2-box.ice{color:#85dffa;background:rgba(88,206,255,.04)}
+.fx2-box.hot{color:#ff9a7f;border-color:rgba(255,132,108,.4)}
+.fx2-tag{margin:-6px 0 12px;font-size:12px;color:var(--fl)}
+.fx2-rack{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fx2-g,.fx2-slot{position:relative;min-width:0;overflow:hidden;border-radius:14px;padding:14px 16px}
+.fx2-g{border:1px solid color-mix(in srgb,var(--col) 28%,#191c1a);background:radial-gradient(ellipse 75% 73% at 50% 27%,color-mix(in srgb,var(--col) 17%,transparent),transparent),#171a18}
+.fx2-g.broken{filter:saturate(.4)}
+.fx2-gh{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#v-farm .fx2-gh h3{margin:0;font-size:clamp(16px,1.25vw,24px);font-weight:900;font-style:italic;letter-spacing:-.035em;color:#fff}
+.fx2-rate{font-size:12px;font-weight:800;color:var(--col)}
+.fx2-vis{position:relative;display:grid;place-items:center;height:clamp(85px,7.5vw,150px)}
+.fx2-vis::before{content:"";width:88%;height:45%;background:var(--col);filter:blur(22px);opacity:.14}
+.fx2-vis img{position:absolute;width:82%;height:147%;object-fit:contain;filter:drop-shadow(0 9px 7px rgba(0,0,0,.55));transition:transform .4s;pointer-events:none}
+.fx2-g:hover .fx2-vis img{transform:translateY(-3px) scale(1.04)}
+.fx2-g.spin .fx2-vis img{animation:fx2Hum 3s ease-in-out infinite}@keyframes fx2Hum{50%{transform:translateY(-2px)}}
+.fx2-res{display:flex;justify-content:space-between;margin:2px 0 7px;font-size:11px;color:#c2c8c0}
+.fx2-tools{display:flex;gap:6px;margin-top:12px}
+.fx2-tools .fx2-box{height:34px;padding:0 9px;font-size:11px}
+.fx2-tools .fx2-sell{margin-left:auto;width:34px;padding:0}
+.fx2-oc.on{color:var(--fl);border-color:rgba(190,255,83,.23);background:rgba(185,255,74,.05)}
+.fx2-tg{width:24px;height:14px;padding:2px;border-radius:9px;background:#444943}
+.fx2-tg::before{content:"";display:block;width:10px;height:10px;border-radius:50%;background:#eee;transition:transform .2s}
+.fx2-oc.on .fx2-tg{background:var(--fl)}.fx2-oc.on .fx2-tg::before{transform:translateX(10px);background:#142009}
+.fx2-slot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:185px;border:1px dashed #2c302b;background:repeating-linear-gradient(-45deg,rgba(255,255,255,.008) 0 2px,transparent 2px 10px),#0e100f;color:#fff;font:inherit;cursor:pointer}
+.fx2-slot:hover{border-color:var(--fl)}
+.fx2-slot i{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:rgba(190,255,80,.06);color:var(--fl)}
+.fx2-slot strong{font-size:16px;font-weight:800}.fx2-slot small{font-size:12px;color:#a7ada7}
+.fx2-shop{display:flex;flex-direction:column;gap:6px}
+#v-farm .fx2-shop h2{margin-bottom:8px}
+.fx2-row{display:grid;grid-template-columns:26% 1fr auto;align-items:center;gap:7px;flex:1;min-height:72px;border-bottom:1px solid var(--fln)}
+.fx2-row img{width:100%;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--col) 22%,transparent))}
+.fx2-row b{font-size:14px;color:#fff}.fx2-row small{display:block;margin-top:5px;font-size:11px;color:#a7ada7}.fx2-row small.warn{color:#ffac82}
+.fx2-row .fx2-box{padding:0 9px;font-weight:800;gap:5px}
+.fx2-row:hover .fx2-box:not(:disabled){border-color:var(--fl);color:var(--fl)}
+.fx2-hint{margin:10px 0 0;font-size:12px;line-height:1.55;color:#b1b7ad}
+.fx2-tasks{margin-top:18px}
+.fx2-three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.fx2-q{padding:16px;border-radius:14px;border:1px solid var(--fln);background:#191c19}
+.fx2-qh{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:#fff}.fx2-qh b{display:inline-flex;align-items:center;gap:3px;color:var(--fl)}.fx2-qh .hsi{width:16px;height:16px}
+.fx2-q .fx2-m{margin:16px 0 8px}.fx2-q small{font-size:12px;color:#a7ada7}.fx2-q.done small{color:var(--fl)}
+.fx2-start{display:flex;align-items:center;gap:18px;margin-top:18px;padding:14px 20px;border-radius:18px;border:1px solid rgba(185,239,88,.25);background:linear-gradient(110deg,#1c2812,#111411 60%)}
+.fx2-start img{width:96px;height:auto}.fx2-start div{flex:1;display:flex;flex-direction:column;gap:4px}.fx2-start b{font-size:18px;font-weight:900;font-style:italic}.fx2-start span{font-size:13px;color:#c1c7be}
+.fx2-btn{height:42px;padding:0 18px;border:0;border-radius:9px;background:var(--fl);color:#101609;font:inherit;font-weight:800;cursor:pointer}
+#v-farm>#fmBody>.fx2-panel{margin-top:20px}
+.fx2-panel .fmk-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.fx2-panel .fmt-sw2{margin-top:14px}
+@media (max-width:1300px){.fx2-lay{gap:12px;grid-template-columns:1.84fr 1fr}.fx2-panel{padding:15px}.fx2-g{padding:13px}.fx2-tools .fx2-box{padding:0 7px}.fx2-pw{gap:10px}.fx2-row{gap:4px}.fx2-row .fx2-box,.fx2-pw .fx2-box{padding:0 8px}}
+@media (max-width:920px){.fx2-lay{grid-template-columns:1fr}.fx2-shop{display:grid;grid-template-columns:1fr 1fr;gap:8px 19px}.fx2-shop h2,.fx2-shop .fx2-hint{grid-column:1/-1}.fx2-three,.fx2-panel .fmk-grid{grid-template-columns:1fr 1fr}.fx2-tasks .fx2-three{grid-template-columns:1fr}.fx2-vis{height:108px}.fx2-st div{padding:0 13px}.fx2-go{right:17px;font-size:12px}}
+@media (max-width:700px){
+ .fx2-tabs{width:100%}.fx2-tabs button{flex:1;justify-content:center;padding:0 5px;font-size:11px;height:37px}.fx2-tabs svg{display:none}
+ .fx2-hero{padding:16px 15px;border-radius:15px}
+ .fx2-hero::before{background:linear-gradient(90deg,#080d0afb 2%,#080d0aaf 43%,#090c0808 95%),url(img/farm/rig.webp?v=1) 70% center/auto 100% no-repeat #0b0e09}
+ .fx2-hero::after{background:linear-gradient(0deg,#060b08 9%,#060b08bd 28%,transparent 76%)}
+ .fx2-kick{font-size:9px;letter-spacing:1.6px}#v-farm .fx2-hero h1{font-size:31px;margin:14px 0 8px;max-width:220px}
+ .fx2-bal{gap:7px}.fx2-bal b{font-size:23px}.fx2-bal .hsi{width:24px;height:27px}.fx2-sp{font-size:11px;padding:5px 7px;background:#192310eb}
+ .fx2-st{justify-content:space-between;margin:16px 0}.fx2-st div{flex:1;padding:0 0 0 14px}.fx2-st dt{font-size:11px}.fx2-st dd{font-size:14px}
+ .fx2-go{position:static;width:100%;justify-content:center;height:38px}
+ .fx2-panel{padding:13px;border-radius:14px}.fx2-lay{margin-top:13px}
+ .fx2-pw{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:13px 0}.fx2-pw>*{min-width:0}.fx2-pw>div{grid-column:1/-1}.fx2-pw .fx2-box{height:auto;min-height:38px;padding:6px 6px;font-size:11px;white-space:normal;text-align:center;line-height:1.2}
+ .fx2-rack{gap:8px}.fx2-g,.fx2-slot{padding:10px}.fx2-gh{display:block}#v-farm .fx2-gh h3{font-size:15px}.fx2-rate{display:block;margin-top:3px;font-size:11px}
+ .fx2-vis{height:72px}.fx2-vis img{width:102%;height:135%}
+ .fx2-tools{display:grid;grid-template-columns:1fr 36px;gap:5px}.fx2-tools .fx2-oc{grid-column:1/-1}.fx2-tools .fx2-box{height:37px;padding:0 4px;gap:4px}.fx2-tools .fx2-sell{width:36px}
+ .fx2-res{font-size:10px;gap:4px}.fx2-slot strong{font-size:13px}.fx2-slot small{font-size:10px}.fx2-slot{min-height:150px}
+ .fx2-shop{display:flex}.fx2-row{width:100%}.fx2-three,.fx2-panel .fmk-grid{grid-template-columns:1fr}
+ .fx2-ph{align-items:flex-start;flex-direction:column;gap:6px}.fx2-panel>.fx2-ph:first-child{flex-direction:row;align-items:center}
+ .fx2-start{flex-wrap:wrap;padding:12px}.fx2-start img{width:72px}}
+
+#v-farm .fx2-panel .fmk-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important}
+#v-farm .fx2-panel .fmk-b{height:39px;padding:0 14px!important;border-radius:9px!important;border:1px solid rgba(255,255,255,.1)!important;background:rgba(255,255,255,.03)!important;color:#f2f5ec!important;box-shadow:none!important;text-transform:none!important;letter-spacing:0!important;font-size:12px!important;font-weight:750!important}
+#v-farm .fx2-panel .fmk-b:hover{border-color:var(--fl)!important;color:var(--fl)!important}
+#v-farm .fx2-panel .fmk-pr{color:#fff!important;text-shadow:none!important;font-size:15px!important}#v-farm .fx2-panel .fmk-pr .hsi{color:var(--fl)}
+@media (max-width:920px){#v-farm .fx2-panel .fmk-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 </style>
 </head>
 <body>
@@ -8430,63 +8543,54 @@ function fmMarket(f){const me=logged?ME.n:"Player";
    <p class="fm-note">Всё здесь продаётся только за Хэши — их майнит твоя ферма, на TasherCoins они не меняются.</p>`}
 function fmSet(f){if(f&&f.catalog)FM=f;const d=$("fmDot");if(d)d.hidden=!(FM&&FM.mining);if(curView==="farm")drawFarm();else if(curView==="quests")drawQuests()}
 async function fmLoad(){try{fmSet(await api("/api/farm"))}catch(e){}}
+const FXI={gpu:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v13H2zM6 18v2h10v-2M10 11.5a3 3 0 1 1-6 0 3 3 0 1 1 6 0M20 11.5a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg>',shop:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16l1 12H3zM8 10V7a4 4 0 0 1 8 0v3"/></svg>',cup:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v6a5 5 0 0 1-10 0zM7 6H3q0 7 5 6m9-6h4q0 7-5 6m-4 3v5m-4 0h8"/></svg>',
+  bolt:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 10-13h-7z"/></svg>',up:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l7-7 7 7M5 19l7-7 7 7"/></svg>',snow:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3 7l18 10M3 17 21 7M9 4l3 3 3-3M9 20l3-3 3 3"/></svg>',
+  plus:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg>',tool:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 5l-5 5-3-3 5-5Q9 1 10 10l-8 8 4 4 8-8Q23 15 21 5"/></svg>',more:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.1M12 12h.1M19 12h.1"/></svg>',go:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>'};
 function drawFarm(first){const el=$("fmBody");if(!el)return;
   if(!FM){if(SRV&&SRV.farm)FM=SRV.farm;else{el.innerHTML='<div class="page-head"><h1>Ферма</h1></div>';fmLoad();return}}
   const f=FM,used=f.gpus.length,life=f.life;
-  const tabs=`<div class="fm-tabs fx-tabs" role="tablist"><button type="button" role="tab" data-fmtab="farm" aria-selected="${fmTab==="farm"}">Ферма</button><button type="button" role="tab" data-fmtab="market" aria-selected="${fmTab==="market"}">Крипторынок</button><button type="button" role="tab" data-fmtab="top" aria-selected="${fmTab==="top"}">Топ майнеров</button></div>`;
-  const ttl=fmTab==="market"?"Крипто<em>рынок</em>":fmTab==="top"?"Топ <em>майнеров</em>":"Майнинг <em>ферма</em>";
-  const head=`<section class="fx-hero">
-    <div class="fx-art" aria-hidden="true"><img src="img/farm/hero.webp?v=1" alt="" decoding="async"><i class="fx-win"></i><i class="fx-steam"></i><i class="fx-steam b"></i><i class="fx-led" style="--y:43%;--d:0s"></i><i class="fx-led" style="--y:55%;--d:-.7s"></i><i class="fx-led" style="--y:67%;--d:-1.4s"></i><i class="fx-lamp" style="--x:61%;--y:21%;--c:#7fe8ff"></i><i class="fx-lamp g" style="--x:85.5%;--y:15%;--c:#b5e853"></i></div>
-    <div class="fx-hc"><h1>${ttl}</h1>
-      <div class="fx-bal">${HSI}<b>${fmH(f.hash)}</b><span>Хэш</span></div>
-      <div class="fx-rate">+${fmR(f.rate)} Хэш/ч<span class="fx-live${f.mining?" on":""}">${f.mining?"Майнит":"Ждёт игры"}</span></div>
-      <dl class="fx-stat"><div><dt>Сегодня</dt><dd>${fmH(f.dayH)}</dd></div><div><dt>За месяц</dt><dd>${fmH(f.month||0)}</dd></div><div><dt>Всего</dt><dd>${fmH(f.total||0)}</dd></div></dl>
-      ${fmTab==="farm"?'<button type="button" class="fx-go" data-fmtab="market">Потратить Хэши</button>':'<button type="button" class="fx-go" data-fmtab="farm">К ферме</button>'}
-    </div></section>${tabs}`;
-  if(fmTab==="market"){el.innerHTML=head+fmMarket(f);if(first)animIn(el);return}
-  if(fmTab==="top"){el.innerHTML=head+fmTop(f);if(first)animIn(el);if(!FMTOP||first)api("/api/farm/top").then(r=>{FMTOP=r;if(curView==="farm"&&fmTab==="top")drawFarm()}).catch(()=>{});return}
+  const tabs=`<div class="fx2-tabs" role="tablist" aria-label="Разделы фермы">${[["farm","Моя ферма","gpu"],["market","Крипторынок","shop"],["top","Топ майнеров","cup"]].map(([k,n,ic])=>`<button type="button" role="tab" data-fmtab="${k}" aria-selected="${fmTab===k}">${FXI[ic]}${n}</button>`).join("")}</div>`;
+  const ttl=fmTab==="market"?"Крипторынок":fmTab==="top"?"Топ майнеров":"Майнинг-ферма";
+  const head=tabs+`<section class="fx2-hero">
+    <span class="fx2-kick${f.mining?"":" off"}">${f.mining?"Майнинг активен":"Майнинг ждёт игры"}${f.boostUntil?" · Турбо ×1,25":""}</span><h1>${ttl}</h1>
+    <div class="fx2-bal">${HSI}<b>${fmH(f.hash)} Хэш</b><span class="fx2-sp">+${fmR(f.rate)} Хэш/ч</span></div>
+    <dl class="fx2-st"><div><dt>Сегодня</dt><dd>${fmH(f.dayH)}</dd></div><div><dt>За месяц</dt><dd>${fmH(f.month||0)}</dd></div><div><dt>За всё время</dt><dd>${fmH(f.total||0)}</dd></div></dl>
+    ${fmTab==="farm"?`<button type="button" class="fx2-go" data-fmtab="market">Потратить Хэши${FXI.go}</button>`:`<button type="button" class="fx2-go" data-fmtab="farm">К ферме${FXI.go}</button>`}
+  </section>`;
+  if(fmTab==="market"){el.innerHTML=head+`<section class="fx2-panel"><div class="fx2-ph"><h2>Магазин за Хэши</h2><small>Хэши нельзя обменять на TasherCoins</small></div>${fmMarket(f)}</section>`;if(first)animIn(el);return}
+  if(fmTab==="top"){el.innerHTML=head+`<section class="fx2-panel fx2-top"><div class="fx2-ph"><h2>Рейтинг месяца</h2></div>${fmTop(f)}</section>`;if(first)animIn(el);if(!FMTOP||first)api("/api/farm/top").then(r=>{FMTOP=r;if(curView==="farm"&&fmTab==="top")drawFarm()}).catch(()=>{});return}
   const P=f.power||{used:0,cap:1,levels:[]},pw=Math.min(100,P.used/P.cap*100),oc=f.gpus.filter(g=>g.oc).length,dd=d=>new Date(d).toLocaleDateString("ru-RU",{day:"2-digit",month:"2-digit"});
   const slotN=Math.min(f.maxSlots,f.slots+1);
+  const free=P.cap-P.used,WC=c=>c==="gt1030"?"#b4c5d5":FM_C[c]||"#b8ef56";
+  const gpu=g=>{const c=fmCat(g.k),left=Math.max(0,life-g.used),pct=Math.round(left/life*100),rate=g.broken?0:(g.eff!=null?g.eff:g.rate||c.rate),w=Math.round(c.w*(g.oc?1.3:1)),col=pct<25||g.broken?"#ff846c":WC(g.k);
+    return`<article class="fx2-g${g.broken?" broken":""}${f.mining&&!g.broken?" spin":""}" style="--col:${WC(g.k)}"><div class="fx2-gh"><h3>${c.n}</h3><span class="fx2-rate">+${fmR(rate)} Хэш/ч</span></div>
+      <div class="fx2-vis"><img src="img/farm/${g.k}.webp?v=2" alt="" loading="lazy" decoding="async"></div>
+      <div class="fx2-res"><span title="Карта изнашивается за игру: ${life} ч до ремонта">${g.broken?'<b style="color:#ff846c">Сломана</b>':`Ресурс <b style="color:${col}">${pct}%</b>`}</span><span>${w} Вт</span></div>
+      <span class="fx2-m" style="--col:${col};--v:${g.broken?0:pct}%"><i></i></span>
+      <div class="fx2-tools"><button type="button" class="fx2-box fx2-oc${g.oc?" on":""}" data-fmoc="${g.id}" aria-pressed="${!!g.oc}" title="Разгон: +25% добычи, износ ×2, питание ×1,3">Разгон <span class="fx2-tg" aria-hidden="true"></span></button>
+        ${g.repair?`<button type="button" class="fx2-box${g.broken?" hot":""}" data-fmrep="${g.id}">${FXI.tool}${g.broken?"Починить":"Ремонт"} ${g.repair}${HSI}</button>`:`<button type="button" class="fx2-box" disabled>${FXI.tool}Ремонт</button>`}
+        <button type="button" class="fx2-box fx2-sell" data-fmsell="${g.id}" aria-label="${g.sell?`Продать ${c.n} за ${fmt(g.sell)} ТК`:`Убрать ${c.n}`}" title="${g.sell?`Продать за ${fmt(g.sell)} ТК`:"Убрать"}">${FXI.more}</button></div></article>`};
   el.innerHTML=head+`
-   <section class="fx-pw${pw>=95?" full":""}">
-     <svg class="fx-pi" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
-     <span class="fx-pl">Питание: <b>${fmt(P.used)} / ${fmt(P.cap)} Вт</b></span>
-     <div class="fx-bar" role="meter" aria-label="Занято питания" aria-valuenow="${Math.round(pw)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pw.toFixed(1)}%"></i></div>
-     <span class="fx-sep" aria-hidden="true"></span>
-     <span class="fx-cl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17M9 4l3 2 3-2M9 20l3-2 3 2"/></svg>Охлаждение: ${f.cool?`<b>стоит</b><small>ресурс ×${fmR(f.coolMult)}</small>`:`<button type="button" class="fx-lnk" data-fmcool>поставить · ${f.coolPrice}${HSI}</button>`}</span>
-     ${P.next?`<button type="button" class="fx-btn" data-fmpsu>Блок ${fmt(P.next.w)} Вт · ${fmt(P.next.h)}${HSI}</button>`:'<span class="fx-max">Самый мощный блок</span>'}
-   </section>
-   ${f.boostUntil||oc?`<p class="fx-tags">${f.boostUntil?`<span>Турбо ×1,25 до ${dd(f.boostUntil)}</span>`:""}${oc?`<span>${oc} ${plural(oc,"карта","карты","карт")} в разгоне</span>`:""}</p>`:""}
-   ${f.starter?`<section class="fm-start fx-start"><img src="img/farm/gt1030.webp?v=2" alt="" width="768" height="512"><div><b>Первая карта — бесплатно</b><span>GT 1030 в подарок: поставь и играй на сервере.</span></div><button type="button" class="fx-btn" data-fmstart${used>=f.slots?" disabled":""}>Забрать</button></section>`:""}
-   <div class="fx-main">
-    <div class="fx-col">
-     <section class="fx-panel fx-rack" aria-label="Моя стойка"><h2>Моя стойка<small>${used} из ${f.slots}</small></h2>
-      <div class="fx-slots">${Array.from({length:slotN},(_,i)=>{const g=f.gpus[i];
-        if(g){const c=fmCat(g.k),left=Math.max(0,life-g.used),pct=Math.round(left/life*100),rate=g.broken?0:(g.eff!=null?g.eff:g.rate||c.rate);
-          return`<article class="fx-s${g.broken?" broken":""}${g.oc?" oc":""}${f.mining&&!g.broken?" spin":""}" style="--gc:${FM_C[g.k]}">
-            <header><b>${c.n}</b><span class="fx-r${g.oc?" oc":""}">+${fmR(rate)} Хэш/ч</span></header>
-            <div class="fx-sb"><div class="fx-im">${fmGpu(g.k)}</div>
-             <div class="fx-ctl">
-              <div class="fx-res" title="Карта изнашивается за игру: ${life} ч до ремонта">${g.broken?'<em class="bad">Сломана</em>':`Состояние <em class="${pct<25?"low":""}">${pct}%</em>`}</div>
-              <div class="fx-wear${pct<25?" low":""}"><i style="width:${pct}%"></i></div>
-             </div></div>
-             <footer class="fx-ft"><button type="button" class="fx-oc${g.oc?" on":""}" data-fmoc="${g.id}" aria-pressed="${!!g.oc}" title="Разгон: +25% добычи, износ ×2, питание ×1,3"><i aria-hidden="true"></i>Разгон</button>
-              <div class="fx-acts">${g.repair?`<button type="button" class="fx-ob${g.broken?" hot":""}" data-fmrep="${g.id}">${g.broken?"Починить":"Ремонт"} ${g.repair}${HSI}</button>`:""}<button type="button" class="fx-ob" data-fmsell="${g.id}">${g.sell?`Продать ${fmt(g.sell)}${TKI}`:"Убрать"}</button></div></footer></article>`}
-        if(i<f.slots)return`<button type="button" class="fx-s fx-add" data-fmgo="shop"><span class="fx-plus" aria-hidden="true">+</span><b>Поставить карту</b></button>`;
-        return`<button type="button" class="fx-s fx-add buy" ${f.slotPrice?"data-fmslot":'data-fmtab="market"'}><span class="fx-plus" aria-hidden="true">+</span><b>Купить слот</b><small>${f.slotPrice?`${fmt(f.slotPrice)}${TKI}`:"на Крипторынке"}</small></button>`}).join("")}</div>
-     </section>
-     <section class="fx-panel fx-mk"><h2>Крипторынок</h2><p>Оформление, модели оружия, турбо и новые слоты — всё за Хэши. На ТК Хэши не меняются.</p><button type="button" class="fx-btn" data-fmtab="market">Открыть</button></section>
-    </div>
-    <section class="fx-panel fx-shop" id="fmShop"><h2>Магазин</h2>
-     <div class="fx-list">${f.catalog.map(c=>{const no=f.power&&c.w>f.power.cap-f.power.used,full=used>=f.slots;return`<div class="fx-c${no?" nopw":""}" style="--gc:${FM_C[c.k]}">
-       <span class="fx-ci"><img src="img/farm/${c.k}.webp?v=2" alt="" loading="lazy" decoding="async" width="768" height="512"></span>
-       <span class="fx-ct"><b>${c.n}</b><em>+${fmR(c.rate)} Хэш/ч</em><small>${c.w} Вт</small></span>
-       <span class="fx-cp"><b>${fmt(c.p)}${TKI}</b><button type="button" class="fx-btn sm" data-fmbuy="${c.k}"${full?" disabled":""}${no?' title="Не хватит питания — поставь блок помощнее"':""}>${no?"Нужен блок":"Купить"}</button></span></div>`}).join("")}</div>
-     ${used>=f.slots?'<p class="fm-note">Все слоты заняты — открой новый слот или продай карту.</p>':P.next&&f.catalog.some(c=>c.w>P.cap-P.used)?`<p class="fm-note">Свободно ${fmt(P.cap-P.used)} Вт. Для карт с пометкой «Нужен блок» поставь блок питания помощнее.</p>`:""}
+   ${f.starter?`<section class="fx2-start"><img src="img/farm/gt1030.webp?v=2" alt="" width="768" height="512"><div><b>Первая карта — бесплатно</b><span>GT 1030 в подарок: поставь и играй на сервере.</span></div><button type="button" class="fx2-btn" data-fmstart${used>=f.slots?" disabled":""}>Забрать</button></section>`:""}
+   <div class="fx2-lay">
+    <section class="fx2-panel" aria-label="Моя стойка"><div class="fx2-ph"><h2>Моя стойка<small>${used} / ${f.slots}</small></h2>${f.slots<f.maxSlots?(f.slotPrice?`<button type="button" class="fx2-link" data-fmslot>${FXI.plus}Открыть слот · ${fmt(f.slotPrice)}${TKI}</button>`:`<button type="button" class="fx2-link" data-fmtab="market">${FXI.plus}Открыть слот</button>`):""}</div>
+     <div class="fx2-pw"><div><div class="fx2-pl"><span>${FXI.bolt}Питание</span><b>${fmt(P.used)} / ${fmt(P.cap)} Вт</b></div><span class="fx2-m" style="--col:${pw>=94?"#ffaf54":"var(--fl)"};--v:${pw.toFixed(1)}%" role="meter" aria-label="Занято питания" aria-valuenow="${Math.round(pw)}" aria-valuemin="0" aria-valuemax="100"><i></i></span></div>
+      ${P.next?`<button type="button" class="fx2-box" data-fmpsu title="Блок ${fmt(P.next.w)} Вт за ${fmt(P.next.h)} Хэш">${FXI.up}Улучшить БП · ${fmt(P.next.h)}${HSI}</button>`:`<span class="fx2-box dis">${FXI.up}Макс. БП</span>`}
+      ${f.cool?`<span class="fx2-box ice" title="Ресурс карт ×${fmR(f.coolMult)}">${FXI.snow}Ресурс ×${fmR(f.coolMult)}</span>`:`<button type="button" class="fx2-box ice" data-fmcool>${FXI.snow}Охлаждение · ${f.coolPrice}${HSI}</button>`}</div>
+     ${oc?`<p class="fx2-tag">${oc} ${plural(oc,"карта","карты","карт")} в разгоне</p>`:""}
+     <div class="fx2-rack">${f.gpus.map(gpu).join("")}${Array.from({length:Math.max(0,f.slots-used)},(_,i)=>`<button type="button" class="fx2-slot" data-fmgo="shop"><i>${FXI.plus}</i><strong>Поставить карту</strong><small>Свободный слот ${used+i+1}</small></button>`).join("")}</div>
+    </section>
+    <section class="fx2-panel fx2-shop" id="fmShop"><h2>Видеокарты</h2>
+     ${f.catalog.map(c=>{const no=c.w>free,full=used>=f.slots;return`<div class="fx2-row" style="--col:${WC(c.k)}"><img src="img/farm/${c.k}.webp?v=2" alt="" loading="lazy" decoding="async"><div><b>${c.n}</b><small><span style="color:${WC(c.k)}">+${fmR(c.rate)} Хэш/ч</span> · ${c.w} Вт</small>${no?`<small class="warn">Нужно ещё ${fmt(c.w-free)} Вт</small>`:""}</div>
+       <button type="button" class="fx2-box" data-fmbuy="${c.k}"${full?" disabled":""} aria-label="Купить ${c.n} за ${fmt(c.p)} TasherCoins"${no?' title="Не хватит питания — поставь блок помощнее"':""}>${fmt(c.p)}${TKI}</button></div>`}).join("")}
+     <p class="fx2-hint">${used>=f.slots?"Все слоты заняты. Открой ещё один или продай карту.":`Свободно ${fmt(free)} Вт.${f.catalog.some(c=>c.w>free)?" Для карт с пометкой «Нужно ещё» поставь блок питания помощнее.":""}`}</p>
     </section>
    </div>
+   ${f.tasks?`<section class="fx2-panel fx2-tasks"><div class="fx2-ph"><h2>Задания фермы</h2><span>За все три задания <b>+${f.tasks.all} Хэш</b></span></div>
+     ${!used&&logged?'<p class="fx2-hint">Поставь хотя бы одну карту — задания считаются, пока ферма майнит.</p>':""}
+     <div class="fx2-three">${f.tasks.list.map(x=>{const dn=x.done&&logged,p=x.goal?Math.round(Math.min(1,(logged?x.prog:0)/x.goal)*100):0;return`<div class="fx2-q${dn?" done":""}"><div class="fx2-qh"><span>${esc(x.n)}</span><b>+${x.rew}${HSI}</b></div><span class="fx2-m" style="--v:${dn?100:p}%"><i></i></span><small>${dn?"Выполнено":`${logged?x.prog:0} / ${x.goal}${x.goal>1?" мин":""}`}</small></div>`}).join("")}</div></section>`:""}
    ${isStaff()?`<details class="fm-adm" id="fmAdm"><summary>Сводка фермы (видно только админам)</summary><div id="fmAdmBody">${fmAdmHtml()}</div></details>`:""}
-   <p class="fm-note">Майнят только активные игроки: фраг или помощь по живому игроку, бомба — за последние 10 минут. Состояние карты падает за игру: от 100% до поломки — ${life} ч, в разгоне вдвое быстрее. Каждая карта в стойке добывает полностью.</p>`;
+   <p class="fx2-hint">Добыча идёт во время активной игры на сервере: нужен фраг, помощь или бомба за последние 10 минут. Ресурс карты — ${life} ч игры, в разгоне вдвое быстрее.</p>`;
   if(first)animIn(el);
   clearInterval(fmT);fmT=setInterval(()=>{if(curView!=="farm"){clearInterval(fmT);return}if(!document.hidden)fmLoad()},30e3)}
 document.addEventListener("click",e=>{if(e.target.closest("[data-fmgo-market]"))fmTab="market";const w=e.target.closest("[data-fmwm]");if(w){e.preventDefault();e.stopPropagation();wmOpen(w.dataset.fmwm)}},true);
