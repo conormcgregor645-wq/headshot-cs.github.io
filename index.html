@@ -4910,23 +4910,13 @@ button.sm-p{cursor:pointer}button.sm-p:hover{background:rgba(255,255,255,.04)}
 .hm-ban{aspect-ratio:auto;height:clamp(240px,26vw,370px);margin-top:6px}
 .hm-ban::after{content:"";position:absolute;z-index:3;pointer-events:none;top:-40%;right:4%;width:22%;height:180%;background:linear-gradient(90deg,transparent,rgba(181,232,83,.16) 45%,rgba(181,232,83,.05) 60%,transparent);transform:skewX(-26deg);mix-blend-mode:screen;filter:blur(3px)}
 .hb-tx h2 em{font-style:inherit;color:var(--accent);text-shadow:0 4px 0 rgba(0,0,0,.35),0 0 36px rgba(181,232,83,.28)}
-.hm-modes{margin-top:12px}
-.hm-m{height:190px;background:#0b0d09}
-.hm-art{left:36%;background-position:50% 16%;clip-path:polygon(24% 0,100% 0,100% 100%,0 100%);transition:transform .6s cubic-bezier(.22,1,.36,1),filter .3s}
-.hm-m:hover .hm-art{transform:scale(1.05)}
-.hm-m::after{background:linear-gradient(90deg,#0b0d09 0%,#0b0d09 34%,rgba(11,13,9,0) 58%),linear-gradient(0deg,rgba(7,8,6,.55),transparent 40%)}
 .hm-m::before{display:none}
-.hm-sl{position:absolute;z-index:0;top:0;bottom:0;left:36%;width:15.36%;pointer-events:none;background:linear-gradient(to bottom right,transparent calc(50% - 14px),rgba(181,232,83,.10) calc(50% - 6px),rgba(181,232,83,.95) 50%,rgba(181,232,83,.10) calc(50% + 6px),transparent calc(50% + 14px));filter:drop-shadow(0 0 6px rgba(181,232,83,.5));transition:opacity .3s}
-.hm-m.soon .hm-sl{opacity:.35}
-.hm-sel{padding:18px 20px;gap:6px}
-.hm-sel b{font-size:24px;padding-right:0}
-.hm-ft{left:20px;right:auto;bottom:16px;width:44%;gap:12px;align-items:flex-start;pointer-events:auto}
-.hm-ft p{margin:0;opacity:1;transform:none;font-size:12.5px;color:#b9bfb1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.hm-ft>*{opacity:1!important;transform:none!important}
-.hm-qp{width:auto;padding:9px 16px;background:transparent;border:1.5px solid var(--accent);color:var(--accent);border-radius:10px;pointer-events:auto;transition:background .15s,color .15s,transform .1s}
-.hm-qp:hover:not(:disabled){background:var(--accent);color:#0b1203}
-.hm-qp.off{background:transparent;border-color:rgba(238,240,234,.2);color:#9aa092;backdrop-filter:none}
-.hm-cnt{text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.hm-sl{position:absolute;z-index:0;pointer-events:none}
+.hm-sel b{padding-right:0}
+.hm-ft{align-items:flex-start}
+.hm-ft p{margin:0}
+#hmModes .hm-ft>*{opacity:1;transform:none}
+.hm-qp{width:auto;pointer-events:auto}
 .hm-cs{position:relative;border-radius:16px;padding:16px;background:#0c0d0a;border:1px solid rgba(238,240,234,.08);min-width:0}
 .hc-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
 .hc-hd h3{margin:0;display:flex;align-items:center;gap:8px;font:italic 900 19px/1 var(--f-display)}
@@ -4961,7 +4951,7 @@ button.sm-p{cursor:pointer}button.sm-p:hover{background:rgba(255,255,255,.04)}
 .rc-go:hover{background:#c4f06a}.rc-go:active{transform:scale(.97)}
 .rc-go svg{width:12px;height:12px;fill:currentColor}
 @media (min-width:1181px){.hm-top{contain:none;overflow:visible}.ht-list{grid-template-rows:repeat(5,auto);flex:0 0 auto}.ht-r{min-height:40px;padding-block:5px}}
-.hm-ft{width:42%}.hm-ft p{-webkit-line-clamp:2}.hm-qp{white-space:nowrap}
+.hm-qp{white-space:nowrap}
 .hm-cs{display:flex;flex-direction:column}.hc-g{flex:1}.hc-c{justify-content:center}
 @media (max-width:640px){.hm-ft{width:56%}.hm-ft p{font-size:12px}}
 @media (max-width:1180px){.hc-g{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -5685,6 +5675,66 @@ main:has(#v-pass:not([hidden])) .ny-garland{z-index:7}
 #ctVal .ct-spent b .tki{width:18px;height:18px}
 #ctVal .ct-spent span{font-size:13px}
 #ctBody .cb-sp:disabled{opacity:.4;cursor:not-allowed;filter:grayscale(.5)}
+/* Игровое лобби */
+@media(max-width:365px){
+ .rail-top .logo{transform:scale(.8);transform-origin:left center}
+ .top .me-chip .chev{display:none}
+ .top .me-chip{padding:4px}
+ #v-play .hs-t svg{display:none}
+}
+#hmBan{height:clamp(264px,21vw,328px);min-height:0}
+#hmBan::after{display:none}
+#hmBan .hb-s{align-items:center}
+#hmBan .hb-s.wide::before{background-position:65% 24%}
+#hmBan h2{font-size:clamp(38px,4.2vw,68px)}
+#hmBan p{max-width:38ch;font-size:14px}
+#hmBan .hb-tx{gap:14px}
+#hmBan .hb-go{min-height:42px}
+#hmModes{margin-top:0;gap:16px}
+#hmModes .hm-m{--tone:var(--accent);container-type:inline-size;height:clamp(248px,20vw,340px);background:color-mix(in srgb,var(--tone) 14%,#090a09);border-color:color-mix(in srgb,var(--tone) 32%,#151515)}
+#hmModes [data-mode=fun]{--tone:#e18aff}
+#hmModes [data-mode=war]{--tone:#ff8951}
+#hmModes .hm-art{inset:-3% -5% -3% 19%;clip-path:none;background-position:center 13%;filter:none;mask-image:linear-gradient(90deg,transparent,#000 39%);transform:translate(var(--px,0px),var(--py,0px)) scale(var(--zoom,1));transition:transform .5s ease-out}
+#hmModes .hm-m::after{background:linear-gradient(0deg,#070809f5,transparent 65%),linear-gradient(90deg,#08090bf0,transparent 72%)}
+#hmModes .hm-sl{inset:0;width:auto;filter:none;opacity:1;background:linear-gradient(115deg,transparent 32%,#fff2 48%,transparent 60%);transform:translateX(-110%);transition:none}
+#hmModes .hm-sel{padding:18px;justify-content:flex-end;padding-bottom:98px}
+#hmModes .hm-sel b{color:white;font-size:clamp(28px,11cqw,52px);line-height:1;letter-spacing:-.045em}
+#hmModes .hm-on,#hmModes .hm-cnt{position:absolute;top:14px;background:#08090bc9;color:var(--tone);padding:7px 10px;border-radius:8px;font-size:12px;line-height:15px;backdrop-filter:blur(8px)}
+#hmModes .hm-on{left:14px}
+#hmModes .hm-on i{background:var(--tone)}
+#hmModes .hm-cnt{right:14px;color:white}
+#hmModes .hm-ft{left:18px;right:12px;width:auto;bottom:16px;gap:16px;pointer-events:none}
+#hmModes .hm-ft p{color:#eeefea;font-size:clamp(12px,4cqw,14px);line-height:18px;text-shadow:0 1px 5px black}
+#hmModes .hm-qp{min-height:42px;padding:10px 22px;color:#0b1006;background:var(--tone);border:0;transition:background .2s,box-shadow .2s}
+#hmModes .hm-qp:disabled{background:#343633;color:#dbddd7;padding:10px 12px}
+#hmModes .hm-qp:hover:enabled{background:white;box-shadow:0 0 24px #b5e85360}
+#hmModes .soon .hm-sel{padding-bottom:46px}
+#hmModes .soon .hm-ft{bottom:22px}
+@media(hover:hover) and (pointer:fine){
+ #hmModes .hm-m:hover{--zoom:1.06;border-color:var(--tone)}
+ #hmModes .hm-m:hover .hm-sl{transform:translateX(110%);transition:transform .85s ease}
+ #hmBan .hb-s.on::before{scale:1.045;transition:scale 8s ease-out}
+}
+@media(max-width:900px){
+ #hmModes{gap:10px}
+ #hmModes .hm-sel{padding-left:12px}
+ #hmModes .hm-ft{left:12px;right:4px}
+}
+@media(max-width:640px){
+ #hmBan{height:310px}
+ #hmBan .hb-s{align-items:flex-end;padding:16px}
+ #hmBan .hb-s.wide::before{background-position:80% center}
+ #hmBan .hb-tx{gap:10px}
+ #hmBan p{font-size:12px}
+ #hmBan .hb-nav{top:12px;left:12px;bottom:auto}
+ #hmModes .hm-m{height:clamp(216px,46vw,266px)}
+ #hmModes .hm-art{left:32%;background-position:center 17%}
+}
+@media(prefers-reduced-motion:reduce){
+ #hmModes .hm-m,#hmBan .hb-s.on::before{--zoom:1!important;scale:1;animation:none!important}
+ #hmModes .hm-sl{display:none}
+ #hmModes .hm-art{transform:none;transition:none}
+}
 </style>
 </head>
 <body>
@@ -6591,21 +6641,36 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches(".s
 // Режим сервера определяется по его названию: «AWP #1» — AWP, «Duels #2» — дуэли; всё остальное — Public.
 // Новый режим: строка в MODES (обложка — картинка из img/). Режим без серверов показан как «скоро».
 const MODES=[
-  {k:"public",n:"PUBLIC",d:"Классика 5×5 с рейтингом месяца: очки за фраги, задания дня и призы топ-3.",img:"img/card-public.jpg",art:"img/home/public.webp?v=1"},
-  {k:"fun",n:"FUN",d:"Развлекательный режим с необычными правилами. Сервер готовим, открытие скоро.",img:"img/pbg/hellfire.jpg",art:"img/home/awp.webp?v=1",re:/\bfun\b/i},
-  {k:"war",n:"WAR",d:"Режим для больших командных сражений. Сервер готовим, открытие скоро.",img:"img/pbg/wops.jpg",art:"img/home/dm.webp?v=1",re:/\bwar\b/i}
+  {k:"public",n:"PUBLIC",d:"Классика 5×5 с рейтингом месяца: очки за фраги, задания дня и призы топ-3.",img:"img/card-public.jpg",art:"img/home/mode-public.webp",caption:"Классика 5×5 с рейтингом"},
+  {k:"fun",n:"FUN",d:"Развлекательный режим с необычными правилами. Сервер готовим, открытие скоро.",img:"img/pbg/hellfire.jpg",art:"img/home/mode-fun.webp",caption:"Необычные правила",re:/\bfun\b/i},
+  {k:"war",n:"WAR",d:"Режим для больших командных сражений. Сервер готовим, открытие скоро.",img:"img/pbg/wops.jpg",art:"img/home/mode-war.webp",caption:"Командные сражения",re:/\bwar\b/i}
 ];
 const modeOf=s=>MODES.find(m=>m.re&&m.re.test(s.name))||MODES[0];
 let lbSel="public";
 const lbOn=l=>l.reduce((a,s)=>a+(s.on===false?0:s.cur),0);
 const lbBest=l=>l.filter(s=>s.on!==false&&s.cur<s.max-1).sort((a,b)=>b.cur-a.cur)[0];
+// Делегирование сохраняет эффект при обновлении онлайна.
+const modeMotion=matchMedia("(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)");
+$("hmModes").addEventListener("pointermove",e=>{
+  const card=e.target.closest(".hm-m");
+  if(!card||!modeMotion.matches||e.pointerType==="touch")return;
+  const r=card.getBoundingClientRect();
+  card.style.setProperty("--px",((e.clientX-r.left)/r.width-.5)*12+"px");
+  card.style.setProperty("--py",((e.clientY-r.top)/r.height-.5)*10+"px");
+});
+$("hmModes").addEventListener("pointerout",e=>{
+  const card=e.target.closest(".hm-m");
+  if(!card||card.contains(e.relatedTarget))return;
+  card.style.removeProperty("--px");
+  card.style.removeProperty("--py");
+});
 function drawLobby(){const box=$("hmModes");if(!box)return;
   const by=k=>SERVERS.filter(s=>modeOf(s).k===k);
   setHTML(box,MODES.map(m=>{const l=by(m.k),live=l.length>0,n=lbOn(l),best=lbBest(l);
-    return`<div class="hm-m${live?"":" soon"}"><i class="hm-art" style="background-image:url(${m.art})" aria-hidden="true"></i><i class="hm-sl" aria-hidden="true"></i>
+    return`<div data-mode="${m.k}" class="hm-m${live?"":" soon"}"><i class="hm-art" style="background-image:url(${m.art})" aria-hidden="true"></i><i class="hm-sl" aria-hidden="true"></i>
       <a class="hm-sel" href="#public"${live?"":` aria-disabled="true" tabindex="-1"`}><b>${m.n}</b><span class="hm-on">${live?`<i></i>${fmt(n)} в игре`:`<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>скоро`}</span></a>
       ${live?`<span class="hm-cnt" title="${l.length} ${plural(l.length,"сервер","сервера","серверов")}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/></svg>${l.length}</span>`:""}
-      <div class="hm-ft"><p>${esc(m.d)}</p>${live?`<button type="button" class="hm-qp" data-lbq="${m.k}"${best?"":" disabled"}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>${best?"Играть":"Все сервера заняты"}</button>`:`<span class="hm-qp off">Скоро открытие</span>`}</div></div>`}).join(""));
+      <div class="hm-ft"><p>${esc(m.caption||m.d)}</p>${live?`<button type="button" class="hm-qp" data-lbq="${m.k}"${best?"":" disabled"}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>${best?"Играть":"Нет мест"}</button>`:""}</div></div>`}).join(""));
   try{hmCsDraw()}catch(e){}
   {const live=SERVERS.filter(s=>s.on!==false);const a=$("ssNow"),b=$("ssSrv");if(a)a.textContent=fmt(lbOn(live));if(b)b.textContent=fmt(live.length)}
   try{hmTopDraw()}catch(e){}
