@@ -5,8 +5,8 @@ const tcw = n => Math.abs(+n) === 1 ? "TasherCoin" : "TasherCoins";
 // Две ветки наград: бесплатная и премиум (покупается за рубли с баланса, открывает премиум-награды всех уровней, в том числе уже пройденных).
 // Награды забираются кнопкой на сайте до конца сезона.
 
-const LEVELS = 50, XP_LEVEL = 2000, DAY_CAP = 1500, PREMIUM_PRICE = 799;
-// опыт за игру (до множителя события «Выходные опыта»), в сутки по Москве не больше DAY_CAP
+const LEVELS = 50, XP_LEVEL = 2000, DAY_CAP = 0, PREMIUM_PRICE = 799;
+// опыт за игру (до множителя события «Выходные опыта»); DAY_CAP — лимит в сутки по Москве, 0 — без лимита (17.12.2026 лимит убран, было 1500)
 const XP = { kill: 10, killBot: 2, hs: 3, assist: 5, plant: 10, defuse: 15, roundWin: 10, minute: 5 };
 // за задания дня — без суточного лимита
 const XP_QUEST = { easy: 150, medium: 300, hard: 500, all: 300, week: 800 };
@@ -73,7 +73,7 @@ function makePass({ db, tx, addMoney, giveItem, rollCase, caseByK, cosById, addG
     const r = row(sid, s.id), day = mskDay(t);
     if (r.day !== day) { r.day = day; r.day_xp = 0; }
     let b = base;
-    if (game) { b = Math.min(b, DAY_CAP - r.day_xp); if (b <= 0) return 0; r.day_xp += b; }
+    if (game) { if (DAY_CAP > 0) { b = Math.min(b, DAY_CAP - r.day_xp); if (b <= 0) return 0; } r.day_xp += b; }
     const gain = Math.round(b * eventMult(t) * boostMult(sid, "xp2", t));
     const before = levelOf(r.xp);
     r.xp = Math.min(LEVELS * XP_LEVEL, r.xp + gain); save(r);
