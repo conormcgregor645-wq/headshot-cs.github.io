@@ -174,7 +174,7 @@ public class MenuManager
         ["Урон у прицела"] = ("Цифры урона при попадании", "dmg"), ["Своя модель"] = ("Модель персонажа из магазина", "model"),
         ["Эффект убийства"] = ("Вспышка на месте убийства", "boom"), ["Звук убийства"] = ("Звук при каждом убийстве", "note"),
         ["Трейл за игроком"] = ("Цветной след за спиной", "trail"),
-        ["Танцы на F"] = ("Зажми F — откроется колесо танцев", "star"),
+        ["Танцы на F"] = ("Зажми F — откроется колесо танцев", "heart"),
     };
 
     private static T? TryCap<T>(PluginCapability<T> cap) where T : class
@@ -187,19 +187,20 @@ public class MenuManager
         if (player is not { IsValid: true } || player.IsBot) return;
         var vip = _api.IsPlayerVip(player) && _players.TryGetPlayer(player, out var vp) && vp.IsVip ? vp : null;
 
-        var title = "Меню";
+        var title = "Меню"; var sideLeft = "";
         if (vip != null)
         {
             var exp = vip.Data!.Expires;
             var left = exp == 0 ? "навсегда" : $"ещё {Math.Max(1, (int)Math.Ceiling((exp - DateTimeOffset.UtcNow.ToUnixTimeSeconds()) / 86400.0))} дн.";
             title = $"{vip.Group} · {left}";
+            sideLeft = left;
         }
         // вид меню — файл tasher_menu.txt (Plugin.MenuMode): 2 — интерфейс игры с мышью (аддон tasher_menu), 1 — панель перед глазами, 0 — список в центре
         IMenu menu; Action<string> tab; VIPCore.Menus.TasherHud? hud = null;
         switch (_plugin.MenuMode)
         {
             case 2:
-                hud = new VIPCore.Menus.TasherHud(title, _plugin) { StartTab = startTab, SideKey = "Привилегия", SideValue = vip != null ? title : "нет" };
+                hud = new VIPCore.Menus.TasherHud(title, _plugin) { StartTab = startTab, SideKey = vip != null ? "· " + sideLeft : "", SideValue = vip != null ? vip.Group ?? "" : "Без привилегии" };
                 hud.Notes["Привилегия"] = vip != null ? "Бонусы привилегии · включаются и выключаются здесь" : "Привилегия даёт бонусы в каждом раунде";
                 hud.Notes["Настройки"] = "Эффекты, которые видишь только ты · некупленные — на сайте";
                 hud.Notes["Игра"] = "Топ, задания, скины и модели открываются прямо здесь";
@@ -232,7 +233,8 @@ public class MenuManager
                     var why = TryCap(SpecialStatusCap)?.Invoke(player) ?? "Особые раунды сейчас недоступны";
                     var o = menu.AddMenuOption(name, (c, _) => { if (c.IsValid && (hud == null || !VIPCore.Menus.TasherHud.OpenPanel(c, "special"))) OnFeatureSelected(c, vipNow, feature); },
                         state is FeatureState.NoAccess);
-                    Meta(o, why.Length > 0 ? why : "Выбери режим следующего раунда · раз в 3 раунда", "star", why.Length > 0 ? "Посмотреть" : "Выбрать режим");
+                    Meta(o, why.Length > 0 ? why : "Выбери режим следующего раунда · раз в 3 раунда", "bolt", why.Length > 0 ? "Посмотреть" : "Выбрать режим");
+                    if (hud != null && state is not FeatureState.NoAccess) hud.SpecialButton = true; // кнопка «Особые раунды» во вкладке «Игра»
                 }
                 else if (feature.Name == "Respawn")
                 {
