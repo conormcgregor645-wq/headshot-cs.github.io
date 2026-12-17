@@ -164,6 +164,17 @@ public partial class TasherStyle
         // weapon_recoil_scale и weapon_accuracy_nospread — «читерские» переменные: без снятия флага сервер их не меняет
         try { var cv = ConVar.Find(name); if (cv != null && (cv.Flags & ConVarFlags.FCVAR_CHEAT) != 0) cv.Flags &= ~ConVarFlags.FCVAR_CHEAT; } catch { }
         Server.ExecuteCommand($"{name} {value}");
+        ReplicateAll(name, value);
+    }
+
+    // Отдачу и разброс игра у игрока предсказывает сама, по своей копии переменной. Если она не совпадает с серверной,
+    // прицел «уезжает» — поэтому значение отправляем каждому игроку напрямую.
+    private static readonly HashSet<string> ClientCvars = new() { "weapon_recoil_scale", "weapon_accuracy_nospread" };
+    private static void ReplicateAll(string name, string value)
+    {
+        if (!ClientCvars.Contains(name)) return;
+        foreach (var pl in Utilities.GetPlayers())
+            if (pl is { IsValid: true, IsBot: false }) try { pl.ReplicateConVar(name, value); } catch { }
     }
 
     private static int HumansInTeams() => Utilities.GetPlayers().Count(p => p is { IsValid: true, IsBot: false, IsHLTV: false } && p.Team is CsTeam.Terrorist or CsTeam.CounterTerrorist);
@@ -234,7 +245,7 @@ public partial class TasherStyle
     {
         _special = m; _specialKind = kind; _specialAt = DateTime.UtcNow;
         if (m.Gravity > 0) SetCvar("sv_gravity", m.Gravity.ToString(CultureInfo.InvariantCulture), "800");
-        if (kind == "aim") SetCvar("weapon_accuracy_nospread", "1", "0"); // отдачу не выключаем: клиент её всё равно предсказывает, аим её вычитает
+        if (kind == "aim") { SetCvar("weapon_recoil_scale", "0", "2"); SetCvar("weapon_accuracy_nospread", "1", "0"); }
         // объявление — карточкой на экране (не в чате), 6 секунд
         ShowSpecialCard(kind, m);
         AddTimer(0.3f, () => { if (_special == m) foreach (var p in Utilities.GetPlayers()) ArmPlayer(p, true); }, TimerFlags.STOP_ON_MAPCHANGE);
@@ -349,7 +360,7 @@ public partial class TasherStyle
 
     private void RestoreSpecial()
     {
-        foreach (var (k, v) in _cvarOrig) Server.ExecuteCommand($"{k} {v}");
+        foreach (var (k, v) in _cvarOrig) { Server.ExecuteCommand($"{k} {v}"); ReplicateAll(k, v); }
         _cvarOrig.Clear();
         foreach (var s in _glows.Keys.ToArray()) RemoveGlow(s);
         StopSpecialExtra();
