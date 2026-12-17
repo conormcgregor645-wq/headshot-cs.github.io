@@ -5685,6 +5685,104 @@ main:has(#v-pass:not([hidden])) .ny-garland{z-index:7}
 #ctVal .ct-spent b .tki{width:18px;height:18px}
 #ctVal .ct-spent span{font-size:13px}
 #ctBody .cb-sp:disabled{opacity:.4;cursor:not-allowed;filter:grayscale(.5)}
+/* ===== пропуск «Зимний фронт» (12.2026) ===== */
+.tpw{--tl:var(--accent,#b5e853);--tg:#ffda82;--te:#ffffff17;--td:#a4abb1;--tb:#101417;color:#f6f8fa;font-family:Montserrat,sans-serif}
+:where(.tpw) button{font:inherit;font-weight:700;color:inherit;cursor:pointer;border:0;background:none;padding:0;transition:.22s}
+.tpw button:focus-visible{outline:3px solid #fff;outline-offset:2px}.tpw button:disabled{cursor:default;color:#97a1a7}
+.tpw h1,.tpw h2,.tpw p{margin:0}
+.tpi{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;vertical-align:middle}
+.tp-row,.tp-line,.tp-btn,.tp-tag,.tp-sw{display:flex;align-items:center;gap:9px}.tp-line{justify-content:space-between}
+.tp-mut{color:var(--td)}.tp-lime{color:var(--tl)}.tpw .gold{color:var(--tg)}.tp-sub{font-size:12px;line-height:1.5;font-weight:600}
+.tp-hero,.tp-panel,.tp-ch{overflow:hidden;border:1px solid var(--te);border-radius:18px;position:relative}
+.tp-hero{background:linear-gradient(90deg,#060a10ed,#060b15b3 32%,transparent 64%),url(img/pass/hero.webp) 50% 24%/cover;min-height:clamp(234px,19vw,290px);display:flex;align-items:center;padding:26px 3%;isolation:isolate}
+.tp-hero:after,.tp-map:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 30% 26%,#fff 1px,transparent 1.6px) 0 0/143px 131px,radial-gradient(circle at 62% 92%,#fff .8px,transparent 1.5px) 0 0/91px 97px;opacity:.45;animation:tpSnow 18s linear infinite;z-index:-1}
+@keyframes tpSnow{to{background-position:-143px 262px,-91px 291px}}
+.tp-season{display:flex;align-items:center;gap:21px}
+.tp-over{font-size:10.5px;font-weight:800;letter-spacing:1.7px;text-transform:uppercase;color:var(--tl)}.tp-over:before{content:"";display:inline-block;width:19px;transform:skew(-20deg);height:10px;margin-right:9px;background:repeating-linear-gradient(90deg,var(--tl) 0 4px,transparent 4px 7px)}
+.tp-time{display:flex;align-items:center;color:#e0e7ee;font-size:12px;font-weight:600;gap:6px}.tp-time .tpi{width:15px}
+.tp-hero h1{font:900 italic clamp(38px,4.65vw,72px)/1 Montserrat,sans-serif;text-transform:uppercase;letter-spacing:-.053em;margin:14px 0 24px}.tp-hero h1 em{color:var(--tl);font-style:italic}
+.tp-xp{display:flex;align-items:center;gap:16px;max-width:446px}
+.tp-rank{width:62px;height:68px;flex:none;display:grid;place-items:center;position:relative;isolation:isolate;background:var(--tl);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);font:900 italic 27px Montserrat,sans-serif}
+.tp-rank:before{content:"";background:linear-gradient(#334925,#121b16);position:absolute;inset:3px;clip-path:inherit;z-index:-1}
+.tp-track{flex:1}.tp-rail{height:7px;background:#ffffff30;border-radius:8px;margin:9px 0;overflow:hidden}.tp-rail i{display:block;background:var(--tl);height:100%;border-radius:inherit;animation:tpFill .8s ease-out}@keyframes tpFill{from{width:0}}
+.tp-track .tp-line{font-weight:750;font-size:13px}.tp-track .tp-line.sm{font-size:11px;color:#bec7cd;font-weight:550}
+.tp-hero .pp-bst{margin-top:12px}
+.tp-btn{justify-content:center;border-radius:10px;padding:0 17px;min-height:44px;font-size:13px;font-weight:800;background:#20272c}.tpw .tp-btn:hover{background:#2d363c;color:var(--tl)}
+.tpw .tp-acc{background:var(--tl);color:#0c1606}.tpw .tp-acc:hover{background:var(--tl);color:#0c1606;filter:brightness(1.1);transform:translateY(-2px)}
+.tpw .tp-prem,.tp-dlg .tp-prem{background:linear-gradient(108deg,#ffe9a9,#f6bd54);color:#231805}.tpw .tp-prem:hover,.tp-dlg .tp-prem:hover{background:linear-gradient(108deg,#ffe9a9,#f6bd54);color:#231805;filter:brightness(1.1);transform:translateY(-2px)}
+.tp-prem b{padding-left:12px;border-left:1px solid #39200038}.tp-prem .tpi{fill:#271907}.tpw .tp-prem.on{background:#1d1a12;color:var(--tg);box-shadow:inset 0 0 0 1px #ffcb6650}.tpw .tp-prem.on .tpi{fill:none}
+.tp-hero .tp-prem{position:absolute;right:24px;bottom:22px;box-shadow:0 4px 32px #0008}
+.tp-chs{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:16px 0}
+.tp-ch{background:#13191e;text-align:left;padding:15px 17px;border-radius:13px;isolation:isolate;scroll-margin:4px}
+.tp-ch:before{content:"";position:absolute;inset:0;background:linear-gradient(95deg,#0c1217 9%,#0c1217b3 60%,#0c121733),var(--bg) center 33%/cover;z-index:-1;transition:.4s}.tp-ch:hover:before{transform:scale(1.07)}
+.tp-ch small{display:flex;align-items:center;gap:8px;font-size:10px;letter-spacing:1.25px;text-transform:uppercase;font-weight:800;color:#b0bbc4}.tp-ch small em{font-style:normal;color:#0c1606;background:var(--tl);border-radius:6px;padding:1px 6px;letter-spacing:0}
+.tp-ch strong{display:block;font-size:17px;letter-spacing:-.5px;margin:5px 0 12px}
+.tp-ch[aria-pressed=true]{border-color:var(--tl);box-shadow:inset 0 0 32px #b6ff401f}.tp-ch[aria-pressed=true] strong,.tp-ch[aria-pressed=true] small{color:var(--tl)}
+.tp-ch>.tpi{position:absolute;right:14px;top:14px;color:var(--tl)}
+.tp-bars{display:flex;gap:3px}.tp-bars i{height:4px;border-radius:1px;background:#ffffff3d;flex:1}.tp-bars i.y{background:var(--tl)}
+.tp-ws{display:grid;grid-template-columns:minmax(0,1fr) 342px;gap:16px}.tp-panel{background:var(--tb)}
+.tp-field{min-height:456px;aspect-ratio:1.83;width:100%;align-self:stretch}
+.tp-map{position:absolute;inset:0;isolation:isolate;background:#111a25;overflow:hidden}.tp-map:after{z-index:0}
+.tp-ter{position:absolute;width:100%;height:100%;background-size:100% 100%;background-position:center;animation:tpAppear .45s ease-out}
+.tp-ter:before{position:absolute;content:"";inset:0;background:linear-gradient(#040b16ad,transparent 31%,transparent 75%,#020911a8),radial-gradient(ellipse,#0d203313,#04122566)}
+@keyframes tpAppear{from{opacity:.54;transform:scale(1.04)}}
+.tp-mh{position:absolute;inset:18px 20px auto;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;z-index:4}.tp-mh>*{pointer-events:auto}
+.tp-mh h2{font-size:21px;letter-spacing:-.8px;font-weight:850;text-shadow:0 2px 8px #000}.tp-mh small{color:#d9e1ec;font-size:11px;font-weight:600}
+.tp-sw{padding:4px;border:1px solid #ffffff25;border-radius:10px;background:#050b12bd;gap:3px;backdrop-filter:blur(15px)}
+.tpw .tp-sw button{display:flex;align-items:center;height:32px;justify-content:center;border-radius:7px;font-size:11px;padding:0 11px;color:#c7cfd9;gap:6px}.tp-sw .tpi{width:15px}.tpw .tp-sw [aria-pressed=true]{background:#ffffff24;color:#fff}
+.tp-pin{position:absolute;transform:translate(-50%,-50%);width:clamp(34px,3vw,48px);aspect-ratio:1;display:grid;place-items:center;z-index:1}
+.tpw .tp-pin{color:#fff;background:linear-gradient(#212d3d,#0b131f);border:2px solid #abbcd2;border-radius:50%;box-shadow:0 5px 12px #0009,0 0 0 4px #0f182455;font:850 15px Montserrat,sans-serif}
+.tpw .tp-pin.got{background:#182b23;border-color:#9ac56e;color:var(--tl)}
+.tp-pin .tpi{width:14px;height:14px;position:absolute;top:-5px;right:-5px;border-radius:50%;background:var(--tl);color:#000;stroke-width:3;padding:2px}
+.tpw .tp-pin.ready{background:var(--tl);color:#0e1a05;border-color:#e4ffbc}
+.tpw .tp-pin.sel{outline:2px solid #fff;outline-offset:4px;z-index:2;box-shadow:0 0 30px 8px #baff589c}
+.tpw .tp-pin:hover{transform:translate(-50%,-50%) scale(1.16);z-index:3}
+.tp-pin.sel:after{content:"";position:absolute;border-radius:50%;inset:-7px;border:2px solid #fff;animation:tpPulse 2.6s infinite}@keyframes tpPulse{to{transform:scale(1.6);opacity:0}}
+.tp-pin.sel.ready:before{content:"";pointer-events:none;position:absolute;bottom:90%;width:115%;height:210%;background:linear-gradient(0deg,#c9ff6066,transparent);clip-path:polygon(0 0,100% 0,79% 100%,21% 100%)}
+.tp-pin.sel .tpi{display:none}.tp-pin.ready:not(.sel) .tpi{background:#17200a;color:var(--tl);width:17px;height:17px;stroke-width:2}
+.tp-trail{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:var(--tl);stroke-width:2.6;filter:drop-shadow(0 0 5px #b6ff38)}.tp-trail path{vector-effect:non-scaling-stroke}
+.tp-trail .gl{stroke:#fff;stroke-width:2;stroke-dasharray:3 97;animation:tpMove 6s linear infinite}@keyframes tpMove{to{stroke-dashoffset:-100}}
+.tpw .tp-here{position:absolute;bottom:16px;right:18px;background:#060d16df;border:1px solid #ffffff26;font-size:11px;min-height:36px;padding:0 12px;z-index:4}.tp-here .tpi{width:15px}
+.tp-leg{position:absolute;left:20px;bottom:24px;display:flex;align-items:center;gap:9px;font-size:11px;font-weight:700;text-shadow:0 1px 4px #000;z-index:4}.tp-leg i{width:8px;height:8px;border-radius:50%;background:var(--tl)}
+.tp-grid{position:absolute;inset:79px 18px 18px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:1fr 1fr;gap:9px}
+.tpw .tp-cell{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;background:#192129;border:1px solid #ffffff1c;border-radius:10px;overflow:hidden;font-size:12px}
+.tp-cell img{width:100%;height:65%;object-fit:contain;min-height:0}.tp-cell img.tk{max-width:75%}.tp-cell span{max-width:95%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tp-cell .tp-ico{height:65%;display:grid;place-items:center}.tp-cell .tp-ico svg,.tp-cell .tp-ico>*{max-height:100%}
+.tpw .tp-cell.sel{border-color:var(--tl);box-shadow:inset 0 0 25px #bcff5626}.tpw .tp-cell.ready{color:var(--tl)}
+.tp-det{display:flex;flex-direction:column;padding:20px;gap:14px}.tp-det h2{font-size:23px;letter-spacing:-.85px;font-weight:850}.tp-det .tp-sub{font-size:11px}
+.tpw .tp-arrow,.tp-dlg .tp-arrow{width:32px;height:32px;display:grid;place-items:center;border-radius:8px;border:1px solid var(--te,#ffffff17);background:#ffffff05;color:#fff;cursor:pointer}.tp-arrow:disabled{opacity:.3}
+.tp-tag{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1.2px;gap:6px}.tp-tag .tpi{width:15px;height:15px}
+.tp-rw{display:flex;flex-direction:column;justify-content:center;flex:1;position:relative;isolation:isolate;min-height:119px;border-radius:12px;padding:15px;overflow:hidden;border:1px solid #ffffff14;background:linear-gradient(115deg,#202830,#11171a)}
+.tp-rw.paid{background:linear-gradient(110deg,#2b2318,#13140f);border-color:#ffcb662e}
+.tp-rw strong{display:block;font-size:18px;letter-spacing:-.5px;line-height:1.15;margin:10px 0 4px;max-width:53%;overflow-wrap:anywhere}.tp-rw .tp-sub{max-width:54%;color:var(--td)}
+.tp-art{overflow:hidden;position:absolute;right:0;top:0;height:100%;width:49%;display:grid;place-items:center;z-index:-1;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%);mask-image:linear-gradient(90deg,transparent,#000 18%)}
+.tp-art img{height:100%;width:100%;object-fit:cover;position:absolute;animation:tpAppear .45s}.tp-art img.tk,.tp-art img.md{object-fit:contain;width:86%;height:86%}
+.tp-rw:hover .tp-art img{scale:1.07;transition:.35s}
+.tp-ico{width:100%;height:100%;display:grid;place-items:center}.tp-ico>*{max-width:62%;max-height:62%}.tp-ico .pp-cos,.tp-ico .pp-tier,.tp-ico .pp-boost{display:grid;place-items:center}
+.tp-act{display:grid;gap:8px}.tpw .tp-plain{height:30px;font-size:12px}.tpw .tp-plain:hover{color:var(--tl)}
+.tp-xpi{display:flex;align-items:center;justify-content:space-between;margin-top:16px;gap:15px;padding:17px 22px;flex-wrap:wrap;font-size:12px;font-weight:650;color:#bfc7cf}
+.tp-xpi b{color:var(--tl);margin-right:5px}.tpw .tp-xpi button{display:flex;align-items:center;gap:6px;color:#fff}.tpw .tp-xpi button:hover{color:var(--tl)}
+.tp-dlg{color:#fff;background:#13191e;border:1px solid #ffffff2a;border-radius:18px;max-width:min(92vw,420px);padding:24px;width:100%;font-family:Montserrat,sans-serif}
+.tp-dlg::backdrop{background:#05070bc9;backdrop-filter:blur(8px)}.tp-dh{display:flex;justify-content:space-between;align-items:center;gap:10px}.tp-dlg h2{font-size:22px;letter-spacing:-.6px;margin:0}
+.tp-dlg p{line-height:1.65;color:#c1cad2;margin:14px 0;font-size:14px}.tp-dlg .tp-btn{width:100%;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:10px;min-height:44px;font:800 13px Montserrat,sans-serif;cursor:pointer}
+.tp-dlg .tp-acc{background:var(--accent,#b5e853);color:#0c1606}.tp-gift{width:100%;height:190px;object-fit:contain;margin:14px 0 0}
+@media(max-width:1120px){.tp-ws{grid-template-columns:minmax(0,1fr) 306px;gap:12px}.tp-ch{padding:13px 10px}.tp-ch strong{font-size:14px}.tp-ter{width:120%;left:-10%}.tp-xpi span:nth-last-child(-n+2){display:none}.tp-field{aspect-ratio:auto}.tp-mh h2{font-size:18px}.tp-hero .tp-prem{right:15px}.tp-track{max-width:320px}.tp-hero h1{font-size:4.85vw}}
+@media(max-width:900px){.tp-ws{display:flex;flex-direction:column}.tp-field{min-height:0;aspect-ratio:1.72}.tp-ter{width:100%;left:0}.tp-det{display:grid;grid-template-columns:1fr 1fr}.tp-det>.tp-line,.tp-act{grid-column:1/-1}.tp-act{display:flex;align-items:center;justify-content:space-between}.tp-act .tp-btn{flex:1}.tp-hero .tp-prem{font-size:11px;padding:0 12px}.tp-chs{display:flex;overflow:auto;scrollbar-width:none;scroll-snap-type:x mandatory}.tp-ch{min-width:149px;flex:1;scroll-snap-align:start}.tp-xp{width:355px}.tp-hero h1{font-size:5.3vw}.tp-hero{min-height:214px}.tp-time{font-size:11px}.tp-xpi{font-size:11px}.tp-season{gap:10px}}
+@media(max-width:680px){.tp-hero{display:block;padding:16px;min-height:0;background:linear-gradient(0deg,#080f16 1%,#080f16df 32%,transparent 73%),linear-gradient(90deg,#060a10ca,transparent 90%),url(img/pass/hero.webp) 80% 0/auto 82% no-repeat}
+  .tp-season{display:grid;gap:6px}.tp-over{font-size:9px}.tp-hero h1{font-size:clamp(31px,9vw,42px);max-width:210px;margin:16px 0}.tp-hero h1 em{display:block}
+  .tp-xp{max-width:100%;width:100%;gap:11px}.tp-rank{width:46px;height:51px;font-size:20px}.tp-track{max-width:none}.tp-track .tp-line{font-size:11px}.tp-track .tp-line.sm{font-size:10px}.tp-rail{height:5px;margin:7px 0}
+  .tp-hero .tp-prem{position:static;margin-top:14px;width:100%;min-height:39px;font-size:12px}
+  .tp-ch{min-width:127px;padding:10px}.tp-ch strong{font-size:13px;margin:4px 0 8px}.tp-ch small{font-size:9px}.tp-ch>.tpi{top:8px;right:10px;width:15px}.tp-chs{gap:7px;margin:10px 0}
+  .tp-field{aspect-ratio:auto;height:clamp(310px,74vw,410px)}.tp-ter{width:151%;left:-25.5%;height:94%;top:5%}.tp-mh{inset:11px 11px auto}.tp-mh h2{font-size:16px}.tp-mh small{font-size:10px}
+  .tpw .tp-sw button{padding:0 7px;font-size:10px;height:27px;min-width:48px}.tp-sw .tpi{display:none}.tpw .tp-pin{width:30px;font-size:12px}.tpw .tp-pin.sel{outline-offset:2px}.tp-pin .tpi{width:12px;height:12px;right:-3px;top:-6px}
+  .tpw .tp-here{right:9px;bottom:9px;font-size:10px;min-height:31px}.tp-leg{display:none}
+  .tp-det{padding:14px;gap:10px}.tp-det h2{font-size:19px}.tp-rw{min-height:161px;padding:10px;justify-content:flex-start}.tp-rw strong{font-size:14px;max-width:100%;margin:5px 0 2px}.tp-rw .tp-sub{max-width:100%;font-size:10px;overflow-wrap:anywhere}
+  .tp-art{position:relative;width:100%;height:88px;-webkit-mask-image:none;mask-image:none;margin:7px 0 0;border-radius:7px;order:5;z-index:0}.tp-art img{object-fit:contain}.tp-tag{font-size:9px;letter-spacing:.65px}
+  .tp-act{display:grid;grid-template-columns:1fr}.tpw .tp-plain{height:26px}.tp-xpi{display:grid;grid-template-columns:1fr 1fr;padding:15px;gap:13px 5px;font-size:11px;margin-top:10px}.tp-xpi span:nth-last-child(-n+2){display:block}.tpw .tp-xpi button{grid-column:1/-1;text-align:left}
+  .tp-grid{inset:60px 9px 10px;gap:5px}.tpw .tp-cell{font-size:10px}.tp-cell span:last-child{font-size:9px}.tp-cell img{height:53%}.tp-panel,.tp-hero{border-radius:14px}.tp-ws{gap:10px}}
+@media(max-width:370px){.tpw .tp-pin{width:26px}.tp-mh h2{font-size:14px}.tp-time{font-size:10px}.tpw .tp-sw button{font-size:9px}.tp-ch{min-width:117px}.tp-ch strong{font-size:12px}.tp-xpi{font-size:10px}}
+@media(min-width:1121px) and (max-height:940px){.tp-hero{min-height:215px;padding:20px 3%}.tp-hero h1{font-size:clamp(46px,4vw,64px);margin:12px 0 16px}.tp-chs{margin:12px 0}.tp-ch{padding:12px 16px}.tp-field{aspect-ratio:auto;height:clamp(440px,50vh,500px)}.tp-det{gap:10px;padding:16px}.tp-rw{min-height:110px}
+  .tp-ter{width:min(100%,960px);left:50%;translate:-50% 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}.tp-map{background:#0c1821}.tp-map:before{content:"";position:absolute;inset:-30px;background:var(--back) center/cover;filter:blur(10px) brightness(.6)}}
 </style>
 </head>
 <body>
@@ -8075,57 +8173,86 @@ function pzArt(rw,a){if(/pp-coinimg/.test(a.art))return a.art;const m=a.art.matc
   if(m)return rw.t==="case"?`<span class="pz-cs"><img src="${m[1]}" alt="" loading="lazy" decoding="async"></span>`:`<span class="pz-card"><img src="${m[1]}" alt="" loading="lazy" decoding="async"></span>`;
   return`<span class="pz-ic"><svg viewBox="0 0 24 24">${PS_IC[rw.t]||PS_IC.cos}</svg></span>`}
 function pzTop(p){const L=[];p.rewards.prem.forEach(l=>l.forEach(r=>{const it=r.t==="cos"?cosI(r.id):null;if(it&&it.p&&!it.ex&&it.cat==="model")L.push(it)}));L.sort((a,b)=>b.p-a.p);return L[0]}
+// ===== пропуск (дизайн «Зимний фронт», 12.2026): герой, главы, карта/список уровней, карточка уровня =====
+let TP_GRID=false;
+const TP_I={check:'M4 12l5 5L20 6',crown:'M2 6l5 5 5-8 5 8 5-5-3 12H5zM6 21h12',clock:'M12 6v6l4 2M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0',info:'M12 11v6M12 7v.2M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0',map:'M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3zM9 3v15M15 6v15',list:'M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12',left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7',lock:'M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5zM12 14v3',target:'M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M12 1v6m0 10v6M1 12h6m10 0h6',gift:'M3 8h18v5H3zM5 13v8h14v-8M12 8v13M12 8q-1-6-4-6c-5 0-4 6 4 6q1-6 4-6c5 0 4 6-4 6',close:'M5 5l14 14M19 5L5 19'};
+const tpi=k=>`<svg class="tpi" aria-hidden="true" viewBox="0 0 24 24"><path d="${TP_I[k]}"/></svg>`;
+// картинка награды: фото кейса/модели/оружия или значок
+function tpArt(rw,a){const m=a.art.match(/<img src="([^"]+)"/);
+  if(m)return`<img class="${rw.t==="tk"?"tk":rw.t==="case"?"cs":"md"}" src="${m[1]}" alt="" loading="lazy" decoding="async">`;
+  return`<span class="tp-ico" style="color:${a.rc}">${a.art||tpi("gift")}</span>`}
+// линия пройденного пути по дороге карты: отрезки между точками уровней (точки одинаковые во всех главах)
+const TP_SEG=["C17 82 13 64 25.8 60.3","Q32 56 38.5 58.8","C43 60 45 67 49.4 69.6","Q59 76 66.1 68.7","C72 62 66 57 58.1 54.1","Q52 52 46.5 48.9","C41 44 42 38 48.3 36","Q54 34 60.5 39.6","Q70 45 74 37.7"];
+const tpRoute=n=>n<2?"":`M${PZ_PT[0][0]} ${PZ_PT[0][1]} `+TP_SEG.slice(0,n-1).join(" ");
+function tpModal(title,html){let d=$("tpModal");if(!d){d=document.createElement("dialog");d.id="tpModal";d.className="tp-dlg";document.body.appendChild(d);
+    d.addEventListener("click",e=>{if(e.target===d||e.target.closest("[data-tpclose]"))d.close()})}
+  d.innerHTML=`<div class="tp-dh"><h2>${title}</h2><button class="tp-arrow" type="button" data-tpclose aria-label="Закрыть">${tpi("close")}</button></div>${html}`;d.showModal()}
+function tpInfo(){const p=PS;if(!p)return;
+  tpModal("Опыт сезона",`<p>На уровень нужно ${fmt(p.xpLevel)} XP. За игру в сутки — до ${fmt(p.dayCap)} XP${p.me?`, сегодня набрано ${fmt(p.me.today)}`:""}. Лимит обновляется в полночь по Москве.</p>
+  <p>Убийство +${p.xp.kill}, бот +${p.xp.killBot}, хедшот ещё +${p.xp.hs}, помощь +${p.xp.assist}. Установка бомбы +${p.xp.plant}, обезвреживание +${p.xp.defuse}, победа в раунде +${p.xp.roundWin}, минута игры +${p.xp.minute} XP.</p>
+  <p>Задания идут сверх лимита: ${p.xpQuest.easy}, ${p.xpQuest.medium} или ${p.xpQuest.hard} XP за сложность, за все задания дня ещё ${p.xpQuest.all}, за неделю ${p.xpQuest.week} XP.</p>`)}
 function drawPass(scroll){const box=$("psBody");if(!box)return;if(!PS&&SRV&&SRV.pass)PS=SRV.pass;const p=PS;
   if(!SRV||!p){box.innerHTML=`<div class="page-head"><h1>Боевой пропуск</h1><p>Сезонный пропуск работает на сайте с игровым сервером.</p></div>`;return}
   if(!p.season){box.innerHTML=`<div class="page-head"><h1>Боевой пропуск</h1><p>${p.next?`Следующий сезон «${esc(p.next.n)}» начнётся ${new Date(p.next.from).toLocaleDateString("ru-RU")}.`:"Сезон закончился. Новый скоро."}</p></div>`;return}
-  const me=p.me,s=p.season,left=Math.max(0,s.to-Date.now()),days=Math.floor(left/864e5),hrs=Math.floor(left%864e5/36e5);
-  const lv=me?me.lv:0,max=me&&lv>=p.levels,pct=me?(max?100:Math.round(me.into/p.xpLevel*100)):0,nCh=Math.ceil(p.levels/10);
+  const me=p.me,s=p.season,lv=me?me.lv:0,max=me&&lv>=p.levels,pct=me?(max?100:Math.round(me.into/p.xpLevel*100)):0,nCh=Math.ceil(p.levels/10);
   if(!PZ_SEL||PZ_SEL>p.levels){PZ_SEL=pzPick(p,me);PZ_C=Math.ceil(PZ_SEL/10)}
-  const c=Math.min(nCh,Math.max(1,PZ_C||1)),c0=(c-1)*10,curCh=Math.min(nCh,Math.max(1,Math.ceil(Math.max(1,lv)/10)));
-  const pt=s.n.split("·").map(x=>x.trim()).filter(Boolean),last=pt[pt.length-1]||s.n,lw=last.split(/\s+/),title=lw.length>1?`${esc(lw.slice(0,-1).join(" "))} <em>${esc(lw[lw.length-1])}</em>`:`<em>${esc(last)}</em>`;
-  const peds=PZ_PT.map(([x,y],i)=>{const l=c0+i+1;if(l>p.levels)return"";const st=pzSt(l,me),fl=p.rewards.free[l-1]||[],pl=p.rewards.prem[l-1]||[];
-    const a=fl[0]?ppInfo(fl[0]):null,b=pl[0]?ppInfo(pl[0]):null,rdy=st.fr||st.pr,got=st.r&&!rdy,cur=lv===l;
-    const cls=rdy?" ready":got?" got":" lock";
-    return`<button class="pz-p${cls}${cur?" cur":""}${PZ_SEL===l?" sel":""}" type="button" data-pzlv="${l}" style="--x:${x}%;--y:${y}%;--i:${i};--rc:${a?a.rc:"#888"}" aria-label="Уровень ${l}${a?": "+esc(a.n):""}">
-      ${cur?'<i class="pz-beam" aria-hidden="true"></i>':""}<span class="pz-art">${a?pzArt(fl[0],a):""}</span>${b?`<span class="pz-pm${me&&me.prem?"":" lk"}" style="--rc:${b.rc}">${pzArt(pl[0],b)}</span>`:""}
-      <span class="pz-lv">${rdy?"Забрать":got?PZ_OK:l}</span></button>`}).join("");
-  const gate=c<nCh?`<button class="pz-gate" type="button" data-pzch="${c+1}" style="--x:${PZ_GATE[0]}%;--y:${PZ_GATE[1]}%"><small>Глава ${c+1}</small><b>${PZ_CH[c]||""}</b></button>`
-    :`<span class="pz-gate fin" style="--x:${PZ_GATE[0]}%;--y:${PZ_GATE[1]}%"><small>Финал</small><b>Уровень ${p.levels}</b></span>`;
-  const L=PZ_SEL,need=pzNeed(L,me,p),ls=pzSt(L,me);
-  const selHead=ls.fr||ls.pr?`Уровень ${L} · забери`:L===lv+1?"Следующая награда":`Уровень ${L}`;
-  const chs=Array.from({length:nCh},(_,i)=>{const n=i+1,from=i*10+1,to=Math.min(p.levels,n*10),ready=me?Array.from({length:to-from+1},(_,k)=>pzSt(from+k,me)).filter(x=>x.fr||x.pr).length:0;
-    const tk=Array.from({length:to-from+1},(_,k)=>`<i class="${lv>=from+k?"on":""}${from+k===L?" sel":""}"></i>`).join("");
-    return`<button type="button" class="pz-ch${n===c?" on":""}${lv>=to?" done":lv<from?" next":""}" data-pzch="${n}" aria-pressed="${n===c}"><small>Глава ${n} · ${from}–${to}${ready?`<em>+${ready}</em>`:""}</small><b>${PZ_CH[i]||""}</b><span class="pz-tk">${tk}</span></button>`}).join("");
-  const top=pzTop(p);
-  const still=!!box.querySelector(".pzw")&&PZ_LC===c;PZ_LC=c;
-  box.innerHTML=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="ppcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".45" stop-color="#f5c451"/><stop offset="1" stop-color="#c98a1f"/></linearGradient></defs></svg>
-  <div class="pzw${still?" still":""}"><section class="pz">
-    <div class="pz-scroll" id="psTrack"><div class="pz-map"><div class="pz-fr" style="--bg:url(img/pass/ch${c}.webp?v=1)">${pzFx(c)}${peds}${gate}</div><canvas class="pz-snow" aria-hidden="true"></canvas></div></div>
-    <div class="pz-hud">
-      <h1 class="pz-t">${title}</h1>
-      <div class="pz-tm"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 3h6"/></svg>${days} д ${hrs} ч до конца сезона</div>
-      <div class="pz-lvl">${ppHex(lv,pct)}<div class="pz-lt">${me?`<b>${max?"Все уровни пройдены":`${fmt(me.into)} / ${fmt(p.xpLevel)} XP`}</b><div class="pp-xp"><i style="--p:${pct}%"></i></div><span>Сегодня за игру ${fmt(me.today)} / ${fmt(p.dayCap)}</span>${psBoosts(me)}`
-        :`<b>Войди, чтобы качать пропуск</b><button class="steam" type="button" data-login>Войти через Steam</button>`}</div></div>
-    </div>
-    <aside class="pz-side">${me&&me.unclaimed?`<button class="pz-all" type="button" id="psAll">Забрать всё · ${me.unclaimed} ${plural(me.unclaimed,"награда","награды","наград")}</button>`:""}
-      <div class="pz-nx"><h2>${esc(selHead)}</h2><div class="pz-nl">Глава ${Math.ceil(L/10)} · ${esc(PZ_CH[Math.ceil(L/10)-1]||"")}${need?`<b>ещё ${fmt(need)} XP</b>`:""}</div>${pzRow("f",L,p,me)}${pzRow("p",L,p,me)}</div>
-      ${me&&me.prem?`<div class="pz-buy on"><span class="pz-bk">${PP_CROWN}Премиум активен</span><p>Обе ветки открыты на всех ${p.levels} уровнях</p></div>`
-        :`<div class="pz-buy">${top?`<span class="pz-bimg"><img src="img/models/${esc(top.v)}.webp?v=3" alt="" loading="lazy" decoding="async"><small>${esc(top.n)}</small></span>`:""}<span class="pz-bk">${PP_CROWN}Премиум-пропуск</span><p>Вторая ветка наград на всех ${p.levels} уровнях</p><b class="pz-pr">${fmt(p.price)} ₽</b>${me?`<button class="pz-bb" type="button" id="psBuy">Открыть премиум</button>`:`<button class="pz-bb" type="button" data-login>Войти через Steam</button>`}</div>`}
-    </aside>
-  </section>
-  <section class="pz-road"><div class="pz-chs">${chs}</div></section>
-  <ul class="pz-xpw"><li class="h">Откуда опыт</li><li><b>+${p.xp.kill}</b>убийство</li><li><b>+${p.xp.hs}</b>в голову</li><li><b>+${p.xp.roundWin}</b>победа в раунде</li><li><b>+${p.xp.minute}</b>минута в игре</li><li><b>+${p.xpQuest.easy}–${p.xpQuest.week||800}</b>задания</li><li><b>${fmt(p.xpLevel)}</b>XP на уровень</li></ul></div>`;
-  const vp=$("v-pass"),mn=$("main");if(vp&&mn&&!vp.hidden){const o=Math.round(vp.getBoundingClientRect().top-mn.getBoundingClientRect().top);if(o>0&&o<400)box.style.setProperty("--pzt",o+"px")}
-  pzSnow(c);
-  const tr=$("psTrack");if(tr&&tr.scrollWidth>tr.clientWidth+4){const e=tr.querySelector(".pz-p.sel");if(e&&(scroll||!tr.dataset.k)){tr.scrollLeft=e.offsetLeft-tr.clientWidth/2;tr.dataset.k=1}}}
+  const c=Math.min(nCh,Math.max(1,PZ_C||1)),c0=(c-1)*10,L=PZ_SEL;
+  const sn=(String(s.id).match(/\d+/)||["1"])[0].padStart(2,"0"),endD=new Date(s.to).toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric",timeZone:"Europe/Moscow"}).replace(/\s*г\.?$/,"");
+  const tw=s.n.trim().split(/\s+/),title=tw.length>1?`${esc(tw.slice(0,-1).join(" "))} <em>${esc(tw[tw.length-1])}</em>`:`<em>${esc(s.n)}</em>`;
+  const prem=me&&me.prem,premBtn=prem?`<button class="tp-btn tp-prem on" type="button" data-tpprem>${tpi("crown")}Премиум активен</button>`
+    :me?`<button class="tp-btn tp-prem" type="button" data-tpprem>${tpi("crown")}Открыть премиум <b>${fmt(p.price)} ₽</b></button>`:`<button class="tp-btn tp-prem" type="button" data-login>${tpi("crown")}Войти через Steam</button>`;
+  const xpRow=me?`<div class="tp-xp"><div class="tp-rank">${lv}</div><div class="tp-track"><div class="tp-line"><span>Уровень ${lv} <span class="tp-mut">/ ${p.levels}</span></span><span>${max?"Все уровни пройдены":`${fmt(me.into)} <span class="tp-mut">/ ${fmt(p.xpLevel)} XP</span>`}</span></div><div class="tp-rail"><i style="width:${pct}%"></i></div><div class="tp-line sm"><span>${max?"Финал сезона":`До уровня ${lv+1}`}</span><span class="tp-lime">${max?"":fmt(p.xpLevel-me.into)+" XP"}</span></div></div></div>${psBoosts(me)}`
+    :`<div class="tp-xp"><div class="tp-rank">0</div><div class="tp-track"><div class="tp-line"><span>Войди, чтобы качать пропуск</span></div><div class="tp-rail"><i style="width:0"></i></div><div class="tp-line sm"><span>${p.levels} уровней · две ветки наград</span></div></div></div>`;
+  const chs=Array.from({length:nCh},(_,i)=>{const n=i+1,from=i*10+1,to=Math.min(p.levels,n*10);
+    const rd=me?Array.from({length:to-from+1},(_,k)=>pzSt(from+k,me)).filter(x=>x.fr||x.pr).length:0;
+    return`<button class="tp-ch" type="button" data-pzch="${n}" aria-pressed="${n===c}" style="--bg:url(img/pass/ch${n}.webp?v=1)"><small>Глава ${String(n).padStart(2,"0")}${rd?`<em>+${rd}</em>`:""}</small>${lv>=to?tpi("check"):""}<strong>${esc(PZ_CH[i]||"")}</strong><span class="tp-bars">${Array.from({length:to-from+1},(_,k)=>`<i class="${lv>=from+k?"y":""}"></i>`).join("")}</span></button>`}).join("");
+  const lvls=PZ_PT.map((_,i)=>c0+i+1).filter(l=>l<=p.levels);
+  const nodes=lvls.map((l,i)=>{const st=pzSt(l,me),rdy=st.fr||st.pr,got=st.r&&!rdy,fl=(p.rewards.free[l-1]||[])[0],a=fl?ppInfo(fl):null;
+    const cls=`${rdy?" ready":got?" got":""}${l===L?" sel":""}${l===lv?" cur":""}`;
+    if(TP_GRID)return`<button class="tp-cell${cls}" type="button" data-pzlv="${l}" aria-pressed="${l===L}"><span class="${st.r?"tp-lime":""}">${got?"✓ ":""}Ур. ${l}</span>${a?tpArt(fl,a):""}<span>${a?esc(a.n):""}</span></button>`;
+    return`<button class="tp-pin${cls}" type="button" data-pzlv="${l}" aria-pressed="${l===L}" aria-label="Уровень ${l}${a?", "+esc(a.n):""}" style="left:${PZ_PT[i][0]}%;top:${PZ_PT[i][1]}%">${l}${got?tpi("check"):rdy?tpi("gift"):""}</button>`}).join("");
+  const r=tpRoute(lvls.filter(l=>l<=lv).length);
+  const trail=!TP_GRID&&r?`<svg class="tp-trail" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="${r}"/><path class="gl" pathLength="100" d="${r}"/></svg>`:"";
+  const head=`<div class="tp-mh"><div><h2>${esc(PZ_CH[c-1]||"")}</h2><small>Уровни ${c0+1} – ${Math.min(p.levels,c0+10)}</small></div><div class="tp-sw"><button type="button" data-tpview="map" aria-pressed="${!TP_GRID}">${tpi("map")}Карта</button><button type="button" data-tpview="grid" aria-pressed="${TP_GRID}">${tpi("list")}Список</button></div></div>`;
+  const field=TP_GRID?`<div class="tp-grid">${nodes}</div>${head}`
+    :`<div class="tp-map" style="--back:url(img/pass/ch${c}.webp?v=1)"><div class="tp-ter" style="background-image:url(img/pass/ch${c}.webp?v=1)">${trail}${nodes}</div></div>${me?`<div class="tp-leg"><i></i>Твой уровень · ${lv}</div><button class="tp-btn tp-here" type="button" data-tphere>${tpi("target")}К себе</button>`:""}${head}`;
+  const ls=pzSt(L,me),need=pzNeed(L,me,p);
+  const sub=!me?"Войди, чтобы забирать награды":need?`ещё ${fmt(need)} XP до награды`:ls.fr||ls.pr?"Награда доступна":ls.r&&!prem&&!ls.fd?"":"Награды получены";
+  const card=tr=>{const list=(tr==="p"?p.rewards.prem:p.rewards.free)[L-1]||[];if(!list.length)return"";const a=ppInfo(list[0]),done=tr==="p"?ls.pd:ls.fd,lock=tr==="p"&&!prem;
+    return`<div class="tp-rw${tr==="p"?" paid":""}" style="--rc:${a.rc}"><div class="tp-tag ${tr==="p"?"gold":"tp-lime"}">${tpi(done?"check":tr==="p"?"crown":"gift")}${tr==="p"?"Премиум":"Бесплатно"}${lock?tpi("lock"):""}</div><strong>${esc(a.n)}</strong><div class="tp-sub">${done?"Получено":esc(a.k)}${list.length>1?`<br>+ ${esc(ppInfo(list[1]).n)}`:""}</div><div class="tp-art">${tpArt(list[0],a)}</div></div>`};
+  const both=ls.fr&&ls.pr,act=ls.fr||ls.pr?`<button class="tp-btn tp-acc" type="button" data-tpclaim="${L}">${tpi("gift")}${both?"Забрать обе награды":"Забрать награду"}</button>`
+    :me?`<button class="tp-btn" type="button" data-tphere>${tpi("target")}К моему уровню</button>`:`<button class="tp-btn tp-acc" type="button" data-login>Войти через Steam</button>`;
+  const more=me&&me.unclaimed?`<button class="tp-plain" type="button" id="psAll">Забрать всё · ${me.unclaimed}</button>`:`<button class="tp-plain" type="button" data-tpinfo>Как получать опыт?</button>`;
+  box.innerHTML=`<div class="tpw">
+  <section class="tp-hero"><div class="tp-hc"><div class="tp-season"><span class="tp-over">Сезон ${sn}</span><span class="tp-time">${tpi("clock")}До ${esc(endD)}</span></div>
+    <h1>${title}</h1>${xpRow}</div>${premBtn}</section>
+  <div class="tp-chs" id="tpChs" aria-label="Главы пропуска">${chs}</div>
+  <div class="tp-ws"><section class="tp-panel tp-field">${field}</section>
+    <aside class="tp-panel tp-det" aria-live="polite"><div class="tp-line"><div><h2>Уровень ${L}</h2><div class="tp-sub ${ls.r?"tp-lime":"tp-mut"}">${sub}</div></div><div class="tp-row"><button class="tp-arrow" type="button" data-pzlv="${L-1}" aria-label="Предыдущий уровень" ${L<=1?"disabled":""}>${tpi("left")}</button><button class="tp-arrow" type="button" data-pzlv="${L+1}" aria-label="Следующий уровень" ${L>=p.levels?"disabled":""}>${tpi("right")}</button></div></div>
+      ${card("f")}${card("p")}<div class="tp-act">${act}${more}</div></aside></div>
+  <section class="tp-panel tp-xpi"><button type="button" data-tpinfo>Как получать опыт? ${tpi("info")}</button><span><b>+${p.xp.kill}</b>Убийство</span><span><b>+${p.xp.hs}</b>Хедшот</span><span><b>+${p.xp.roundWin}</b>Победа в раунде</span><span><b>+${p.xp.minute}</b>Минута игры</span><span><b>+${p.xpQuest.easy}–${p.xpQuest.week}</b>Задания</span>${me?`<span>Сегодня <b>${fmt(me.today)} / ${fmt(p.dayCap)} XP</b></span>`:""}</section></div>`;
+  const st=$("tpChs");if(st&&st.scrollWidth>st.clientWidth){const t=st.children[c-1];if(t&&(scroll||!st.dataset.k)){st.scrollLeft=t.offsetLeft-st.offsetLeft-st.clientWidth/2+t.clientWidth/2;st.dataset.k=1}}}
+// клики пропуска: уровень, глава, вид, «к себе», забрать уровень, премиум, опыт
+document.addEventListener("click",async e=>{const t=e.target.closest("[data-tpview],[data-tphere],[data-tpclaim],[data-tpprem],[data-tpinfo],#tpBuy");if(!t||t.disabled)return;
+  if(t.dataset.tpview){TP_GRID=t.dataset.tpview==="grid";drawPass();return}
+  if(t.dataset.tpinfo!=null){tpInfo();return}
+  if(t.dataset.tphere!=null){const me=PS&&PS.me,lv=Math.max(1,Math.min(PS.levels,me?me.lv:1));PZ_SEL=lv;PZ_C=Math.ceil(lv/10);drawPass(true);return}
+  if(t.dataset.tpclaim){if(!needLogin())return;const l=+t.dataset.tpclaim,s=pzSt(l,PS.me);t.disabled=true;
+    if(s.fr&&s.pr){try{const r=await api("/api/pass/claim",{track:"f",lv:l});const g=r.got||[];await psClaim({track:"p",lv:l},null,g)}catch(err){toast(err.message);t.disabled=false}return}
+    psClaim({track:s.fr?"f":"p",lv:l},t);return}
+  if(t.dataset.tpprem!=null){const p=PS,on=p.me&&p.me.prem,top=pzTop(p);
+    tpModal(on?"Премиум активен":"Премиум-пропуск",`${top?`<img class="tp-gift" src="img/models/${esc(top.v)}.webp?v=3" alt="">`:""}<p>Вторая ветка наград на всех ${p.levels} уровнях, включая уже пройденные${top?`. Среди наград — «${esc(top.n)}»`:""}.</p>${on?`<button class="tp-btn tp-acc" type="button" data-tpclose>Понятно</button>`:`<p>Цена — ${fmt(p.price)} ₽ с баланса сайта.</p><button class="tp-btn tp-prem" type="button" id="tpBuy">${tpi("crown")}Купить за ${fmt(p.price)} ₽</button>`}`);return}
+  if(t.id==="tpBuy"){if(!needLogin())return;if(ME.balance<PS.price){toast(`Не хватает ${fmt(PS.price-ME.balance)} ₽ — пополни баланс`);return}if(!armed(t,`Точно купить за ${fmt(PS.price)} ₽?`))return;t.disabled=true;
+    try{const r=await api("/api/pass/buy",{});ME.balance=r.balance;PS=r.pass;srvPurchasesSet(r.purchases);drawChip();psNav();drawPass();$("tpModal").close();toast("Премиум-пропуск активен — забери премиум-награды")}catch(err){toast(err.message);t.disabled=false}}});
+
 document.addEventListener("click",e=>{const t=e.target.closest("[data-pzlv],[data-pzch]");if(!t||!$("v-pass")||!$("v-pass").contains(t))return;
-  if(t.dataset.pzlv){PZ_SEL=+t.dataset.pzlv;const k=$("psTrack")?$("psTrack").scrollLeft:0;drawPass();if($("psTrack"))$("psTrack").scrollLeft=k;if(innerWidth<=1180){const n=document.querySelector(".pz-nx");if(n)n.scrollIntoView({behavior:"smooth",block:"nearest"})}return}
+  if(t.dataset.pzlv){PZ_SEL=+t.dataset.pzlv;const k=$("psTrack")?$("psTrack").scrollLeft:0;drawPass();if($("psTrack"))$("psTrack").scrollLeft=k;if(innerWidth<=900&&t.classList.contains("tp-pin")||t.classList.contains("tp-cell")){const n=document.querySelector(".tp-det");if(n&&n.getBoundingClientRect().bottom>innerHeight)n.scrollIntoView({behavior:"smooth",block:"nearest"})}return}
   const n=+t.dataset.pzch;PZ_C=n;const me=PS&&PS.me,lv=me?me.lv:0,from=(n-1)*10+1,to=Math.min(PS.levels,n*10);
   let sel=0;for(let l=from;l<=Math.min(to,lv);l++){const s=pzSt(l,me);if(s.fr||s.pr){sel=l;break}}PZ_SEL=sel||Math.min(to,Math.max(from,lv+1));drawPass(true)});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-psnav]");if(!b)return;const tr=$("psTrack");if(tr)tr.scrollBy({left:+b.dataset.psnav*tr.clientWidth*0.8,behavior:"smooth"})});
-async function psClaim(body,btn){if(!needLogin())return;if(btn)btn.disabled=true;
+async function psClaim(body,btn,pre){if(!needLogin())return;if(btn)btn.disabled=true;
   try{const r=await api("/api/pass/claim",body);const keep=$("psTrack")?$("psTrack").scrollLeft:0;PS=r.pass;if(r.freeCases)FREEC=r.freeCases;if(r.user){ME.tk=r.user.tk;ME.balance=r.user.balance}INV=srvItems(r.items);invSave();srvCosSet(r.cos);if(r.statuses){srvVipsSet(r.statuses);vipRedraw()}drawChip();psNav();drawPass();if($("psTrack"))$("psTrack").scrollLeft=keep;
-    toast(r.got.length?"Получено: "+r.got.map(g=>g.txt).join(", "):"Нечего забирать")}
+    const got=[...(pre||[]),...r.got];toast(got.length?"Получено: "+got.map(g=>g.txt).join(", "):"Нечего забирать")}
   catch(e){toast(e.message);if(btn)btn.disabled=false}}
 document.addEventListener("click",async e=>{const t=e.target.closest("[data-psclaim],#psAll,#psBuy");if(!t||!$("v-pass").contains(t)||t.disabled)return;
   if(t.id==="psAll"){psClaim({all:true},t);return}

@@ -25,7 +25,9 @@ for (let n = 1; n <= 5; n++) {
   assert.ok(bg.length > 30000 && bg.toString("ascii", 8, 12) === "WEBP", `Pass chapter ${n} background must be a real WebP`);
 }
 assert.match(html, /img\/pass\/ch\$\{c\}\.webp/, "Pass must use the chapter background");
-assert.match(html, /class="pz-scroll" id="psTrack"/, "Pass must render the chapter map");
+assert.match(html, /class="tp-map"/, "Pass must render the chapter map");
+assert.match(html, /img\/pass\/hero\.webp/, "Pass hero art");
+assert.ok(fs.statSync(path.join(__dirname, "../../img/pass/hero.webp")).size > 50000, "Pass hero image missing");
 assert.match(html, /data-pzlv=/, "Map pedestals must be selectable");
 assert.match(html, /data-psclaim=/, "Rewards must stay claimable");
 assert.match(html, /@media\(max-width:620px\)/, "Pass must define phone layout rules");
