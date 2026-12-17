@@ -8208,9 +8208,9 @@ function tpModal(title,html){let d=$("tpModal");if(!d){d=document.createElement(
     d.addEventListener("click",e=>{if(e.target===d||e.target.closest("[data-tpclose]"))d.close()})}
   d.innerHTML=`<div class="tp-dh"><h2>${title}</h2><button class="tp-arrow" type="button" data-tpclose aria-label="Закрыть">${tpi("close")}</button></div>${html}`;d.showModal()}
 function tpInfo(){const p=PS;if(!p)return;
-  tpModal("Опыт сезона",`<p>На уровень нужно ${fmt(p.xpLevel)} XP. За игру в сутки — до ${fmt(p.dayCap)} XP${p.me?`, сегодня набрано ${fmt(p.me.today)}`:""}. Лимит обновляется в полночь по Москве.</p>
+  tpModal("Опыт сезона",`<p>На уровень нужно ${fmt(p.xpLevel)} XP. Лимита опыта в сутки нет.</p>
   <p>Убийство +${p.xp.kill}, бот +${p.xp.killBot}, хедшот ещё +${p.xp.hs}, помощь +${p.xp.assist}. Установка бомбы +${p.xp.plant}, обезвреживание +${p.xp.defuse}, победа в раунде +${p.xp.roundWin}, минута игры +${p.xp.minute} XP.</p>
-  <p>Задания идут сверх лимита: ${p.xpQuest.easy}, ${p.xpQuest.medium} или ${p.xpQuest.hard} XP за сложность, за все задания дня ещё ${p.xpQuest.all}, за неделю ${p.xpQuest.week} XP.</p>`)}
+  <p>Задания: ${p.xpQuest.easy}, ${p.xpQuest.medium} или ${p.xpQuest.hard} XP за сложность, за все задания дня ещё ${p.xpQuest.all}, за неделю ${p.xpQuest.week} XP.</p>`)}
 function drawPass(scroll){const box=$("psBody");if(!box)return;if(!PS&&SRV&&SRV.pass)PS=SRV.pass;const p=PS;
   if(!SRV||!p){box.innerHTML=`<div class="page-head"><h1>Боевой пропуск</h1><p>Сезонный пропуск работает на сайте с игровым сервером.</p></div>`;return}
   if(!p.season){box.innerHTML=`<div class="page-head"><h1>Боевой пропуск</h1><p>${p.next?`Следующий сезон «${esc(p.next.n)}» начнётся ${new Date(p.next.from).toLocaleDateString("ru-RU")}.`:"Сезон закончился. Новый скоро."}</p></div>`;return}
@@ -8242,7 +8242,7 @@ function drawPass(scroll){const box=$("psBody");if(!box)return;if(!PS&&SRV&&SRV.
     return`<div class="tp-rw${tr==="p"?" paid":""}" style="--rc:${a.rc}"><div class="tp-tag ${tr==="p"?"gold":"tp-lime"}">${tpi(done?"check":tr==="p"?"crown":"gift")}${tr==="p"?"Премиум":"Бесплатно"}${lock?tpi("lock"):""}</div><strong>${esc(a.n)}</strong><div class="tp-sub">${done?"Получено":esc(a.k)}${list.length>1?`<br>+ ${esc(ppInfo(list[1]).n)}`:""}</div><div class="tp-art">${tpArt(list[0],a)}</div></div>`};
   const both=ls.fr&&ls.pr,act=ls.fr||ls.pr?`<button class="tp-btn tp-acc" type="button" data-tpclaim="${L}">${tpi("gift")}${both?"Забрать обе награды":"Забрать награду"}</button>`
     :me?`<button class="tp-btn" type="button" data-tphere>${tpi("target")}К моему уровню</button>`:`<button class="tp-btn tp-acc" type="button" data-login>Войти через Steam</button>`;
-  const more=me&&me.unclaimed?`<button class="tp-plain" type="button" id="psAll">Забрать всё · ${me.unclaimed}</button>`:`<button class="tp-plain" type="button" data-tpinfo>Как получать опыт?</button>`;
+  const more=me&&me.unclaimed?`<button class="tp-plain" type="button" id="psAll">Забрать всё · ${me.unclaimed}</button>`:"";
   box.innerHTML=`<div class="tpw">
   <section class="tp-hero"><div class="tp-hc"><div class="tp-season"><span class="tp-over">Сезон ${sn}</span><span class="tp-time">${tpi("clock")}До ${esc(endD)}</span></div>
     <h1>${title}</h1>${xpRow}</div>${premBtn}</section>
@@ -8250,7 +8250,7 @@ function drawPass(scroll){const box=$("psBody");if(!box)return;if(!PS&&SRV&&SRV.
   <div class="tp-ws"><section class="tp-panel tp-field">${field}</section>
     <aside class="tp-panel tp-det" aria-live="polite"><div class="tp-line"><div><h2>Уровень ${L}</h2><div class="tp-sub ${ls.r?"tp-lime":"tp-mut"}">${sub}</div></div><div class="tp-row"><button class="tp-arrow" type="button" data-pzlv="${L-1}" aria-label="Предыдущий уровень" ${L<=1?"disabled":""}>${tpi("left")}</button><button class="tp-arrow" type="button" data-pzlv="${L+1}" aria-label="Следующий уровень" ${L>=p.levels?"disabled":""}>${tpi("right")}</button></div></div>
       ${card("f")}${card("p")}<div class="tp-act">${act}${more}</div></aside></div>
-  <section class="tp-panel tp-xpi"><button type="button" data-tpinfo>Как получать опыт? ${tpi("info")}</button><span><b>+${p.xp.kill}</b>Убийство</span><span><b>+${p.xp.hs}</b>Хедшот</span><span><b>+${p.xp.roundWin}</b>Победа в раунде</span><span><b>+${p.xp.minute}</b>Минута игры</span><span><b>+${p.xpQuest.easy}–${p.xpQuest.week}</b>Задания</span>${me?`<span>Сегодня <b>${fmt(me.today)} / ${fmt(p.dayCap)} XP</b></span>`:""}</section></div>`;
+  <section class="tp-panel tp-xpi"><span><b>+${p.xp.kill}</b>Убийство</span><span><b>+${p.xp.hs}</b>Хедшот</span><span><b>+${p.xp.roundWin}</b>Победа в раунде</span><span><b>+${p.xp.minute}</b>Минута игры</span><span><b>+${p.xpQuest.easy}–${p.xpQuest.week}</b>Задания</span><span><b>${fmt(p.xpLevel)}</b>XP на уровень</span></section></div>`;
   const st=$("tpChs");if(st&&st.scrollWidth>st.clientWidth){const t=st.children[c-1];if(t&&(scroll||!st.dataset.k)){st.scrollLeft=t.offsetLeft-st.offsetLeft-st.clientWidth/2+t.clientWidth/2;st.dataset.k=1}}}
 // клики пропуска: уровень, глава, вид, «к себе», забрать уровень, премиум, опыт
 document.addEventListener("click",async e=>{const t=e.target.closest("[data-tpview],[data-tphere],[data-tpclaim],[data-tpprem],[data-tpinfo],#tpBuy");if(!t||t.disabled)return;
