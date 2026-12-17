@@ -1685,3 +1685,228 @@
 	font-size: 26px;
 	color: #f5c451;
 }
+
+/* =====================================================================================================
+   МЕНЮ 12.2026 (макет TASHER-Game.html): поверх старых правил — рамка, шапка-бренд, вкладки с иконками,
+   крупные карточки с картинками справа, переключатели, особые раунды с фото, подвал с клавишами, объявление.
+   Картинки (PNG) лежат в tools/menu/models: art_* (вкладка «Игра»), fx_* («Настройки»), sp_* (особые раунды), coin_t.
+   ===================================================================================================== */
+.tm-dialog
+{
+	width: 1440px;
+	padding: 34px 40px 0px 40px;
+	background-color: gradient( linear, 0% 0%, 100% 100%, from( #0b100efc ), color-stop( 0.52, #101212f7 ), to( #0b0e0dfb ) );
+	border: 1px solid #ffffff32;
+	border-radius: 26px;
+	box-shadow: #00000088 0px 35px 100px 0px;
+}
+
+/* шапка: бренд слева, привилегия и крестик справа; в разделах (TmSub) — «Назад» и заголовок раздела */
+.tm-head { height: 56px; margin-bottom: 0px; }
+.tm-brand { width: fill-parent-flow( 1.0 ); flow-children: right; vertical-align: center; }
+.TmSub .tm-brand { visibility: collapse; }
+.tm-slash { vertical-align: center; margin-right: 10px; font-family: 'Stratum2 Black Italic', Stratum2; font-size: 30px; letter-spacing: -3px; color: #b9ef59; }
+.tm-logo { vertical-align: center; font-family: 'Stratum2 Black Italic', Stratum2; font-size: 34px; color: #ffffff; }
+.tm-crumb { vertical-align: center; margin-left: 24px; padding: 4px 0px 4px 24px; border-left: 1px solid #ffffff30; font-size: 14px; font-weight: bold; letter-spacing: 3px; color: #b3baaf; }
+.tm-head-l { visibility: collapse; }
+.TmSub .tm-head-l { visibility: visible; }
+.tm-kicker { font-size: 13px; letter-spacing: 3px; }
+.tm-title { font-size: 40px; margin-top: 0px; }
+.tm-head-r { flow-children: right; margin-right: 16px; }
+.tm-id-ic { width: 30px; height: 30px; vertical-align: center; margin-right: 10px; background-image: url( "s2r://panorama/images/custom_game/tasher_menu/crown.vsvg" ); background-size: 100% 100%; wash-color: #ffd178; }
+.TmSub .tm-id-ic { visibility: collapse; }
+.tm-side-v { vertical-align: center; font-size: 25px; color: #ffd178; }
+.tm-side-k { vertical-align: center; margin-left: 10px; font-size: 16px; letter-spacing: 0px; text-transform: none; color: #cbd1ca; }
+.tm-close { width: 50px; height: 50px; }
+.tm-close-ic { width: 22px; height: 22px; horizontal-align: center; vertical-align: center; background-image: url( "s2r://panorama/images/custom_game/tasher_menu/close.vsvg" ); background-size: 100% 100%; wash-color: #e8ebe4; }
+.tm-back { height: 50px; padding: 0px 18px 0px 14px; background-color: #ffffff0c; border: 1px solid #ffffff20; }
+.tm-back Label { color: #ffffff; }
+.tm-back-ic { wash-color: #ffffff; }
+
+/* вкладки: плашка с сегментами, у каждой иконка (класс ti-<имя> на кнопке) */
+.tm-tabs { margin: 28px 0px 0px 0px; padding: 6px; background-color: #040606a8; border: 1px solid #ffffff14; border-radius: 16px; }
+.tm-tab { height: 58px; margin-right: 6px; border-radius: 11px; }
+.tm-tab-in { horizontal-align: center; vertical-align: center; flow-children: right; }
+.tm-tab-ic { width: 24px; height: 24px; vertical-align: center; margin-right: 12px; background-size: 100% 100%; wash-color: #b6bcb5; }
+.tm-tab Label { font-family: Stratum2; font-weight: bold; font-size: 20px; color: #b6bcb5; }
+.tm-tab:hover Label { color: #ffffff; }
+.tm-tab:hover .tm-tab-ic { wash-color: #ffffff; }
+.tm-tab.TmActive { background-color: #b9ef59; box-shadow: #bbff4f1a 0px 3px 18px 0px; }
+.tm-tab.TmActive Label { color: #0e1608; }
+.tm-tab.TmActive .tm-tab-ic { wash-color: #0e1608; }
+.ti-crown .tm-tab-ic { background-image: url( "s2r://panorama/images/custom_game/tasher_menu/crown.vsvg" ); }
+.ti-sliders .tm-tab-ic { background-image: url( "s2r://panorama/images/custom_game/tasher_menu/sliders.vsvg" ); }
+.ti-pad .tm-tab-ic { background-image: url( "s2r://panorama/images/custom_game/tasher_menu/pad.vsvg" ); }
+.ti-info .tm-tab-ic { background-image: url( "s2r://panorama/images/custom_game/tasher_menu/info.vsvg" ); }
+.tm-cats { margin: 0px 0px 16px 0px; }
+.tm-cats .tm-tab { height: 44px; }
+
+/* заголовок раздела: крупно название вкладки, под ним пояснение; справа — «Особые раунды» или счётчик настроек */
+.tm-sec { width: 100%; flow-children: right; margin: 26px 0px 22px 0px; }
+.tm-sec-l { width: fill-parent-flow( 1.0 ); flow-children: down; vertical-align: center; }
+.tm-h1 { font-family: 'Stratum2 Black Italic', Stratum2; font-size: 46px; text-transform: uppercase; color: #ffffff; }
+.tm-section { horizontal-align: left; margin: 4px 0px 0px 0px; font-size: 17px; color: #b6bcb5; }
+.tm-spec { height: 50px; vertical-align: center; padding: 0px 18px; flow-children: right; border: 1px solid #b9ef594a; border-radius: 12px; background-color: #b9ef5910; transition-property: background-color; transition-duration: 0.14s; }
+.tm-spec:hover { sound: "UIPanorama.generic_button_rollover"; background-color: #b9ef5924; }
+.tm-spec:active { sound: "UIPanorama.submenu_select"; }
+.tm-spec.TmHidden { visibility: collapse; }
+.tm-spec Label { vertical-align: center; margin: 0px 10px; font-size: 18px; font-weight: bold; color: #b9ef59; }
+.tm-spec-ic, .tm-spec-go { width: 20px; height: 20px; vertical-align: center; background-size: 100% 100%; wash-color: #b9ef59; }
+.tm-spec-ic { background-image: url( "s2r://panorama/images/custom_game/tasher_menu/bolt.vsvg" ); }
+.tm-spec-go { background-image: url( "s2r://panorama/images/custom_game/tasher_menu/open.vsvg" ); }
+.tm-cnt { vertical-align: center; flow-children: right; }
+.tm-cnt.TmHidden { visibility: collapse; }
+.tm-cnt-bar { width: 130px; height: 7px; vertical-align: center; margin: 0px 14px 0px 0px; }
+.tm-cnt-l { vertical-align: center; font-size: 17px; font-weight: bold; color: #d1d6d2; }
+
+/* карточки: 3 в ряд, картинка справа сверху, текст слева, внизу — действие и «открыть» */
+.tm-grid { width: 1362px; }
+.tm-grid.TmCols1 { width: 454px; }
+.tm-grid.TmCols2 { width: 908px; }
+.tm-card
+{
+	width: 442px;
+	height: 204px;
+	margin: 0px 6px 14px 6px;
+	padding: 0px;
+	flow-children: none;
+	background-color: gradient( linear, 0% 0%, 100% 100%, from( #1d221e ), to( #131816 ) );
+	border: 1px solid #ffffff1c;
+	border-radius: 17px;
+	transform: translateY( 0px );
+	transition-property: background-color, border, transform;
+	transition-duration: 0.2s;
+}
+.tm-card:hover { border-color: #ccf389; background-color: gradient( linear, 0% 0%, 100% 100%, from( #222820 ), to( #161b18 ) ); transform: translateY( -3px ); }
+.tm-card.TmOn { border-color: #ffffff1c; background-color: gradient( linear, 0% 0%, 100% 100%, from( #1d221e ), to( #131816 ) ); }
+.tm-card.TmOff { background-color: #171a1a; }
+.tm-art { visibility: collapse; width: 176px; height: 176px; horizontal-align: right; vertical-align: top; margin: 8px 8px 0px 0px; background-size: 100% 100%; transition-property: transform, opacity; transition-duration: 0.3s; }
+.tm-card:hover .tm-art { transform: scale3d( 1.07, 1.07, 1 ); }
+.tm-card.TmOff .tm-art { opacity: 0.45; }
+.tm-card-in { width: 100%; height: 100%; padding: 24px 24px 22px 24px; flow-children: down; }
+.tm-card-top { height: 30px; margin-bottom: 14px; }
+.tm-ic { width: 30px; height: 30px; }
+.tm-card-name { width: 330px; font-size: 27px; color: #ffffff; text-overflow: shrink; white-space: nowrap; }
+.tm-card-desc { width: 270px; height: 44px; margin-top: 6px; font-size: 16px; color: #bdc3be; }
+.tm-card-act { width: 100%; height: 36px; margin-top: 12px; flow-children: right; background-color: #00000000; border-radius: 0px; }
+.tm-card-act Label { width: fill-parent-flow( 1.0 ); horizontal-align: left; vertical-align: center; font-size: 17px; font-weight: bold; color: #b9ef59; }
+.tm-card:hover .tm-card-act { background-color: #00000000; }
+.tm-open { width: 36px; height: 36px; vertical-align: center; background-color: #0b0e0cc9; border: 1px solid #ffffff40; border-radius: 10px; transition-property: background-color; transition-duration: 0.2s; }
+.tm-open-ic { width: 18px; height: 18px; horizontal-align: center; vertical-align: center; background-image: url( "s2r://panorama/images/custom_game/tasher_menu/open.vsvg" ); background-size: 100% 100%; wash-color: #ffffff; }
+.tm-card:hover .tm-open { background-color: #b9ef59; }
+.tm-card:hover .tm-open-ic { wash-color: #111111; }
+.tm-card.TmLocked { background-color: #151713; }
+.tm-card.TmLocked .tm-card-act Label { color: #7d847a; }
+.tm-card.TmLocked .tm-open-ic { background-image: url( "s2r://panorama/images/custom_game/tasher_menu/lock.vsvg" ); wash-color: #7d847a; }
+.tm-card.TmLocked:hover .tm-open { background-color: #0b0e0cc9; }
+
+/* переключатель (настройки): дорожка + кружок, рядом «Включено / Выключено»; у таких карточек нет кнопки внизу */
+.tm-cb { horizontal-align: left; vertical-align: center; width: 52px; height: 28px; border: 0px; border-radius: 14px; background-color: #444a48; }
+.tm-cb-ic { width: 20px; height: 20px; horizontal-align: left; margin-left: 4px; background-image: none; background-color: #bbc0bf; border-radius: 10px; opacity: 1; transform: translate3d( 0px, 0px, 0px ); transition-property: transform, background-color; transition-duration: 0.22s; }
+.TmOn .tm-cb { background-color: #b9ef59; border-color: #b9ef59; }
+.TmOn .tm-cb-ic { background-color: #101609; transform: translate3d( 24px, 0px, 0px ); }
+.tm-cb-l { visibility: collapse; vertical-align: center; margin-left: 12px; font-size: 15px; font-weight: bold; color: #abb0af; }
+.tm-card.TmOn .tm-cb-l, .tm-card.TmOff .tm-cb-l { visibility: visible; }
+.tm-card.TmOn .tm-cb-l { color: #b9ef59; }
+.tm-card.TmOn .tm-ic, .tm-card.TmOff .tm-ic, .tm-card.TmOn .tm-card-act, .tm-card.TmOff .tm-card-act { visibility: collapse; }
+.tm-card.TmOn .tm-card-desc, .tm-card.TmOff .tm-card-desc { margin-top: 6px; }
+.tm-card.TmOn .tm-card-name, .tm-card.TmOff .tm-card-name { margin-top: 30px; }
+
+/* картинки карточек по иконке (класс ic-<имя> на карточке): «Игра» и «Настройки» */
+.ic-trophy .tm-art, .ic-target .tm-art, .ic-gun .tm-art, .ic-model .tm-art, .ic-coin .tm-art, .ic-star .tm-art,
+.ic-tracer .tm-art, .ic-gren .tm-art, .ic-dmg .tm-art, .ic-boom .tm-art, .ic-note .tm-art, .ic-trail .tm-art { visibility: visible; }
+.ic-trophy .tm-ic, .ic-target .tm-ic, .ic-gun .tm-ic, .ic-model .tm-ic, .ic-coin .tm-ic, .ic-star .tm-ic,
+.ic-tracer .tm-ic, .ic-gren .tm-ic, .ic-dmg .tm-ic, .ic-boom .tm-ic, .ic-note .tm-ic, .ic-trail .tm-ic { visibility: collapse; }
+.ic-trophy .tm-art { background-image: url( "s2r://panorama/images/custom_game/tasher_menu/models/art_top_png.vtex" ); }
+.ic-target .tm-art { background-image: url( "s2r://panorama/images/custom_game/tasher_menu/models/art_quests_png.vtex" ); }
+.ic-gun .tm-art { background-image: url( "s2r://panorama/images/custom_game/tasher_menu/models/art_skins_png.vtex" ); }
+.ic-model .tm-art { background-image: url( "s2r://panorama/images/custom_game/tasher_menu/models/art_models_png.vtex" ); }
+.ic-coin .tm-art { background-image: url( "s2r://panorama/images/custom_game/tasher_menu/models/art_coins_png.vtex" ); }
+.ic-star .tm-art { background-image: url( "s2r://panorama/images/custom_game/tasher_menu/models/art_pass_png.vtex" ); }
+.ic-tracer .tm-art { background-image: url( "s2r://panorama/images/custom_game/tasher_menu/models/fx_tracer_png.vtex" ); }
+.ic-gren .tm-art { background-image: url( "s2r://panorama/images/custom_game/tasher_menu/models/fx_gren_png.vtex" ); }
+.ic-dmg .tm-art { background-image: url( "s2r://panorama/images/custom_game/tasher_menu/models/fx_dmg_png.vtex" ); }
+.ic-boom .tm-art { background-image: url( "s2r://panorama/images/custom_game/tasher_menu/models/fx_boom_png.vtex" ); }
+.ic-note .tm-art { background-image: url( "s2r://panorama/images/custom_game/tasher_menu/models/fx_note_png.vtex" ); }
+.ic-trail .tm-art { background-image: url( "s2r://panorama/images/custom_game/tasher_menu/models/fx_trail_png.vtex" ); }
+
+/* особые раунды: 6 больших карточек с фото, номер в углу, выбранная — лаймовая рамка и галочка */
+.TmSpecial .tm-sk-grid { width: 1362px; }
+.TmSpecial .tm-sk { width: 442px; height: 258px; margin: 0px 6px 14px 6px; padding: 0px; flow-children: none; background-color: #0e1113; border: 1px solid #ffffff1a; border-radius: 17px; }
+.TmSpecial .tm-sk.TmOn { border: 2px solid #b9ef59; background-color: #0e1113; }
+.TmSpecial .tm-sk-pic { width: 100%; height: 100%; border-radius: 16px; }
+.TmSpecial .tm-sk-pic:hover { background-color: #00000000; }
+.TmSpecial .tm-sk-img { width: 330px; height: 330px; horizontal-align: right; vertical-align: center; margin-right: -24px; background-image: none; background-size: 100% 100%; wash-color: #ffffff00; transition-property: transform; transition-duration: 0.45s; }
+.TmSpecial .tm-sk:hover .tm-sk-img { transform: scale3d( 1.06, 1.06, 1 ); }
+.tm-sk-shade { visibility: collapse; }
+.TmSpecial .tm-sk-shade { visibility: visible; width: 100%; height: 100%; background-color: gradient( linear, 0% 100%, 0% 0%, from( #080b0dfc ), color-stop( 0.25, #090b0ecc ), to( #00000000 ) ); }
+.tm-sk-no { visibility: collapse; }
+.TmSpecial .tm-sk-no { visibility: visible; width: 36px; height: 36px; margin: 20px 0px 0px 21px; padding-top: 8px; text-align: center; font-size: 14px; font-weight: bold; color: #eeeeee; background-color: #080d0fc2; border: 1px solid #ffffff38; border-radius: 9px; }
+.TmSpecial .tm-sk.TmOn .tm-sk-no { visibility: collapse; }
+.TmSpecial .tm-sk-pic .tm-cb { visibility: collapse; }
+.TmSpecial .tm-sk.TmOn .tm-sk-pic .tm-cb { visibility: visible; width: 36px; height: 36px; margin: 20px 0px 0px 21px; border-radius: 9px; background-color: #b9ef59; }
+.TmSpecial .tm-sk.TmOn .tm-cb-ic { width: 22px; height: 22px; horizontal-align: center; vertical-align: center; margin-left: 0px; border-radius: 0px; background-color: #00000000; background-image: url( "s2r://panorama/images/custom_game/tasher_menu/check.vsvg" ); wash-color: #101608; transform: translate3d( 0px, 0px, 0px ); }
+.TmSpecial .tm-sk-n { width: 400px; vertical-align: bottom; margin: 0px 0px 54px 23px; font-size: 30px; color: #ffffff; }
+.TmSpecial .tm-sk-w { width: 400px; height: 26px; vertical-align: bottom; margin: 0px 0px 24px 23px; font-size: 17px; color: #dee2e5; text-overflow: shrink; white-space: nowrap; }
+.TmSpecial .spm-wh .tm-sk-img { background-image: url( "s2r://panorama/images/custom_game/tasher_menu/models/sp_wh_png.vtex" ); }
+.TmSpecial .spm-aim .tm-sk-img { background-image: url( "s2r://panorama/images/custom_game/tasher_menu/models/sp_aim_png.vtex" ); }
+.TmSpecial .spm-web .tm-sk-img { background-image: url( "s2r://panorama/images/custom_game/tasher_menu/models/sp_web_png.vtex" ); }
+.TmSpecial .spm-radar .tm-sk-img { background-image: url( "s2r://panorama/images/custom_game/tasher_menu/models/sp_radar_png.vtex" ); }
+.TmSpecial .spm-tp .tm-sk-img { background-image: url( "s2r://panorama/images/custom_game/tasher_menu/models/sp_tp_png.vtex" ); }
+.TmSpecial .spm-flash .tm-sk-img { background-image: url( "s2r://panorama/images/custom_game/tasher_menu/models/sp_flash_png.vtex" ); }
+
+/* подвал: подсказка с иконкой слева, кнопки особых раундов, клавиши справа */
+.tm-foot { height: 84px; margin-top: 12px; padding-top: 0px; border-top: 1px solid #ffffff19; }
+.tm-tip { width: fill-parent-flow( 1.0 ); vertical-align: center; flow-children: right; }
+.tm-tip-ic { width: 22px; height: 22px; vertical-align: center; margin-right: 10px; background-image: url( "s2r://panorama/images/custom_game/tasher_menu/info.vsvg" ); background-size: 100% 100%; wash-color: #b9ef59; }
+.tm-status { width: fill-parent-flow( 1.0 ); font-size: 17px; font-weight: normal; color: #c1c6c2; }
+.tm-keys { vertical-align: center; flow-children: right; margin-left: 20px; }
+.TmSkins .tm-keys { visibility: collapse; }
+.tm-key-ic { width: 20px; height: 20px; vertical-align: center; margin-right: 8px; background-image: url( "s2r://panorama/images/custom_game/tasher_menu/mouse.vsvg" ); background-size: 100% 100%; wash-color: #c1c6c2; }
+.tm-key-t { vertical-align: center; margin-right: 12px; font-size: 16px; color: #c1c6c2; }
+.tm-key { vertical-align: center; margin-right: 10px; padding: 4px 9px; font-size: 15px; font-weight: bold; color: #ffffff; background-color: #ffffff0c; border: 1px solid #ffffff25; border-radius: 6px; }
+.tm-spb { visibility: collapse; }
+.TmSpecial .tm-spb { visibility: visible; }
+.TmSpecial .tm-pager { visibility: collapse; }
+.tm-fbtn { height: 52px; vertical-align: center; margin-left: 12px; padding: 0px 20px; flow-children: right; background-color: #ffffff0c; border: 1px solid #ffffff20; border-radius: 12px; transition-property: background-color; transition-duration: 0.14s; }
+.tm-fbtn:hover { sound: "UIPanorama.generic_button_rollover"; background-color: #ffffff1c; }
+.tm-fbtn:active { sound: "UIPanorama.submenu_select"; }
+.tm-fbtn Label { vertical-align: center; font-size: 17px; font-weight: bold; color: #ffffff; }
+.tm-fbtn-ic { width: 20px; height: 20px; vertical-align: center; margin-right: 10px; background-size: 100% 100%; wash-color: #ffffff; }
+.tm-ic-play { background-image: url( "s2r://panorama/images/custom_game/tasher_menu/play.vsvg" ); }
+.tm-ic-bolt { background-image: url( "s2r://panorama/images/custom_game/tasher_menu/bolt.vsvg" ); }
+/* «Заказать раунд» активна, когда режим выбран (TmSpSel на диалоге) */
+.tm-fgo { opacity: 0.45; }
+.TmSpSel .tm-fgo { opacity: 1; background-color: #b9ef59; border-color: #b9ef59; }
+.TmSpSel .tm-fgo Label { color: #0e1608; }
+.TmSpSel .tm-fgo .tm-fbtn-ic { wash-color: #0e1608; }
+.TmSpSel .tm-fgo:hover { background-color: #c9f777; }
+
+/* ---------- объявление особого раунда (новое): фото режима, «ОСОБЫЙ РАУНД», название, описание, монета и +N, полоска времени ---------- */
+.ts-card { width: 972px; height: 156px; margin-top: 94px; padding: 0px; flow-children: none; background-color: gradient( linear, 0% 0%, 100% 100%, from( #131916 ), color-stop( 0.75, #0a0f0cf7 ), to( #161812fa ) ); border: 1px solid #ffffff52; border-radius: 20px; box-shadow: #110d0380 0px 18px 50px 0px; }
+.ts-root.TmHidden .ts-card { opacity: 0; transform: translateY( -60px ); }
+.ts-row { width: 100%; height: 100%; flow-children: right; }
+.ts-art { width: 254px; height: 100%; flow-children: none; overflow: clip; border-radius: 20px 0px 0px 20px; }
+.ts-pic { width: 254px; height: 254px; margin-top: -50px; background-size: 100% 100%; }
+.ts-fade { width: 100%; height: 100%; background-color: gradient( linear, 0% 0%, 100% 0%, from( #00000000 ), color-stop( 0.45, #00000000 ), to( #0c110ef7 ) ); }
+.si-wh .ts-pic { background-image: url( "s2r://panorama/images/custom_game/tasher_menu/models/sp_wh_png.vtex" ); }
+.si-aim .ts-pic { background-image: url( "s2r://panorama/images/custom_game/tasher_menu/models/sp_aim_png.vtex" ); }
+.si-web .ts-pic { background-image: url( "s2r://panorama/images/custom_game/tasher_menu/models/sp_web_png.vtex" ); }
+.si-radar .ts-pic { background-image: url( "s2r://panorama/images/custom_game/tasher_menu/models/sp_radar_png.vtex" ); }
+.si-tp .ts-pic { background-image: url( "s2r://panorama/images/custom_game/tasher_menu/models/sp_tp_png.vtex" ); }
+.si-flash .ts-pic { background-image: url( "s2r://panorama/images/custom_game/tasher_menu/models/sp_flash_png.vtex" ); }
+.ts-body { margin-left: -26px; }
+.ts-kickrow { flow-children: right; }
+.ts-slash { vertical-align: center; margin-right: 8px; font-family: 'Stratum2 Black Italic', Stratum2; font-size: 16px; letter-spacing: -2px; color: #b9ef59; }
+.ts-kick { vertical-align: center; font-size: 14px; letter-spacing: 3px; color: #b9ef59; }
+.ts-name { margin-top: 4px; font-size: 40px; }
+.ts-hint { margin-top: 4px; font-size: 18px; color: #d2d7d3; }
+.ts-prize { height: 88px; vertical-align: center; margin: 0px 30px 0px 0px; padding: 0px 0px 0px 24px; flow-children: right; background-color: #00000000; border-radius: 0px; border-left: 1px solid #ffffff26; }
+.ts-coin { width: 70px; height: 70px; vertical-align: center; margin-right: 6px; background-image: url( "s2r://panorama/images/custom_game/tasher_menu/models/coin_t_png.vtex" ); background-size: 100% 100%; wash-color: #ffffff00; transform: rotateZ( -12deg ); }
+.ts-pz { vertical-align: center; flow-children: down; }
+.ts-for { horizontal-align: left; font-size: 15px; font-weight: bold; color: #e6d7b3; }
+.ts-tk { horizontal-align: left; margin-top: 0px; font-family: 'Stratum2 Black Italic', Stratum2; font-size: 38px; color: #ffd178; }
+/* полоска времени: при показе сжимается за время показа (6 с) */
+.ts-bar { width: 100%; height: 4px; vertical-align: bottom; horizontal-align: left; background-color: gradient( linear, 0% 0%, 100% 0%, from( #b9ef59 ), to( #d5ff93 ) ); transform-origin: 0% 50%; transform: scale3d( 0, 1, 1 ); transition-property: transform; transition-duration: 6s; transition-timing-function: linear; }
+.ts-root.TmHidden .ts-bar { transform: scale3d( 1, 1, 1 ); transition-duration: 0s; }
+.ic-bolt .tm-ic { background-image: url( "s2r://panorama/images/custom_game/tasher_menu/bolt.vsvg" ); }

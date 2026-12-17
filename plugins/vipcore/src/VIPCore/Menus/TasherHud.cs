@@ -18,13 +18,14 @@ namespace VIPCore.Menus;
 
 public class TasherHud(string title, BasePlugin plugin) : IMenu
 {
+    internal BasePlugin Plugin => plugin;
     public const string LayoutPath = "panorama/layout/custom_game/tasher_menu.xml";
     private const string Dialog = "tm_dialog";
     private const int TabSlots = 5, CardSlots = 12, IdleClose = 120, SkinSlots = 10, WheelSlots = 8, WheelIdle = 30;
     // иконки карточек (SVG в аддоне): Meta.Icon — одно из этих имён, на карточку ставится класс ic-<имя>
     private static readonly string[] IconKeys =
         ["cash", "regen", "vamp", "plus", "crown", "cart", "tracer", "gren", "dmg", "model", "boom", "note", "rank", "trophy", "coin", "target", "star", "gun", "fall", "flash", "bhop", "web",
-         "shield", "syringe", "speed", "trail", "tag", "respawn", "kit", "heart"];
+         "shield", "syringe", "speed", "trail", "tag", "respawn", "kit", "heart", "bolt"];
     // категории панели скинов: подпись и категория предмета на сайте (null — все)
     private static readonly (string Label, string? Cat)[] SkinCats =
         [("Все", null), ("Ножи", "knife"), ("Перчатки", "gloves"), ("Винтовки", "rifle"), ("Снайперские", "sniper"), ("Пистолеты", "pistol"), ("ПП", "smg"), ("Тяжёлое", "heavy")];
@@ -40,7 +41,7 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
         public List<TasherSite.Skin>? Items;
         public string Error = "";
         public bool Loading = true, Busy;
-        public int Cat, Page, Gen;
+        public int Cat, Page, Gen, Sel = -1; // Sel — выбранный режим особого раунда (заказ — кнопкой «Заказать раунд»)
         public List<TasherSite.Skin> Shown => Items == null ? new() : !Models && !Special && SkinCats[Cat].Cat is { } c ? Items.Where(x => x.Cat == c).ToList() : Items;
         public int Pages => Math.Max(1, (Shown.Count + SkinSlots - 1) / SkinSlots);
     }
@@ -67,10 +68,10 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
     private sealed class Fam
     {
         public readonly int[] SkW = Enumerable.Repeat(-1, SkinSlots).ToArray(), SkK = Enumerable.Repeat(-1, SkinSlots).ToArray(), SkR = Enumerable.Repeat(-1, SkinSlots).ToArray();
-        public readonly int[] PrQ = [-1, -1, -1], PrW = [-1, -1, -1], PrS = [-1];
+        public readonly int[] PrQ = [-1, -1, -1], PrW = [-1, -1, -1], PrS = [-1], PrCnt = [-1];
         // строковые семейства: иконка карточки / строки памятки (ic-…), портрет модели (mdl-…)
         public readonly string[] CdIc = new string[CardSlots], PkIc = new string[PerkSlots], SkMdl = new string[SkinSlots], StIc = new string[1];
-        public readonly string[] WhImg = new string[WheelSlots];
+        public readonly string[] WhImg = new string[WheelSlots], SkSp = new string[SkinSlots], TabIc = new string[TabSlots];
     }
     private static readonly Dictionary<int, Fam> Fams = new();
 
@@ -121,6 +122,10 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
     public string SideKey { get; set; } = "";
     public string SideValue { get; set; } = "";
     public string Kicker { get; set; } = "TASHER / МЕНЮ СЕРВЕРА";
+    /// <summary>Кнопка «Особые раунды» в заголовке вкладки «Игра» (у кого есть заказ особого раунда).</summary>
+    public bool SpecialButton { get; set; }
+    // иконка вкладки по названию (класс ti-<имя> на кнопке вкладки)
+    private static string TabIcon(string name) => name switch { "Привилегия" => "crown", "Настройки" => "sliders", "Игра" => "pad", _ => "info" };
     /// <summary>Строка под вкладками для каждой вкладки (по названию).</summary>
     public Dictionary<string, string> Notes { get; } = new();
 
@@ -291,8 +296,15 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
         SetVar(ent, p, st, "sidek", m.SideKey);
         SetVar(ent, p, st, "sidev", m.SideValue);
         SetVar(ent, p, st, "section", m._tabs.Count > 0 ? m.Notes.GetValueOrDefault(m._tabs[Math.Clamp(st.Tab, 0, m._tabs.Count - 1)], "") : "");
-        SetVar(ent, p, st, "status", st.Status);
-        SetVar(ent, p, st, "hint", "Мышь — выбор · X или R — закрыть");
+        var tabName = m._tabs.Count > 0 ? m._tabs[Math.Clamp(st.Tab, 0, m._tabs.Count - 1)] : "";
+        SetVar(ent, p, st, "status", st.Status.Length > 0 ? st.Status : tabName switch
+        {
+            "Игра" => "Нажми на карточку, чтобы открыть раздел",
+            "Настройки" => "Другие эффекты доступны на сайте tashercs.ru",
+            _ => "",
+        });
+        SetClass(ent, p, st, Dialog, "TmSpSel", false);
+        SetClass(ent, p, st, "tm_spec", "TmHidden", !(tabName == "Игра" && m.SpecialButton));
 
         for (var t = 0; t < TabSlots; t++)
         {
@@ -300,6 +312,7 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
             SetClass(ent, p, st, $"tm_tab{t}", "TmHidden", !shown);
             if (!shown) continue;
             SetVar(ent, p, st, $"tab{t}", m._tabs[t]);
+            SwapS(ent, p, st, $"tm_tab{t}", "ti-", st.F.TabIc, t, TabIcon(m._tabs[t]));
             SetClass(ent, p, st, $"tm_tab{t}", "TmActive", t == st.Tab);
         }
 
@@ -318,6 +331,20 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
         // сетка по центру: ширина — по числу колонок (до трёх)
         SetClass(ent, p, st, "tm_grid", "TmCols1", items.Count == 1);
         SetClass(ent, p, st, "tm_grid", "TmCols2", items.Count == 2);
+        // счётчик «Включено N из M» справа от заголовка — если на вкладке есть переключатели (настройки)
+        int nOn = 0, nTog = 0;
+        foreach (var ix in items)
+        {
+            var (_, s0) = Split(m.MenuOptions[ix].Text);
+            if (m.MenuOptions[ix].Disabled) continue;
+            if (s0 is "ВКЛ" or "ON") { nOn++; nTog++; } else if (s0 is "ВЫКЛ" or "OFF") nTog++;
+        }
+        SetClass(ent, p, st, "tm_cnt", "TmHidden", nTog == 0);
+        if (nTog > 0)
+        {
+            SetVar(ent, p, st, "secr", $"Включено {nOn} из {nTog}");
+            Swap(ent, p, st, "tm_cnt", "pr", st.F.PrCnt, 0, (int)Math.Round(nOn * 20.0 / nTog) * 5);
+        }
         for (var i = 0; i < CardSlots; i++)
         {
             var id = $"tm_c{i}";
@@ -331,7 +358,7 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
             var buy = !locked && state is "КУПИТЬ";
             SetVar(ent, p, st, $"c{i}n", name);
             SetVar(ent, p, st, $"c{i}d", meta.Desc);
-            SetVar(ent, p, st, $"c{i}a", locked ? (meta.Foot.Length > 0 ? meta.Foot : "Недоступно") : on ? "Выключить" : off ? "Включить" : buy ? "Купить на сайте" : meta.Action.Length > 0 ? meta.Action : "Открыть");
+            SetVar(ent, p, st, $"c{i}a", locked ? (meta.Foot.Length > 0 ? meta.Foot : "Недоступно") : on ? "Включено" : off ? "Выключено" : buy ? "Купить на сайте" : meta.Action.Length > 0 ? meta.Action : "Открыть");
             SwapS(ent, p, st, id, "ic-", st.F.CdIc, i, meta.Icon);
             SetClass(ent, p, st, id, "TmHidden", false);
             SetClass(ent, p, st, id, "TmOn", on);
@@ -442,7 +469,7 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
         var d = v.Data;
         SetVar(ent, p, st, "kicker", "TASHER · Меню · Игра");
         SetVar(ent, p, st, "title", v.Pass ? "Боевой пропуск" : "Мой баланс");
-        SetVar(ent, p, st, "sidek", v.Pass ? "Уровень" : "Привилегия");
+        SetVar(ent, p, st, "sidek", v.Pass ? "уровень" : "привилегия");
         var ps = d?.Pass;
         SetVar(ent, p, st, "sidev", d == null ? "…" : v.Pass ? (ps != null ? $"{ps.Level} / {ps.Max}" : "—") : (d.Tier.Length > 0 ? d.Tier : "нет"));
         var empty = d == null ? (v.Loading ? "Загружаю…" : v.Error) : v.Pass && ps == null ? "Сейчас сезон боевого пропуска не идёт" : "";
@@ -498,7 +525,7 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
         var d = v.Data;
         SetVar(ent, p, st, "kicker", "TASHER · Меню · Игра");
         SetVar(ent, p, st, "title", "Топ-10 игроков");
-        SetVar(ent, p, st, "sidek", "Твоё место");
+        SetVar(ent, p, st, "sidek", "твоё место");
         SetVar(ent, p, st, "sidev", d?.Me is { } me0 ? $"#{me0.Place}" : "—");
         SetClass(ent, p, st, "tm_tp0", "TmActive", !v.All);
         SetClass(ent, p, st, "tm_tp1", "TmActive", v.All);
@@ -549,7 +576,7 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
         var d = v.Data;
         SetVar(ent, p, st, "kicker", "TASHER · Меню · Игра");
         SetVar(ent, p, st, "title", "Задания дня");
-        SetVar(ent, p, st, "sidek", "Выполнено");
+        SetVar(ent, p, st, "sidek", "выполнено");
         SetVar(ent, p, st, "sidev", d == null ? "…" : $"{d.List.Count(q => q.Done)} / {d.List.Count}");
         var empty = d == null ? (v.Loading ? "Загружаю задания…" : v.Error) : d.List.Count == 0 ? "Задания появятся через минуту" : "";
         SetVar(ent, p, st, "skempty", empty);
@@ -637,9 +664,10 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
 
     private static void RenderSkins(CCSCustomHudLayout ent, CCSPlayerController p, State st, SkinView v)
     {
-        SetVar(ent, p, st, "kicker", "TASHER · Меню · Игра");
-        SetVar(ent, p, st, "title", v.Special ? "Особый раунд" : v.Models ? "Мои модели" : "Мои скины");
-        SetVar(ent, p, st, "sidek", v.Special ? "Режимов" : v.Models ? "Доступно" : "В инвентаре");
+        SetVar(ent, p, st, "kicker", "TASHER / ИГРА");
+        SetVar(ent, p, st, "title", v.Special ? "Особые раунды" : v.Models ? "Мои модели" : "Мои скины");
+        SetClass(ent, p, st, Dialog, "TmSpSel", v.Special && v.Sel >= 0);
+        SetVar(ent, p, st, "sidek", v.Special ? "режимов" : v.Models ? "доступно" : "в инвентаре");
         SetVar(ent, p, st, "sidev", v.Items == null ? "…" : v.Items.Count.ToString());
         for (var k = 0; k < SkinCats.Length; k++)
         {
@@ -671,6 +699,8 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
             SetClass(ent, p, st, id, "TmOn", sk.OnT || sk.OnCt);
             Swap(ent, p, st, id, "r", st.F.SkR, i, Math.Clamp(sk.Rarity, 0, 6));
             SwapS(ent, p, st, id, "mdl-", st.F.SkMdl, i, v.Models && System.Text.RegularExpressions.Regex.IsMatch(sk.Key, "^[a-z0-9_]{1,16}$") ? sk.Key : "");
+            SwapS(ent, p, st, id, "spm-", st.F.SkSp, i, v.Special && System.Text.RegularExpressions.Regex.IsMatch(sk.Id ?? "", "^[a-z0-9_]{1,16}$") ? sk.Id! : "");
+            if (v.Special) { SetVar(ent, p, st, $"s{i}no", (n + 1).ToString("00")); SetClass(ent, p, st, id, "TmOn", n == v.Sel || (v.Sel < 0 && sk.OnT)); }
             Swap(ent, p, st, id, "w", st.F.SkW, i, sk.Img is { Length: 2 } ? sk.Img[0] : -1);
             Swap(ent, p, st, id, "k", st.F.SkK, i, sk.Img is { Length: 2 } ? sk.Img[1] : -1);
             SetClass(ent, p, st, $"tm_s{i}t", "TmOn", sk.OnT);
@@ -689,11 +719,9 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
         var sk = shown[n];
         if (v.Special)
         {
-            var req = Cap(SpecialRequestCap);
-            var err = req == null ? "Особые раунды сейчас недоступны" : req(p, sk.Id);
-            foreach (var x in v.Items) x.OnT = false;
-            if (err.Length == 0) sk.OnT = true;
-            st.Status = err.Length > 0 ? err : $"Заказано: «{sk.Name}» — начнётся со следующего раунда";
+            // клик по карточке только выбирает режим; заказ — кнопкой «Заказать раунд», объявление — «Посмотреть объявление»
+            v.Sel = n;
+            st.Status = $"Выбрано: «{sk.Name}» — нажми «Заказать раунд»";
             Render(ent, p, st);
             return;
         }
@@ -776,10 +804,32 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
             }
             if (buttonId == "tm_prev" && v.Page > 0) { v.Page--; Render(ent, player, st); return; }
             if (buttonId == "tm_next" && v.Page < v.Pages - 1) { v.Page++; Render(ent, player, st); return; }
+            if (v.Special && buttonId is "tm_sp_go" or "tm_sp_ann")
+            {
+                var shownSp = v.Shown;
+                if (v.Sel < 0 || v.Sel >= shownSp.Count) { st.Status = "Сначала выбери режим"; Render(ent, player, st); return; }
+                var sk = shownSp[v.Sel];
+                if (buttonId == "tm_sp_ann")
+                {
+                    // показать объявление себе: меню закрываем, карточка — как в начале особого раунда
+                    var (kind, nm, hint) = (sk.Id ?? "", sk.Name, sk.Weapon);
+                    Close(player);
+                    ShowSpecial(m.Plugin, player, kind, nm, hint, LastSpecialTk);
+                    return;
+                }
+                var req = Cap(SpecialRequestCap);
+                var err = req == null ? "Особые раунды сейчас недоступны" : req(player, sk.Id);
+                foreach (var x in v.Items!) x.OnT = false;
+                if (err.Length == 0) { sk.OnT = true; v.Sel = -1; }
+                st.Status = err.Length > 0 ? err : $"Заказано: «{sk.Name}» — начнётся со следующего раунда";
+                Render(ent, player, st);
+                return;
+            }
             if (buttonId.StartsWith("tm_s") && buttonId.Length >= 6 && int.TryParse(buttonId[4..^1], out var si))
                 SkinClick(ent, player, st, v, si, buttonId[^1..]);
             return;
         }
+        if (buttonId == "tm_spec") { if (m.SpecialButton) OpenPanel(player, "special"); return; }
         if (buttonId.StartsWith("tm_tab") && int.TryParse(buttonId[6..], out var t))
         {
             if (t < m._tabs.Count && t != st.Tab) { st.Tab = t; st.Status = ""; Render(ent, player, st); }
@@ -823,6 +873,8 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
     private const string SpecialPanel = "tm_special";
     private static readonly string[] SpecialIcons = ["wh", "aim", "web", "radar", "tp", "flash"];
     private static readonly Dictionary<int, int> SpecialVer = new();
+    // награда за победу в особом раунде — из последнего настоящего объявления (TasherStyle, SpecialWinTk); до первого — 50, как в конфиге
+    private static int LastSpecialTk = 50;
     public static readonly PluginCapability<Func<CCSPlayerController, string, string, string, int, bool>> SpecialCardCap = new("tasher:special_card");
 
     public static bool ShowSpecial(BasePlugin plugin, CCSPlayerController p, string kind, string name, string hint, int tk, float seconds = 6f)
@@ -835,7 +887,8 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
         {
             ent.SetDialogVariableString(SpecialPanel, "ts_name", name);
             ent.SetDialogVariableString(SpecialPanel, "ts_hint", hint);
-            ent.SetDialogVariableString(SpecialPanel, "ts_tk", "+" + tk);
+            ent.SetDialogVariableString(SpecialPanel, "ts_tk", "+" + tk); // без «ТК»: рядом картинка монеты
+            if (tk > 0) LastSpecialTk = tk;
             foreach (var k in SpecialIcons) ent.SetHasClass(SpecialPanel, "si-" + k, k == kind);
             ent.SetHasClass(SpecialPanel, "TmHidden", false);
         }
