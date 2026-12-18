@@ -6728,6 +6728,7 @@ button.u3-pc{cursor:pointer}
 .cx-hero::before{inset:-1px;background:linear-gradient(90deg,#071006bb,transparent 54%),url(img/case/scene/daily.webp?v=1) 64% 50%/cover no-repeat;animation:none}
 .cx-hero::after{display:none}
 #cxHero h2{text-transform:uppercase}
+#cxHero[hidden]{display:none!important}
 @media (max-width:1050px){.cx-hero::before{background-position:center,58% center}}
 @media (max-width:740px){.cx-hero{display:flex;align-items:flex-end;padding:18px 16px;min-height:clamp(314px,70vw,400px)}
 .cx-hero::before{background:linear-gradient(0deg,#071006 0 25%,transparent 56%),url(img/case/scene/daily.webp?v=1) 86% -36px/auto 84% no-repeat}
@@ -6868,6 +6869,33 @@ button.u3-pc{cursor:pointer}
 .u3-box .u3-prize .skw>img{filter:drop-shadow(0 16px 12px rgba(0,0,0,.6)) drop-shadow(0 0 22px color-mix(in srgb,var(--rc) 40%,transparent))}
 .u3-box .u3-prize.bad{filter:grayscale(.9);opacity:.7}
 @media (max-width:500px){.u3-box .u3-prize{height:180px}.u3-box .u3-prize .skw{height:130px}}
+/* результат открытия кейса */
+.czr{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;min-height:clamp(375px,31vw,485px);padding:26px 16px;border:1px solid rgba(255,255,255,.1);border-radius:20px;background:#070908;text-align:center}
+.czr::before{content:"";position:absolute;inset:-30px;z-index:-2;background:linear-gradient(rgba(4,5,7,.75),rgba(7,9,7,.92)),var(--bg) center/cover;filter:blur(10px)}
+.czr::after{content:"";position:absolute;left:50%;top:44%;z-index:-1;width:900px;height:900px;margin:-450px 0 0 -450px;background:repeating-conic-gradient(color-mix(in srgb,var(--c) 22%,transparent) 0deg 5deg,transparent 5deg 15deg);-webkit-mask-image:radial-gradient(circle,#000 0,transparent 55%);mask-image:radial-gradient(circle,#000 0,transparent 55%);animation:czrSpin 40s linear infinite;opacity:.8}
+@keyframes czrSpin{to{transform:rotate(360deg)}}
+.czr-k{display:flex;align-items:center;gap:10px;font:850 13px Montserrat,sans-serif;letter-spacing:.11em;text-transform:uppercase;color:#b5e853}
+.czr-k svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.czr-items{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;width:100%}
+.czr-it{display:flex;flex-direction:column;align-items:center;min-width:0;animation:czrIn .6s cubic-bezier(.23,1,.32,1) var(--d) both}
+@keyframes czrIn{from{opacity:0;transform:translateY(14px) scale(.9)}}
+.czr-pic{display:grid;place-items:center;width:min(420px,80vw);height:clamp(170px,17vw,240px)}
+.czr-pic .skw{width:100%;height:100%}.czr-pic .skw>svg{width:100%;height:100%}
+.czr-pic .skw>img{filter:drop-shadow(0 18px 14px rgba(0,0,0,.6)) drop-shadow(0 0 26px color-mix(in srgb,var(--rc) 35%,transparent))}
+.czr-it small{margin-top:10px;font:600 15px Montserrat,sans-serif;color:#e4e7df}
+.czr-it b{margin-top:4px;font:900 italic clamp(28px,3vw,44px)/1.05 Montserrat,sans-serif;letter-spacing:-.04em;color:color-mix(in srgb,var(--rc) 75%,#fff)}
+.czr-it>span{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font:800 15px Montserrat,sans-serif;color:#fff}
+.czr-it>span .tki{width:18px;height:18px;margin:0}
+.czr-it .sp-t{margin-top:6px;font-style:normal;font-size:12px;color:#ffd178}
+.czr-items:not(.n1) .czr-it{width:calc((100% - 56px)/5);min-width:150px}
+.czr-items:not(.n1) .czr-pic{width:100%;height:120px}
+.czr-items:not(.n1) .czr-it b{font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.czr-items:not(.n1) .czr-it small{font-size:12px}
+.czr-acts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.czr-acts button{height:46px}
+.czr-acts .tki{width:18px;height:18px;margin:0 0 0 4px}
+.czr-acts svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:640px){.czr{gap:16px;padding:20px 10px}.czr-items:not(.n1) .czr-it{width:calc(50% - 7px);min-width:0}.czr-acts{flex-direction:column;width:100%}.czr-acts button{width:100%}}
 </style>
 </head>
 <body>
@@ -7228,7 +7256,7 @@ button.u3-pc{cursor:pointer}
       <h1 class="sr-only">Кейсы</h1>
       <div class="note sk-gate" id="skGate">Ты не вошёл. Кейсы можно посмотреть, а чтобы открывать их и собирать инвентарь, войди через Steam. <button class="ghost" data-login>Войти</button></div>
       <section class="cx-rules"><i><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></i><div><strong>Скины только для игры на серверах TASHER</strong><p><b>Вывод в Steam недоступен.</b> Скины нельзя продать или обменять на деньги. Ненужные скины можно продать сайту за TasherCoins.</p></div></section>
-      <section class="cx-hero" id="cxHero"></section>
+      <section class="cx-hero" id="cxHero" hidden></section>
       <div class="cx-cat"><h2>Каталог кейсов <small id="cxN"></small></h2><div class="cx-tools"><label class="cx-search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="cxQ" type="search" placeholder="Поиск кейса" aria-label="Поиск кейса" autocomplete="off"></label><label class="cx-sort"><svg viewBox="0 0 24 24"><path d="M4 7h16M7 12h10M10 17h4"/></svg><select id="cxSort" aria-label="Сортировка"><option value="">По умолчанию</option><option value="a">Сначала дешевле</option><option value="d">Сначала дороже</option></select></label></div></div>
       <div class="cx-chips" id="cxF" role="group" aria-label="Разделы кейсов"></div>
       <section id="csCases"><div class="cx-grid" id="csGrid"></div></section>
@@ -8602,7 +8630,7 @@ function drawCases(){cxHero();
   const F=[["all","Все",CXI.grid],...(psN?[["ps","Из пропуска",CXI.pass,psN]]:[]),["tasher","TASHER"],["chance","На шанс"],["color","По цвету"],["prem","Звания"],["luxe","Люкс"],["fav","Избранное",CXI.star,CXFAV.size]];
   if(cxF==="ps"&&!psN)cxF="all";
   $("cxF").innerHTML=F.map(([k,t,ic,n])=>`<button class="cx-chip" data-f="${k}" aria-pressed="${cxF===k}">${ic||""}${t}${n!=null?`<span>${n}</span>`:""}</button>`).join("");
-  let l=CASES.map((c,i)=>[c,i]).filter(([c])=>c.k!=="daily").filter(([c])=>cxF==="all"||(cxF==="ps"?freeN(c)>0:cxF==="fav"?CXFAV.has(c.k):c.sec===cxF)).filter(([c])=>!q||c.n.toLowerCase().includes(q));
+  let l=CASES.map((c,i)=>[c,i]).filter(([c])=>cxF==="all"||(cxF==="ps"?freeN(c)>0:cxF==="fav"?CXFAV.has(c.k):c.sec===cxF)).filter(([c])=>!q||c.n.toLowerCase().includes(q));
   if(srt)l.sort((x,y)=>srt==="a"?x[0].p-y[0].p:y[0].p-x[0].p);
   $("cxN").textContent=l.length;
   $("csGrid").innerHTML=l.map(([c,i])=>{const free=!c.p,used=free&&csDay===mskDay(),fn=freeN(c),fav=CXFAV.has(c.k);
@@ -8698,8 +8726,10 @@ function drawCasePage(){const c=CASES[CZ];if(!c)return;const free=!c.p,used=free
   $("czBack").onclick=()=>{czCancel();csTab="cases";go("skins")};$("czBody").querySelectorAll("[data-czp]").forEach(b=>b.onclick=()=>{if(czState==="spin")return;openCasePage((CZ+ +b.dataset.czp+CASES.length)%CASES.length);scrollTo({top:0})});czBind()}
 function czTopHTML(c,free,used){
   if(czState==="spin")return`<div class="cz-stage n${czN}">${Array.from({length:czN},()=>`<div class="st cs-st"><div class="st-row"></div><span class="st-mk"></span></div>`).join("")}</div><div class="cz-skip"><button class="ghost" id="czSkip" type="button">Пропустить<svg viewBox="0 0 24 24"><path d="M5 5l8 7-8 7zM13 5l8 7-8 7z"/></svg></button></div>`;
-  if(czState==="res"){const wins=csCur.wins,n=wins.length;return`<div class="cs-big n${n}">${wins.map((it,k)=>{const w=invW(it),sk=invSk(it);return`<div class="cs-bw" style="--rc:${RC[it.r]};--d:${k*90}ms"><span class="pic">${art(w,sk,it.wear)}</span><b>${itPre(it)}${w.n}</b><span class="nm">${sk[0]}</span>${it.sp?`<span class="sp-t">✦ ${SP[it.sp].n}</span>`:""}<span class="val">${fmt(itDust(it))}${TKI}</span></div>`}).join("")}</div>
-    <div class="cz-acts"><button class="ghost" id="czSell">Продать ${n>1?"всё ":""}сайту · +${fmt(csCur.wins.reduce((s,it)=>s+itSell(it),0))}${TKI}</button><button class="steam" id="czTake">Забрать</button></div>`}
+  if(czState==="res"){const wins=csCur.wins,n=wins.length,sum=wins.reduce((s,it)=>s+itSell(it),0),best=wins.reduce((a,b)=>b.r>a.r?b:a,wins[0]),again=c.p&&!csCur.ps&&ME.tk>=c.p*n;
+    return`<div class="czr" style="--c:${RC[best.r]};--bg:url(img/case/card/${c.k}.webp?v=1)"><span class="czr-k"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v10l-8 4-8-4V7zM4 7l8 4 8-4M12 11v10"/></svg>Добавлено в инвентарь</span>
+    <div class="czr-items n${n}">${wins.map((it,k)=>{const w=invW(it),sk=invSk(it);return`<div class="czr-it" style="--rc:${RC[it.r]};--d:${k*90}ms"><div class="czr-pic">${art(w,sk,it.wear)}</div><small>${itPre(it)}${w.n}</small><b>${sk[0]==="Vanilla"?"Обычный":sk[0]}</b>${it.sp?`<em class="sp-t">✦ ${SP[it.sp].n}</em>`:""}<span>${fmt(itDust(it))}${TKI}</span></div>`}).join("")}</div>
+    <div class="czr-acts"><button class="cx-ghost" id="czTake" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>К кейсу</button>${again?`<button class="cx-btn" id="czAgain" type="button">Ещё ×${n} за ${fmt(c.p*n)}${TKI}</button>`:""}<button class="cx-ghost" id="czSell" type="button">Продать за ${fmt(sum)}${TKI}</button></div></div>`}
   const sc=c.k==="croyal"?"royal":c.sec==="chance"?"chance":({luxe:"luxe",color:"color",prem:"prem"})[c.sec]||"tasher",sn=c.k==="croyal"?"Королевская коллекция":(CSEC.find(x=>x[0]===c.sec)||[,""])[1];
   return`<div class="cx-det v5" style="--c:${c.k==="daily"?"#ffad55":c.c};--bg:url(img/case/card/${c.k}.webp?v=1)"><div class="cx-disp"><i class="cx-scene" role="img" aria-label="${esc(c.n)}"></i></div><div class="cx-setup"><span class="cx-eb2">${sn}</span><h2>${c.n}</h2><p>${c.sec==="color"?"Скины в одной цветовой гамме":(c.d||"").replace("Люкс · ножи и перчатки","Ножи и перчатки")}</p>
     ${free?"":`<div class="cx-qty" id="czX" role="group" aria-label="Сколько открыть">${[1,2,3,4,5].map(n=>`<button data-n="${n}" aria-pressed="${n===czN}">×${n}</button>`).join("")}</div>`}
@@ -8708,7 +8738,8 @@ function czTopHTML(c,free,used){
 function czRenderTop(){const c=CASES[CZ],free=!c.p,used=free&&csDay===mskDay();$("czTop").innerHTML=czTopHTML(c,free,used);czBind()}
 function czBind(){{const f=$("czFastB");if(f)f.onclick=()=>{czFast=!czFast;try{localStorage.setItem("czFast",czFast?"1":"0")}catch(e){}f.setAttribute("aria-checked",czFast)};const k=$("czSkip");if(k)k.onclick=czSkip}const x=$("czX");if(x)x.onclick=e=>{const b=e.target.closest("[data-n]");if(!b)return;czN=+b.dataset.n;czRenderTop()};
   const g=$("czGo");if(g)g.onclick=()=>czOpen(false);const gp=$("czPs");if(gp)gp.onclick=()=>czOpen(true);const a=$("czSell");if(a)a.onclick=()=>{const l=csCur.wins.filter(w=>INV.some(x=>x.id===w.id)),n=l.length,sum=dust(l);czState="idle";czRenderTop();drawInv();toast(`Продано сайту ${n} ${plural(n,"предмет","предмета","предметов")}: +${fmt(sum)} ${tcw(sum)}`)};
-  const t=$("czTake");if(t)t.onclick=()=>{const n=csCur.wins.length;czState="idle";czRenderTop();toast(n>1?"Скины добавлены в инвентарь":"Скин добавлен в инвентарь")}}
+  const t=$("czTake");if(t)t.onclick=()=>{czState="idle";czRenderTop()};
+  const ag=$("czAgain");if(ag)ag.onclick=()=>{czN=csCur.wins.length;czState="idle";czRenderTop();czOpen(false)}}
 // звук открытия кейса (Web Audio, тихо)
 const SND={get on(){return SET.caseSound!==false},ctx:null,last:0};
 function sndCtx(){if(!SND.on)return null;try{if(!SND.ctx)SND.ctx=new(window.AudioContext||window.webkitAudioContext)();if(SND.ctx.state==="suspended")SND.ctx.resume();return SND.ctx}catch(e){return null}}
