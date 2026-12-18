@@ -6600,6 +6600,104 @@ button.u3-pc{cursor:pointer}
 .u3-prize .skw{width:76%;height:150px;transform:rotate(-8deg);animation:u3In .55s ease-out}
 .u3-prize .skw>img{filter:drop-shadow(0 10px 8px rgba(0,0,0,.6))}
 .u3-tag .up-stt.sv{background:#2a2410;color:#ffd54a!important}
+/* джекпот v2: хранилище */
+.j2-demo{display:inline-grid;place-items:center;height:28px;padding:0 10px;border-radius:7px;background:rgba(181,232,83,.12);color:#b5e853;font:800 10px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.j2-snd:not(.on){position:relative;opacity:.6}.j2-snd:not(.on)::after{content:"";position:absolute;width:22px;height:2px;background:#fff;transform:rotate(-45deg)}.j2-snd.on{color:#b5e853}
+.j2{border:1px solid rgba(255,255,255,.1);border-radius:19px;overflow:hidden;background:#121412;margin-bottom:16px}
+.j2-stage{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:2%;height:clamp(360px,29vw,440px);padding:0 2%;container-type:size;background:linear-gradient(0deg,#080a09 0%,transparent 22% 85%,rgba(7,9,7,.6)),url(img/jackpot/vault.webp?v=1) center 45%/auto 108% no-repeat,#070907}
+.j2-top{position:absolute;left:0;right:0;top:0;z-index:4;display:flex;justify-content:space-between;align-items:center;padding:18px 22px}
+.j2-top>span{font:850 11px Montserrat,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#e7eadf;text-shadow:0 1px 6px #000}
+.j2-skip{display:inline-flex;align-items:center;gap:7px;border:0;background:none;color:#fff;font:700 12px Montserrat,sans-serif;cursor:pointer;text-shadow:0 1px 6px #000}
+.j2-skip:hover{color:#b5e853}.j2-skip svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round}
+.j2-col{display:grid;gap:10px;align-content:center;min-width:0;max-height:calc(100cqh - 60px);margin-top:28px;overflow:auto;scrollbar-width:none}
+.j2-col::-webkit-scrollbar{display:none}
+.j2-wheel{width:min(80cqh,46cqw);aspect-ratio:1;align-self:center;margin-top:-1.5cqh}
+.j2-wheel .jpw{width:100%;margin:0}
+.j2-wheel .jpw::before{content:"";position:absolute;inset:4%;border-radius:50%;background:radial-gradient(circle,#0d100c 60%,#050605 72%);box-shadow:0 0 0 1px rgba(255,255,255,.08),0 20px 60px rgba(0,0,0,.7)}
+.j2-wheel .jpw-poly{display:none}
+.j2-wheel .jpw-ticks line{stroke:rgba(255,255,255,.4)}
+.j2-wheel .jpw-in{inset:23%;background:radial-gradient(circle at 50% 35%,#151a12,#070806 72%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 10px 30px rgba(0,0,0,.6),0 0 0 6px rgba(0,0,0,.35)}
+.j2-wheel .jpw-av{width:12%}
+.j2-wheel .jpw-avi{border-width:2px;border-color:#0c0e0b;box-shadow:0 0 0 2px rgba(255,255,255,.85),0 4px 10px rgba(0,0,0,.6)}
+.j2-wheel .jpw-ptr{top:-2%;margin-left:-14px;border-width:14px;border-top-width:30px;border-top-color:#f1f6e6;filter:drop-shadow(0 0 12px rgba(181,232,83,.8)) drop-shadow(0 3px 4px #000)}
+.j2-wheel .jpw-empty{stroke-width:64}
+.j2-c{display:flex;flex-direction:column;align-items:center;gap:4px;max-width:46%;text-align:center;color:#fff}
+.j2-c small{font:800 10px Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#c9cec4}
+.j2-c>b{display:inline-flex;align-items:center;gap:7px;font:900 italic clamp(22px,2.6vw,38px)/1.05 Montserrat,sans-serif;letter-spacing:-.04em}
+.j2-c>b .tki{width:.55em;height:.55em;margin:0}
+.j2-c>span{font-size:12px;color:#a3a9a3}
+.j2-tm{margin-top:10px;padding:6px 14px;border-radius:9px;background:rgba(181,232,83,.13);color:#b5e853;font:900 italic clamp(16px,1.7vw,26px)/1 Montserrat,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.j2-tm.idle{font:700 12px Montserrat,sans-serif;font-style:normal;color:#dfe3da;background:rgba(255,255,255,.07)}
+.j2-tm.hot{color:#ff7167;background:rgba(255,113,103,.14)}
+.j2-c.win{animation:u3Pop .5s cubic-bezier(.23,1,.32,1)}
+.j2-c.win small{color:var(--pc)}
+.j2-c .jpc-av{width:56px;height:56px}
+.j2-wn{max-width:100%;font:900 italic clamp(18px,2vw,28px)/1.1 Montserrat,sans-serif;color:var(--pc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.j2-c.win>span b{color:#fff;display:inline-flex;align-items:center;gap:4px}.j2-c.win .tki{width:13px;height:13px;margin:0}
+.j2-c.win em{font-style:normal;font-size:11px;color:#a3a9a3}
+.j2-p{position:relative;display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:12px;min-height:62px;padding:10px 16px 10px 12px;border:1px solid color-mix(in srgb,var(--pc) 45%,rgba(255,255,255,.08));border-radius:11px;overflow:hidden;background:linear-gradient(90deg,color-mix(in srgb,var(--pc) 16%,#0d0f0c),rgba(13,15,12,.88) 70%);box-shadow:0 8px 24px rgba(0,0,0,.4);animation:u3Pop .4s cubic-bezier(.23,1,.32,1)}
+.j2-p::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:var(--w);background:var(--pc);box-shadow:0 0 10px var(--pc)}
+.j2-av{display:block;width:42px;height:42px;border-radius:9px;overflow:hidden;background:var(--pc);box-shadow:0 0 0 1px rgba(255,255,255,.18)}
+.j2-av svg,.j2-av img{display:block;width:100%;height:100%;object-fit:cover}
+.j2-pn{min-width:0}
+.j2-pn b{display:block;font:800 15px Montserrat,sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.j2-pn b small{font-size:10px;color:#b5e853;margin-left:4px}
+.j2-pn>span{display:inline-flex;align-items:center;gap:4px;margin-top:2px;font:700 12px Montserrat,sans-serif;color:#c9cec4}
+.j2-pn .tki{width:12px;height:12px;margin:0}
+.j2-p>em{font:900 italic clamp(16px,1.45vw,22px)/1 Montserrat,sans-serif;color:var(--pc);letter-spacing:-.03em}
+.j2-p.me{border-color:#b5e853}
+.j2-p.won{box-shadow:0 0 0 2px var(--pc),0 0 30px color-mix(in srgb,var(--pc) 45%,transparent)}
+.j2-p.empty{grid-template-columns:42px 1fr;background:rgba(10,12,9,.6);border:1px dashed rgba(255,255,255,.14);box-shadow:none;color:#7f867b;font-size:12px;font-weight:700;animation:none}
+.j2-p.empty .j2-av{background:none;border:1px dashed rgba(255,255,255,.2);box-shadow:none}
+.j2-p.empty::after{display:none}
+.j2-foot{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:14px 22px;border-top:1px solid rgba(255,255,255,.08);font:700 12px Montserrat,sans-serif;color:#dfe3da}
+.j2-foot span{display:inline-flex;align-items:center;gap:8px}
+.j2-foot svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.j2-bank{justify-self:end;color:#b5e853}
+.j2-ph i{width:7px;height:7px;border-radius:50%;background:#b5e853;box-shadow:0 0 8px #b5e853;animation:j2Blink 1.6s ease-in-out infinite}
+.j2-ph.spin i,.j2-ph.show i{background:#ffc465;box-shadow:0 0 8px #ffc465}
+.j2-low{display:grid;grid-template-columns:minmax(0,1fr) 345px;gap:15px;align-items:start}
+.j2-grid{grid-template-columns:repeat(5,minmax(0,1fr));max-height:520px}
+.j2-st dl{margin:0;padding-top:14px;border-top:1px solid rgba(255,255,255,.08);display:grid;gap:14px}
+.j2-st dl div{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.j2-st dt{font-size:13px;color:#a3a9a3}
+.j2-st dd{margin:0;display:inline-flex;align-items:center;gap:5px;font:800 14px Montserrat,sans-serif;color:#fff}
+.j2-st dd .tki{width:15px;height:15px;margin:0}
+.j2-st .ch dt{font:900 15px Montserrat,sans-serif;color:#fff}
+.j2-st .ch dd{font:900 italic 22px/1 Montserrat,sans-serif;color:#b5e853}
+.j2-prog{display:block;height:6px;margin:16px 0;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}
+.j2-prog::before{content:"";display:block;height:100%;width:var(--w);background:#b5e853;box-shadow:0 0 10px #b5e853;transition:width .35s cubic-bezier(.23,1,.32,1)}
+.j2-go{width:100%}
+.j2-go .tki{width:16px;height:16px;margin:0 0 0 2px}
+.j2-note{display:block;margin-top:12px;font-size:11px;line-height:1.5;color:#a3a9a3}
+@keyframes j2Blink{50%{opacity:.35}}
+@media (max-width:1180px){.j2-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.j2-p{grid-template-columns:36px minmax(0,1fr) auto;gap:8px;padding:8px 10px}.j2-av{width:36px;height:36px}.j2-pn b{font-size:13px}}
+@media (max-width:980px){.j2-low{grid-template-columns:1fr}.j2-st{order:-1}}
+@media (max-width:760px){
+ .j2-stage{display:block;height:auto;padding:0;container-type:normal;background:linear-gradient(0deg,#0c0e0b 0,transparent 30%),url(img/jackpot/vault.webp?v=1) center top/auto 330px no-repeat,#0a0c09}
+ .j2-top{position:relative;padding:14px 14px 0}
+ .j2-top>span{font-size:9px;letter-spacing:1.5px}.j2-skip{font-size:10px}
+ .j2-wheel{width:min(84vw,300px);margin:6px auto 18px}
+ .j2-col{max-height:none;margin:0;padding:0 12px;grid-template-columns:1fr;gap:8px;overflow:visible}
+ .j2-col.l,.j2-col.r{display:contents}
+ .j2-stage{display:grid;grid-template-columns:1fr 1fr;column-gap:8px;row-gap:8px;padding-bottom:12px}
+ .j2-top,.j2-wheel{grid-column:1/-1}
+ .j2-stage{grid-auto-flow:row dense}.j2-col.l>*{grid-column:1}.j2-col.r>*{grid-column:2}.j2-p.empty{display:none}
+ .j2-p{margin:0 0 0 12px;min-height:50px;grid-template-columns:30px minmax(0,1fr) auto;gap:7px;padding:7px 9px}
+ .j2-col.r .j2-p{margin:0 12px 0 0}
+ .j2-av{width:30px;height:30px;border-radius:7px}.j2-pn b{font-size:12px}.j2-pn>span{font-size:10px}.j2-p>em{font-size:14px}
+ .j2-p.empty{grid-template-columns:30px 1fr}
+ .j2-foot{padding:12px 14px;font-size:11px}.j2-foot svg{width:15px;height:15px}
+ .j2-c small{font-size:8px}.j2-c>b{font-size:24px}.j2-c>span{font-size:10px}.j2-tm{margin-top:6px;font-size:18px;padding:5px 10px}
+ .j2-grid{grid-template-columns:repeat(3,minmax(0,1fr));max-height:420px}
+ #jpHead .u3-tool.wide span{display:none}#jpHead .u3-tool.wide{padding:0 8px}#jpHead .u3-r{gap:5px}#jpHead .j2-demo{display:none}
+}
+@media (max-width:500px){#jpHead .u3-tool{min-width:34px;height:34px}#jpHead h1{font-size:26px}}
+#jpBox .u3-bar h2{text-transform:none;font:900 italic clamp(16px,1.36vw,24px)/1 var(--f-display);letter-spacing:-.035em}
+.j2-stage::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(0,0,0,.28);pointer-events:none}
+.j2-p.empty{background:rgba(8,10,7,.82)}
+.j2-c .j2-tm{color:#b5e853;font-size:clamp(16px,1.7vw,26px)}.j2-c .j2-tm.idle{color:#dfe3da;font-size:12px}.j2-c .j2-tm.hot{color:#ff7167}
+@media (max-width:760px){.j2-top{order:-2}.j2-wheel{order:-1}.j2-c .j2-tm{font-size:18px}}
 </style>
 </head>
 <body>
@@ -6978,7 +7076,7 @@ button.u3-pc{cursor:pointer}
     </div>
 
     <div class="view" id="v-jackpot" hidden>
-      <div class="page-head"><h1>Джекпот</h1><p>Победитель забирает все скины банка. Чем дороже ставка, тем выше шанс.</p></div>
+      <div class="u3-head" id="jpHead"></div>
       <section id="jpBox"></section>
     </div>
 
@@ -9757,45 +9855,64 @@ function jpAvSvg(n,c){let h=7;for(const ch of n)h=(h*131+ch.charCodeAt(0))>>>0;c
   return o+`</svg>`}
 const jpAv=(n,c,cls)=>`<i class="${cls||"jp-av"}${cosFrame(n)}" style="--pc:${c}">${cosAvInner(n)||jpAvSvg(n,c)}</i>`;
 function jpFinal(R){return 360*7-R.pt*360}
-function jpWheel(R){const T=jpTot(R),r=150,C=2*Math.PI*r;let acc=0,segs="",avs="";
+function jpWheel(R){const T=jpTot(R),r=140,C=2*Math.PI*r;let acc=0,segs="",avs="";
   if(!T)segs=`<circle cx="200" cy="200" r="${r}" class="jpw-empty"/>`;
-  else R.players.forEach(p=>{const f=jpV(p)/T,len=Math.max(0,f*C-(R.players.length>1?2:0));segs+=`<circle cx="200" cy="200" r="${r}" fill="none" stroke="${p.c}" stroke-width="46" stroke-dasharray="${len} ${C}" stroke-dashoffset="${-acc*C}" transform="rotate(-90 200 200)"/>`;
+  else R.players.forEach(p=>{const f=jpV(p)/T,len=Math.max(0,f*C-(R.players.length>1?2:0));segs+=`<circle cx="200" cy="200" r="${r}" fill="none" stroke="${p.c}" stroke-width="64" stroke-dasharray="${len} ${C}" stroke-dashoffset="${-acc*C}" transform="rotate(-90 200 200)"/>`;
     const mid=(acc+f/2)*2*Math.PI-Math.PI/2;if(f>.045){const x=200+r*Math.cos(mid),y=200+r*Math.sin(mid);avs+=`<span class="jpw-av" style="left:${(x/4).toFixed(2)}%;top:${(y/4).toFixed(2)}%">${jpAv(p.n,p.c,"jpw-avi")}</span>`}acc+=f});
   const poly=Array.from({length:12},(_,i)=>{const a=i/12*2*Math.PI-Math.PI/2;return(200+198*Math.cos(a)).toFixed(1)+","+(200+198*Math.sin(a)).toFixed(1)}).join(" ");
   let ticks="";for(let i=0;i<60;i++){const a=i/60*2*Math.PI,r2=i%5?183:190;ticks+=`<line x1="${(200+176*Math.cos(a)).toFixed(1)}" y1="${(200+176*Math.sin(a)).toFixed(1)}" x2="${(200+r2*Math.cos(a)).toFixed(1)}" y2="${(200+r2*Math.sin(a)).toFixed(1)}"/>`}
-  return`<svg width="0" height="0" style="position:absolute"><defs><radialGradient id="jpAvG" cx=".5" cy=".3" r=".8"><stop offset=".4" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient></defs></svg><svg viewBox="0 0 400 400" class="jpw-svg jpw-frame" aria-hidden="true"><polygon points="${poly}" class="jpw-poly"/><g class="jpw-ticks">${ticks}</g></svg><div class="jpw-rot" id="jpRot"><svg viewBox="0 0 400 400" class="jpw-svg" aria-hidden="true"><circle cx="200" cy="200" r="${r}" fill="none" stroke="rgba(255,255,255,.035)" stroke-width="46"/>${segs}</svg>${avs}</div><i class="jpw-in"></i><i class="jpw-ptr"></i>`}
+  return`<svg width="0" height="0" style="position:absolute"><defs><radialGradient id="jpAvG" cx=".5" cy=".3" r=".8"><stop offset=".4" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient></defs></svg><svg viewBox="0 0 400 400" class="jpw-svg jpw-frame" aria-hidden="true"><polygon points="${poly}" class="jpw-poly"/><g class="jpw-ticks">${ticks}</g></svg><div class="jpw-rot" id="jpRot"><svg viewBox="0 0 400 400" class="jpw-svg" aria-hidden="true"><circle cx="200" cy="200" r="${r}" fill="none" stroke="rgba(255,255,255,.04)" stroke-width="64"/>${segs}</svg>${avs}</div><i class="jpw-in"></i><i class="jpw-ptr"></i>`}
 function jpRotAt(R){return R&&R.spin&&Date.now()>=R.spin+JP_SPIN?jpFinal(R):0}
 function jpAnimate(){const g=$("jpRot"),R=JP.r;if(!g||!R||!R.spin)return;const F=jpFinal(R),t=Math.max(0,Date.now()-R.spin),o={duration:JP_SPIN,easing:"cubic-bezier(.12,.72,.1,1)",fill:"forwards"};
   const a=g.animate([{transform:"rotate(0deg)"},{transform:`rotate(${F}deg)`}],o);a.currentTime=t;g.querySelectorAll(".jpw-avi").forEach(v=>{const b=v.animate([{transform:"rotate(0deg)"},{transform:`rotate(${-F}deg)`}],o);b.currentTime=t});a.onfinish=()=>jpLive()}
-function jpTiles(s){return`<span class="jpc-tl${s<=5?" hot":""}">${("0:"+String(s).padStart(2,"0")).split("").map(c=>c===":"?"<i>:</i>":`<b>${c}</b>`).join("")}</span>`}
-function jpCenter(R){const ph=jpPhase(R),T=jpTot(R),now=Date.now(),rn=`<small class="jpc-rn">◆ РАУНД ${fmt(R.rn||1)} ◆</small>`;
-  if(ph==="show"){const P=R.players[R.win];return`<div class="jpc win" style="--pc:${P.c}">${jpAv(P.n,P.c,"jpc-av")}<small>${P.me?"Ты победил!":"Победитель"}</small><b class="jpc-n">${esc(P.n)}</b><span>забирает <b>${fmt(T)}${TKI}</b></span><em>шанс ${(jpV(P)/T*100).toFixed(1)}%</em></div>`}
-  if(ph==="spin")return`<div class="jpc">${rn}<b>${fmt(T)}</b><span class="jpc-u">TasherCoins В БАНКЕ</span><span class="jpc-st">Крутим…</span></div>`;
-  if(ph==="count"){const s=Math.max(0,Math.ceil((R.cd-now)/1000));return`<div class="jpc">${rn}<b>${fmt(T)}</b><span class="jpc-u">TasherCoins В БАНКЕ</span>${jpTiles(s)}</div>`}
-  return`<div class="jpc">${rn}<b>${fmt(T)}</b><span class="jpc-u">TasherCoins В БАНКЕ</span><span class="jpc-st">Ждём игроков</span></div>`}
-function jpPCard(R,p,i,v,T,side){const ph=jpPhase(R);return`<div class="jpa-p ${side}${p.me?" me":""}${ph==="show"&&R.win===i?" won":""}" style="--pc:${p.c}">${jpAv(p.n,p.c)}<div class="jpa-pn"><b><span${cosNick(p.n)}>${esc(p.n)}</span>${cosBadge(p.n,p)}${p.me?" <small>ты</small>":""}</b><span>${fmt(v)}${TKI} · <em>${T?(v/T*100).toFixed(1):0}%</em></span><div class="jpa-sk">${p.items.slice().sort((a,b)=>itDust(b)-itDust(a)).slice(0,4).map(it=>{const w=invW(it),sk=invSk(it);return w&&sk?`<span style="--rc:${RC[it.r]}" title="${esc(w.n+" | "+sk[0])} · ${fmt(itDust(it))} ТК">${art(w,sk,it.wear)}</span>`:""}).join("")}${p.items.length>4?`<i>+${p.items.length-4}</i>`:""}</div></div></div>`}
+function jpTiles(s){return`<span class="j2-tm${s<=5?" hot":""}">00:${String(s).padStart(2,"0")}</span>`}
+const jpSkN=R=>R.players.reduce((n,p)=>n+p.items.length,0);
+function jpCenter(R){const ph=jpPhase(R),T=jpTot(R),now=Date.now(),n=jpSkN(R);
+  if(ph==="show"){const P=R.players[R.win];return`<div class="j2-c win" style="--pc:${P.c}">${jpAv(P.n,P.c,"jpc-av")}<small>${P.me?"Ты победил!":"Победитель"}</small><b class="j2-wn">${esc(P.n)}</b><span>забирает <b>${fmt(T)}${TKI}</b></span><em>шанс ${(jpV(P)/T*100).toFixed(1)}%</em></div>`}
+  const st=ph==="spin"?`<span class="j2-tm">Крутим…</span>`:ph==="count"?jpTiles(Math.max(0,Math.ceil((R.cd-now)/1000))):`<span class="j2-tm idle">Ждём игроков</span>`;
+  return`<div class="j2-c"><small>Банк раунда</small><b>${fmt(T)}${TKI}</b><span>${n} ${plural(n,"скин","скина","скинов")}</span>${st}</div>`}
+function jpPCard(R,p,i,v,T,side){const ph=jpPhase(R),pc=T?v/T*100:0;return`<div class="j2-p${p.me?" me":""}${ph==="show"&&R.win===i?" won":""}" style="--pc:${p.c};--w:${pc.toFixed(1)}%" title="${esc(p.items.slice().sort((a,b)=>itDust(b)-itDust(a)).slice(0,6).map(it=>{const w=invW(it),sk=invSk(it);return w&&sk?w.n+" | "+sk[0]:""}).filter(Boolean).join("\n"))}">${jpAv(p.n,p.c,"j2-av")}<div class="j2-pn"><b><span${cosNick(p.n)}>${esc(p.n)}</span>${cosBadge(p.n,p)}${p.me?" <small>ты</small>":""}</b><span>${fmt(v)}${TKI}</span></div><em>${String(Math.round(pc*10)/10).replace(".",",")}%</em></div>`}
 function jpCols(R){const T=jpTot(R),l=R.players.map((p,i)=>({p,i,v:jpV(p)})).sort((a,b)=>b.v-a.v),L=[],Rt=[];l.forEach((x,k)=>(k%2?Rt:L).push(x));
-  const fill=(a,side)=>a.map(x=>jpPCard(R,x.p,x.i,x.v,T,side)).join("")+Array.from({length:Math.max(0,3-a.length)},()=>`<div class="jpa-p empty ${side}"><i class="jpa-e"></i><span>Свободно</span></div>`).join("");
+  const fill=(a,side)=>a.map(x=>jpPCard(R,x.p,x.i,x.v,T,side)).join("")+Array.from({length:Math.max(0,3-a.length)},()=>`<div class="j2-p empty"><i class="j2-av"></i><span>Свободно</span></div>`).join("");
   return[fill(L,"l"),fill(Rt,"r")]}
+let jpSo=0;
 function jpBet(R){const ph=jpPhase(R),open=(ph==="wait"||ph==="count"&&R.cd-Date.now()>3e3),me=jpMe(R),myN=me?me.items.length:0,left=JP_MAXI-myN,full=!me&&R.players.length>=JP_MAXP;
-  const free=INV.filter(it=>!isOnIt(it)&&!it.fx&&invW(it)&&invSk(it)&&invW(it).c!=="agent").sort((a,b)=>itDust(b)-itDust(a));jpSel=jpSel.filter(id=>free.some(it=>it.id===id)).slice(0,left);
+  const free=INV.filter(it=>!isOnIt(it)&&!it.fx&&invW(it)&&invSk(it)&&invW(it).c!=="agent").sort((a,b)=>jpSo?itDust(a)-itDust(b):itDust(b)-itDust(a));jpSel=jpSel.filter(id=>free.some(it=>it.id===id)).slice(0,left);
   const sv=jpSel.reduce((s,id)=>s+itDust(INV.find(x=>x.id===id)),0),T=jpTot(R),mv=me?jpV(me):0,ch=sv||mv?((mv+sv)/(T+sv)*100):0;
-  return`<div class="jp-bh"><b>Твоя ставка</b><span>${me?`в банке ${fmt(mv)}${TKI} · `:""}до ${JP_MAXI} скинов</span></div>
-   ${free.length?`<div class="jp-inv">${free.map(it=>{const w=invW(it),sk=invSk(it),on=jpSel.includes(it.id);return`<button class="up-it${!on&&jpSel.length>=left?" dis":""}" type="button" data-jpi="${it.id}" aria-pressed="${on}" style="--rc:${RC[it.r]}">${itBadge(it,"up-stt")}<span class="pic">${art(w,sk,it.wear)}</span><b>${w.n}</b><span class="nm">${sk[0]==="Vanilla"?"Обычный":sk[0]}</span><span class="pr">${fmt(itDust(it))}${TKI}</span></button>`}).join("")}</div>`:`<div class="jp-empty">${logged?"В инвентаре нет скинов для ставки. Открой кейс!":"Войди через Steam, чтобы делать ставки."}</div>`}
-   <div class="jp-sum"><div><small>Выбрано</small><b>${jpSel.length} · ${fmt(sv)}${TKI}</b></div><div><small>Твой шанс</small><b class="ch">${ch.toFixed(1)}%</b></div></div>
-   <button class="steam jp-go" id="jpGo" type="button" ${open&&jpSel.length&&!full?"":"disabled"}>${!open?(ph==="count"?"Ставки закрыты":"Идёт розыгрыш"):full?"Мест нет, жди следующий раунд":left<=0?"Лимит скинов":jpSel.length?`Поставить ${fmt(sv)}${TKI}`:"Выбери скины"}</button>
-   <small class="jp-note">Шанс равен доле твоих скинов в банке. Победитель забирает все скины.${SRV?" Если за 10 минут никто не присоединится, ставка вернётся в инвентарь.":""}</small>`}
+  const lbl=!open?(ph==="count"?"Ставки закрыты":"Идёт розыгрыш"):full?"Мест нет, жди следующий раунд":left<=0?"Лимит скинов":jpSel.length?`Поставить ${fmt(sv)}${TKI}`:"Выбери скины";
+  return`<div class="j2-low"><div class="u3-pane j2-inv"><div class="u3-bar"><h2>Мои скины <small>${jpSel.length}/${Math.max(0,left)}</small></h2><button type="button" class="u3-tool wide" data-jpa="sort">${u3i("sort")}<span>${jpSo?"Сначала дешевле":"По цене"}</span></button></div>
+   ${free.length?`<div class="u3-grid j2-grid">${free.map(it=>{const w=invW(it),sk=invSk(it),on=jpSel.includes(it.id);return`<button class="u3-cell${!on&&jpSel.length>=left?" dis":""}" type="button" data-jpi="${it.id}" aria-pressed="${on}" style="--t:${RC[it.r]}">${on?`<i class="u3-ck">${u3i("check")}</i>`:""}<span class="u3-tag">${itBadge(it,"up-stt")}<em>${WSH[wIdx(it.wear)]||""}</em></span><div class="pic">${art(w,sk,it.wear)}</div><small>${w.n}</small><b>${sk[0]==="Vanilla"?"Обычный":sk[0]}</b><strong>${fmt(itDust(it))}${TKI}</strong></button>`}).join("")}</div>`:`<div class="u3-empty">${logged?`В инвентаре нет скинов для ставки. <a href="#skins">Открыть кейс</a>`:"Войди через Steam, чтобы делать ставки."}</div>`}</div>
+   <aside class="u3-pane j2-st"><div class="u3-bar"><h2>Твоя ставка</h2>${jpSel.length?`<button type="button" class="u3-link" data-jpa="clr">Сбросить</button>`:""}</div>
+    <dl><div><dt>В банке</dt><dd>${fmt(mv)}${TKI}</dd></div><div><dt>Выбрано · ${jpSel.length}</dt><dd>${fmt(sv)}${TKI}</dd></div><div class="ch"><dt>Твой шанс</dt><dd>${ch?ch.toFixed(1).replace(".",","):0}%</dd></div></dl>
+    <i class="j2-prog" style="--w:${Math.min(100,ch).toFixed(1)}%"></i>
+    <button class="u3-go j2-go" id="jpGo" type="button" ${open&&jpSel.length&&!full?"":"disabled"}>${lbl}</button>
+    <small class="j2-note">Победитель забирает все скины. Шанс равен твоей доле банка.${SRV?" Если за 10 минут никто не присоединится, ставка вернётся в инвентарь.":""}</small></aside></div>`}
 function jpHist(){if(!JP.h.length)return`<div class="jp-empty">Здесь появятся победители</div>`;
   return JP.h.slice(0,8).map(h=>`<div class="jp-h${h.me?" me":""}" style="--pc:${h.c}">${jpAv(h.n,h.c)}<div><b>${esc(h.n)}</b><span>${mkAgo2(h.t)}</span></div><div class="jp-hv"><b>${fmt(h.v)}${TKI}</b><span>шанс ${(h.ch*100).toFixed(1)}%</span></div></div>`).join("")}
-function drawJp(){const box=$("jpBox");if(!box)return;if(!JP.r)JP.r=jpNew();const R=JP.r,[cl,cr]=jpCols(R);
-  box.innerHTML=`<div class="jpa"><div class="jpa-top"><span class="jpa-cnt">Участники <b>${R.players.length}/${JP_MAXP}</b></span><button class="jp-hbtn" type="button" id="jpHBtn"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l3 2"/></svg>История побед</button></div>
-   <div class="jpa-row"><div class="jpa-col l">${cl}</div><div class="jpa-mid"><div class="jpw" id="jpWheel">${jpWheel(R)}<div class="jpc-wrap" id="jpCenter">${jpCenter(R)}</div></div></div><div class="jpa-col r">${cr}</div></div></div>
-   <div class="jpa-bottom"><div class="jp-bet" id="jpBet">${jpBet(R)}</div><div class="jpa-hw"><div class="jp-ph"><b>Последние победители</b></div><div class="jp-hist">${jpHist()}</div></div></div>`;
+function jpStatus(R){const ph=jpPhase(R);return ph==="show"?"Победитель определён":ph==="spin"?"Розыгрыш":ph==="count"?(R.cd-Date.now()>3e3?"Приём ставок":"Ставки закрыты"):R.players.length<2?"Ждём игроков":"Приём ставок"}
+function jpHeadHTML(){return`<h1>Джекпот<i>//</i></h1><div class="u3-r">${SRV?"":`<span class="j2-demo">Демо</span>`}<button type="button" class="u3-tool" data-jpa="ref" aria-label="Обновить" title="Обновить">${u3i("retry")}</button><button type="button" class="u3-tool${SND.on?" on":""} j2-snd" data-jpa="snd" aria-pressed="${SND.on}" aria-label="Звук" title="Звук">${u3i("sound")}</button><button type="button" class="u3-tool wide" data-jpa="hist">${u3i("clock")}<span>История</span></button><button type="button" class="u3-tool wide" data-jpa="rules">${u3i("help")}<span>Правила</span></button></div>`}
+function drawJp(){const box=$("jpBox");if(!box)return;if(!JP.r)JP.r=jpNew();const R=JP.r,[cl,cr]=jpCols(R),ph=jpPhase(R),g0=box.querySelector(".j2-grid"),sc=g0?g0.scrollTop:0;
+  const hd=$("jpHead");if(hd)hd.innerHTML=jpHeadHTML();
+  box.innerHTML=`<div class="j2"><div class="j2-stage"><div class="j2-top"><span>Раунд №${fmt(R.rn||1)}</span>${!SRV&&ph==="count"&&R.cd-Date.now()>3500?`<button type="button" class="j2-skip" data-jpa="skip">${u3i("bolt")}Пропустить ожидание</button>`:""}</div>
+    <div class="j2-col l">${cl}</div><div class="j2-wheel"><div class="jpw" id="jpWheel">${jpWheel(R)}<div class="jpc-wrap" id="jpCenter">${jpCenter(R)}</div></div></div><div class="j2-col r">${cr}</div></div>
+   <div class="j2-foot"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>${R.players.length} / ${JP_MAXP} игроков</span><span class="j2-ph ${ph}" id="jpPh"><i></i>${jpStatus(R)}</span><span class="j2-bank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v10l-8 4-8-4V7zM4 7l8 4 8-4M12 11v10"/></svg>Банк · ${jpSkN(R)}</span></div></div>
+   <div id="jpBet">${jpBet(R)}</div>`;
+  const g1=box.querySelector(".j2-grid");if(g1)g1.scrollTop=sc;
   const g=$("jpRot");if(g){const rr=jpRotAt(R);g.style.transform=`rotate(${rr}deg)`;g.querySelectorAll(".jpw-avi").forEach(a=>a.style.transform=`rotate(${-rr}deg)`)}jpSig=jpPhase(R);if(R.spin&&Date.now()<R.spin+JP_SPIN)jpAnimate()}
-function jpLive(){const R=JP.r,c=$("jpCenter");if(!R||!c)return;const ph=jpPhase(R);if(ph!==jpSig){drawJp();return}if(ph==="show"||ph==="spin")return;const h=jpCenter(R);if(c.innerHTML!==h)c.innerHTML=h;
-  if(ph==="count"&&R.cd-Date.now()<=3e3){const g=$("jpGo");if(g&&!g.disabled){$("jpBet").innerHTML=jpBet(R)}}}
+function jpAct(a){const R=JP.r;
+  if(a==="sort"){jpSo=jpSo?0:1;jpRebet();return}
+  if(a==="clr"){jpSel=[];jpRebet();return}
+  if(a==="ref"){if(SRV)srvJpPoll();else drawJp();return}
+  if(a==="snd"){SET.caseSound=!SND.on;saveSet();const hd=$("jpHead");if(hd)hd.innerHTML=jpHeadHTML();return}
+  if(a==="hist"){jpHModal();return}
+  if(a==="skip"){if(!SRV&&R&&jpPhase(R)==="count"){R.cd=Date.now()+3200;jpSave();drawJp()}return}
+  if(a==="rules")u3Modal("Правила джекпота",`<ol class="u3-rules"><li>Ставь скины из инвентаря: до ${JP_MAXI} скинов за раунд, в раунде до ${JP_MAXP} игроков.</li><li>Когда в раунде двое и больше, идёт отсчёт ${JP_COUNT/1000} секунд. За 3 секунды до конца ставки закрываются.</li><li>Шанс игрока равен его доле банка: поставил 25% банка — шанс 25%.</li><li>Колесо выбирает одного победителя, он забирает все скины раунда.</li>${SRV?"<li>Если за 10 минут никто не присоединился, ставка возвращается в инвентарь.</li>":""}</ol>`)}
+function jpRebet(){const b=$("jpBet");if(!b)return;const g0=b.querySelector(".j2-grid"),sc=g0?g0.scrollTop:0;keepScroll(()=>{b.innerHTML=jpBet(JP.r)});const g1=b.querySelector(".j2-grid");if(g1)g1.scrollTop=sc}
+document.addEventListener("click",e=>{const a=e.target.closest("[data-jpa]");if(a&&curView==="jackpot")jpAct(a.dataset.jpa)});
+function jpLive(){const R=JP.r,c=$("jpCenter");if(!R||!c)return;const ph=jpPhase(R);if(ph!==jpSig){drawJp();return}if(ph==="show"||ph==="spin")return;const h=jpCenter(R);if(c.innerHTML!==h)c.innerHTML=h;const pe=$("jpPh");if(pe){const t=jpStatus(R);if(pe.textContent!==t)pe.innerHTML="<i></i>"+t}const sk=document.querySelector(".j2-skip");if(sk&&R.cd-Date.now()<=3500)sk.remove();
+  if(ph==="count"&&R.cd-Date.now()<=3e3){const g=$("jpGo");if(g&&!g.disabled)jpRebet()}}
 document.addEventListener("click",e=>{if(!e.target.closest("#jpBox"))return;let b;
-  if(b=e.target.closest("[data-jpi]")){if(!needLogin())return;const id=b.dataset.jpi,k=jpSel.indexOf(id);if(k>=0)jpSel.splice(k,1);else{const me=jpMe(JP.r);if(jpSel.length>=JP_MAXI-(me?me.items.length:0)){toast(`Не больше ${JP_MAXI} скинов за раунд`);return}jpSel.push(id)}keepScroll(()=>{$("jpBet").innerHTML=jpBet(JP.r)});return}
+  if(b=e.target.closest("[data-jpi]")){if(!needLogin())return;const id=b.dataset.jpi,k=jpSel.indexOf(id);if(k>=0)jpSel.splice(k,1);else{const me=jpMe(JP.r);if(jpSel.length>=JP_MAXI-(me?me.items.length:0)){toast(`Не больше ${JP_MAXI} скинов за раунд`);return}jpSel.push(id)}jpRebet();return}
   if(e.target.closest("#jpGo")){if(!needLogin())return;if(SRV){srvJpBet(e.target.closest("#jpGo"));return}const R=JP.r,ph=jpPhase(R);if(!(ph==="wait"||ph==="count"&&R.cd-Date.now()>3e3)){toast("Ставки на этот раунд закрыты");return}
     if(!jpMe(R)&&R.players.length>=JP_MAXP){toast("В этом раунде уже 10 участников, жди следующий");return}
     const items=jpSel.map(id=>INV.find(x=>x.id===id)).filter(Boolean);if(!items.length)return;items.forEach(it=>{if(isOnIt(it))equip(it,false)});const ids=new Set(items.map(x=>x.id));INV=INV.filter(x=>!ids.has(x.id));invSave();
