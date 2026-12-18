@@ -6900,6 +6900,93 @@ button.u3-pc{cursor:pointer}
 #v-case .cx-det.v5 .cx-disp{display:grid;justify-items:end}
 .cx-scene{max-width:600px;justify-self:end;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 75%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 75%,transparent)}
 @media (max-width:680px){#v-case .cx-det.v5 .cx-disp{justify-items:center}.cx-scene{justify-self:center;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}}
+/* PUBLIC v2 */
+#v-public{width:100%;max-width:1510px;margin-inline:auto}
+#v-public .pb-bar h2{text-transform:none;font:900 italic 28px Montserrat,sans-serif;letter-spacing:-.04em}
+.pb-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:20px}
+.pb-back{display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 16px;border:1px solid rgba(255,255,255,.1);border-radius:10px;background:#121512;color:#fff;font:700 13px Montserrat,sans-serif;text-decoration:none}
+.pb-back:hover{border-color:#b5e853}
+.pb-back svg,.pb-act svg,.pb-n svg,.pb-play svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pb-r{display:flex;align-items:center;gap:12px}
+.pb-live{display:inline-flex;align-items:center;gap:6px;font:700 12px Montserrat,sans-serif;color:#dfe3da}
+.pb-live i{width:7px;height:7px;border-radius:50%;background:#b5e853;box-shadow:0 0 8px #b5e853}
+.pb-live b{color:#fff}
+.pb-hero{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(260px,21vw,330px);padding:clamp(28px,3vw,46px) 3.5%;border:1px solid rgba(181,232,83,.22);border-radius:20px;background:#0a0d08;display:flex;flex-direction:column;justify-content:center}
+.pb-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0a0d08 8%,rgba(10,13,8,.7) 34%,transparent 62%),url(img/public/hero.webp?v=1) right center/cover no-repeat}
+.pb-kick{display:flex;align-items:center;gap:8px;font:850 12px Montserrat,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#b5e853}
+.pb-kick i{font-style:italic;font-weight:900;letter-spacing:0}
+.pb-hero h1{margin:8px 0 6px;font:900 italic clamp(52px,6vw,96px)/1 Montserrat,sans-serif;letter-spacing:-.06em;text-transform:uppercase;color:#fff}
+.pb-hero p{margin:0;font-size:15px;color:#dfe3da}
+.pb-act{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.pb-go,.pb-ghost{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 24px;border-radius:11px;font:800 14px Montserrat,sans-serif;cursor:pointer;transition:background .2s,border-color .2s,transform .15s}
+.pb-go{border:0;background:#b5e853;color:#101409}.pb-go:hover{background:#cdff7d}.pb-go svg{fill:currentColor;stroke:none}
+.pb-ghost{border:1px solid rgba(255,255,255,.16);background:rgba(8,10,7,.65);color:#fff}.pb-ghost:hover{border-color:#b5e853}
+.pb-go:active,.pb-ghost:active{transform:scale(.97)}
+.pb-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:32px 0 16px}
+.pb-bar h2{display:flex;align-items:center;gap:10px;margin:0;font:900 italic 28px Montserrat,sans-serif;letter-spacing:-.04em;text-transform:none;color:#fff}
+.pb-bar h2 small{display:grid;place-items:center;min-width:26px;height:26px;padding:0 6px;border-radius:7px;background:#1c201b;font:800 12px Montserrat,sans-serif;color:#dfe3da}
+.pb-tools{display:flex;align-items:center;gap:12px}
+.pb-tools .switch{font-size:13px}
+.pb-tools .u3-tool[aria-pressed="true"]{color:#ffd166}
+.pb-tools .u3-tool svg,.pb-view svg,.pb-star svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.pb-tools .u3-tool[aria-pressed="true"] svg{fill:currentColor}
+.pb-view{display:flex;padding:3px;border:1px solid rgba(255,255,255,.1);border-radius:10px;background:#121512}
+.pb-view button{display:grid;place-items:center;width:36px;height:32px;border:0;border-radius:7px;background:none;color:#a4aa9f;cursor:pointer}
+.pb-view button[aria-pressed="true"]{background:#1d2814;color:#b5e853}
+.pb-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pb-c{min-width:0;border:1px solid rgba(255,255,255,.09);border-radius:16px;overflow:hidden;background:#141614;cursor:pointer;transition:border-color .2s}
+.pb-c:hover,.pb-c:focus-visible{border-color:color-mix(in srgb,var(--mc) 60%,#b5e853);outline:0}
+.pb-img{position:relative;aspect-ratio:2.1;overflow:hidden}
+.pb-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.23,1,.32,1)}
+.pb-c:hover .pb-img img{transform:scale(1.04)}
+.pb-img::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#141614 0%,rgba(20,22,20,.55) 30%,transparent 62%)}
+.pb-no{position:absolute;top:14px;left:14px;z-index:2;padding:5px 9px;border-radius:7px;background:rgba(8,10,8,.8);font:900 12px Montserrat,sans-serif;color:#fff}
+.pb-star{position:absolute;top:12px;right:12px;z-index:2;display:grid;place-items:center;width:34px;height:34px;border:1px solid rgba(255,255,255,.16);border-radius:9px;background:rgba(8,10,8,.75);color:#fff;cursor:pointer}
+.pb-star.on{color:#ffd166}.pb-star.on svg{fill:currentColor}
+.pb-cap{position:absolute;left:18px;right:18px;bottom:10px;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.pb-map{display:block;font:900 italic clamp(26px,2.3vw,36px)/1 Montserrat,sans-serif;letter-spacing:-.05em;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.pb-cap small{display:block;margin-top:4px;font:600 12px Montserrat,sans-serif;color:#dfe3da}
+.pb-sc{display:inline-flex;align-items:baseline;gap:4px;font:900 italic 28px/1 Montserrat,sans-serif;letter-spacing:-.04em}
+.pb-sc .t{color:#f5b041}.pb-sc .ct{color:#5aa9ff}.pb-sc i{font-style:normal;font-size:20px;color:#dfe3da}
+.pb-b{padding:14px 18px 18px}
+.pb-pl{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:28px}
+.pb-n{display:inline-flex;align-items:center;gap:8px;font:600 13px Montserrat,sans-serif;color:#a4aa9f}
+.pb-n b{font:900 16px Montserrat,sans-serif;color:#fff}
+.pb-avs{display:flex;align-items:center}
+.pb-avs>*{width:26px;height:26px;margin-left:-7px;border-radius:50%;box-shadow:0 0 0 2px #141614;overflow:hidden;font-size:10px}
+.pb-avs em{display:grid;place-items:center;width:26px;height:26px;margin-left:-7px;border-radius:50%;background:#2a2e28;box-shadow:0 0 0 2px #141614;font:800 10px Montserrat,sans-serif;font-style:normal;color:#fff}
+.pb-seg{display:flex;gap:5px;margin:12px 0 16px}
+.pb-seg i{flex:1;height:4px;border-radius:9px;background:rgba(255,255,255,.1)}
+.pb-seg i.on{background:#b5e853}
+.pb-c.full .pb-seg i.on{background:#6f766b}
+.pb-btns{display:flex;gap:8px}
+.pb-play{display:inline-flex;align-items:center;justify-content:center;gap:9px;flex:1;height:44px;border:0;border-radius:10px;background:#b5e853;color:#101409;font:800 14px Montserrat,sans-serif;cursor:pointer}
+.pb-play svg{fill:currentColor;stroke:none}
+.pb-play:hover{background:#cdff7d}
+.pb-play.off{background:#22261f;color:#8b9187;cursor:default}
+.pb-ic{display:grid;place-items:center;width:44px;height:44px;flex:none;border:1px solid rgba(255,255,255,.12);border-radius:10px;background:#121512;color:#fff;cursor:pointer}
+.pb-ic:hover{border-color:#b5e853}
+.pb-ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pb-list{display:grid;gap:8px}
+.pb-row{display:grid;grid-template-columns:44px 96px minmax(0,1fr) auto 90px 34px 130px;align-items:center;gap:14px;padding:10px 14px;border:1px solid rgba(255,255,255,.09);border-radius:12px;background:#141614;cursor:pointer}
+.pb-row:hover{border-color:#b5e853}
+.pb-row .pb-no{position:static;text-align:center}
+.pb-row img,.pb-row>i{width:96px;height:48px;border-radius:8px;object-fit:cover}
+.pb-rn b{display:block;font:900 italic 18px Montserrat,sans-serif;color:#fff}.pb-rn small{display:block;font-size:12px;color:#a4aa9f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pb-row .pb-sc{font-size:20px}
+.pb-row .pb-star{position:static}
+.pb-row .pb-play{height:38px}
+@media (max-width:1200px){.pb-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){
+ .pb-top{margin-bottom:12px}.pb-back{border:0;background:none;padding:0;height:auto}
+ .pb-hero{min-height:0;padding:150px 16px 16px;border-radius:16px}
+ .pb-hero::before{background:linear-gradient(0deg,#0a0d08 38%,transparent 72%),url(img/public/hero.webp?v=1) 72% top/auto 260px no-repeat}
+ .pb-hero h1{font-size:46px}.pb-hero p{font-size:13px}
+ .pb-act{display:grid;grid-template-columns:1fr 1fr;margin-top:18px}.pb-go,.pb-ghost{justify-content:center;padding:0 10px;height:44px;font-size:13px}
+ .pb-bar{flex-wrap:wrap;margin:24px 0 12px}.pb-bar h2{font-size:24px}.pb-tools{width:100%;justify-content:space-between}.pb-tools .switch{margin-right:auto}
+ .pb-grid{grid-template-columns:1fr}
+ .pb-row{grid-template-columns:auto minmax(0,1fr) auto;gap:10px}.pb-row img,.pb-row>i,.pb-row .pb-no,.pb-row .pb-star,.pb-row .pb-sc{display:none}.pb-row .pb-play{width:96px}
+}
 </style>
 </head>
 <body>
@@ -6981,28 +7068,23 @@ button.u3-pc{cursor:pointer}
 
     <!-- PUBLIC -->
     <div class="view" id="v-public" hidden>
-      <section class="mh2">
-        <a class="mh2-back" href="#play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Все режимы</a>
-        <div class="mh2-tx">
-          <h1>Public</h1>
-          
+      <div class="pb-top"><a class="pb-back" href="#play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Все режимы</a>
+        <div class="pb-r"><span class="pb-live"><i></i><b id="pmOnline">0</b> в игре</span><button type="button" class="u3-tool" id="pbHelp" aria-label="Команды режима" title="Команды режима"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 3q-1 0-1 2m0 3h.01"/></svg></button></div></div>
+      <section class="pb-hero">
+        <span class="pb-kick"><i>///</i>Классика 5 × 5</span>
+        <h1>Public</h1>
+        <p>Играй за очки рейтинга и призы месяца.</p>
+        <div class="pb-act">
+          <button class="pb-go" id="quickBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Быстрая игра</button>
+          <button class="pb-ghost" id="cmdsBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l5 5-5 5M12 18h8"/></svg>Команды режима</button>
         </div>
-        <dl class="mh2-st" hidden>
-          <div><dt>Играют</dt><dd><i class="live-dot" aria-hidden="true"></i><span id="pmOnline">0</span></dd></div>
-          <div><dt>Серверов</dt><dd id="pmServers">0</dd></div>
-          <div><dt>Свободных мест</dt><dd id="pmFree">0</dd></div>
-          <div><dt>Тикрейт</dt><dd>128</dd></div>
-        </dl>
-        <div class="mh2-act">
-            <button class="steam" id="quickBtn"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="7 4 20 12 7 20"/></svg>Быстрая игра</button>
-            <button class="ghost" id="cmdsBtn"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>Команды режима</button>
-          </div>
+        <dl class="mh2-st" hidden><div><dt>Серверов</dt><dd id="pmServers">0</dd></div><div><dt>Свободных мест</dt><dd id="pmFree">0</dd></div></dl>
       </section>
-
-      <div class="filters">
-        <div class="seg" id="mapFilter" role="group" aria-label="Карта" hidden></div>
-        <label class="switch"><input type="checkbox" id="hideFull"><span></span>Скрыть заполненные</label>
-      </div>
+      <div class="pb-bar"><h2>Серверы <small id="pbN">0</small></h2>
+        <div class="pb-tools"><div class="seg" id="mapFilter" role="group" aria-label="Карта" hidden></div>
+          <label class="switch"><input type="checkbox" id="hideFull"><span></span>Скрыть заполненные</label>
+          <button type="button" class="u3-tool" id="pbFav" aria-pressed="false" aria-label="Только избранные" title="Только избранные"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></button>
+          <div class="pb-view" role="group" aria-label="Вид"><button type="button" data-pbv="grid" aria-pressed="true" aria-label="Карточки"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></button><button type="button" data-pbv="list" aria-pressed="false" aria-label="Список"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></button></div></div></div>
       <div id="srvList"></div>
     </div>
 
@@ -7748,17 +7830,26 @@ const srvTitle=n=>String(n||"").split(/\s*[|•·—–]\s*/).map(x=>x.replace(/
 const mapIdShow=m=>String(m||"").replace(/^workshop\/\d+\//,"");
 const srvAvc=n=>AVC[[...String(n)].reduce((a,c)=>a+c.charCodeAt(0),0)%AVC.length];
 const srvAv=p=>`<i class="sm-av" style="background:${srvAvc(p.n)}">${/^https:\/\//.test(p.av||"")?`<img src="${esc(p.av)}" alt="" referrerpolicy="no-referrer" loading="lazy" onerror="this.remove()">`:""}<span>${esc(ini(p.n))}</span></i>`;
-function svCard(s){const i=SERVERS.indexOf(s),[st,stT]=svState(s),pct=Math.min(100,s.cur/s.max*100),img=MAPIMG[s.map],hum=(s.list||[]).filter(p=>!p.bot);
-  return`<article class="sv2 sv-${st}" style="--mc:${MAPC[s.map]||"#9aa3ad"}" data-s="${i}" tabindex="0" role="button" aria-label="${esc(srvTitle(s.name))}: ${s.cur} из ${s.max}, ${stT.toLowerCase()}">
-    <div class="sv2-img">${img?`<img src="${img}" alt="" loading="lazy" decoding="async">`:`<span class="sv2-noimg">${esc(s.map)}</span>`}<span class="sv2-st">${stT}</span></div>
-    <div class="sv2-b"><b class="sv2-nm">${esc(srvTitle(s.name))}</b><span class="sv2-map">${esc(mapIdShow(s.mapId))}</span>
-      <div class="sv2-pl"><span class="sv2-n"><b>${s.cur}</b> / ${s.max}</span>${hum.length?`<span class="sv2-avs" aria-hidden="true">${hum.slice(0,5).map(srvAv).join("")}${hum.length>5?`<em>+${hum.length-5}</em>`:""}</span>`:""}</div>
-      <i class="sv2-bar"><i style="width:${pct}%"></i></i>
-      <div class="sv2-btns"><button class="steam sv2-play" data-connect="${i}" type="button"${s.on===false?" disabled":""}>${ICON_PLAY}Играть</button><button class="sv2-cp" data-copy="${i}" type="button" title="Скопировать команду подключения" aria-label="Скопировать адрес">${ICON_COPY}</button></div></div></article>`}
+var PBFAV=new Set(),pbV="grid",pbOnlyFav=false;try{PBFAV=new Set(JSON.parse(localStorage.getItem("pbFav")||"[]"));pbV=localStorage.getItem("pbView")==="list"?"list":"grid"}catch(e){}
+const PBIMG={Mirage:"img/public/mirage.webp",Dust2:"img/public/dust2.webp",Inferno:"img/public/inferno.webp"};
+const PB_LIST='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>',PB_STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg>';
+function svCard(s,k){const i=SERVERS.indexOf(s),[st,stT]=svState(s),img=PBIMG[s.map]||MAPIMG[s.map],hum=(s.list||[]).filter(p=>!p.bot),sc=s.score,full=s.cur>=s.max,fav=PBFAV.has(s.name),seg=Math.min(s.max,12),on=Math.round(Math.min(1,s.cur/s.max)*seg);
+  const score=s.on!==false&&sc&&!sc.warm?`<span class="pb-sc" aria-label="Счёт: террористы ${sc.t}, спецназ ${sc.ct}"><b class="t">${sc.t}</b><i>:</i><b class="ct">${sc.ct}</b></span>`:"";
+  const sub=s.on===false?"Не отвечает":sc?(sc.warm?"Разминка":`Раунд ${sc.ct+sc.t+1}`):esc(mapIdShow(s.mapId));
+  return`<article class="pb-c sv-${st}${full?" full":""}" style="--mc:${MAPC[s.map]||"#9aa3ad"}" data-s="${i}" tabindex="0" role="button" aria-label="${esc(srvTitle(s.name))}: ${s.cur} из ${s.max}, ${stT.toLowerCase()}">
+    <div class="pb-img">${img?`<img src="${img}" alt="" loading="lazy" decoding="async">`:""}<span class="pb-no">#${String(k+1).padStart(2,"0")}</span><button type="button" class="pb-star${fav?" on":""}" data-pbfav="${esc(s.name)}" aria-pressed="${fav}" aria-label="В избранное">${PB_STAR}</button>
+      <div class="pb-cap"><div><b class="pb-map">${esc(s.on!==false?s.map:"Офлайн")}</b><small>${sub}</small></div>${score}</div></div>
+    <div class="pb-b"><div class="pb-pl"><span class="pb-n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><b>${s.cur}</b> / ${s.max}</span>${hum.length?`<span class="pb-avs" aria-hidden="true">${hum.slice(0,4).map(srvAv).join("")}${hum.length>4?`<em>+${hum.length-4}</em>`:""}</span>`:""}</div>
+      <div class="pb-seg" aria-hidden="true">${Array.from({length:seg},(_,x)=>`<i class="${x<on?"on":""}"></i>`).join("")}</div>
+      <div class="pb-btns">${full||s.on===false?`<button class="pb-play off" type="button" disabled>${s.on===false?"Не отвечает":"Мест нет"}</button>`:`<button class="pb-play" data-connect="${i}" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Играть</button>`}<button class="pb-ic" data-copy="${i}" type="button" title="Скопировать команду подключения" aria-label="Скопировать адрес">${ICON_COPY}</button><button class="pb-ic" data-pbopen="${i}" type="button" title="Игроки на сервере" aria-label="Игроки на сервере">${PB_LIST}</button></div></div></article>`}
+function svRow(s,k){const i=SERVERS.indexOf(s),img=PBIMG[s.map]||MAPIMG[s.map],sc=s.score,full=s.cur>=s.max,fav=PBFAV.has(s.name);
+  return`<article class="pb-row${full?" full":""}" data-s="${i}" tabindex="0" role="button"><span class="pb-no">#${String(k+1).padStart(2,"0")}</span>${img?`<img src="${img}" alt="" loading="lazy">`:"<i></i>"}<div class="pb-rn"><b>${esc(s.on!==false?s.map:"Офлайн")}</b><small>${esc(srvTitle(s.name))}${sc&&s.on!==false?` · ${sc.warm?"Разминка":`Раунд ${sc.ct+sc.t+1}`}`:""}</small></div>${s.on!==false&&sc&&!sc.warm?`<span class="pb-sc"><b class="t">${sc.t}</b><i>:</i><b class="ct">${sc.ct}</b></span>`:"<span></span>"}<span class="pb-n"><b>${s.cur}</b> / ${s.max}</span><button type="button" class="pb-star${fav?" on":""}" data-pbfav="${esc(s.name)}" aria-pressed="${fav}" aria-label="В избранное">${PB_STAR}</button>${full||s.on===false?`<button class="pb-play off" type="button" disabled>${s.on===false?"Офлайн":"Мест нет"}</button>`:`<button class="pb-play" data-connect="${i}" type="button">Играть</button>`}</article>`}
 function drawServers(){const hide=$("hideFull").checked;
   const groups=maps.slice(1).filter(m=>mapF==="Все"||m===mapF).map(m=>[m,SERVERS.filter(s=>s.map===m&&!(hide&&s.cur>=s.max)).sort((a,b)=>b.cur-a.cur)]).filter(g=>g[1].length);
   const all=groups.flatMap(g=>g[1]).sort((a,b)=>(b.on!==false)-(a.on!==false)||b.cur-a.cur);
-  setHTML($("srvList"),all.length?`<div class="sv2-grid">${all.map(svCard).join("")}</div>`:`<div class="sv-empty"><b>Свободных серверов нет</b><span>Все серверы заполнены. Выключи «Скрыть заполненные», чтобы встать в очередь на любой из них.</span></div>`)}
+  const sh=pbOnlyFav?all.filter(x=>PBFAV.has(x.name)):all;{const n=$("pbN");if(n)n.textContent=sh.length;const f=$("pbFav");if(f)f.setAttribute("aria-pressed",pbOnlyFav);document.querySelectorAll("[data-pbv]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.pbv===pbV))}
+  if(pbOnlyFav&&!sh.length){setHTML($("srvList"),`<div class="sv-empty"><b>Избранных серверов нет</b><span>Нажми на звёздочку у сервера, чтобы он появился здесь.</span></div>`);return}
+  setHTML($("srvList"),sh.length?(pbV==="list"?`<div class="pb-list">${sh.map(svRow).join("")}</div>`:`<div class="pb-grid">${sh.map(svCard).join("")}</div>`):`<div class="sv-empty"><b>Свободных серверов нет</b><span>Все серверы заполнены. Выключи «Скрыть заполненные», чтобы встать в очередь на любой из них.</span></div>`)}
 
 drawServers();
 if(REAL_SRV&&!window.TSRV.servers.length)fetch("/api/servers",{credentials:"same-origin"}).then(r=>r.json()).then(d=>{if(Array.isArray(d.servers)&&d.servers.length){srvServersSet(d.servers);drawServers()}}).catch(()=>{});
@@ -7807,8 +7898,8 @@ function connect(i){const s=SERVERS[i];if(!s)return;$("mt").textContent=s.name;c
   modal.hidden=false;$("copy").focus()}
 document.addEventListener("click",e=>{const c=e.target.closest("[data-connect]");if(c){e.stopPropagation();connect(+c.dataset.connect);return}
   const cp=e.target.closest("[data-copy]");if(cp){e.stopPropagation();const s=SERVERS[+cp.dataset.copy];navigator.clipboard?.writeText("connect "+s.ip).then(()=>{cp.innerHTML="OK";setTimeout(()=>cp.innerHTML=ICON_COPY,1500)}).catch(()=>connect(+cp.dataset.copy));return}
-  const sv=e.target.closest(".srv[data-s],.sv[data-s],.sv2[data-s],.hs[data-s]");if(sv)openServer(+sv.dataset.s)},true);
-document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches(".srv[data-s],.sv[data-s],.sv2[data-s],.hs[data-s]"))openServer(+e.target.dataset.s);if(e.key==="Escape"&&$("drawer").hidden){$("srvModal").hidden=true;$("cmdModal").hidden=true}});
+  const sv=e.target.closest(".srv[data-s],.sv[data-s],.sv2[data-s],.hs[data-s],.pb-c[data-s],.pb-row[data-s]");if(sv&&!e.target.closest("[data-pbfav],[data-pbopen]"))openServer(+sv.dataset.s)},true);
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches(".srv[data-s],.sv[data-s],.sv2[data-s],.hs[data-s],.pb-c[data-s],.pb-row[data-s]"))openServer(+e.target.dataset.s);if(e.key==="Escape"&&$("drawer").hidden){$("srvModal").hidden=true;$("cmdModal").hidden=true}});
 // ---------- лобби на главной ----------
 // Режим сервера определяется по его названию: «AWP #1» — AWP, «Duels #2» — дуэли; всё остальное — Public.
 // Новый режим: строка в MODES (обложка — картинка из img/). Режим без серверов показан как «скоро».
@@ -7888,7 +7979,11 @@ const CMDS=[["!menu","меню сервера (то же, что !vip): прив
   ["!ws","надеть скины из инвентаря на сайте"],["!wp","обновить скины вручную (обычно не нужно: они ставятся сами)"],
   ["!respawn","KING: возродиться — раз за раунд, после смерти"],["!kinground","KING: заказать особый раунд (или через !menu → Привилегия)"]];
 $("cmdList").innerHTML=CMDS.map(([c,d])=>`<div><code>${c}</code><span>${d}</span></div>`).join("");
-$("cmdsBtn").onclick=()=>{$("cmdModal").hidden=false;$("cmClose").focus()};
+$("cmdsBtn").onclick=()=>{$("cmdModal").hidden=false;$("cmClose").focus()};$("pbHelp").onclick=()=>$("cmdsBtn").click();
+$("pbFav").onclick=()=>{pbOnlyFav=!pbOnlyFav;drawServers()};
+document.querySelector(".pb-view").onclick=e=>{const b=e.target.closest("[data-pbv]");if(!b)return;pbV=b.dataset.pbv;try{localStorage.setItem("pbView",pbV)}catch(x){}drawServers()};
+document.addEventListener("click",e=>{const f=e.target.closest("[data-pbfav]");if(f){e.stopPropagation();const n=f.dataset.pbfav;if(PBFAV.has(n))PBFAV.delete(n);else PBFAV.add(n);try{localStorage.setItem("pbFav",JSON.stringify([...PBFAV]))}catch(x){}drawServers();return}
+  const o=e.target.closest("[data-pbopen]");if(o){e.stopPropagation();openServer(+o.dataset.pbopen)}},true);
 $("cmClose").onclick=()=>$("cmdModal").hidden=true;
 $("cmdModal").onclick=e=>{if(e.target.id==="cmdModal")$("cmdModal").hidden=true};
 
