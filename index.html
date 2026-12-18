@@ -6732,6 +6732,110 @@ button.u3-pc{cursor:pointer}
 @media (max-width:740px){.cx-hero{display:flex;align-items:flex-end;padding:18px 16px;min-height:clamp(314px,70vw,400px)}
 .cx-hero::before{background:linear-gradient(0deg,#071006 0 25%,transparent 56%),url(img/case/scene/daily.webp?v=1) 86% -36px/auto 84% no-repeat}
 .cx-hero h2 br{display:none}.cx-hero h2{font-size:clamp(25px,7vw,35px)}}
+/* площадка и инвентарь v2 */
+#v-market,#v-inventory{max-width:1510px}
+.m2-hero{position:relative;overflow:hidden;isolation:isolate;margin-bottom:15px;padding:clamp(19px,2vw,40px) 3%;border:1px solid rgba(255,255,255,.12);border-radius:20px;background:#080c06;--pic:url(img/market/hero.webp?v=1)}
+.m2-hero.locker{--pic:url(img/market/locker.webp?v=1)}
+.m2-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#080c06 0%,#080c06dc 32%,transparent 67%),var(--pic) right 45%/cover no-repeat}
+.m2-kick{display:flex;align-items:center;font:800 10px Montserrat,sans-serif;letter-spacing:1.8px;text-transform:uppercase;color:#b5e853}
+.m2-kick svg{width:17px;height:17px;margin-right:6px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}.m2-kick i{margin:0 6px;font-style:normal}
+.m2-hero h1{margin:9px 0 17px;font:900 italic clamp(36px,3.7vw,65px)/1.08 Montserrat,sans-serif;letter-spacing:-.055em;text-transform:uppercase;color:#fff}
+.m2-met{display:flex;gap:21px}.m2-met div+div{border-left:1px solid rgba(255,255,255,.15);padding-left:21px}
+.m2-met small{display:block;margin-bottom:4px;font-size:11px;color:#d4d8ce}
+.m2-met b{display:inline-flex;align-items:center;gap:5px;font:850 italic 20px Montserrat,sans-serif;color:#fff}.m2-met .tki{width:15px;height:15px;margin:0}
+.m2-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 15px}
+.m2-tabs{display:flex;gap:2px;padding:4px;border:1px solid rgba(255,255,255,.08);border-radius:12px;background:#121512;overflow-x:auto;scrollbar-width:none}
+.m2-tabs::-webkit-scrollbar{display:none}
+.m2-tabs button{display:inline-flex;align-items:center;gap:7px;flex:none;height:36px;padding:0 16px;border:0;border-radius:9px;background:none;color:#c6ccc3;font:700 13px Montserrat,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.m2-tabs button:hover{color:#fff}
+.m2-tabs button[aria-pressed="true"]{background:#b5e853;color:#101409;font-weight:800}
+.m2-tabs svg,.m2-jump svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.m2-r{display:flex;align-items:center;gap:8px}
+.m2-jump{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border:1px solid rgba(183,255,84,.15);border-radius:10px;background:#1b2512;color:#b5e853;font:700 13px Montserrat,sans-serif;cursor:pointer}
+.m2-jump:hover{background:#25331a}
+.m2-tools{display:flex;align-items:center;gap:10px;margin-bottom:15px}
+.m2-q{display:flex;align-items:center;gap:8px;flex:1;min-width:100px;height:40px;padding:0 14px;border:1px solid rgba(255,255,255,.09);border-radius:9px;background:#151815;color:#a4aa9f}
+.m2-q svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;flex:none}
+.m2-q input{flex:1;min-width:0;border:0;background:none;color:#fff;font:600 13px Montserrat,sans-serif;outline:none}
+.m2-tools select{height:40px;padding:0 10px;border:1px solid rgba(255,255,255,.09);border-radius:9px;background:#151815;color:#fff;font:700 13px Montserrat,sans-serif;cursor:pointer}
+.m2-cnt{display:flex;align-items:center;gap:13px;margin-left:auto}
+.m2-cnt span{padding:5px 7px;border-radius:6px;background:#22261f;font-size:12px;color:#b5bbae}
+.m2-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.m2-card{position:relative;min-width:0;padding:12px 14px;border:1px solid rgba(255,255,255,.085);border-radius:16px;overflow:hidden;background:radial-gradient(ellipse 85% 55% at 50% 30%,color-mix(in srgb,var(--t) 20%,transparent),transparent),linear-gradient(#191c19,#101210);cursor:pointer;transition:border-color .22s,translate .22s}
+.m2-card::before{content:"";position:absolute;top:0;left:36%;width:28%;height:2px;background:var(--t);box-shadow:0 0 15px var(--t)}
+.m2-card:hover,.m2-card:focus-visible,.m2-card[aria-pressed="true"]{border-color:color-mix(in srgb,var(--t) 70%,transparent);translate:0 -3px;outline:0}
+.m2-meta{display:flex;align-items:center;gap:6px;min-height:27px}
+.m2-meta small{font:700 11px Montserrat,sans-serif;color:#a4aa9f}
+.m2-meta .st-badge{position:static}
+.m2-on{padding:4px 7px;border-radius:6px;background:rgba(186,250,85,.09);color:#b5e853;font:800 10px Montserrat,sans-serif;font-style:normal;white-space:nowrap}
+.m2-heart{display:grid;place-items:center;width:27px;height:27px;margin-left:auto;padding:0;border:0;background:none;color:#b8bdb3;cursor:pointer}
+.m2-heart svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.m2-heart.on{color:#ff718e}.m2-heart.on svg{fill:#ff718e}
+.m2-pic{display:grid;place-items:center;height:clamp(92px,7.6vw,145px);margin:0 0 9px}
+.m2-pic .skw,.m2-insp .skw{width:100%;height:100%}.m2-pic .skw>svg,.m2-insp .skw>svg{width:100%;height:100%}
+.m2-pic .skw>img{filter:drop-shadow(0 12px 6px rgba(0,0,0,.55));transition:scale .35s,translate .35s}
+.m2-card:hover .m2-pic .skw>img{scale:1.08;translate:0 -2px}
+.m2-wn,.m2-sn{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m2-wn{font-size:12px;color:#b5bbae}
+.m2-sn{margin:4px 0;font:850 italic 16px Montserrat,sans-serif;letter-spacing:-.025em;color:var(--t)}
+.m2-card .mk-stk{margin:4px 0 0}
+.m2-pb{display:flex;align-items:center;gap:6px;margin-top:9px;padding-top:10px;border-top:1px solid rgba(255,255,255,.08)}
+.m2-pb strong{display:inline-flex;align-items:center;gap:4px;font:850 15px Montserrat,sans-serif;letter-spacing:-.04em;color:#fff}
+.m2-pb .tki{width:15px;height:15px;margin:0}
+.m2-d{font-style:normal;font-size:10px;font-weight:700}.m2-d.lo{color:#b5e853}.m2-d.hi{color:#ff9a8f}
+.m2-qb{display:grid;place-items:center;width:36px;height:33px;margin-left:auto;padding:0;border:1px solid rgba(185,239,85,.16);border-radius:9px;background:rgba(185,239,85,.06);color:#b5e853;cursor:pointer;transition:background .2s,color .2s}
+.m2-qb svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.m2-qb:hover,.m2-card:hover span.m2-qb{background:#b5e853;color:#000}
+.m2-qb.mine{color:#ff9a8f;border-color:rgba(255,113,103,.25);background:rgba(255,113,103,.06)}.m2-qb.mine:hover{background:#ff7167;color:#000}
+.m2-empty{display:grid;grid-column:1/-1;justify-items:center;gap:16px;padding:50px 20px;border:1px dashed rgba(255,255,255,.12);border-radius:16px;color:#a4aa9f;font-size:14px;text-align:center}
+.m2-empty .u3-go{padding:0 24px;height:44px}
+.m2-more{display:flex;justify-content:center;margin:18px 0}
+.m2-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:25px 0;font-size:12px;color:#8b9187}
+.m2-feed{margin-top:22px}.m2-feed>small{display:block;margin-bottom:10px;font:800 11px Montserrat,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:#8b9187}
+.m2-feed>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.m2-box{width:min(100%,490px)}
+.m2-insp{display:grid;place-items:center;height:210px;margin:15px 0;padding:8% 9%;border-radius:14px;background:radial-gradient(ellipse,color-mix(in srgb,var(--t) 22%,transparent),transparent 70%),#0c0f0b;box-sizing:border-box}
+.m2-insp .skw{animation:u3Rise .42s ease-out}
+.m2-box h4{margin:0;font:900 italic 17px/1.3 Montserrat,sans-serif}
+.m2-box>p{margin:8px 0 14px;font-size:13px;color:#cad0c7}
+.m2-dl{margin:0 0 4px;display:grid;gap:10px}
+.m2-dl div{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.m2-dl dt{font-size:13px;color:#cad0c7}
+.m2-dl dd{margin:0;display:inline-flex;align-items:center;gap:4px;font:850 14px Montserrat,sans-serif;color:#fff}
+.m2-dl dd.get{color:#b5e853}.m2-dl dd.bad{color:#ff8983}
+.m2-dl .tki{width:15px;height:15px;margin:0}
+.m2-box .u3-go{width:100%;margin-top:14px;height:46px;font-size:15px}
+.m2-box .u3-go .tki{width:16px;height:16px;margin:0 0 0 2px}
+.m2-sell{background:#1b2512;color:#b5e853}
+.m2-sell:enabled:hover{background:#25331a}
+.m2-eq,.m2-acts{display:flex;gap:8px;margin-top:14px}
+.m2-eq button,.m2-acts button{flex:1;height:40px;padding:0 8px;border:1px solid rgba(255,255,255,.1);border-radius:10px;background:#151815;color:#fff;font:700 13px Montserrat,sans-serif;cursor:pointer}
+.m2-eq button:hover,.m2-acts button:hover{border-color:#b5e853}
+.m2-eq button.on{color:#b5e853;border-color:#b5e853;background:rgba(181,232,83,.08)}
+.m2-acts:empty{display:none}
+.m2-fine{margin:12px 0 0!important;font-size:11px!important;color:#8b9187!important}
+.m2-pin{display:grid;gap:6px;margin:14px 0 8px;font-size:12px;color:#cad0c7}
+.m2-pin input{height:44px;padding:0 12px;border:1px solid rgba(255,255,255,.12);border-radius:10px;background:#090b08;color:#fff;font:800 16px Montserrat,sans-serif}
+.m2-qk{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}
+.m2-qk button{height:34px;border:1px solid rgba(255,255,255,.1);border-radius:8px;background:#151815;color:#dfe3da;font:700 12px Montserrat,sans-serif;cursor:pointer}
+.m2-qk button:hover{color:#b5e853;border-color:#b5e853}
+#v-market .mk-rows{display:grid;gap:8px}
+@media (max-width:1250px){.m2-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.m2-feed>div{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:960px){.m2-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.m2-tools{flex-wrap:wrap}.m2-q{flex-basis:100%}}
+@media (max-width:760px){
+ .m2-hero{padding:17px 15px;border-radius:15px}.m2-hero::before{background:linear-gradient(90deg,#080c06 0%,#080c06cc 45%,rgba(8,12,6,.35)),var(--pic) 70% 45%/cover no-repeat}
+ .m2-hero h1{font-size:clamp(30px,9vw,40px);margin:8px 0 12px}.m2-met{gap:12px}.m2-met div+div{padding-left:12px}.m2-met small{font-size:10px}.m2-met b{font-size:16px}
+ .m2-bar{flex-direction:column-reverse;align-items:stretch}
+ .m2-tabs button{padding:0 10px;font-size:12px}
+ .m2-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.m2-card{padding:10px;border-radius:14px}.m2-pic{height:96px}.m2-sn{font-size:14px}.m2-pb strong{font-size:13px}.m2-qb{width:32px;height:30px}
+ .m2-tools select{flex:1;min-width:0}.m2-cnt{flex-basis:100%;justify-content:space-between;margin:0}
+ .m2-foot{flex-direction:column;align-items:flex-start}.m2-insp{height:170px}
+}
+@media (max-width:380px){.m2-d{display:none}}
+.m2-q input{height:auto!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+.m2-tools select{appearance:auto;background-image:none}
+#invSort{appearance:auto;background:#151815;padding:0 10px;height:40px;border-radius:9px;border:1px solid rgba(255,255,255,.09);color:#fff;font:700 13px Montserrat,sans-serif}
+@media (max-width:760px){.m2-r{justify-content:flex-start}.m2-r .m2-jump{margin-right:auto}.m2-tools select{flex:1 1 0;font-size:11px;padding:0 4px}#invSort{font-size:11px}.m2-tools{gap:6px}}
 </style>
 </head>
 <body>
@@ -7100,8 +7204,14 @@ button.u3-pc{cursor:pointer}
     </div>
 
     <div class="view" id="v-inventory" hidden>
-      <div class="page-head"><h1>Инвентарь</h1><p>Надевай на сервере, клей наклейки или продавай за TasherCoins.</p></div>
-      <section id="csInv"><div class="cs-inv-tools"><div class="inv-val">Стоимость инвентаря <b id="invVal">0<i class="tki" role="img" aria-label="ТК"></i></b></div><div class="seg" id="invF" role="group" aria-label="Фильтр"><button data-f="all" aria-pressed="true">Все</button><button data-f="on" aria-pressed="false">Надето</button></div><button class="ghost inv-dall" id="invDall" type="button">Продать всё</button><select id="invSort" aria-label="Сортировка"><option value="r">Сначала редкие</option><option value="n">Сначала новые</option></select></div><div class="cs-inv" id="invGrid"></div></section>
+      <div class="m2-hero locker" id="invHero"></div>
+      <section id="csInv">
+        <div class="m2-bar"><div class="m2-tabs" id="invF" role="group" aria-label="Фильтр"><button type="button" data-f="all" aria-pressed="true">Все предметы</button><button type="button" data-f="on" aria-pressed="false">Надето</button><button type="button" data-f="free" aria-pressed="false">Свободные</button><button type="button" data-f="fav" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-9-8.5C1.6 8.6 3.5 5 7 5c2 0 3.3 1 5 3 1.7-2 3-3 5-3 3.5 0 5.4 3.6 4 6.5-2 4.1-9 8.5-9 8.5z"/></svg>Избранное</button></div>
+          <div class="m2-r"><button type="button" class="m2-jump" data-m2go="market"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9M3 9h18v2a3 3 0 0 1-18 0zM5 13v7h14v-7"/></svg>Площадка</button><button type="button" class="u3-tool" id="invHelp" aria-label="Как это работает"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 3q-1 0-1 2m0 3h.01"/></svg></button></div></div>
+        <div class="m2-tools"><label class="m2-q"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5"/></svg><input id="invQ" type="search" placeholder="Поиск по названию" aria-label="Поиск"></label><select id="invCat" aria-label="Категория"><option value="">Все категории</option></select><select id="invSort" aria-label="Сортировка"><option value="n">Сначала новые</option><option value="r">Сначала редкие</option><option value="p">Сначала дорогие</option><option value="c">Сначала дешёвые</option></select><div class="m2-cnt"><span id="invN">0</span><button type="button" class="u3-link" id="invRst">Сбросить</button></div></div>
+        <div class="m2-grid" id="invGrid"></div>
+        <div class="m2-foot"><span>Только для игры на серверах TASHER · Без вывода в Steam</span><button type="button" class="u3-link" id="invDall">Продать свободные сайту</button></div>
+      </section>
     </div>
 
 
@@ -8480,15 +8590,42 @@ function invCard(it){const w=invW(it),sk=invSk(it);if(!w||!sk)return"";const on=
   <div class="iv-acts">${sides.length?`<div class="iv-eq">${sides.map(sd=>{const o=onSide(it,sd),tn=sd==="ct"?"CT":"T";return`<button class="iv-sd ${sd}${o?" on":""}" data-ieq="${it.id}" data-side="${sd}" title="${o?"Снять":"Надеть"} за ${sd==="ct"?"спецназ":"террористов"}" aria-pressed="${o}">${o?`<svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>${tn}`:`Надеть ${tn}`}</button>`}).join("")}</div>`:""}
   ${STK_OK(w)||SRV?`<div class="iv-tools">${STK_OK(w)?`<button class="iv-tl" data-istk="${it.id}"><svg viewBox="0 0 24 24"><path d="M4 4h16v10l-6 6H4z"/><path d="M14 20v-6h6"/></svg>Наклейки</button>`:""}${SRV?`<button class="iv-tl" data-imk="${it.id}" title="Выставить на площадку другим игрокам"><svg viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v2a3 3 0 0 1-18 0z"/><path d="M5 13v7h14v-7"/></svg>Площадка</button>`:""}</div>`:""}
   <button class="iv-del" data-idel="${it.id}" title="Продать сайту за TasherCoins">Продать за ${fmt(itSell(it))}${TKI}</button></div></article>`}
-function drawInv(){const list=INV.filter(it=>invF==="all"||isOnIt(it)).sort($("invSort").value==="r"?(a,b)=>b.r-a.r||b.t-a.t:(a,b)=>b.t-a.t);
-  $("invGrid").innerHTML=list.map(invCard).join("")||`<div class="pf-empty cs-empty">${!logged?"Войди через Steam, чтобы собирать скины.":invF==="on"?"Ничего не надето. Нажми «Надеть» на любом скине.":"Инвентарь пуст. Открой бесплатный ежедневный кейс, чтобы получить первый скин."}${logged&&invF==="all"?'<button class="steam" data-gocases>К кейсам</button>':""}</div>`;
-  {const free=INV.filter(it=>!isOnIt(it)),sum=free.reduce((s,it)=>s+itSell(it),0);const b=$("invDall");b.hidden=!free.length;b.innerHTML=`Продать всё сайту +${fmt(sum)}${TKI}`}
-  $("invCnt").textContent=INV.length?INV.length:"";$("invVal").innerHTML=fmt(INV.reduce((s,it)=>s+itDust(it),0))+TKI}
+var invQ="",invCat="",IVFAV=new Set();try{IVFAV=new Set(JSON.parse(localStorage.getItem("ivFav")||"[]"))}catch(e){}
+const M2HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-9-8.5C1.6 8.6 3.5 5 7 5c2 0 3.3 1 5 3 1.7-2 3-3 5-3 3.5 0 5.4 3.6 4 6.5-2 4.1-9 8.5-9 8.5z"/></svg>';
+function m2Wear(it){const w=invW(it);return w&&it.wear>0&&!["agent","item"].includes(w.c)?WSH[wIdx(it.wear)]:w&&["agent","item"].includes(w.c)?(RN[it.r]||""):"Без износа"}
+function m2Card(o){return`<article class="m2-card" style="--t:${o.rc}"${o.attr||""}><div class="m2-meta"><small>${o.wear}</small>${o.tags||""}${o.fav!=null?`<button type="button" class="m2-heart${o.faved?" on":""}" data-ivfav="${o.fav}" aria-pressed="${!!o.faved}" aria-label="В избранное">${M2HEART}</button>`:""}</div><div class="m2-pic">${o.pic}</div><small class="m2-wn">${o.wn}</small><b class="m2-sn">${o.sn}</b>${o.extra||""}<div class="m2-pb"><strong>${o.price}${TKI}</strong>${o.delta||""}${o.btn||""}</div></article>`}
+function invCard(it){const w=invW(it),sk=invSk(it);if(!w||!sk)return"";const ct=onSide(it,"ct"),t=onSide(it,"t");
+  return m2Card({rc:RC[it.r],wear:m2Wear(it),tags:`${itBadge(it,"st-badge")}${ct||t?`<em class="m2-on">✓ ${[ct?"CT":"",t?"T":""].filter(Boolean).join(" · ")}</em>`:""}`,fav:it.id,faved:IVFAV.has(it.id),pic:art(w,sk,it.wear,it.stk||null),wn:itPre(it)+w.n,sn:sk[0]==="Vanilla"?"Обычный":sk[0],price:fmt(itDust(it)),attr:` data-iopen="${it.id}" tabindex="0" role="button" aria-label="${esc(w.n+" | "+sk[0])}"`,btn:`<span class="m2-qb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>`})}
+function invHeroHTML(){const on=INV.filter(isOnIt).length;return`<span class="m2-kick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v10l-8 4-8-4V7zM4 7l8 4 8-4M12 11v10"/></svg>TASHER <i>//</i> Коллекция</span><h1>Инвентарь</h1><div class="m2-met"><div><small>Предметы</small><b>${fmt(INV.length)}</b></div><div><small>Стоимость</small><b id="invVal">${fmt(INV.reduce((s,it)=>s+itDust(it),0))}${TKI}</b></div><div><small>Надето</small><b>${on}</b></div></div>`}
+function drawInv(){const c=$("invCat");if(c&&c.options.length<2)c.innerHTML+=Object.entries(MK_CAT).map(([k,n])=>`<option value="${k}">${n}</option>`).join("");
+  const q=invQ.trim().toLowerCase(),so=$("invSort").value;
+  let list=INV.filter(it=>invF==="all"||(invF==="on"?isOnIt(it):invF==="free"?!isOnIt(it):IVFAV.has(it.id))).filter(it=>{const w=invW(it);return(!invCat||w&&w.c===invCat)&&(!q||(it.w+" "+it.s).toLowerCase().includes(q))});
+  list.sort(so==="r"?(a,b)=>b.r-a.r||b.t-a.t:so==="p"?(a,b)=>itDust(b)-itDust(a):so==="c"?(a,b)=>itDust(a)-itDust(b):(a,b)=>b.t-a.t);
+  $("invHero").innerHTML=invHeroHTML();
+  $("invGrid").innerHTML=list.map(invCard).join("")||`<div class="m2-empty">${!logged?"Войди через Steam, чтобы собирать скины.":q||invCat?"Ничего не нашлось. Измени поиск или категорию.":invF==="on"?"Ничего не надето. Открой скин и нажми «Надеть».":invF==="fav"?"Отметь скины сердечком, и они появятся здесь.":invF==="free"?"Свободных скинов нет, всё надето.":"Инвентарь пуст. Открой бесплатный ежедневный кейс, чтобы получить первый скин."}${logged&&invF==="all"&&!q&&!invCat?'<button class="u3-go" data-gocases>К кейсам</button>':""}</div>`;
+  $("invN").textContent=list.length;$("invRst").hidden=!(q||invCat||invF!=="all");
+  {const free=INV.filter(it=>!isOnIt(it)),sum=free.reduce((s,it)=>s+itSell(it),0);const b=$("invDall");b.hidden=!free.length;b.innerHTML=`Продать свободные сайту +${fmt(sum)}${TKI}`}
+  $("invCnt").textContent=INV.length?INV.length:"";ivRefresh()}
+function ivModalHTML(it){const w=invW(it),sk=invSk(it),sides=w.c==="item"?[]:sidesOf(w),wr=it.wear>0&&!["agent","item"].includes(w.c);
+  return`<div class="u3-box m2-box" role="dialog" aria-modal="true" aria-labelledby="ivmt"><div class="u3-mh"><h3 id="ivmt">Предмет</h3><button type="button" class="u3-x" data-u3x aria-label="Закрыть">${u3i("close")}</button></div>
+   <div class="m2-insp" style="--t:${RC[it.r]}">${art(w,sk,it.wear,it.stk||null)}</div><h4>${esc(itPre(it)+w.n)} · <span style="color:${RC[it.r]}">${esc(sk[0]==="Vanilla"?"Обычный":sk[0])}</span></h4>
+   <p>${wr?`${wearName(it.wear)} · ${it.wear.toFixed(it.wear<.01?4:3)}`:RN[it.r]||""}</p>
+   <dl class="m2-dl"><div><dt>Цена сайта</dt><dd>${fmt(itDust(it))}${TKI}</dd></div><div><dt>Продать сайту сейчас</dt><dd>${fmt(itSell(it))}${TKI}</dd></div></dl>
+   ${sides.length?`<div class="m2-eq">${sides.map(sd=>{const o=onSide(it,sd),tn=sd==="ct"?"CT":"T";return`<button type="button" class="${o?"on":""}" data-ieq="${it.id}" data-side="${sd}" aria-pressed="${o}">${o?`✓ Надето ${tn}`:`Надеть ${tn}`}</button>`}).join("")}</div>`:""}
+   <div class="m2-acts">${STK_OK(w)?`<button type="button" data-istk="${it.id}">Наклейки</button>`:""}${SRV?`<button type="button" data-imk="${it.id}">Выставить на площадку</button>`:""}</div>
+   <button type="button" class="u3-go m2-sell" data-idel="${it.id}">Продать сайту за ${fmt(itSell(it))}${TKI}</button>
+   <p class="m2-fine">Скин действует только на серверах TASHER. Вывод в Steam недоступен.</p></div>`}
+function ivOpen(id){const it=INV.find(x=>x.id===id);if(!it||!invW(it)||!invSk(it))return;document.querySelector(".u3-mod")?.remove();const m=document.createElement("div");m.className="u3-mod";m.id="ivMod";m.dataset.id=id;m.innerHTML=ivModalHTML(it);$("v-inventory").appendChild(m);m.querySelector(".u3-x").focus()}
+function ivRefresh(){const m=$("ivMod");if(!m)return;const it=INV.find(x=>x.id===m.dataset.id);if(!it){m.remove();return}m.innerHTML=ivModalHTML(it)}
 function drawSkGrid(){drawInv()}function drawCols(){}
 function drawSkins(){$("skGate").hidden=logged;$("csCases").hidden=false;drawCases();drawInv()}
 
 $("invF").onclick=e=>{const b=e.target.closest("[data-f]");if(!b)return;invF=b.dataset.f;$("invF").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));drawInv()};
-$("invSort").onchange=drawInv;
+$("invSort").onchange=drawInv;$("invCat").onchange=e=>{invCat=e.target.value;drawInv()};$("invQ").oninput=e=>{invQ=e.target.value;drawInv()};
+$("invRst").onclick=()=>{invQ="";invCat="";invF="all";$("invQ").value="";$("invCat").value="";$("invF").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f==="all"));drawInv()};
+$("invHelp").onclick=()=>u3Modal("Как работает инвентарь",`<ol class="u3-rules"><li>Открой скин и надень его за CT или T: на сервере он появится сразу.</li><li>На оружие можно клеить наклейки.</li><li>Ненужный скин продай сайту за TasherCoins или выставь на площадку другим игрокам.</li><li>Сердечком отметь любимые скины: они попадут во вкладку «Избранное» на этом устройстве.</li><li>Скины работают только на серверах TASHER, вывода в Steam нет.</li></ol>`);
+document.addEventListener("click",e=>{const g=e.target.closest("[data-m2go]");if(g)go(g.dataset.m2go)});
+document.addEventListener("click",e=>{const f=e.target.closest("[data-ivfav]");if(!f)return;e.stopPropagation();const id=f.dataset.ivfav;if(IVFAV.has(id))IVFAV.delete(id);else IVFAV.add(id);try{localStorage.setItem("ivFav",JSON.stringify([...IVFAV]))}catch(x){}f.classList.toggle("on",IVFAV.has(id));f.setAttribute("aria-pressed",IVFAV.has(id));if(invF==="fav")drawInv()},true);
 $("invDall").onclick=()=>{if(!needLogin())return;const free=INV.filter(it=>!isOnIt(it));if(!free.length)return;const n=free.length,sum=dust(free);drawSkins();toast(`Продано сайту ${n} ${plural(n,"предмет","предмета","предметов")}: +${fmt(sum)} ${tcw(sum)}. Надетые остались`)};
 const slotCls=n=>{const w=W.find(x=>x.n===n);return w&&(w.c==="knife"||w.c==="gloves")?w.c:null};
 function slotClear(m,wn){const c=slotCls(wn);if(!c)return;Object.keys(m).forEach(k=>{if(k!==wn&&slotCls(k)===c)delete m[k]})}
@@ -8502,12 +8639,14 @@ function srvLoadout(l){if(!Array.isArray(l))return;SKST.sets={};SKST.setsT={};l.
 const SELL_R=[1,1,1,1,1,1],sellK=it=>SELL_R[Math.max(0,Math.min(5,it.r|0))],itSell=it=>Math.max(1,Math.floor(itDust(it)*sellK(it)));
 function dust(list){let sum=0;list.forEach(it=>{if(isOnIt(it))equip(it,false);sum+=itSell(it)});const ids=new Set(list.map(x=>x.id));INV=INV.filter(x=>!ids.has(x.id));ME.tk+=sum;walletSave();invSave();drawChip();
   if(SRV&&list.length){const all=[...ids];(async()=>{try{let r;for(let i=0;i<all.length;i+=200)r=await api("/api/items/sell",{ids:all.slice(i,i+200)});ME.tk=r.tk;INV=INV.filter(x=>!ids.has(x.id));invSave();drawChip()}catch(e){toast("Продажа не прошла: "+e.message);srvSync()}})()}return sum}
-$("invGrid").addEventListener("click",e=>{const g=e.target.closest("[data-gocases]");if(g){go("skins");return}
-  const mk=e.target.closest("[data-imk]");if(mk){MK.tab="sell";MK.sel=mk.dataset.imk;MK.price=null;go("market");return}
+$("v-inventory").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches("[data-iopen]")){e.preventDefault();ivOpen(e.target.dataset.iopen)}});
+$("v-inventory").addEventListener("click",e=>{const g=e.target.closest("[data-gocases]");if(g){go("skins");return}
+  const mk=e.target.closest("[data-imk]");if(mk){$("ivMod")?.remove();MK.tab="sell";MK.sel=mk.dataset.imk;MK.price=null;go("market");return}
+  const op=e.target.closest("[data-iopen]");if(op&&!e.target.closest("[data-ieq],[data-istk],[data-idel]")){ivOpen(op.dataset.iopen);return}
   const q=e.target.closest("[data-ieq],[data-istk],[data-idel]");if(!q||!needLogin())return;const id=q.dataset.ieq||q.dataset.istk||q.dataset.idel,it=INV.find(x=>x.id===id);if(!it)return;
   if(q.dataset.ieq){const sd=q.dataset.side,on=!onSide(it,sd);equip(it,on,sd);drawInv();const tn=sd==="ct"?"за спецназ (CT)":"за террористов (T)";toast(on?`${it.w} | ${it.s}: надето ${tn}${SRV?". На сервере появится сразу":""}`:`${it.w}: снято ${tn}`)}
-  else if(q.dataset.istk)openStkItem(it);
-  else{const sum=dust([it]);drawSkins();toast(`Продано сайту: +${fmt(sum)} ${tcw(sum)}`)}});
+  else if(q.dataset.istk){$("ivMod")?.remove();openStkItem(it)}
+  else{if(!armed(q,`Продать за ${fmt(itSell(it))}?`))return;const sum=dust([it]);drawSkins();toast(`Продано сайту: +${fmt(sum)} ${tcw(sum)}`)}});
 // открытие ×1–×5
 const stSkin=it=>{const w=invW(it),sk=invSk(it);return`<div class="st-it sk" style="--c:${RC[it.r]}">${sk&&sk[6]?`<span class="skw ok"><img src="${skImg(sk)}" data-s="${skSteam(sk)}" alt="" decoding="async" ${IMGFB}></span>`:art(w,sk,0)}<b>${w.n}</b><span>${sk[0]}</span></div>`};
 let csCur=null;
@@ -8895,10 +9034,16 @@ const mkLim=it=>mkMax(itSell(it))+mkStv(it)*2;
 function mkName(it){const w=invW(it),sk=invSk(it);return{w:it.w,s:sk&&sk[0]==="Vanilla"?"Обычный":it.s,pre:itPre(it)}}
 function mktWear(it){const w=invW(it);return w&&it.wear>0&&!["agent","item"].includes(w.c)?`<span class="iv-w" style="--wc:${["#3ddc97","#9be15d","#f5c451","#ff8a3d","#eb4b4b"][wIdx(it.wear)]}">${WSH[wIdx(it.wear)]} <i>•</i> ${it.wear.toFixed(it.wear<.01?4:3)}</span>`:`<span class="iv-w" style="--wc:var(--rc)">${RN[it.r]||""}</span>`}
 function mkCard(l){const it=l.it,n=mkName(it),mine=logged&&String(l.sid)===String(ME.id),base=l.v+mkStv(it),d=base?Math.round((l.price/base-1)*100):0;
-  return`<article class="iv mk-c" style="--rc:${RC[it.r]||"#888"}"><div class="iv-top">${mktWear(it)}${itBadge(it,"st-badge")}</div><span class="pic">${mkPic(it)}</span>
-   <small class="iv-wn">${n.pre}${esc(n.w)}</small><b class="iv-sn">${esc(n.s)}</b>${mkStk(it)}
-   <div class="mk-pr"><b>${fmt(l.price)}${TKI}</b>${d<=-5?`<span class="mk-cmp lo">${d}%</span>`:d>=5?`<span class="mk-cmp hi">+${d}%</span>`:""}</div><small class="mk-who">Сайт: ${fmt(l.v)}${TKI} · продаёт ${esc(l.seller)}</small>
-   <div class="iv-acts">${mine?`<button type="button" data-mkcancel="${l.id}">Снять с продажи</button>`:`<button type="button" class="use" data-mkbuy="${l.id}" data-price="${l.price}">Купить</button>`}</div></article>`}
+  return m2Card({rc:RC[it.r]||"#888",wear:m2Wear(it),tags:itBadge(it,"st-badge"),pic:mkPic(it),wn:n.pre+esc(n.w),sn:esc(n.s),price:fmt(l.price),attr:` data-mklot="${l.id}" tabindex="0" role="button"`,
+   delta:d?`<em class="m2-d ${d<0?"lo":"hi"}">${d>0?"+":""}${d}%</em>`:"",btn:mine?`<button type="button" class="m2-qb mine" data-mkcancel="${l.id}" aria-label="Снять с продажи" title="Снять с продажи">${u3i("close")}</button>`:`<button type="button" class="m2-qb" data-mkbuy="${l.id}" data-price="${l.price}" aria-label="Купить" title="Купить за ${fmt(l.price)} ТК"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6M10 21h.01M17 21h.01"/></svg></button>`})}
+function mkLotHTML(l){const it=l.it,n=mkName(it),w=invW(it),mine=logged&&String(l.sid)===String(ME.id),after=ME.tk-l.price;
+  return`<div class="u3-box m2-box" role="dialog" aria-modal="true" aria-labelledby="mklt"><div class="u3-mh"><h3 id="mklt">Осмотр лота</h3><button type="button" class="u3-x" data-u3x aria-label="Закрыть">${u3i("close")}</button></div>
+   <div class="m2-insp" style="--t:${RC[it.r]||"#888"}">${mkPic(it)}</div><h4>${n.pre}${esc(n.w)} · <span style="color:${RC[it.r]||"#fff"}">${esc(n.s)}</span></h4>
+   <p>${w&&it.wear>0&&!["agent","item"].includes(w.c)?`${wearName(it.wear)} · ${it.wear.toFixed(it.wear<.01?4:3)}`:RN[it.r]||""} · продаёт ${esc(l.seller)}</p>${mkStk(it)}
+   <dl class="m2-dl"><div><dt>Цена сайта</dt><dd>${fmt(l.v)}${TKI}</dd></div>${mine?"":`<div><dt>Баланс после покупки</dt><dd${after<0?' class="bad"':""}>${fmt(after)}${TKI}</dd></div>`}</dl>
+   ${mine?`<button type="button" class="u3-go m2-sell" data-mkcancel="${l.id}">Снять с продажи</button>`:`<button type="button" class="u3-go" data-mkbuy="${l.id}" data-price="${l.price}" ${after<0?"disabled":""}>${after<0?`Не хватает ${fmt(-after)}${TKI}`:`Купить за ${fmt(l.price)}${TKI}`}</button>`}
+   <p class="m2-fine">Скин действует только на серверах TASHER. Вывод в Steam недоступен.</p></div>`}
+function mkLotOpen(id){const l=MK.lots.find(x=>String(x.id)===String(id));if(!l)return;document.querySelector(".u3-mod")?.remove();const m=document.createElement("div");m.className="u3-mod";m.innerHTML=mkLotHTML(l);$("v-market").appendChild(m);m.querySelector(".u3-x").focus()}
 function mkFeedRow(f){const it=f.it,n=mkName(it);return`<div class="mk-fi" style="--rc:${RC[it.r]||"#888"}"><span class="pic">${mkPic(it)}</span><div><b>${esc(n.w)}</b><span>${esc(n.s)}</span></div><em>${fmt(f.price)}${TKI}</em></div>`}
 async function mkLoad(more){if(!SRV){MK.loaded=1;return}MK.busy=1;
   const qs=new URLSearchParams({q:MK.q,cat:MK.cat,r:MK.r,sort:MK.sort,offset:more?MK.lots.length:0});
@@ -8908,40 +9053,42 @@ async function mkLoad(more){if(!SRV){MK.loaded=1;return}MK.busy=1;
 async function mkMy(){if(!SRV||!logged)return;try{MK.my=await api("/api/market/my");if(curView==="market")drawMarket()}catch(e){}}
 function mkOpen(){drawMarket();mkLoad(false);mkMy()}
 function drawMarket(){const box=$("mkBody");if(!box)return;const my=MK.my,openN=my?my.open.length:0;
-  const tabs=[["buy","Купить"],["sell","Продать"],["my",`Мои лоты${openN?`<i>${openN}</i>`:""}`],["hist","История"]];
+  const tabs=[["buy","Купить"],["sell","Продать"],["my",`Мои лоты · ${openN}`],["hist","История"]];
   let body="";
-  if(!SRV)body=`<div class="mk-empty">Площадка работает на сайте с игровым сервером: там можно выставлять свои скины и покупать чужие за TasherCoins.</div>`;
+  if(!SRV)body=`<div class="m2-empty">Площадка работает на сайте с игровым сервером: там можно выставлять свои скины и покупать чужие за TasherCoins.</div>`;
   else if(MK.tab==="buy")body=mkBuyHTML();
-  else if(!logged)body=`<div class="mk-empty">Войди через Steam, чтобы продавать скины и видеть свои лоты.<br><br><button class="steam" data-login>Войти через Steam</button></div>`;
+  else if(!logged)body=`<div class="m2-empty">Войди через Steam, чтобы продавать скины и видеть свои лоты.<button class="u3-go" data-login>Войти через Steam</button></div>`;
   else if(MK.tab==="sell")body=mkSellHTML();
   else if(MK.tab==="my")body=mkMyHTML();
   else body=mkHistHTML();
-  box.innerHTML=`<div class="mkx-head"><div><h1>Торговая площадка</h1><p>Скины других игроков за TasherCoins · комиссия 5% с продавца · ${fmt(MK.all)} ${plural(MK.all,"лот","лота","лотов")}</p></div>
-    <div class="mkx-act">${MK.tab==="buy"?`<label class="clx-q"><input type="search" id="mkQ" placeholder="Поиск скина" value="${esc(MK.q)}" aria-label="Поиск"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></label>`:""}<button type="button" class="clx-btn" data-mktab="sell">Продать скины</button></div></div>
-   <div class="seg mk-tabs" role="group" aria-label="Раздел площадки">${tabs.map(([k,n])=>`<button type="button" data-mktab="${k}" aria-pressed="${MK.tab===k}">${n}</button>`).join("")}</div>${body}`;
+  box.innerHTML=`<div class="m2-hero"><span class="m2-kick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9M3 9h18v2a3 3 0 0 1-18 0zM5 13v7h14v-7"/></svg>TASHER <i>//</i> Обмен скинами</span><h1>Площадка</h1><div class="m2-met"><div><small>Лотов</small><b>${fmt(MK.all||0)}</b></div><div><small>Комиссия продавца</small><b>5%</b></div><div><small>Мои лоты</small><b>${openN}</b></div></div></div>
+   <div class="m2-bar"><div class="m2-tabs" role="group" aria-label="Раздел площадки">${tabs.map(([k,n])=>`<button type="button" data-mktab="${k}" aria-pressed="${MK.tab===k}">${n}</button>`).join("")}</div>
+    <div class="m2-r"><button type="button" class="m2-jump" data-m2go="inventory"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v10l-8 4-8-4V7zM4 7l8 4 8-4M12 11v10"/></svg>Инвентарь</button><button type="button" class="u3-tool" data-mkhelp aria-label="Как это работает">${u3i("help")}</button><button type="button" class="u3-tool" data-mkref aria-label="Обновить">${u3i("retry")}</button></div></div>${body}
+   <div class="m2-foot"><span>Только для игры на серверах TASHER · Без вывода в Steam</span></div>`;
   if(MK.tab==="sell")mkSum()}
 function mkBuyHTML(){const cats=Object.entries(MK_CAT).map(([k,n])=>`<option value="${k}"${MK.cat===k?" selected":""}>${n}</option>`).join(""),rs=RN.map((n,i)=>`<option value="${i}"${MK.r===String(i)?" selected":""}>${n}</option>`).join("");
-  const grid=!MK.loaded?`<div class="mk-empty">Загружаю…</div>`:MK.lots.length?MK.lots.map(mkCard).join(""):`<div class="mk-empty">${MK.all?"Ничего не нашлось — измени поиск или фильтры":"Пока никто ничего не выставил. Стань первым — во вкладке «Продать»."}</div>`;
-  const pills=[["","Все"],["knife","Ножи"],["gloves","Перчатки"],["rifle","Винтовки"],["sniper","Снайперские"],["pistol","Пистолеты"],["smg","ПП"],["heavy","Тяжёлое"],["agent","Агенты"]];
-  const my=MK.my&&logged?MK.my.open:[];
-  return`<div class="mk-wrap mkx"><div><div class="mk-tools mkx-tools"><div class="mkx-pills">${pills.map(([k,n])=>`<button type="button" data-mkcat="${k}" aria-pressed="${MK.cat===k}">${n}</button>`).join("")}</div><select id="mkR" aria-label="Редкость"><option value="">Любая редкость</option>${rs}</select>
-   <select id="mkSort" aria-label="Сортировка">${[["new","Сначала новые"],["cheap","Сначала дешёвые"],["exp","Сначала дорогие"],["deal","Самые выгодные"]].map(([k,n])=>`<option value="${k}"${MK.sort===k?" selected":""}>${n}</option>`).join("")}</select></div>
-   <div class="cs-inv" id="mkGrid">${grid}</div>${MK.lots.length<MK.total?`<div class="mk-more"><button class="ghost" type="button" data-mkmore>Показать ещё ${fmt(Math.min(48,MK.total-MK.lots.length))}</button></div>`:""}</div>
-   <aside class="mk-side">${logged?`<div class="mk-box mkx-my"><h3>Мои лоты</h3>${my.length?my.slice(0,4).map(l=>{const n=mkName(l.it);return`<div class="mkx-ml" style="--rc:${RC[l.it.r]||"#888"}"><span class="pic">${mkPic(l.it)}</span><div><small>${esc(n.w)}</small><b>${esc(n.s)}</b><em>${fmt(l.price)}${TKI}</em></div><button type="button" data-mkcancel="${l.id}">Снять</button></div>`}).join("")+(my.length>4?`<button type="button" class="mkx-all" data-mktab="my">Все лоты · ${my.length}</button>`:""):`<div class="mk-note">Ты ничего не продаёшь.</div>`}</div>`:""}<div class="mk-box"><small>Последние продажи</small><div class="mk-feed">${MK.feed.length?MK.feed.map(mkFeedRow).join(""):`<div class="mk-note">Продаж ещё не было</div>`}</div></div>
-   <div class="mk-box"><small>Как это работает</small><div class="mk-note">Продавец сам ставит цену. Покупка проходит сразу: скин переходит в твой инвентарь, TasherCoins — продавцу за вычетом 5%. Цена «Сайт» — сколько сайт платит за скин в инвентаре.</div></div></aside></div>`}
+  const grid=!MK.loaded?`<div class="m2-empty">Загружаю…</div>`:MK.lots.length?MK.lots.map(mkCard).join(""):`<div class="m2-empty">${MK.all?"Ничего не нашлось. Измени поиск или фильтры.":"Пока никто ничего не выставил. Стань первым во вкладке «Продать»."}</div>`;
+  const dirty=MK.q||MK.cat||MK.r||MK.sort!=="new";
+  return`<div class="m2-tools"><label class="m2-q"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5"/></svg><input type="search" id="mkQ" placeholder="Поиск по названию" value="${esc(MK.q)}" aria-label="Поиск"></label>
+    <select id="mkCat" aria-label="Категория"><option value="">Все категории</option>${cats}</select><select id="mkR" aria-label="Редкость"><option value="">Любая редкость</option>${rs}</select>
+    <select id="mkSort" aria-label="Сортировка">${[["new","Сначала новые"],["cheap","Сначала дешёвые"],["exp","Сначала дорогие"],["deal","Самые выгодные"]].map(([k,n])=>`<option value="${k}"${MK.sort===k?" selected":""}>${n}</option>`).join("")}</select>
+    <div class="m2-cnt"><span>${fmt(MK.total||0)}</span>${dirty?`<button type="button" class="u3-link" data-mkrst>Сбросить</button>`:""}</div></div>
+   <div class="m2-grid" id="mkGrid">${grid}</div>${MK.lots.length<MK.total?`<div class="m2-more"><button class="u3-tool wide" type="button" data-mkmore>Показать ещё</button></div>`:""}
+   ${MK.feed&&MK.feed.length?`<div class="m2-feed"><small>Последние продажи</small><div>${MK.feed.slice(0,8).map(mkFeedRow).join("")}</div></div>`:""}`}
 function mkSellHTML(){const list=INV.slice().sort((a,b)=>b.r-a.r||itDust(b)-itDust(a)),sel=list.find(x=>x.id===MK.sel)||null;
   if(MK.sel&&!sel)MK.sel=null;
-  const grid=list.length?list.map(it=>{const n=mkName(it);return`<article class="iv${MK.sel===it.id?" sel":""}" style="--rc:${RC[it.r]}" data-mkpick="${it.id}" tabindex="0" role="button" aria-pressed="${MK.sel===it.id}"><div class="iv-top">${mktWear(it)}${itBadge(it,"st-badge")}</div><span class="pic">${mkPic(it)}</span><small class="iv-wn">${n.pre}${esc(n.w)}</small><b class="iv-sn">${esc(n.s)}</b><span class="val">${fmt(itSell(it))}${TKI}${isOnIt(it)?" · надет":""}</span></article>`}).join(""):`<div class="mk-empty">Инвентарь пуст — открой кейс, чтобы получить скины.</div>`;
-  let side=`<div class="mk-box"><small>Выставить на продажу</small><div class="mk-note">Выбери скин слева, затем укажи цену.</div></div>`;
+  const grid=list.length?list.map(it=>{const n=mkName(it);return m2Card({rc:RC[it.r],wear:m2Wear(it),tags:`${itBadge(it,"st-badge")}${isOnIt(it)?`<em class="m2-on">✓ надет</em>`:""}`,pic:mkPic(it),wn:n.pre+esc(n.w),sn:esc(n.s),price:fmt(itSell(it)),attr:` data-mkpick="${it.id}" tabindex="0" role="button" aria-pressed="${MK.sel===it.id}"`,btn:`<span class="m2-qb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9M3 9h18v2a3 3 0 0 1-18 0zM5 13v7h14v-7"/></svg></span>`})}).join(""):`<div class="m2-empty">Инвентарь пуст. Открой кейс, чтобы получить скины.</div>`;
+  let mod="";
   if(sel){const v=itSell(sel),n=mkName(sel),p=MK.price!=null?MK.price:Math.round(v*1.1);MK.price=p;
-    side=`<div class="mk-box mk-sel" style="--rc:${RC[sel.r]}"><small>Выставить на продажу</small><span class="pic">${mkPic(sel)}</span><h3>${n.pre}${esc(n.w)}<small>${esc(n.s)}</small></h3>
-     ${mkStk(sel)}<label class="mk-pin"><span class="mk-note">Цена в TasherCoins (до ${fmt(mkLim(sel))})</span><input id="mkPrice" type="number" inputmode="numeric" min="1" max="${mkLim(sel)}" step="1" value="${p}"></label>
-     <div class="mk-q">${[[1,"Сайт"],[1.1,"+10%"],[1.25,"+25%"],[1.5,"+50%"]].map(([k,t])=>`<button type="button" data-mkq="${Math.max(1,Math.round(v*k))}">${t}</button>`).join("")}</div>
-     <dl class="mk-sum" id="mkSum"></dl>${isOnIt(sel)?`<div class="mk-note">Скин сейчас надет — при выставлении он снимется с персонажа.</div>`:""}
-     <button class="steam mk-go" type="button" id="mkList">Выставить</button><div class="mk-note">Мгновенно и без комиссии скин можно продать сайту за ${fmt(v)} ${tcw(v)} в инвентаре.</div></div>`}
-  return`<div class="mk-wrap"><div class="cs-inv mk-pick" id="mkPick">${grid}</div><aside class="mk-side">${side}</aside></div>`}
+    mod=`<div class="u3-mod m2-sellm"><div class="u3-box m2-box" role="dialog" aria-modal="true" aria-labelledby="mkst"><div class="u3-mh"><h3 id="mkst">Выставить на продажу</h3><button type="button" class="u3-x" data-u3x data-mkunsel aria-label="Закрыть">${u3i("close")}</button></div>
+     <div class="m2-insp" style="--t:${RC[sel.r]}">${mkPic(sel)}</div><h4>${n.pre}${esc(n.w)} · <span style="color:${RC[sel.r]}">${esc(n.s)}</span></h4>${mkStk(sel)}
+     <label class="m2-pin"><span>Цена в TasherCoins (до ${fmt(mkLim(sel))})</span><input id="mkPrice" type="number" inputmode="numeric" min="1" max="${mkLim(sel)}" step="1" value="${p}"></label>
+     <div class="m2-qk">${[[1,"Сайт"],[1.1,"+10%"],[1.25,"+25%"],[1.5,"+50%"]].map(([k,t])=>`<button type="button" data-mkq="${Math.max(1,Math.round(v*k))}">${t}</button>`).join("")}</div>
+     <dl class="m2-dl" id="mkSum"></dl>${isOnIt(sel)?`<p class="m2-fine">Скин сейчас надет. При выставлении он снимется с персонажа.</p>`:""}
+     <button class="u3-go" type="button" id="mkList">Выставить</button><p class="m2-fine">Мгновенно и без комиссии скин можно продать сайту за ${fmt(v)} ${tcw(v)} в инвентаре.</p></div></div>`}
+  return`<div class="m2-grid">${grid}</div>${mod}`}
 function mkSum(){const e=$("mkSum"),inp=$("mkPrice");if(!e||!inp)return;const p=Math.floor(+inp.value||0),fee=mkFee(p),sel=INV.find(x=>x.id===MK.sel),lim=sel?mkLim(sel):mkMax(0),okP=p>=1&&p<=lim;
-  MK.price=p;e.innerHTML=`<dt>Цена для покупателя</dt><dd>${fmt(p)}${TKI}</dd><dt>Комиссия 5%</dt><dd>−${fmt(fee)}${TKI}</dd><dt>Ты получишь</dt><dd class="get">${fmt(Math.max(0,p-fee))}${TKI}</dd>`;
+  MK.price=p;e.innerHTML=`<div><dt>Цена для покупателя</dt><dd>${fmt(p)}${TKI}</dd></div><div><dt>Комиссия 5%</dt><dd>−${fmt(fee)}${TKI}</dd></div><div><dt>Ты получишь</dt><dd class="get">${fmt(Math.max(0,p-fee))}${TKI}</dd></div>`;
   const b=$("mkList");if(b){b.disabled=!okP;b.innerHTML=okP?`Выставить за ${fmt(p)}${TKI}`:p<1?"Укажи цену":`Не больше ${fmt(lim)}${TKI}`}}
 function mkRow(it,right,btn){const n=mkName(it);return`<div class="mk-row" style="--rc:${RC[it.r]||"#888"}"><span class="pic">${mkPic(it)}</span><div><b>${n.pre}${esc(n.w)} | ${esc(n.s)}</b>${right[0]}</div>${right[1]}${btn||""}</div>`}
 function mkMyHTML(){const my=MK.my;if(!my)return`<div class="mk-empty">Загружаю…</div>`;
@@ -8953,6 +9100,13 @@ document.addEventListener("input",e=>{if(e.target.id==="mkQ"){clearTimeout(mkT);
 document.addEventListener("click",e=>{const b=e.target.closest("[data-mkcat]");if(!b||!$("v-market").contains(b))return;MK.cat=b.dataset.mkcat;drawMarket();mkLoad(false)});
 document.addEventListener("change",e=>{const id=e.target.id;if(id==="mkCat"||id==="mkR"||id==="mkSort"){MK[{mkCat:"cat",mkR:"r",mkSort:"sort"}[id]]=e.target.value;mkLoad(false)}});
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches("[data-mkpick]")){e.preventDefault();e.target.click()}if(e.key==="Enter"&&e.target.id==="mkPrice"){const b=$("mkList");if(b&&!b.disabled)b.click()}});
+document.addEventListener("click",e=>{const v=$("v-market");if(!v||!v.contains(e.target))return;
+  if(e.target.closest("[data-mkunsel]")||e.target.classList.contains("m2-sellm")){MK.sel=null;MK.price=null;return}
+  if(e.target.closest("[data-mkhelp]")){u3Modal("Как работает площадка",`<ol class="u3-rules"><li>Продавец сам ставит цену своего скина.</li><li>Покупка проходит сразу: скин переходит в твой инвентарь, TasherCoins уходят продавцу за вычетом 5%.</li><li>«Цена сайта» показывает, сколько сайт платит за этот скин в инвентаре.</li><li>Пока скин выставлен, его нельзя надеть, поставить в джекпот или апгрейд.</li></ol>`);return}
+  if(e.target.closest("[data-mkref]")){mkLoad(false);mkMy();return}
+  if(e.target.closest("[data-mkrst]")){MK.q="";MK.cat="";MK.r="";MK.sort="new";drawMarket();mkLoad(false);return}
+  const lot=e.target.closest("[data-mklot]");if(lot&&!e.target.closest("[data-mkbuy],[data-mkcancel],[data-ivfav]"))mkLotOpen(lot.dataset.mklot)});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches("[data-mklot]")){e.preventDefault();mkLotOpen(e.target.dataset.mklot)}});
 document.addEventListener("click",async e=>{const t=e.target.closest("[data-mktab],[data-mkmore],[data-mkpick],[data-mkq],#mkList,[data-mkbuy],[data-mkcancel]");if(!t||!$("v-market").contains(t))return;
   if(t.dataset.mktab){MK.tab=t.dataset.mktab;drawMarket();if(MK.tab!=="buy")mkMy();return}
   if(t.dataset.mkmore!=null&&t.matches("[data-mkmore]")){t.disabled=true;mkLoad(true);return}
@@ -8962,10 +9116,10 @@ document.addEventListener("click",async e=>{const t=e.target.closest("[data-mkta
   if(t.id==="mkList"){if(!needLogin())return;const it=INV.find(x=>x.id===MK.sel);if(!it)return;t.disabled=true;
     try{const r=await api("/api/market/list",{id:it.id,price:MK.price});INV=srvItems(r.items);srvLoadout(r.loadout);MK.my=r.my;MK.sel=null;MK.price=null;invSave();toast(`${it.w} | ${it.s}: выставлен за ${fmt(r.lot.price)} ${tcw(r.lot.price)}${r.unequipped?". Снят с персонажа":""}`);MK.tab="my";drawMarket();mkLoad(false)}
     catch(err){toast(err.message);t.disabled=false}return}
-  if(t.dataset.mkbuy){if(!needLogin())return;const l=MK.lots.find(x=>String(x.id)===t.dataset.mkbuy);if(!l)return;if(ME.tk<l.price){toast(`Не хватает ${fmt(l.price-ME.tk)} ${tcw(l.price-ME.tk)}`);return}if(!armed(t,`Купить за ${fmt(l.price)}?`))return;t.disabled=true;
-    try{const r=await api("/api/market/buy",{id:l.id,price:l.price});ME.tk=r.tk;INV=srvItems(r.items);invSave();drawChip();MK.my=r.my;toast(`Куплено: ${l.it.w} | ${l.it.s}. Скин уже в инвентаре`);mkLoad(false)}
+  if(t.dataset.mkbuy){if(!needLogin())return;const l=MK.lots.find(x=>String(x.id)===t.dataset.mkbuy);if(!l)return;if(ME.tk<l.price){toast(`Не хватает ${fmt(l.price-ME.tk)} ${tcw(l.price-ME.tk)}`);return}if(!t.closest(".u3-mod")&&!armed(t,`Купить за ${fmt(l.price)}?`))return;t.disabled=true;
+    try{const r=await api("/api/market/buy",{id:l.id,price:l.price});ME.tk=r.tk;INV=srvItems(r.items);invSave();drawChip();MK.my=r.my;toast(`Куплено: ${l.it.w} | ${l.it.s}. Скин уже в инвентаре`);document.querySelector("#v-market .u3-mod")?.remove();mkLoad(false)}
     catch(err){toast(err.message);mkLoad(false)}return}
-  if(t.dataset.mkcancel){t.disabled=true;try{const r=await api("/api/market/cancel",{id:+t.dataset.mkcancel});INV=srvItems(r.items);invSave();MK.my=r.my;toast("Снято с продажи — скин вернулся в инвентарь");drawMarket();mkLoad(false)}catch(err){toast(err.message);t.disabled=false}}});
+  if(t.dataset.mkcancel){t.disabled=true;try{const r=await api("/api/market/cancel",{id:+t.dataset.mkcancel});INV=srvItems(r.items);invSave();MK.my=r.my;toast("Снято с продажи, скин вернулся в инвентарь");document.querySelector("#v-market .u3-mod")?.remove();drawMarket();mkLoad(false)}catch(err){toast(err.message);t.disabled=false}}});
 
 // ===== Боевой пропуск =====
 var PS=null;
