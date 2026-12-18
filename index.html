@@ -6896,6 +6896,10 @@ button.u3-pc{cursor:pointer}
 .czr-acts .tki{width:18px;height:18px;margin:0 0 0 4px}
 .czr-acts svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:640px){.czr{gap:16px;padding:20px 10px}.czr-items:not(.n1) .czr-it{width:calc(50% - 7px);min-width:0}.czr-acts{flex-direction:column;width:100%}.czr-acts button{width:100%}}
+/* картинка кейса не растягивается больше своего размера (548×338), иначе мылится */
+#v-case .cx-det.v5 .cx-disp{display:grid;justify-items:end}
+.cx-scene{max-width:600px;justify-self:end;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 75%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 75%,transparent)}
+@media (max-width:680px){#v-case .cx-det.v5 .cx-disp{justify-items:center}.cx-scene{justify-self:center;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}}
 </style>
 </head>
 <body>
