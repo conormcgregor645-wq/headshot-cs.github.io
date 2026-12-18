@@ -1766,7 +1766,7 @@
 .tm-card
 {
 	width: 438px;
-	height: 196px;
+	height: 222px;
 	margin: 0px 6px 12px 6px;
 	padding: 0px;
 	flow-children: none;
@@ -1777,13 +1777,13 @@
 	transition-property: background-color, border, transform;
 	transition-duration: 0.2s;
 }
-.tm-card:hover { border-color: #ccf389; background-color: gradient( linear, 0% 0%, 100% 100%, from( #222820 ), to( #161b18 ) ); transform: translateY( -3px ); }
+.tm-card:hover { border-color: #ccf389; background-color: gradient( linear, 0% 0%, 100% 100%, from( #222820 ), to( #161b18 ) ); }
 .tm-card.TmOn { border-color: #ffffff1c; background-color: gradient( linear, 0% 0%, 100% 100%, from( #1d221e ), to( #131816 ) ); }
 .tm-card.TmOff { background-color: #171a1a; }
 .tm-art { visibility: collapse; width: 164px; height: 164px; horizontal-align: right; vertical-align: top; margin: 8px 8px 0px 0px; background-size: 100% 100%; transition-property: transform, opacity; transition-duration: 0.3s; }
 .tm-card:hover .tm-art { transform: scale3d( 1.07, 1.07, 1 ); }
 .tm-card.TmOff .tm-art { opacity: 0.45; }
-.tm-card-in { width: 100%; height: 100%; padding: 24px 24px 22px 24px; flow-children: down; }
+.tm-card-in { width: 100%; height: 100%; padding: 20px 24px 18px 24px; flow-children: down; }
 .tm-card-top { height: 30px; margin-bottom: 14px; }
 .tm-ic { width: 30px; height: 30px; }
 .tm-card-name { width: 290px; font-size: 26px; color: #ffffff; text-overflow: shrink; white-space: nowrap; }
@@ -1847,8 +1847,9 @@
 .TmSpecial .tm-sk-pic .tm-cb { visibility: collapse; }
 .TmSpecial .tm-sk.TmOn .tm-sk-pic .tm-cb { visibility: visible; width: 36px; height: 36px; margin: 20px 0px 0px 21px; border-radius: 9px; background-color: #b9ef59; }
 .TmSpecial .tm-sk.TmOn .tm-cb-ic { width: 22px; height: 22px; horizontal-align: center; vertical-align: center; margin-left: 0px; border-radius: 0px; background-color: #00000000; background-image: url( "s2r://panorama/images/custom_game/tasher_menu/check.vsvg" ); wash-color: #101608; transform: translate3d( 0px, 0px, 0px ); }
-.TmSpecial .tm-sk-n { width: 400px; vertical-align: bottom; margin: 0px 0px 50px 22px; font-size: 28px; color: #ffffff; }
-.TmSpecial .tm-sk-w { width: 400px; height: 26px; vertical-align: bottom; margin: 0px 0px 24px 23px; font-size: 17px; color: #dee2e5; text-overflow: shrink; white-space: nowrap; }
+/* название и описание — в левой колонке рядом с фото, сверху вниз (низ карточки не трогаем) */
+.TmSpecial .tm-sk-n { visibility: visible; z-index: 3; width: 176px; height: 64px; vertical-align: top; horizontal-align: left; margin: 74px 0px 0px 22px; font-size: 24px; color: #ffffff; white-space: normal; text-overflow: shrink; }
+.TmSpecial .tm-sk-w { visibility: visible; z-index: 3; width: 176px; height: 84px; vertical-align: top; horizontal-align: left; margin: 142px 0px 0px 22px; font-size: 14px; color: #c9cfc6; white-space: normal; text-overflow: shrink; }
 .TmSpecial .spm-wh .tm-sk-img { background-image: url( "s2r://panorama/images/custom_game/tasher_menu/models/sp_wh_png.vtex" ); }
 .TmSpecial .spm-aim .tm-sk-img { background-image: url( "s2r://panorama/images/custom_game/tasher_menu/models/sp_aim_png.vtex" ); }
 .TmSpecial .spm-web .tm-sk-img { background-image: url( "s2r://panorama/images/custom_game/tasher_menu/models/sp_web_png.vtex" ); }

@@ -155,8 +155,10 @@ public partial class TasherStyle
         {
             Fx(2, dur, (t, i) =>
             {
-                var head = path * t; var l = i == 0 ? 34f : 14f; var tail = Math.Max(0f, head - l);
-                return new Seg(sx + ux * tail, sy + uy * tail, sz + uz * tail, sx + ux * head, sy + uy * head, sz + uz * head, i == 0 ? c : core, i == 0 ? 2.6f : 1.1f);
+                // длинная тонкая полоса: короткий толстый отрезок со стороны стрелка выглядел квадратом
+                var streak = Math.Clamp(path * 0.3f, 90f, 260f);
+                var head = path * t; var l = i == 0 ? streak : streak * 0.55f; var tail = Math.Max(0f, head - l);
+                return new Seg(sx + ux * tail, sy + uy * tail, sz + uz * tail, sx + ux * head, sy + uy * head, sz + uz * head, i == 0 ? c : core, i == 0 ? 1.5f : 0.7f);
             }, 48);
         }
         finally { _killFxOwner = prev; }
