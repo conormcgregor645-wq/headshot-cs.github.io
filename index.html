@@ -6733,7 +6733,7 @@ button.u3-pc{cursor:pointer}
 .cx-hero::before{background:linear-gradient(0deg,#071006 0 25%,transparent 56%),url(img/case/scene/daily.webp?v=1) 86% -36px/auto 84% no-repeat}
 .cx-hero h2 br{display:none}.cx-hero h2{font-size:clamp(25px,7vw,35px)}}
 /* площадка и инвентарь v2 */
-#v-market,#v-inventory{max-width:1510px}
+#v-market,#v-inventory{max-width:1510px;margin-inline:auto}
 .m2-hero{position:relative;overflow:hidden;isolation:isolate;margin-bottom:15px;padding:clamp(19px,2vw,40px) 3%;border:1px solid rgba(255,255,255,.12);border-radius:20px;background:#080c06;--pic:url(img/market/hero.webp?v=1)}
 .m2-hero.locker{--pic:url(img/market/locker.webp?v=1)}
 .m2-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#080c06 0%,#080c06dc 32%,transparent 67%),var(--pic) right 45%/cover no-repeat}
@@ -6860,6 +6860,14 @@ button.u3-pc{cursor:pointer}
  #v-case .cx-det.v5 .cx-disp{width:100%;height:auto}
  .cx-scene{-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
  #v-case .cx-det.v5 .cx-setup{padding:5px 12px 18px}}
+/* окно результата апгрейда: чистая карточка скина */
+.u3-box .u3-prize{position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;height:220px;padding:0;border:1px solid color-mix(in srgb,var(--rc) 35%,rgba(255,255,255,.08));background:radial-gradient(ellipse 60% 55% at 50% 46%,color-mix(in srgb,var(--rc) 30%,transparent),transparent 72%),repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 22px),repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 1px,transparent 1px 22px),linear-gradient(180deg,#151913,#0b0d0a)}
+.u3-box .u3-prize::before{content:"";position:absolute;top:0;left:30%;right:30%;height:3px;border-radius:0 0 4px 4px;background:var(--rc);box-shadow:0 0 18px var(--rc)}
+.u3-box .u3-prize::after{content:"";position:absolute;left:22%;right:22%;bottom:22px;height:18px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--rc) 45%,transparent),transparent);filter:blur(4px);z-index:-1}
+.u3-box .u3-prize .skw{width:78%;height:160px;transform:none;animation:u3Rise .55s cubic-bezier(.23,1,.32,1)}
+.u3-box .u3-prize .skw>img{filter:drop-shadow(0 16px 12px rgba(0,0,0,.6)) drop-shadow(0 0 22px color-mix(in srgb,var(--rc) 40%,transparent))}
+.u3-box .u3-prize.bad{filter:grayscale(.9);opacity:.7}
+@media (max-width:500px){.u3-box .u3-prize{height:180px}.u3-box .u3-prize .skw{height:130px}}
 </style>
 </head>
 <body>
