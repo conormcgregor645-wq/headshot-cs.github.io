@@ -6367,6 +6367,103 @@ main{overflow-x:clip}
 @media (max-width:1100px){.stabs>.stc:last-child:nth-child(odd){grid-column:1/-1}}
 @media (max-width:640px){.mkx-act .clx-q{flex:1 1 100%;min-width:0}.mkx-act>.steam,.mkx-act>button{flex:1 1 100%;justify-content:center}}
 @media (max-width:700px){.fx2-start{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px 12px}.fx2-start .fx2-btn{grid-column:1/-1;width:100%}.fx2-start b{font-size:16px}.fx2-start span{font-size:12px}}
+/* сборка v2 */
+.ctx-top{display:flex;align-items:center;gap:12px;margin:4px 0 18px}
+.ctx-top .ctx-h{border:0;padding:0;margin-right:auto;font-size:clamp(34px,4vw,52px);text-transform:uppercase}
+.ctx-h i{color:#b5e853;margin-left:6px;letter-spacing:-.08em}
+.ctx-chip{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border:0;border-radius:10px;background:#10130d;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);color:#dfe9f2;font:700 13px Montserrat,sans-serif;cursor:pointer;transition:box-shadow .15s}
+.ctx-chip:hover{box-shadow:inset 0 0 0 1px rgba(181,232,83,.55)}
+.ctx-chip svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ctx-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.ctx-tabs .ctx-t{display:flex;align-items:center;justify-content:center;gap:12px;width:auto;height:60px;padding:0 14px;border-radius:12px}
+.ctx-tabs .ctx-t::after{display:none}
+.ctx-tabs .ctx-t img{width:86px;height:40px;flex:none}
+.ctx-tabs .ctx-t b{font:800 14px/1.15 Montserrat,sans-serif;white-space:normal;text-align:left}
+.ctx-tabs .ctx-t[aria-pressed="true"] b{color:#b5e853}
+.ctx-main{grid-template-columns:minmax(0,1fr) 345px;gap:16px;align-items:start}
+.ctx-main .ctx-stage{display:block;background:none;box-shadow:none;border-radius:0}
+.ctx-stage .cb{--hd:0px;padding:44px 22px 22px;border-radius:14px;min-height:270px;display:grid;align-items:center;background:radial-gradient(55% 60% at 50% 52%,color-mix(in srgb,var(--rc0) 16%,transparent),transparent 72%),repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 26px),repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 1px,transparent 1px 26px),linear-gradient(180deg,#141911,#0b0d09);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.ctx-stage .cb::after{content:"";position:absolute;left:0;right:0;top:0;height:10px;border-radius:14px 14px 0 0;background:repeating-linear-gradient(-55deg,rgba(181,232,83,.55) 0 3px,transparent 3px 8px);-webkit-mask:linear-gradient(90deg,#000 0 7%,transparent 7% 93%,#000 93%);mask:linear-gradient(90deg,#000 0 7%,transparent 7% 93%,#000 93%);opacity:.7;pointer-events:none}
+.ctx-stage .cb-in{--hd:0px}
+.ctx-stage .cb-in::after,.ctx-stage .cb-sm{display:none}
+.ctx-stage .cb-wp{position:relative;top:auto;left:auto;transform:none;margin:0 auto}
+.ctx-stage .cb.cb-won .cb-wp{animation:cbFloat2 5.6s ease-in-out 1s infinite}
+@keyframes cbFloat2{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.cb-lbl{position:absolute;top:22px;left:22px;z-index:3;display:flex;gap:12px;align-items:baseline;max-width:calc(100% - 90px);font:800 13px Montserrat,sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cb-lbl em{font-style:normal;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#b5e853}
+.cb-zoom{position:absolute;top:16px;right:16px;z-index:3;width:38px;height:38px;display:grid;place-items:center;border:0;border-radius:10px;background:rgba(0,0,0,.35);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);color:#dfe9f2;cursor:pointer}
+.cb-zoom:hover{color:#b5e853}
+.cb-zoom svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round}
+.ctx-stage .cb.zoom .cb-wp{transform:scale(1.25);transition:transform .3s cubic-bezier(.23,1,.32,1)}
+.ctx-stage .cb-wp{transition:transform .3s cubic-bezier(.23,1,.32,1)}
+.ctx-stage .cb.zoom{overflow:hidden}
+.ctx-stage>.cb-row{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:12px;margin-top:12px}
+.ctx-stage .cb-c{gap:0;padding:16px;border-radius:14px;background:linear-gradient(180deg,#12160f,#0c0e0a);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);transition:box-shadow .3s}
+.ctx-stage .cb-c::before{inset:0;border-radius:14px}
+.ctx-stage .cb-c.on{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--rc) 55%,transparent)}
+.ctx-stage .cb-c.spin{box-shadow:inset 0 0 0 1px rgba(181,232,83,.6)}
+.ctx-stage .cb-h{height:auto;justify-content:flex-start;gap:10px;font:900 italic 17px Montserrat,sans-serif;color:#fff}
+.cb-n{font-style:italic;font-size:11px;font-weight:900;padding:3px 6px;border-radius:5px;background:rgba(181,232,83,.15);color:#b5e853}
+.cb-sk{display:block;margin-top:8px;font:600 13px Montserrat,sans-serif;color:var(--rc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cb-c.e .cb-sk{color:#8b9583}
+.ctx-stage .cb-m{display:flex;justify-content:space-between;align-items:center;margin:12px 0 14px}
+.ctx-stage .cb-m small{font-size:11px;font-weight:600;color:#8b9583}
+.ctx-stage .cb-m strong{display:inline-flex;align-items:center;gap:4px;color:#fff;font-size:13px}
+.ctx-main .ctx-stage .cb-sp,.ctx-main .ctx-stage .cb-sp.go{width:100%;margin:0;height:40px;padding:0 12px;border-radius:10px;background:rgba(0,0,0,.3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);color:#fff}
+.ctx-main .ctx-stage .cb-sp:hover:not(:disabled){box-shadow:inset 0 0 0 1px rgba(181,232,83,.6)}
+.ctx-main .ctx-stage .cb-sp svg{color:#b5e853}
+.ctx-main .ctx-stage .cb-sp strong{border:0;padding:0;color:#fff}
+.ctx-main .ctx-side{padding:22px;gap:0;border-radius:14px;background:linear-gradient(180deg,#12160f,#0c0e0a);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.ctx-main .ctx-side::before{display:none}
+.ctx-side .ct-val{text-align:left}
+.ctv-h{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ctx-side .ct-val .ctv-h small{font:600 13px Montserrat,sans-serif;text-transform:none;letter-spacing:0;color:#9aa595}
+.ctv-demo{font:800 10px Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#b5e853;padding:4px 8px;border-radius:6px;background:rgba(181,232,83,.12)}
+.ctx-side .ct-val b.ctv-v{display:flex;align-items:center;gap:8px;margin:14px 0 10px;font:900 italic 42px/1 Montserrat,sans-serif;color:#fff}
+.ctx-side .ct-val b.ctv-v .tki{width:26px;height:26px}
+.ctx-side .ct-val>p{margin:0 0 18px;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.08);font-size:13px;line-height:1.5;color:#c9d2c4}
+.ctv-row{display:flex;justify-content:space-between;align-items:center;gap:10px;font:900 14px Montserrat,sans-serif;color:#fff}
+.ctv-row em{font-style:normal;color:#b5e853}
+.ctv-row.sm{margin-top:16px;font-weight:600;font-size:13px;color:#9aa595}
+.ctv-row.sm b{display:inline-flex;align-items:center;gap:4px;font:800 14px Montserrat,sans-serif;color:#fff}
+.ctv-seg{display:grid;grid-auto-flow:column;gap:6px;margin:14px 0 6px}
+.ctv-seg i{height:5px;border-radius:99px;background:rgba(255,255,255,.1);transition:background .3s}
+.ctv-seg i.on{background:#b5e853;box-shadow:0 0 10px rgba(181,232,83,.5)}
+.ctx-side .ct-val .ct-go{flex-direction:row;gap:10px;height:52px;margin-top:20px;font:900 16px Montserrat,sans-serif;text-transform:none;border-radius:10px}
+.ctx-side .ct-go svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ctx-side .ct-go span{display:inline-flex;align-items:center;gap:4px}
+.ct-fast2{display:flex;align-items:center;gap:10px;margin-top:16px;font:600 13px Montserrat,sans-serif;color:#c9d2c4;cursor:pointer}
+.ct-fast2 svg{width:18px;height:18px;fill:none;stroke:#9aa595;stroke-width:1.8;stroke-linejoin:round}
+.ct-fast2 span{margin-right:auto}
+.ct-fast2 input{position:absolute;opacity:0;pointer-events:none}
+.ct-fast2 i{position:relative;width:38px;height:22px;border-radius:99px;background:rgba(255,255,255,.12);transition:background .2s}
+.ct-fast2 i::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s cubic-bezier(.23,1,.32,1)}
+.ct-fast2 input:checked+i{background:#b5e853}
+.ct-fast2 input:checked+i::after{transform:translateX(16px);background:#0b0d09}
+.ct-fast2 input:focus-visible+i{outline:2px solid #b5e853;outline-offset:2px}
+.ct-pool h3 small{font-size:13px;color:#8b9583;margin-left:6px}
+@media (max-width:1180px){.ctx-main{grid-template-columns:1fr}.ctx-main .ctx-side{display:block}}
+@media (max-width:640px){
+ .ctx-top{margin-bottom:12px}.ctx-chip{font-size:0;gap:0;width:38px;padding:0;justify-content:center}
+ .ctx-tabs{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:0 0 12px;padding:0;overflow:visible}
+ .ctx-tabs .ctx-t{flex-direction:column;height:auto;padding:8px 4px;gap:4px;flex:initial}
+ .ctx-tabs .ctx-t img{width:100%;max-width:64px;height:28px}
+ .ctx-tabs .ctx-t b{font-size:10px;text-align:center}
+ .ctx-stage .cb{padding:38px 10px 12px;min-height:0}.cb-lbl{top:14px;left:14px;font-size:11px}.cb-zoom{top:8px;right:8px;width:32px;height:32px}
+ .ctx-stage>.cb-row{gap:6px;margin-top:8px}
+ .ctx-stage .cb-c{padding:10px 8px}
+ .ctx-stage .cb-h{font-size:13px;gap:5px}.cb-n{font-size:9px;padding:2px 4px}
+ .cb-sk{font-size:11px;margin-top:4px}
+ .ctx-stage .cb-m{flex-direction:column;align-items:flex-start;gap:4px;margin:8px 0 10px}
+ .ctx-main .ctx-stage .cb-sp,.ctx-main .ctx-stage .cb-sp.go{display:flex;justify-content:center;gap:4px;height:34px;padding:0 4px;font-size:11px}
+ .ctx-main .ctx-stage .cb-sp span{display:none}
+ .ctx-side .ct-val b.ctv-v{font-size:34px}
+}
+.ctx-stage .cb .cb-zoom{position:absolute}
+.ctx-main .ctx-stage .cb-sp{border:0}
+.ctv-row .tki,.ctx-stage .cb-m .tki,.ctx-side .ct-go .tki{width:16px;height:16px}
+.ctx-side .ct-val .ctv-row b{font:800 14px/1.2 Montserrat,sans-serif;margin:0;gap:4px;color:#fff;letter-spacing:0}
+.ctx-side .ct-val .ctv-row b .tki{width:16px;height:16px}
 </style>
 </head>
 <body>
@@ -10065,19 +10162,23 @@ function ctSegHTML(){const P=CT.P,pr=ctParts();let fl=0,h="";const n=P.parts.len
   P.parts.forEach((p,j)=>{const k=pr[j]||CT.demo,x=ctX(k),ghost=!pr[j]&&!CT.demo;h+=`<div class="cb-sg${ghost?" ghost":""}" id="ctG${j}" style="left:${fl*100}%;width:${p.w*100}%;--d:${j*60}ms;--ax:${(j-(n-1)/2)*-32}px;--ay:${j%2?28:-28}px">${x?ctImgBig(x,ctPartStyle(x,j)):""}</div>`;fl+=p.w});
   fl=0;P.parts.forEach((p,j)=>{if(j){h+=`<i class="cb-sm${pr[j-1]&&pr[j-1]===pr[j]?" on":""}" style="left:${fl*100}%"><span>${CT_LOCK}</span></i>`}fl+=p.w});return h}
 function ctCardHTML(j){const P=CT.P,p=P.parts[j],k=ctParts()[j],x=ctX(k),e=!x,sp=CT.spinning.has(j);
-  return`<li class="cb-c${e?" e":" on"}${sp?" spin":""}" style="${x?`--rc:${RC[x.r]}`:""}"><header class="cb-h"><svg viewBox="0 0 24 24">${CT_IC[p.l]||""}</svg><span>${p.l}</span></header><div class="cb-band"></div>
-    <div class="cb-it"><span class="cb-th">${ctFlat(x)}</span><b title="${x?esc(x.w+" | "+x.s):""}">${x?esc(ctNm(x)):"Пусто"}</b><span class="cb-m"><em>${x?WSH[x.i]:Math.round(p.f*100)+"% цены"}</em><strong>${x?fmt(Math.round(x.p*p.f))+TKI:""}</strong></span></div>
-    <button class="cb-sp${e?" go":""}" type="button" data-cts="${j}" ${CT.busy?"disabled":""}>${CT_RE}<span>${e?"Крутить":"Ещё раз"}</span><strong>${fmt(P.cost[j])}${TKI}</strong></button></li>`}
-function ctBoardHTML(){const P=CT.P;return`<div class="cb${CT.s&&CT.s.full&&CT.s.w===CT.id?" cb-won":""}" id="ctBoard" style="--a:${P.aspect}${P.aspect<1.8?";--bh:clamp(130px,19vw,230px)":P.knife?";--bh:clamp(140px,22vw,260px);--mw:700px":""}"><div class="cb-in" style="--cols:${P.parts.map(p=>p.w+"fr").join(" ")}"><ul class="cb-row" id="ctRow">${P.parts.map((_,j)=>ctCardHTML(j)).join("")}</ul><div class="cb-wp" id="ctWp">${ctSegHTML()}</div></div></div>`}
+  return`<li class="cb-c${e?" e":" on"}${sp?" spin":""}" style="${x?`--rc:${RC[x.r]}`:""}"><header class="cb-h"><i class="cb-n">${String(j+1).padStart(2,"0")}</i><span>${p.l}</span></header>
+    <b class="cb-sk" title="${x?esc(x.w+" | "+x.s):""}">${x?esc(x.s):"Часть не выпала"}</b>
+    <div class="cb-m"><small>Стоимость</small><strong>${x?fmt(Math.round(x.p*p.f))+TKI:"—"}</strong></div>
+    <button class="cb-sp${e?" go":""}" type="button" data-cts="${j}" ${CT.busy?"disabled":""}>${CT_RE}<span>Крутить</span><strong>${fmt(P.cost[j])}${TKI}</strong></button></li>`}
+function ctBoardHTML(){const P=CT.P;return`<div class="cb${CT.s&&CT.s.full&&CT.s.w===CT.id?" cb-won":""}" id="ctBoard" style="--a:${P.aspect}${P.aspect<1.8?";--bh:clamp(130px,19vw,250px)":P.knife?";--bh:clamp(140px,21vw,280px);--mw:760px":""}"><span class="cb-lbl" id="ctLbl"></span><button type="button" class="cb-zoom" id="ctZoom" aria-label="Посмотреть крупно"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 1 1 13 0M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button><div class="cb-in"><div class="cb-wp" id="ctWp">${ctSegHTML()}</div></div></div><ul class="cb-row" id="ctRow" style="--n:${P.parts.length}">${P.parts.map((_,j)=>ctCardHTML(j)).join("")}</ul>`}
 function ctValHTML(){const P=CT.P,s=CT.s&&CT.s.w===CT.id?CT.s:null,pr=ctParts(),empty=pr.map((x,j)=>x?0:P.cost[j]).reduce((a,b)=>a+b,0);
   let lab,val,sub="";
   if(!s||!s.spins){const x=ctX(CT.demo);lab="Пример стоимости сборки";val=x?x.p:0;sub="Все части одного скина — забираешь его целиком"}
   else if(s.pen==null){lab="Собрано частей на";val=s.sum;sub=`Осталось частей: ${pr.filter(x=>!x).length}`}
   else{lab=s.full?"Скин собран":"Стоимость сборки";val=s.value;sub=s.full?`<em class="ok">${esc(ctNm(ctX(s.parts[0])))} без штрафа</em>`:`Части ${fmt(s.sum)}${TKI} · <em>${s.same>1?"есть совпадения −8%":"все разные −20%"}</em>`}
-  const done=s&&s.pen!=null,got=pr.filter(Boolean),same=got.length?Math.max(...got.map(k=>got.filter(x=>x===k).length)):0;
-  return`<small>${lab}</small><b>${fmt(val)}${TKI}</b><p>${sub}</p><div class="ctx-m"><span>Совпадает частей: <em>${same} из ${P.parts.length}</em></span><i style="--p:${same/P.parts.length*100}%"></i></div>
-  <div class="ct-spent"><span>Потрачено на эту сборку</span><b>${fmt((s&&s.w===CT.id&&s.spent)||0)}${TKI}</b></div>${s&&s.w===CT.id&&s.spins?`<div class="ct-left" title="Не успел — сборка закроется сама: части зачислятся TasherCoins (если собраны не все, −20%)"><span>Закончи сборку за</span><b id="ctLeftT">${ctLeftTxt()}</b></div>`:""}
-  <button class="ct-go" type="button" id="ctGo" ${CT.busy?"disabled":""}>${CT.busy?"Крутим…":done?(s.full?"Забрать скин":"Забрать"):`Собрать<small>${pr.some(Boolean)?"Докрутить пустые":"Все части"} · ${fmt(empty)}${TKI}</small>`}</button>`}
+  const done=s&&s.pen!=null,got=pr.filter(Boolean),same=got.length?Math.max(...got.map(k=>got.filter(x=>x===k).length)):0,n=P.parts.length,demo=!s||!s.spins,act=s&&s.w===CT.id&&s.spins;
+  return`<div class="ctv-h"><small>${demo?"Стоимость примера":lab}</small>${demo?'<span class="ctv-demo">Демо</span>':""}</div><b class="ctv-v">${fmt(val)}${TKI}</b><p>${demo?"Собери три части одного скина, чтобы забрать его без штрафа.":sub}</p>
+  <div class="ctv-row"><span>Совпадения</span><em>${same} / ${n}</em></div><div class="ctv-seg">${Array.from({length:n},(_,i)=>`<i class="${i<same?"on":""}"></i>`).join("")}</div>
+  <div class="ctv-row sm"><span>Потрачено</span><b>${fmt((s&&s.w===CT.id&&s.spent)||0)}${TKI}</b></div>
+  <div class="ctv-row sm"${act?' title="Не успел — сборка закроется сама: части зачислятся TasherCoins (если собраны не все, −20%)"':""}><span>${act?"До завершения":"Время на сборку"}</span><b${act?' id="ctLeftT"':""}>${act?ctLeftTxt():"3 часа"}</b></div>
+  <button class="ct-go" type="button" id="ctGo" ${CT.busy?"disabled":""}>${CT.busy?"Крутим…":done?(s.full?"Забрать скин":"Забрать сборку"):`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>${pr.some(Boolean)?"Докрутить":"Собрать всё"} <span>${fmt(empty)}${TKI}</span>`}</button>
+  <label class="ct-fast2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 10-13h-7z"/></svg><span>Быстрый режим</span><input type="checkbox" id="ctFast" ${CT.fast?"checked":""}><i aria-hidden="true"></i></label>`}
 // на сборку 3 часа с первой прокрутки; потом сервер закрывает её сам и зачисляет TasherCoins
 function ctEnd(){if(CT.s!==CT._sref){CT._sref=CT.s;CT.endAt=CT.s&&CT.s.spins&&CT.s.left!=null?Date.now()+CT.s.left:0}return CT.endAt||0}
 function ctLeftTxt(){const t=Math.max(0,Math.ceil((ctEnd()-Date.now())/1e3)),h=Math.floor(t/3600),m=Math.floor(t%3600/60),c=t%60;return`${h}:${String(m).padStart(2,"0")}:${String(c).padStart(2,"0")}`}
@@ -10085,18 +10186,17 @@ setInterval(()=>{if(curView!=="ctor"||!CT.s||!ctEnd()||CT.busy)return;const e=$(
   CT.endAt=0;CT._sref=null;api("/api/ctor").then(d=>{CT.s=d.s;if(!CT.s){toast("Время вышло: сборка зачислена TasherCoins");srvSync()}ctDraw()}).catch(()=>{})},1000);
 function ctWList(){return(CT.list||[]).map(x=>{const t=ctX(x.top)||(()=>{const[w,s]=x.top.split("|");return{w,s}})();return`<button type="button" role="option" data-ctw="${x.id}" aria-selected="${x.id===CT.id}">${ctImg(t.w,t.s)}<span><b>${esc(x.n)}</b><small>от ${fmt(x.min)}${TKI}</small></span>${x.id===CT.id?"<i>✓</i>":""}</button>`}).join("")}
 function ctPoolHTML(){const P=CT.P;return P.pool.slice().reverse().map(x=>`<div class="ct-pi" style="--rc:${RC[x.r]}" title="Шанс выпасть в одной прокрутке: ${(x.ch*100).toFixed(x.ch<.01?2:1).replace(".",",")}%">${ctFlat(x)}<small>${esc(x.w)}</small><b>${esc(x.s)}</b></div>`).join("")}
-function ctTabs(){return(CT.list||[]).map(x=>{const t=ctX(x.top)||(()=>{const[w,s]=x.top.split("|");return{w,s}})();return`<button type="button" class="ctx-t" data-ctw="${x.id}" aria-pressed="${x.id===CT.id}">${ctImg(t.w,t.s)}<b>${esc(x.n)}</b><small>от ${fmt(x.min)}${TKI}</small></button>`}).join("")}
-function ctDraw(){const b=$("ctBody");if(!b||!CT.P)return;
-  b.innerHTML=`<div class="ctx-head"><h1 class="ctx-h">Сборка</h1><div class="ctx-tabs" role="group" aria-label="Нож">${ctTabs()}</div></div>
-  <div class="ctx-main"><div class="ctx-stage">${ctBoardHTML()}</div>
-   <aside class="ctx-side"><div class="ct-val" id="ctVal">${ctValHTML()}</div>
-    <div class="ctx-opt"><label class="ct-fast"><input type="checkbox" id="ctFast" ${CT.fast?"checked":""}><i></i>Быстрый режим</label><button class="ct-how" type="button" id="ctHow"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Как это работает?</button></div></aside></div>
-  <section class="ct-pool"><h3>Возможные полные скины</h3><div class="ct-pg">${ctPoolHTML()}</div></section>`;
+function ctTabs(){return(CT.list||[]).map(x=>{const t=ctX(x.top)||(()=>{const[w,s]=x.top.split("|");return{w,s}})();return`<button type="button" class="ctx-t" data-ctw="${x.id}" aria-pressed="${x.id===CT.id}">${ctImg(t.w,t.s)}<b>${esc(x.n)}</b></button>`}).join("")}
+function ctDraw(){const b=$("ctBody");if(!b||!CT.P)return;const P=CT.P;
+  b.innerHTML=`<div class="ctx-top"><h1 class="ctx-h">Сборка<i>//</i></h1><button class="ctx-chip" type="button" id="ctHow"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg>Как играть</button></div>
+  <div class="ctx-tabs" role="group" aria-label="Нож">${ctTabs()}</div>
+  <div class="ctx-main"><div class="ctx-stage">${ctBoardHTML()}</div><aside class="ctx-side"><div class="ct-val" id="ctVal">${ctValHTML()}</div></aside></div>
+  <section class="ct-pool"><h3>Возможные скины <small>${P.pool.length}</small></h3><div class="ct-pg">${ctPoolHTML()}</div></section>`;
   ctGlow();ctNarrow()}
 // узкие карточки частей (4 части на неширокой доске): прячем подписи на кнопках
 function ctNarrow(){const bd=$("ctBoard");if(!bd||!CT.P)return;const w=bd.clientWidth;bd.classList.toggle("narrow",w<600);bd.querySelectorAll(".cb-c").forEach(c=>c.classList.toggle("cbn",c.clientWidth<230))}
 window.addEventListener("resize",()=>{if(curView==="ctor")ctNarrow()});
-function ctGlow(){const bd=$("ctBoard");if(!bd)return;const pr=ctParts().filter(Boolean);let best=null,n=0;for(const k of pr){const c=pr.filter(x=>x===k).length;if(c>n||(c===n&&ctX(k).p>ctX(best).p)){n=c;best=k}}const x=ctX(best||CT.demo);bd.style.setProperty("--rc0",x?RC[x.r]:"#b5e853")}
+function ctGlow(){const bd=$("ctBoard");if(!bd)return;const pr=ctParts().filter(Boolean);let best=null,n=0;for(const k of pr){const c=pr.filter(x=>x===k).length;if(c>n||(c===n&&ctX(k).p>ctX(best).p)){n=c;best=k}}const x=ctX(best||CT.demo);bd.style.setProperty("--rc0",x?RC[x.r]:"#b5e853");const l=$("ctLbl"),w=(CT.list||[]).find(q=>q.id===CT.id);if(l)l.innerHTML=pr.length?`<em>Собрано ${pr.length} / ${CT.P.parts.length}</em>${esc(w?w.n:"")}`:x?`<em>Пример</em>${esc(x.s)}`:""}
 function ctRefresh(){const row=$("ctRow"),v=$("ctVal");if(row)row.innerHTML=CT.P.parts.map((_,j)=>ctCardHTML(j)).join("");ctNarrow();if(v)v.innerHTML=ctValHTML();
   const pr=ctParts();document.querySelectorAll(".cb-sm").forEach((m,i)=>m.classList.toggle("on",!!(pr[i]&&pr[i]===pr[i+1])));const bd=$("ctBoard");if(bd)bd.classList.toggle("cb-won",!!(CT.s&&CT.s.full&&CT.s.w===CT.id));ctGlow()}
 // смена картинки в части: новая проявляется из лёгкого размытия поверх старой
@@ -10161,6 +10261,7 @@ document.addEventListener("click",async e=>{if(e.target.closest("#ctmClose,#ctmC
   const sl=e.target.closest("#ctmSell");if(sl){ctSell(sl);return}
   const pk=e.target.closest("[data-ctpick]");if(pk){ctTake(pk.dataset.ctpick);return}
   if(e.target.closest("#ctHow")){ctHow();return}
+  if(e.target.closest("#ctZoom")){const bd=$("ctBoard");if(bd)bd.classList.toggle("zoom");return}
   if(curView!=="ctor")return;let b;
   if(e.target.closest("#ctWb")){CT.open=!CT.open;ctDraw();return}
   if(b=e.target.closest("[data-ctw]")){const id=b.dataset.ctw;CT.open=false;if(id===CT.id){ctDraw();return}
