@@ -6340,7 +6340,7 @@ main{overflow-x:clip}
 .ctx-stage .cb{--hd:0px;padding:44px 22px 22px;border-radius:14px;min-height:270px;display:grid;align-items:center;background:radial-gradient(55% 60% at 50% 52%,color-mix(in srgb,var(--rc0) 16%,transparent),transparent 72%),repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 26px),repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 1px,transparent 1px 26px),linear-gradient(180deg,#141911,#0b0d09);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
 .ctx-stage .cb::after{content:"";position:absolute;left:0;right:0;top:0;height:10px;border-radius:14px 14px 0 0;background:repeating-linear-gradient(-55deg,rgba(181,232,83,.55) 0 3px,transparent 3px 8px);-webkit-mask:linear-gradient(90deg,#000 0 7%,transparent 7% 93%,#000 93%);mask:linear-gradient(90deg,#000 0 7%,transparent 7% 93%,#000 93%);opacity:.7;pointer-events:none}
 .ctx-stage .cb-in{--hd:0px}
-.ctx-stage .cb-in::after,.ctx-stage .cb-sm{display:none}
+.ctx-stage .cb-in::after{display:none}
 .ctx-stage .cb-wp{position:relative;top:auto;left:auto;transform:none;margin:0 auto}
 .ctx-stage .cb.cb-won .cb-wp{animation:cbFloat2 5.6s ease-in-out 1s infinite}
 @keyframes cbFloat2{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
@@ -6698,6 +6698,35 @@ button.u3-pc{cursor:pointer}
 .j2-p.empty{background:rgba(8,10,7,.82)}
 .j2-c .j2-tm{color:#b5e853;font-size:clamp(16px,1.7vw,26px)}.j2-c .j2-tm.idle{color:#dfe3da;font-size:12px}.j2-c .j2-tm.hot{color:#ff7167}
 @media (max-width:760px){.j2-top{order:-2}.j2-wheel{order:-1}.j2-c .j2-tm{font-size:18px}}
+.u3-coin img{width:auto;height:80%;max-width:88%;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 12px 10px rgba(0,0,0,.6)) drop-shadow(0 0 22px rgba(255,200,80,.35))}
+.u3-prize{display:flex;align-items:flex-end;justify-content:center;padding-bottom:46px;box-sizing:border-box;background:url(img/upgrade/arena.webp?v=1) 100% 62%/245% auto no-repeat,#0b0905}
+.u3-prize .skw{width:68%;height:118px;transform:none;animation:u3Rise .55s cubic-bezier(.23,1,.32,1)}
+.u3-prize .skw>img{filter:drop-shadow(0 14px 8px rgba(0,0,0,.65)) drop-shadow(0 0 18px rgba(255,196,101,.35))}
+@keyframes u3Rise{from{opacity:0;transform:translateY(16px) scale(.9)}}
+@media (max-width:500px){.u3-prize{padding-bottom:40px;background-size:280% auto}.u3-prize .skw{height:100px}}
+.u3-box.wide{width:min(100%,680px)}
+.u3-hist2{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.u3-hr{display:grid;grid-template-columns:auto 20px minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 14px 10px 10px;border-radius:12px;background:linear-gradient(90deg,#1a1c19,#151714);border-left:3px solid #ff7167}
+.u3-hr.w{border-left-color:#b5e853;background:linear-gradient(90deg,rgba(181,232,83,.08),#151714 60%)}
+.u3-hs{display:flex;align-items:center;gap:4px;min-width:96px}
+.u3-hth{position:relative;display:grid;place-items:center;flex:none;width:46px;height:40px;border-radius:8px;background:radial-gradient(70% 70% at 50% 45%,color-mix(in srgb,var(--rc) 28%,transparent),transparent 80%),#0f110e;box-shadow:inset 0 -2px 0 var(--rc)}
+.u3-hth .skw{width:90%;height:90%}.u3-hth .skw>svg{width:100%;height:100%}
+.u3-hth.coin{--rc:#e4ae39}.u3-hth.coin img{width:78%;height:78%;object-fit:contain}
+.u3-hth.big{width:64px;height:50px}
+.u3-hmore{font-style:normal;font-size:11px;font-weight:800;color:#a3a9a3}
+.u3-hna{color:#7f867b}
+.u3-harr{width:20px;height:20px;fill:none;stroke:#7f867b;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.u3-hr.w .u3-harr{stroke:#b5e853}
+.u3-ht{display:flex;align-items:center;gap:10px;min-width:0}
+.u3-ht span{min-width:0}
+.u3-ht b,.u3-ht small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.u3-ht b{font-size:13px;color:#fff}.u3-ht small{margin-top:2px;font-size:12px;font-weight:700;color:var(--rc)}
+.u3-hres{text-align:right}
+.u3-hres strong{display:inline-flex;align-items:center;gap:4px;font-size:14px;font-weight:800;color:#ff8983}
+.u3-hr.w .u3-hres strong{color:#b5e853}
+.u3-hres .tki{width:14px;height:14px;margin:0}
+.u3-hres small{display:block;margin-top:3px;font-size:11px;color:#8b9187;white-space:nowrap}
+@media (max-width:560px){.u3-hr{grid-template-columns:auto 16px minmax(0,1fr);gap:8px;padding:8px}.u3-hs .u3-hth{width:38px;height:34px}.u3-hth.big{width:48px;height:40px}.u3-hres{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;text-align:left;padding-top:6px;border-top:1px solid rgba(255,255,255,.06)}.u3-hres small{margin:0}.u3-ht b{font-size:12px}}
 </style>
 </head>
 <body>
@@ -8607,7 +8636,7 @@ function u3Tg(){const g=$("upTg");if(g)g.innerHTML=upTargetsHTML();const c=$("up
 function drawUp(){UP.sel=UP.sel.filter(id=>{const it=INV.find(x=>x.id===id);return it&&!isOnIt(it)});if(UP.tk>ME.tk)UP.tk=Math.max(0,ME.tk);
   const s=upStake(),ch=upChance(),t=UP.t,r=UP.res,its=UP.sel.map(id=>INV.find(x=>x.id===id)).filter(Boolean);
   let pcs=its.map(it=>{const w=invW(it),sk=invSk(it);return`<button type="button" class="u3-pc on" data-upi="${it.id}" style="--rc:${RC[it.r]}" title="Убрать из ставки">${art(w,sk,it.wear)}</button>`}).join("");
-  if(UP.tk&&its.length<6)pcs+=`<span class="u3-pc on u3-coin">${TKI}</span>`;
+  if(UP.tk&&its.length<6)pcs+=`<span class="u3-pc on u3-coin"><img src="img/coin/${UP.tk>=5000?2:1}.webp" alt="TasherCoins" width="256" height="256" decoding="async"></span>`;
   const n=its.length+(UP.tk&&its.length<6?1:0);
   if(!n)pcs=`<div class="u3-add">Выбери скины ниже<br>или добавь TasherCoins</div>`;
   const one=its.length===1&&!UP.tk?its[0]:null,w1=one&&invW(one),k=its.length;
@@ -8647,8 +8676,11 @@ function u3Act(a){
   if(a==="find"){UP.find=!UP.find;drawUp();if(UP.find)$("upQ").focus();return}
   if(a==="sort"){UP.so=((UP.so||0)+1)%3;UP.lim=60;drawUp();return}
   if(a==="reset"){UP.sel=[];UP.tk=0;UP.t=null;UP.res=null;UP.auto=false;drawUp();return}
-  if(a==="hist"){const h=(UP.hist||[]).map(x=>`<li class="${x.win?"w":"l"}" style="--rc:${RC[x.r]||"#fff"}"><span><b>${esc(x.w)}</b><small>${esc(x.s)} · ${new Date(x.t).toLocaleString("ru-RU",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}</small></span><em>${u3Pct(x.ch)}</em><strong>${x.win?"+"+fmt(x.p):"−"+fmt(x.st)}${TKI}</strong></li>`).join("");
-    u3Modal("История апгрейдов",h?`<ul class="u3-hist">${h}</ul><p class="u3-note">Последние 30 попыток на этом устройстве.</p>`:`<p>Здесь появятся твои апгрейды.</p>`);return}
+  if(a==="hist"){const th=o=>{const w=W.find(q=>q.n===o.w),sk=w&&w.skins.find(q=>q[0]===o.s);return w&&sk?art(w,sk,o.f):""};
+    const h=(UP.hist||[]).map(x=>{const st=(x.stk||[]),sh=st.slice(0,x.tk?2:3).map(o=>`<i class="u3-hth" style="--rc:${RC[o.r]||"#888"}" title="${esc((o.pre||"")+o.w+" | "+o.s+" · "+fmt(o.p)+" ТК")}">${th(o)}</i>`).join("")+(x.tk?`<i class="u3-hth coin" title="${fmt(x.tk)} ТК"><img src="img/coin/1.webp" alt=""></i>`:"")+(st.length>(x.tk?2:3)?`<em class="u3-hmore">+${st.length-(x.tk?2:3)}</em>`:"");
+      const tgt=x.tg?th(x.tg):"",when=new Date(x.t).toLocaleString("ru-RU",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+      return`<li class="u3-hr ${x.win?"w":"l"}" style="--rc:${RC[x.r]||"#fff"}"><div class="u3-hs">${sh||`<span class="u3-hna">—</span>`}</div><svg class="u3-harr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><div class="u3-ht"><i class="u3-hth big" style="--rc:${RC[x.r]||"#888"}">${tgt}</i><span><b>${esc(x.w)}</b><small>${esc(x.s)}</small></span></div><div class="u3-hres"><strong>${x.win?"+"+fmt(x.p):"−"+fmt(x.st)}${TKI}</strong><small>${u3Pct(x.ch)} · ${when}</small></div></li>`}).join("");
+    u3Modal("История апгрейдов",h?`<ul class="u3-hist2">${h}</ul><p class="u3-note">Последние 30 попыток на этом устройстве.</p>`:`<p>Здесь появятся твои апгрейды.</p>`);document.querySelector(".u3-mod .u3-box")?.classList.add("wide");return}
   if(a==="rules"){u3Modal("Правила апгрейда",`<ol class="u3-rules"><li>Поставь до 6 скинов из инвентаря и, если хочешь, добавь TasherCoins.</li><li>Выбери цель: она должна стоить хотя бы в 1,2 раза дороже ставки.</li><li>Шанс = ставка ÷ цена цели × 90%, но не больше ${UP_MAX}%. Чем дороже цель, тем ниже шанс.</li><li>Стрелка остановилась на зелёной дуге — скин твой. Нет — ставка сгорает.</li><li>Надетые скины в апгрейд не ставятся.</li></ol>`);return}}
 function u3Modal(title,body){document.querySelector(".u3-mod")?.remove();const m=document.createElement("div");m.className="u3-mod";m.innerHTML=`<div class="u3-box" role="dialog" aria-modal="true" aria-labelledby="u3mt"><div class="u3-mh"><h3 id="u3mt">${title}</h3><button type="button" class="u3-x" data-u3x aria-label="Закрыть">${u3i("close")}</button></div>${body}</div>`;document.body.appendChild(m);const f=m.querySelector(".u3-done")||m.querySelector(".u3-x");if(f)f.focus()}
 function u3Result(win,t,s,ch){const nm=t.sk[0]==="Vanilla"?"Обычный":t.sk[0];
@@ -8670,7 +8702,7 @@ document.addEventListener("click",e=>{if(curView!=="upgrade"||UP.busy)return;
   const us=e.target.closest("[data-ups]");if(us){UP.st=us.dataset.ups;try{localStorage.setItem("upStyle",UP.st)}catch(x){}UP.res=null;drawUp();return}
   if(e.target.closest("[data-upmore]")){UP.lim=(UP.lim||60)+120;u3Tg();return}
   const f=e.target.closest("[data-upf]");if(f){UP.f=f.dataset.upf;UP.auto=true;if(!upStake()){document.querySelectorAll("[data-upf]").forEach(b=>b.setAttribute("aria-pressed",b===f));u3Tg();toast("Сначала выбери скины или TasherCoins для ставки");return}upRandom();UP.res=null;drawUp();upFlash()}});
-async function upSpin(){if(!needLogin()||UP.busy)return;const s=upStake(),t=UP.t;if(!t||!s)return;if(t.p<=s*(UP.fix&&UP.fixK===t.k?1.05:1.2)){toast("Цель должна стоить хотя бы в 1,2 раза дороже ставки");return}if(UP.tk>ME.tk){toast("Не хватает TasherCoins");return}
+async function upSpin(){if(!needLogin()||UP.busy)return;const s=upStake(),t=UP.t;if(!t||!s)return;const hStk=UP.sel.map(id=>INV.find(x=>x.id===id)).filter(Boolean).map(it=>({w:it.w,s:it.s,f:it.wear,r:it.r,p:itDust(it),pre:itPre(it)})),hTk=UP.tk||0;if(t.p<=s*(UP.fix&&UP.fixK===t.k?1.05:1.2)){toast("Цель должна стоить хотя бы в 1,2 раза дороже ставки");return}if(UP.tk>ME.tk){toast("Не хватает TasherCoins");return}
   let ch=upChance(),win=Math.random()*100<ch,_srv=null;
   if(SRV){UP.busy=true;try{_srv=await api("/api/upgrade",{ids:UP.sel.slice(),tk:UP.tk,target:t.k});ch=_srv.chance;win=_srv.win}catch(e){UP.busy=false;toast(e.message);srvSync();return}UP.busy=false}
   if(_srv){if(_srv.item){INV.push(_srv.item);setTimeout(()=>myDrop(_srv.item,null,"апгрейд"),UP.fast?2000:5600)}}else if(win){const[lo,hi]=wearRange(t.sk,t.i);const _g={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),w:t.w.n,s:t.sk[0],r:t.sk[5],wear:spWear(t.sk,t.i,t.sp),st:!!t.st,sv:!!t.sv,sp:t.sp,seed:Math.floor(Math.random()*1000),t:Date.now()};INV.push(_g);setTimeout(()=>myDrop(_g,null,"апгрейд"),UP.fast?2000:5600)}
@@ -8697,7 +8729,7 @@ async function upSpin(){if(!needLogin()||UP.busy)return;const s=upStake(),t=UP.t
     if(win){try{sndWin(t.sk[5])}catch(x){}}else{try{tone(180,.4,"sine",.03);tone(120,.6,"sawtooth",.012,.08)}catch(x){}}
     if(UP.st==="a")await upFxEnd(win,t);
     UP.busy=false;UP.res={win,t};UP.sel=[];if(UP.tk>ME.tk)UP.tk=0;if(UP.auto&&upStake())upRandom();else UP.t=null;drawUp();const rg=document.querySelector(".u3-dial,.up-ring,.up-bar,.upp,.uln,.urc");if(rg&&["e","f","g"].includes(UP.st))upBurst(rg,win?"#c6f06e":"#eb4b4b");if(rg&&win&&UP.st!=="c")upBurst(rg,"#3ddc97");if(rg){rg.classList.add(win?"won":"lost");setTimeout(()=>rg.classList.remove("won","lost"),1600)}
-    UP.hist=[{w:itPre(t)+t.w.n,s:t.sk[0],r:t.sk[5],p:t.p,st:s,ch,win,t:Date.now()},...(UP.hist||[])].slice(0,30);try{localStorage.setItem("upHist",JSON.stringify(UP.hist))}catch(x){}
+    UP.hist=[{w:itPre(t)+t.w.n,s:t.sk[0],r:t.sk[5],p:t.p,st:s,ch,win,t:Date.now(),tg:{w:t.w.n,s:t.sk[0],f:WBR[t.i][0]+.01},stk:hStk,tk:hTk},...(UP.hist||[])].slice(0,30);try{localStorage.setItem("upHist",JSON.stringify(UP.hist))}catch(x){}
     u3Result(win,t,s,ch)}}
 
 // ---------- живая лента выпадений ----------
