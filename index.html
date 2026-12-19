@@ -6987,6 +6987,63 @@ button.u3-pc{cursor:pointer}
  .pb-grid{grid-template-columns:1fr}
  .pb-row{grid-template-columns:auto minmax(0,1fr) auto;gap:10px}.pb-row img,.pb-row>i,.pb-row .pb-no,.pb-row .pb-star,.pb-row .pb-sc{display:none}.pb-row .pb-play{width:96px}
 }
+/* фортуна v2: колесо */
+#v-wheel{width:100%;max-width:1300px;margin-inline:auto}
+#v-wheel .fw-oh h2{text-transform:none}
+.fw-days i{text-align:center;justify-content:center}
+.fw{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(320px,1fr);gap:16px;align-items:start}
+.fw-stage{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:18px;padding:26px 20px 22px;border:1px solid rgba(255,255,255,.1);border-radius:20px;background:radial-gradient(60% 50% at 50% 42%,rgba(181,232,83,.12),transparent 70%),repeating-linear-gradient(90deg,rgba(255,255,255,.02) 0 2px,transparent 2px 60px),linear-gradient(180deg,#141812,#090b08)}
+.fw-stage::before,.fw-stage::after{content:"";position:absolute;top:22px;width:70px;height:6px;border-radius:4px;background:#b5e853;box-shadow:0 0 18px #b5e853;transform:rotate(-35deg);opacity:.75}
+.fw-stage::before{left:6%}.fw-stage::after{right:6%;transform:rotate(35deg)}
+.fw-wheel{position:relative;width:min(100%,520px);aspect-ratio:1}
+.fw-ring{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,transparent 63%,#20241e 63.5%,#2f342c 66%,#151813 70%),repeating-conic-gradient(from 0deg,#3a4036 0 1deg,#1b1e19 1deg 15deg);box-shadow:0 0 0 2px #0a0c09,0 20px 60px rgba(0,0,0,.7),inset 0 0 0 5px #0d0f0b,0 0 40px rgba(181,232,83,.15)}
+.fw-ring::before{content:"";position:absolute;inset:3.2%;border-radius:50%;background:repeating-conic-gradient(from 7.5deg,rgba(181,232,83,.95) 0 .9deg,transparent .9deg 30deg);-webkit-mask:radial-gradient(circle,transparent 66%,#000 67% 69%,transparent 70%);mask:radial-gradient(circle,transparent 66%,#000 67% 69%,transparent 70%);filter:drop-shadow(0 0 4px #b5e853)}
+.fw-ring::after{content:"";position:absolute;inset:1.4%;border-radius:50%;background:repeating-conic-gradient(from 15deg,#8b9185 0 .6deg,transparent .6deg 30deg);-webkit-mask:radial-gradient(circle,transparent 96%,#000 96.5% 98.5%,transparent 99%);mask:radial-gradient(circle,transparent 96%,#000 96.5% 98.5%,transparent 99%)}
+.fw-svg{position:absolute;inset:7.5%;width:85%;height:85%;filter:drop-shadow(0 6px 16px rgba(0,0,0,.6))}
+.fw-t{font:900 italic 11.5px Montserrat,sans-serif;fill:#fff;letter-spacing:-.3px;paint-order:stroke;stroke:rgba(0,0,0,.45);stroke-width:2px}
+.fw-s{font:700 8.5px Montserrat,sans-serif;fill:#e4e7df}
+.fw-seg.hit .fw-t{fill:#b5e853}
+.fw-hub{position:absolute;left:50%;top:50%;width:25%;aspect-ratio:1;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;border-radius:50%;background:radial-gradient(circle,#1b2215,#0a0c08 70%);box-shadow:0 0 0 5px #2a2f27,0 0 0 7px #0a0c09,0 0 0 9px rgba(181,232,83,.6),0 0 28px rgba(181,232,83,.35);font:900 italic clamp(30px,4vw,54px)/1 Montserrat,sans-serif;color:#fff;letter-spacing:-.08em}
+.fw-hub i{color:#b5e853;font-size:.62em;margin-left:-2px}
+.fw-ptr{position:absolute;left:50%;top:1.5%;z-index:3;width:9%;aspect-ratio:1;transform:translateX(-50%);background:#b5e853;clip-path:polygon(0 0,100% 0,50% 100%);filter:drop-shadow(0 0 10px #b5e853)}
+.fw-ptr::after{content:"";position:absolute;inset:22% 28% 40%;background:#0a0c08;clip-path:polygon(0 0,100% 0,50% 100%)}
+.fw-wheel.spin .fw-hub{box-shadow:0 0 0 5px #2a2f27,0 0 0 7px #0a0c09,0 0 0 9px #b5e853,0 0 50px rgba(181,232,83,.7)}
+.fw-cta{display:flex;flex-direction:column;align-items:center;gap:10px;width:min(100%,420px)}
+.fw-go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:52px;border:0;border-radius:12px;background:#b5e853;color:#101409;font:800 16px Montserrat,sans-serif;cursor:pointer;box-shadow:0 8px 30px rgba(181,232,83,.25);transition:background .2s,transform .15s}
+.fw-go svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.fw-go:enabled:hover{background:#cdff7d}.fw-go:enabled:active{transform:scale(.97)}
+.fw-go:disabled{background:#22261f;color:#8b9187;box-shadow:none;cursor:default}
+.fw-note{font-size:13px;color:#cfd4c9}.fw-note b{color:#fff;font-variant-numeric:tabular-nums}
+.fw-perk{font-size:12px;color:#b5e853}
+.fw-side{display:grid;gap:14px}
+.fw-card{position:relative;overflow:hidden;padding:20px;border:1px solid rgba(255,255,255,.1);border-radius:18px;background:linear-gradient(180deg,#151814,#0e100d)}
+.fw-streak{background:radial-gradient(70% 90% at 90% 20%,rgba(181,232,83,.16),transparent 60%),linear-gradient(180deg,#141a10,#0c0f0a);border-color:rgba(181,232,83,.25)}
+.fw-sh>span{display:flex;align-items:center;gap:8px;font:850 12px Montserrat,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:#b5e853}
+.fw-sh svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.fw-sh>b{display:block;margin-top:10px;font:900 italic 44px/1 Montserrat,sans-serif;color:#fff;letter-spacing:-.04em}
+.fw-sh>b i{font-size:22px;color:#dfe3da;letter-spacing:-.02em}
+.fw-sh p{margin:8px 0 0;font-size:13px;color:#cfd4c9}.fw-sh em{font-style:normal;font-weight:800;color:#b5e853}
+.fw-chest{position:absolute;right:10px;top:6px;width:120px;height:auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.6))}
+.fw-days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:16px}
+.fw-days i{display:grid;place-items:center;height:36px;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:#151813;font:800 14px Montserrat,sans-serif;font-style:normal;color:#a4aa9f}
+.fw-days i.on{border-color:rgba(181,232,83,.4);background:rgba(181,232,83,.1);color:#b5e853}
+.fw-days i.next{background:#b5e853;border-color:#b5e853;color:#101409}
+.fw-days i.gift{border-color:rgba(255,181,71,.45);background:rgba(255,181,71,.08);color:#ffb547}
+.fw-days svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.fw-oh h2{margin:0 0 6px;font:900 italic 22px Montserrat,sans-serif;letter-spacing:-.03em;text-transform:none;color:#fff}
+.fw-odds>div{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:12px 0;border-top:1px solid rgba(255,255,255,.08)}
+.fw-odds span{display:flex;align-items:center;gap:9px;font:800 15px Montserrat,sans-serif;color:#fff}
+.fw-odds span i{width:9px;height:9px;transform:rotate(45deg);background:var(--rc)}
+.fw-odds b{font:900 italic 16px Montserrat,sans-serif;color:var(--rc)}
+.fw-odds small{grid-column:1/-1;font-size:12px;color:#a4aa9f}
+.fw-last{display:flex;align-items:center;gap:16px}
+.fw-li{display:grid;place-items:center;width:62px;height:62px;flex:none;border-radius:50%;background:radial-gradient(circle,rgba(255,200,80,.18),transparent 70%);font:900 26px Montserrat,sans-serif;color:var(--rc,#b5e853)}
+.fw-li img{width:58px;height:58px;object-fit:contain}
+.fw-last small{display:block;font-size:12px;color:#a4aa9f}
+.fw-last b{display:block;margin-top:2px;font:900 italic 22px Montserrat,sans-serif;color:#fff;letter-spacing:-.03em}
+#whRes.pop{animation:u3Pop .45s cubic-bezier(.23,1,.32,1)}
+@media (max-width:980px){.fw{grid-template-columns:1fr}}
+@media (max-width:560px){.fw-stage{padding:18px 10px 16px;gap:14px}.fw-stage::before,.fw-stage::after{width:40px;top:14px}.fw-t{font-size:12px}.fw-chest{width:82px;top:34px}.fw-sh>b{font-size:38px}.fw-card{padding:16px}.fw-go{height:48px;font-size:15px}}
 </style>
 </head>
 <body>
@@ -9138,7 +9195,7 @@ const WR=[["Обычный","#9aa3ad",75],["Редкий","#5aa9ff",20],["Лег
 const WSEG=[[0,"300","ТК",{tk:300}],[1,"3 000","ТК",{tk:3000}],[0,"600","ТК",{tk:600}],[2,"9 000","ТК",{tk:9000}],[0,"900","ТК",{tk:900}],[1,"25 ₽","на баланс",{rub:25}],[3,"LEGEND","14 дней",{tier:"LEGEND",d:14}],[0,"1 200","ТК",{tk:1200}],[2,"50 ₽","на баланс",{rub:50}],[1,"ELITE","3 дня",{tier:"ELITE",d:3}],[3,"250 ₽","на баланс",{rub:250}],[2,"ELITE","7 дней",{tier:"ELITE",d:7}]];
 let WH={streak:SRV?0:2,last:"",prize:null,again:0,mode:"strip"};Object.assign(WH,lsGet("wheel","obj")||{});
 WH.streak=Math.min(7,Math.max(0,Math.floor(+WH.streak)||0));if(typeof WH.last!=="string")WH.last="";if(!(Number.isInteger(WH.prize)&&WSEG[WH.prize]))WH.prize=null;WH.again=WH.again?1:0;if(!okNum(WH.ang))WH.ang=0;
-WH.mode="radar";
+WH.mode="wheel";
 const whSave=()=>{if(SRV)return;try{localStorage.setItem("wheel",JSON.stringify(WH))}catch(e){}};
 if(SRV){WH.streak=0;WH.prize=null;WH.again=0;WH.last="";if(SRV.wheel)setTimeout(()=>{srvWheelSet(SRV.wheel);if(curView==="wheel"&&!whBusy)drawWheel()})}
 const mskDay=(d=new Date())=>new Date(d.getTime()+3*3600e3).toISOString().slice(0,10);
@@ -9159,17 +9216,30 @@ function radarHTML(){const c=200,R=180,P=(a,d)=>[c+R*d*Math.sin(a*Math.PI/180),c
   return`<svg class="rd" viewBox="0 0 400 400" aria-hidden="true"><defs><radialGradient id="rbg"><stop offset="0" stop-color="#2a1f0e"/><stop offset="1" stop-color="#0e0c0d"/></radialGradient><linearGradient id="rsw" x1="0" y1="0" x2="1" y2="0" gradientTransform="rotate(-25)"><stop offset="0" stop-color="#d4f58a" stop-opacity="0"/><stop offset="1" stop-color="#d4f58a" stop-opacity=".5"/></linearGradient></defs>${g}<circle cx="${c}" cy="${c}" r="${R}" fill="none" stroke="#b5e853" stroke-width="3"/><circle cx="${c}" cy="${c}" r="5" fill="#d4f58a"/></svg>`}
 function whLeft(){const now=new Date(),m=new Date(now.getTime()+3*3600e3),l=86400e3-(m.getUTCHours()*3600e3+m.getUTCMinutes()*6e4+m.getUTCSeconds()*1e3);return`${two(Math.floor(l/36e5))}:${two(Math.floor(l%36e5/6e4))}:${two(Math.floor(l%6e4/1e3))}`}
 function whStreak(){const st=Math.min(7,WH.streak);return`<div class="wf-card wf-streak"><div class="wf-row"><small>Серия входов</small><b>${st} / 7</b></div><div class="wf-days">${[1,2,3,4,5,6,7].map(d=>`<i class="${d<=st?"on":""} ${d===7?"gift":""}">${d===7?'<svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M12 9v12M3 13h18M12 9c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1"/></svg>':d}</i>`).join("")}</div><span class="wf-hint">${st>=7?`Бонус за 7 дней получен: +${fmt(WH_BONUS)} ${tcw(WH_BONUS)}`:`Ещё ${7-st} ${plural(7-st,"день","дня","дней")} до бонуса +${fmt(WH_BONUS)} ${tcw(WH_BONUS)}`}</span></div>`}
-function drawWheel(){if(whBusy)return;const can=WH.last!==mskDay(),st=Math.min(7,WH.streak),tier=logged&&ME.vip?ME.vip.tier:null,m=WH.mode;
-  $("whBody").innerHTML=`<div class="page-head fx-head"><div><h1>Фортуна</h1><p>Один бесплатный приз каждый день. Запусти радар и посмотри, на чём остановится луч.</p></div></div>
-  <div class="wf fx-${m}"><div class="fx-stage">${m==="strip"?stripHTML():radarHTML()}<div class="fx-cta"><button class="steam wf-go" id="whSpin" ${can?"":"disabled"}>${can?(m==="strip"?"Открыть":"Сканировать"):"Уже играл сегодня"}</button><span class="fx-left">${can?"Приз доступен сейчас":`Следующий через <b id="whLeft">${whLeft()}</b>`}</span>${tier&&tier!=="VIP"?`<span class="wf-perk">${tier}: при обычном призе ещё одна попытка</span>`:""}</div></div>
-  <aside class="wf-side">
-    <div class="wf-card wf-res" id="whRes">${WH.prize!=null&&WSEG[WH.prize]?whPrize(WH.prize):`<small>Последний приз</small><b>Пока ничего</b>`}</div>
-    ${whStreak()}
-    <div class="wf-card"><small>Призы и шансы</small><div class="wf-odds">${WR.map((r,k)=>`<div style="--rc:${r[1]}"><span class="h"><i></i>${r[0]}<b>${r[2]}%</b></span><span class="ps">${WSEG.filter(x=>x[0]===k).map(x=>`<em>${x[1]} ${x[2]}</em>`).join("")}</span></div>`).join("")}</div></div>
-  </aside></div>`;
+const WCOL=[["#3b4350","#2b313a"],["#2c5584","#203e61"],["#5a3b8c","#402a66"],["#8a6726","#5f4719"]];
+function fwIcon(p,r){if(p.tk)return`<image href="img/coin/${p.tk>=3000?3:"ic"}.webp" x="${p.tk>=3000?-17:-13}" y="${p.tk>=3000?-26:-22}" width="${p.tk>=3000?34:26}" height="${p.tk>=3000?34:26}"/>`;
+  if(p.rub)return`<g transform="translate(0 -6) rotate(-12)"><rect x="-16" y="-10" width="32" height="20" rx="3" fill="#2f8f43" stroke="#8ff09b" stroke-width="1.4"/><rect x="-11" y="-6" width="22" height="12" rx="2" fill="none" stroke="#8ff09b" stroke-width="1"/><text y="4" text-anchor="middle" font-size="10" font-weight="900" fill="#d9ffe0">₽</text></g>`;
+  const c=p.tier==="LEGEND"?"#c79bff":"#4ee0c2";return`<g transform="translate(0 -10) scale(.85)"><path d="M0 -16 L14 -6 L10 12 L0 17 L-10 12 L-14 -6 Z" fill="${c}" fill-opacity=".25" stroke="${c}" stroke-width="2"/><path d="M0 -8 L6 -2 L0 9 L-6 -2 Z" fill="${c}"/></g>`}
+function fwWheelHTML(){const c=200,R=176,r0=60,P=(a,d)=>[c+d*Math.sin(a*Math.PI/180),c-d*Math.cos(a*Math.PI/180)];let g="";
+  WSEG.forEach((x,i)=>{const a=i*30+15,[k,t,sub,p]=x,[f1,f2]=WCOL[k],[x1,y1]=P(a-15,R),[x2,y2]=P(a+15,R),[x3,y3]=P(a+15,r0),[x4,y4]=P(a-15,r0);
+    g+=`<path d="M${x1} ${y1}A${R} ${R} 0 0 1 ${x2} ${y2}L${x3} ${y3}A${r0} ${r0} 0 0 0 ${x4} ${y4}Z" fill="url(#fwg${k})" stroke="#0b0d0a" stroke-width="2"/>`;
+    const[px,py]=P(a,120);g+=`<g class="fw-seg" data-b="${i}" data-a="${a}" style="transform-origin:${px}px ${py}px;transform:rotate(${WH.ang||0}deg)"><g transform="translate(${px} ${py})">${fwIcon(p,k)}<text y="${p.tier?14:17}" text-anchor="middle" class="fw-t">${t}${p.tk?" ТК":""}</text>${p.tier?`<text y="25" text-anchor="middle" class="fw-s">${sub}</text>`:""}</g></g>`});
+  const grads=WCOL.map(([a,b],k)=>`<radialGradient id="fwg${k}" cx="200" cy="200" r="176" gradientUnits="userSpaceOnUse"><stop offset=".35" stop-color="${b}"/><stop offset="1" stop-color="${a}"/></radialGradient>`).join("");
+  return`<svg class="fw-svg" viewBox="0 0 400 400" aria-hidden="true"><defs>${grads}</defs><g id="fwRot" style="transform-origin:200px 200px;transform:rotate(${-(WH.ang||0)}deg)">${g}</g><circle cx="200" cy="200" r="${R}" fill="none" stroke="#0b0d0a" stroke-width="3"/></svg>`}
+function fwHist(){return WH.prize!=null&&WSEG[WH.prize]?(()=>{const[r,t,sub,p]=WSEG[WH.prize];return`<div class="fw-last" style="--rc:${WR[r][1]}"><span class="fw-li">${p.tk?`<img src="img/coin/${p.tk>=3000?3:"ic"}.webp" alt="">`:p.rub?"₽":"★"}</span><div><small>Последний приз · ${WR[r][0]}</small><b>${t} ${sub}</b></div></div>`})():`<div class="fw-last"><span class="fw-li"><img src="img/coin/ic.webp" alt=""></span><div><small>Последний приз</small><b>Пока ничего</b></div></div>`}
+function whStreak(){const st=Math.min(7,WH.streak),can=WH.last!==mskDay();return`<div class="fw-card fw-streak"><div class="fw-sh"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 3 4 5 4 9a4 4 0 0 1-8 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 0-8z"/></svg>Серия вращений</span><b>${st}<i> / 7 дней</i></b><p>За 7 дней подряд <em>+${fmt(WH_BONUS)} ТК</em></p></div><img class="fw-chest" src="img/coin/3.webp" alt="" aria-hidden="true">
+  <div class="fw-days">${[1,2,3,4,5,6,7].map(d=>d===7?`<i class="gift${st>=7?" on":""}"><svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M12 9v12M3 13h18M12 9c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1"/></svg></i>`:d<=st?`<i class="on"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></i>`:`<i class="${d===st+1&&can?"next":""}">${d}</i>`).join("")}</div></div>`}
+function drawWheel(){if(whBusy)return;const can=WH.last!==mskDay(),tier=logged&&ME.vip?ME.vip.tier:null;
+  $("whBody").innerHTML=`<div class="u3-head"><h1>Фортуна<i>//</i></h1><div class="u3-r">${SRV?"":`<span class="j2-demo">Демо</span>`}<button type="button" class="u3-tool" id="fwHelp" aria-label="Правила" title="Правила">${u3i("help")}</button></div></div>
+  <div class="fw"><section class="fw-stage"><div class="fw-wheel"><div class="fw-ring"></div>${fwWheelHTML()}<div class="fw-hub"><b>T</b><i>//</i></div><span class="fw-ptr"></span></div>
+    <div class="fw-cta"><button class="fw-go" id="whSpin" type="button" ${can?"":"disabled"}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3-6.2M20 4v5h-5"/></svg>${can?"Крутить бесплатно":"Уже крутил сегодня"}</button>
+    <span class="fw-note fx-left">${can?"Одно вращение в день":`Следующее через <b id="whLeft">${whLeft()}</b>`}</span>${tier&&tier!=="VIP"?`<span class="fw-perk">${tier}: при обычном призе ещё одна попытка</span>`:""}</div></section>
+   <aside class="fw-side">${whStreak()}
+    <div class="fw-card"><div class="fw-oh"><h2>Призы и шансы</h2></div><div class="fw-odds">${WR.map((r,k)=>`<div style="--rc:${r[1]}"><span><i></i>${r[0]}</span><b>${r[2]}%</b><small>${WSEG.filter(x=>x[0]===k).map(x=>`${x[1]}${x[3].tk?" ТК":x[3].tier?" "+x[2]:""}`).join(" · ")}</small></div>`).join("")}</div></div>
+    <div class="fw-card" id="whRes">${fwHist()}</div></aside></div>`;
   $("whSpin").onclick=spinWheel;
-  document.querySelectorAll("#fxMode button").forEach(b=>b.onclick=()=>{if(whBusy)return;WH.mode=b.dataset.m;whSave();drawWheel()});
-  if(m==="radar"){setSweep(WH.ang||0);if(WH.prize!=null){const e=document.querySelector(`.rb[data-b="${WH.prize}"]`);if(e)e.classList.add("hit")}}}
+  $("fwHelp").onclick=()=>u3Modal("Правила Фортуны",`<ol class="u3-rules"><li>Одно бесплатное вращение в день, новый день начинается в 00:00 по Москве.</li><li>Шансы: обычный приз ${WR[0][2]}%, редкий ${WR[1][2]}%, легендарный ${WR[2][2]}%, мифический ${WR[3][2]}%.</li><li>Крути 7 дней подряд и получи +${fmt(WH_BONUS)} TasherCoins. Пропустил день — серия начнётся заново.</li><li>С привилегией выше VIP после обычного приза даётся ещё одна попытка.</li><li>TasherCoins и рубли зачисляются сразу, привилегия включается сразу.</li></ol>`);
+  if(WH.prize!=null){const e=document.querySelector(`.fw-seg[data-b="${WH.prize}"]`);if(e)e.classList.add("hit")}}
 setInterval(()=>{const e=$("whLeft");if(e)e.textContent=whLeft();if(e&&WH.last!==mskDay()&&curView==="wheel")drawWheel()},1000);
 function whPrize(i){const [r,t,sub]=WSEG[i];return`<small style="color:${WR[r][1]}"><i style="background:${WR[r][1]}"></i>${WR[r][0]} приз</small><b>+${t} ${sub}</b>`}
 const ease=k=>1-Math.pow(1-k,4);
@@ -9676,7 +9746,9 @@ setInterval(()=>{const e=$("qLeft");if(e)e.textContent=qClock()},1000);
 setInterval(()=>{const q=qsData();if(SRV&&q&&q.ends&&Date.now()>q.ends+5e3&&!qsBusy){qsBusy=1;api("/api/quests").then(r=>qsSet(r.quests)).catch(()=>{}).finally(()=>{qsBusy=0})}},30e3);
 var qsBusy=0,qsFmAsk=0;setTimeout(()=>{try{qsNav()}catch(e){}});
 function srvWheelSet(w){if(!w)return;WH.streak=Math.min(7,w.streak|0);WH.prize=Number.isInteger(w.prize)&&WSEG[w.prize]?w.prize:null;WH.again=w.again?1:0;WH.last=w.canSpin?"":mskDay()}
-function whRun(i,r,AG){const b=$("whSpin");b.disabled=true;b.textContent=WH.mode==="strip"?"Открываем…":"Сканируем…";
+function whRun(i,r,AG){const b=$("whSpin");b.disabled=true;b.textContent=WH.mode==="strip"?"Открываем…":WH.mode==="wheel"?"Крутим…":"Сканируем…";
+  if(WH.mode==="wheel"){document.querySelectorAll(".fw-seg.hit").forEach(e=>e.classList.remove("hit"));const g=$("fwRot"),from=WH.ang||0,target=i*30+15+(Math.random()-.5)*18,to=from-from%360+360*7+target;document.querySelector(".fw-wheel")?.classList.add("spin");
+    const segs=[...document.querySelectorAll(".fw-seg")];tween(6200,k=>{const v=from+(to-from)*k;if(g)g.style.transform=`rotate(${-v}deg)`;for(const e of segs)e.style.transform=`rotate(${v}deg)`},()=>{WH.ang=to%360;whSave();document.querySelector(".fw-wheel")?.classList.remove("spin");document.querySelector(`.fw-seg[data-b="${i}"]`)?.classList.add("hit");finish(i,r,AG)});return}
   document.querySelectorAll(".rb.hit,.st-it.win").forEach(e=>e.classList.remove("hit","win"));
   if(WH.mode==="strip"){const N=58;STRIP=Array.from({length:N+6},(_,k)=>k===N?i:pickSeg(pickR()));
     const row=$("stRow");row.innerHTML=STRIP.map(x=>stItem(x)).join("");row.style.transform="translateX(0)";
@@ -9686,10 +9758,10 @@ function whRun(i,r,AG){const b=$("whSpin");b.disabled=true;b.textContent=WH.mode
 function whApply(i,r){const p=WSEG[i][3];if(p.tk)ME.tk+=p.tk;if(p.rub)ME.balance+=p.rub;if(p.tier){if(ME.vip)ME.vip.until=new Date(Math.max(+ME.vip.until,+today)+p.d*864e5);else ME.vip={tier:p.tier,from:new Date(today),until:daysFwd(p.d)};try{vipSync()}catch(e){}}walletSave();
   const y=new Date(Date.now()-864e5);if(!WH.again){WH.streak=WH.last===mskDay(y)?WH.streak+1:1;if(WH.streak>7)WH.streak=1;if(WH.streak===7){ME.tk+=WH_BONUS;walletSave();WH.bonus=1}}
   WH.prize=i;const again=r===0&&ME.vip&&ME.vip.tier!=="VIP"&&!WH.again;WH.again=again?1:0;WH.last=again?"":mskDay();whSave();drawChip();return again}
-function finish(i,r,again){whBusy=false;drawChip();{const sc=document.querySelector(".wf-streak");if(sc)sc.outerHTML=whStreak()}
+function finish(i,r,again){whBusy=false;drawChip();{const sc=document.querySelector(".wf-streak,.fw-streak");if(sc)sc.outerHTML=whStreak()}
   if(WH.bonus){WH.bonus=0;whSave();try{notify("prize","Бонус Фортуны",`7 дней подряд: +${fmt(WH_BONUS)} ${tcw(WH_BONUS)}`)}catch(e){}}try{const g=WSEG[i];notify("prize","Приз Фортуны",`Выпало: ${g[1]} ${g[2]}${g[3].tk?". TasherCoins уже на балансе":g[3].rub?". Рубли зачислены на баланс":". Статус уже активен"}`)}catch(e){}
-  $("whRes").innerHTML=whPrize(i);$("whRes").classList.remove("pop");void $("whRes").offsetWidth;$("whRes").classList.add("pop");
-  const b=$("whSpin");b.textContent=again?"Ещё попытка":"Уже играл сегодня";b.disabled=!again;const fl=document.querySelector(".fx-left");if(fl)fl.innerHTML=again?"Обычный приз: привилегия даёт ещё одну попытку":`Следующий через <b id="whLeft">${whLeft()}</b>`;
+  $("whRes").innerHTML=WH.mode==="wheel"?fwHist():whPrize(i);$("whRes").classList.remove("pop");void $("whRes").offsetWidth;$("whRes").classList.add("pop");
+  const b=$("whSpin");b.textContent=again?"Ещё попытка":WH.mode==="wheel"?"Уже крутил сегодня":"Уже играл сегодня";b.disabled=!again;const fl=document.querySelector(".fx-left");if(fl)fl.innerHTML=again?"Обычный приз: привилегия даёт ещё одну попытку":`Следующий через <b id="whLeft">${whLeft()}</b>`;
   toast(`Выпало: ${WSEG[i][1]} ${WSEG[i][2]}${again?". Привилегия даёт ещё одну попытку":""}`)}
 
 
