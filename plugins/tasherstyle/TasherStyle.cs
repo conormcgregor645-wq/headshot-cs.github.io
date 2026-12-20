@@ -152,14 +152,6 @@ public partial class TasherStyle : BasePlugin, IPluginConfig<StyleConfig>
     {
         // новые звуки MVP добавляются и в старый конфиг (свои правки владельца не трогаем)
         foreach (var (k, v) in StyleConfig.DefaultMvpSounds()) config.MvpSounds.TryAdd(k, v);
-        config.KillSounds.TryAdd("latch", "sounds/tasher/style3/latch.vsnd");
-        config.KillSounds.TryAdd("glass", "sounds/tasher/style3/glass.vsnd");
-        config.KillSounds.TryAdd("wax", "sounds/tasher/style3/wax.vsnd");
-        config.KillSounds.TryAdd("blade", "sounds/tasher/style3/blade.vsnd");
-        config.KillSounds.TryAdd("pixel", "sounds/tasher/style3/pixel.vsnd");
-        config.KillSounds.TryAdd("sonar", "sounds/tasher/style3/sonar.vsnd");
-        config.KillSounds.TryAdd("drop", "sounds/tasher/style3/drop.vsnd");
-        config.KillSounds.TryAdd("polar", "sounds/tasher/style3/polar.vsnd");
         Config = config;
     }
 
