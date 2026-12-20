@@ -7548,6 +7548,11 @@ html:has(dialog.ts-modal[open]){overflow:hidden}
 @media(max-width:580px){#stkModal .ts-toolbar:before{content:"Наклейки";font-weight:800;font-style:italic;color:var(--fg)}}
 @media(max-width:350px){#stkModal .ts-toolbar:before{content:none}}
 #stkModal.modal{z-index:61}
+
+/* эффекты убийства: ролики из игры в карточках */
+.ts-kv{position:relative;display:block;width:100%;height:100%;overflow:hidden;background:#0d100c}
+.ts-kv>img,.ts-kv>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ts-kv>video{opacity:0;transition:opacity .25s}.ts-kv>video.on{opacity:1}
 </style>
 </head>
 <body>
@@ -11352,6 +11357,9 @@ function stSide(){let pv;COS_TRYON=true;try{pv=cosPreview()}finally{COS_TRYON=fa
   else info=`<p class="st-hint">Нажми на любую вещь — она примерится здесь, и ты увидишь её до покупки.</p>`;
   return`<h2 class="st-h">Как тебя видят</h2>${pv}${info}`}
 const S3PEAKS={};
+// эффекты убийства: короткие ролики из игры (img/killfx/<v>.mp4 + кадр .webp); играют, пока карточка на экране
+const KFXVID=new Set(["signal","torii","shard","claw","helix","regal","spark","bolt","conf","ring","frost","fire","tornado","star","rainbow","nova","storm"]);
+const KV_OBS=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src&&v.dataset.src)v.src=v.dataset.src;v.play().then(()=>v.classList.add("on")).catch(()=>{})}else v.pause()}),{rootMargin:"80px"});
 // старые звуки (синтез): форма волны считается из нот, карточка как у новых
 {const SD_META={sd_ding:["#87d9ff","Два звонких удара треугольника."],sd_drum:["#bafb61","Короткая восходящая тройка нот."],sd_bell:["#ffca58","Долгий колокол с мягким хвостом."],sd_8bit:["#f395e0","Четыре ноты в духе старых приставок."],sd_coin:["#ffd36a","Звон монетки, как при подборе."]};
  CI.filter(i=>i.cat==="snd"&&Array.isArray(i.v)&&i.v.length).forEach(it=>{const end=Math.max(...it.v.map(([f,d],k)=>k*.08+d)),N=82,pk=[];
@@ -11536,11 +11544,12 @@ function effectsController(root,env){
   if(active)set(active,false)
   active=''
  }
- const init=()=>root.querySelectorAll('canvas[data-fx]').forEach(c=>drawBeams(c,c.dataset.fx,.416,c.width>600))
+ const init=()=>{root.querySelectorAll('canvas[data-fx]').forEach(c=>drawBeams(c,c.dataset.fx,.416,c.width>600));root.querySelectorAll('video[data-kv]').forEach(v=>KV_OBS.observe(v))}
  function play(item,toast,always=false){
   const was=active===item.id
   stop()
   if(was&&!always){init();return}
+  if(item.cat==='kill'&&KFXVID.has(item.v)){root.querySelectorAll('video[data-kv="'+item.v+'"]').forEach(v=>{try{v.currentTime=0;v.play().catch(()=>{})}catch(e){}});return}
   if(item.cat==='kill'&&!item.scene){env.legacyPlay?.(item);return}
   if(item.wv){active=item.id;set(active,true);env.legacyPlay?.(item);done=setTimeout(stop,(env.peaks[item.wv]?.ms||600)+80);return}
   active=item.id;set(active,true)
@@ -11623,6 +11632,7 @@ function makeStudio(root,env){
  }
  const clock=it=>(env.peaks[it.track||it.wv].ms/1000).toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2})+' с'
  function frame(it,big=false){
+  if(it.cat==='kill'&&KFXVID.has(it.v))return `<span class="ts-kv"><img src="img/killfx/${it.v}.webp?v=1" alt="" loading="lazy" decoding="async"><video muted loop playsinline preload="none" data-kv="${it.v}" data-src="img/killfx/${it.v}.mp4?v=1" aria-hidden="true"></video></span>`
   if(it.scene)return `<canvas aria-hidden="true" data-fx="${it.scene}" width="${big?900:420}" height="${big?506:244}"></canvas>`
   if(it.track||it.wv)return `<span class="ts-music">${wave(it)}<small>${clock(it)}</small></span>`
   if(allArt.includes(it.cat)){
@@ -11637,7 +11647,7 @@ function makeStudio(root,env){
    <button class="ts-pick" type="button" data-item="${it.id}" ${press(current===it.id)} aria-label="${it.cat==='snd'?'Послушать':'Примерить'} · ${esc(it.n)} · ${price(it)}" data-status="${it.id}">
     <span class="ts-thumb">${frame(it)}</span>
     <span class="ts-selected">${icon('check')}</span>
-    ${it.track||it.wv||it.scene?`<span class="ts-smallplay" data-play-icon>${icon('play')}</span>`:''}
+    ${it.track||it.wv||it.scene||it.cat==='kill'&&KFXVID.has(it.v)?`<span class="ts-smallplay" data-play-icon>${icon('play')}</span>`:''}
     <span class="ts-caption"><strong>${esc(it.n)}</strong><b class="${p?'ts-owned':''}">${wearing(it)?icon('check'):it.ex&&!have(it)?icon('lock'):''}${price(it)}</b></span>
    </button>
    ${heart(it)}
