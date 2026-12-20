@@ -11359,7 +11359,6 @@ function stSide(){let pv;COS_TRYON=true;try{pv=cosPreview()}finally{COS_TRYON=fa
 const S3PEAKS={};
 // эффекты убийства: короткие ролики из игры (img/killfx/<v>.mp4 + кадр .webp); играют, пока карточка на экране
 const KFXVID=new Set(["signal","torii","shard","claw","helix","regal","spark","bolt","conf","ring","frost","fire","tornado","star","rainbow","nova","storm"]);
-const KV_OBS=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src&&v.dataset.src)v.src=v.dataset.src;v.play().then(()=>v.classList.add("on")).catch(()=>{})}else v.pause()}),{rootMargin:"80px"});
 // старые звуки (синтез): форма волны считается из нот, карточка как у новых
 {const SD_META={sd_ding:["#87d9ff","Два звонких удара треугольника."],sd_drum:["#bafb61","Короткая восходящая тройка нот."],sd_bell:["#ffca58","Долгий колокол с мягким хвостом."],sd_8bit:["#f395e0","Четыре ноты в духе старых приставок."],sd_coin:["#ffd36a","Звон монетки, как при подборе."]};
  CI.filter(i=>i.cat==="snd"&&Array.isArray(i.v)&&i.v.length).forEach(it=>{const end=Math.max(...it.v.map(([f,d],k)=>k*.08+d)),N=82,pk=[];
@@ -11533,7 +11532,7 @@ function effectsController(root,env){
      const i=el.querySelector('[data-play-icon]')
      if(i)i.innerHTML=icon(on?'stop':el.dataset.status.startsWith('kl_')?'reset':'play')
      const txt=el.querySelector('[data-play-text]')
-     if(txt)txt.textContent=on?'Остановить':key.startsWith('kl_')?'Повторить':'Прослушать'
+     if(txt)txt.textContent=on?'Остановить':key.startsWith('kl_')?'Посмотреть':'Прослушать'
     }
   })
  }
@@ -11544,12 +11543,12 @@ function effectsController(root,env){
   if(active)set(active,false)
   active=''
  }
- const init=()=>{root.querySelectorAll('canvas[data-fx]').forEach(c=>drawBeams(c,c.dataset.fx,.416,c.width>600));root.querySelectorAll('video[data-kv]').forEach(v=>KV_OBS.observe(v))}
+ const init=()=>{root.querySelectorAll('canvas[data-fx]').forEach(c=>drawBeams(c,c.dataset.fx,.416,c.width>600))}
  function play(item,toast,always=false){
   const was=active===item.id
   stop()
   if(was&&!always){init();return}
-  if(item.cat==='kill'&&KFXVID.has(item.v)){root.querySelectorAll('video[data-kv="'+item.v+'"]').forEach(v=>{try{v.currentTime=0;v.play().catch(()=>{})}catch(e){}});return}
+  if(item.cat==='kill'&&KFXVID.has(item.v)){root.querySelectorAll('video[data-kv="'+item.v+'"]').forEach(v=>{if(v.offsetWidth===0)return;try{if(!v.src)v.src=v.dataset.src;v.currentTime=0;v.onended=()=>v.classList.remove('on');v.play().then(()=>v.classList.add('on')).catch(()=>{})}catch(e){}});return}
   if(item.cat==='kill'&&!item.scene){env.legacyPlay?.(item);return}
   if(item.wv){active=item.id;set(active,true);env.legacyPlay?.(item);done=setTimeout(stop,(env.peaks[item.wv]?.ms||600)+80);return}
   active=item.id;set(active,true)
@@ -11632,7 +11631,7 @@ function makeStudio(root,env){
  }
  const clock=it=>(env.peaks[it.track||it.wv].ms/1000).toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2})+' с'
  function frame(it,big=false){
-  if(it.cat==='kill'&&KFXVID.has(it.v))return `<span class="ts-kv"><img src="img/killfx/${it.v}.webp?v=1" alt="" loading="lazy" decoding="async"><video muted loop playsinline preload="none" data-kv="${it.v}" data-src="img/killfx/${it.v}.mp4?v=1" aria-hidden="true"></video></span>`
+  if(it.cat==='kill'&&KFXVID.has(it.v))return `<span class="ts-kv"><img src="img/killfx/${it.v}.webp?v=1" alt="" loading="lazy" decoding="async"><video muted playsinline preload="none" data-kv="${it.v}" data-src="img/killfx/${it.v}.mp4?v=1" aria-hidden="true"></video></span>`
   if(it.scene)return `<canvas aria-hidden="true" data-fx="${it.scene}" width="${big?900:420}" height="${big?506:244}"></canvas>`
   if(it.track||it.wv)return `<span class="ts-music">${wave(it)}<small>${clock(it)}</small></span>`
   if(allArt.includes(it.cat)){
@@ -11693,7 +11692,7 @@ function makeStudio(root,env){
      <div class="ts-meta">${singles[it.cat]||names[it.cat]} <i></i> ${it.ex&&!have(it)?'Награда':'Навсегда'}</div>
      ${it.desc?`<p>${esc(it.desc)}</p>`:''}
      ${it.track||it.wv?'<p class="ts-muted">В игре звук слышишь только ты.</p>':''}
-     ${lock?`<button type="button" class="ts-play" data-status="${it.id}" data-listen="${it.id}"><i data-play-icon>${icon(it.cat==='snd'?'play':'reset')}</i><span data-play-text>${it.cat==='snd'?'Прослушать':it.scene?'Повторить':'Показать эффект'}</span></button>`:''}
+     ${lock?`<button type="button" class="ts-play" data-status="${it.id}" data-listen="${it.id}"><i data-play-icon>${icon(it.cat==='snd'||it.cat==='kill'&&KFXVID.has(it.v)?'play':'reset')}</i><span data-play-text>${it.cat==='snd'?'Прослушать':it.cat==='kill'&&KFXVID.has(it.v)?'Посмотреть':it.scene?'Повторить':'Показать эффект'}</span></button>`:''}
      ${it.v==='img:custom'?env.customNote(it):''}
      ${action(it)}
      ${related.length?`<div class="ts-related"><h4>В этой серии</h4><div>${related.map(d=>`<button type="button" data-related="${d.id}">${img(env.art(d))}<span>${d.cat==='rrow'?'Полоска':d.cat==='rbg'?'Подиум':'Профиль'}</span><b>${price(d)}</b>${icon('chevron')}</button>`).join('')}</div></div>`:''}
