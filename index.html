@@ -7553,6 +7553,21 @@ html:has(dialog.ts-modal[open]){overflow:hidden}
 .ts-kv{position:relative;display:block;width:100%;height:100%;overflow:hidden;background:#0d100c}
 .ts-kv>img,.ts-kv>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ts-kv>video{opacity:0;transition:opacity .25s}.ts-kv>video.on{opacity:1}
+
+/* окно модели v2: шире, описание, эффекты и анимации */
+#mdlModal .mm{display:grid;width:min(940px,100%);max-height:calc(100dvh - 32px);grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+#mdlModal .mm-body{overflow-y:auto}
+#mdlModal .mm-ph{min-height:560px}
+#mdlModal .mm-body{padding:26px 26px 22px;gap:10px}
+#mdlModal .mm-body h2{font-size:34px}
+#mdlModal .mm-lore{margin:0;font-size:14px;line-height:1.55;color:#cfd4ca}
+.mm-info{display:grid;gap:10px;width:100%;margin:2px 0 4px}
+.mm-ir{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel-2)}
+.mm-ir h3{margin:0 0 8px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.mm-ir ul{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.mm-ir li{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:8px;background:color-mix(in srgb,var(--mc) 12%,transparent);border:1px solid color-mix(in srgb,var(--mc) 30%,transparent);font-size:12px;font-weight:700;color:#eef1ea}
+.mm-ir li svg{width:14px;height:14px;fill:none;stroke:var(--mc);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:640px){#mdlModal .mm{display:block;overflow-y:auto}#mdlModal .mm-ph{display:block;height:auto;width:100%}#mdlModal .mm-body{overflow:visible}#mdlModal .mm-ph{min-height:0;aspect-ratio:4/3}#mdlModal .mm-body{padding:18px}#mdlModal .mm-body h2{font-size:28px}}
 </style>
 </head>
 <body>
@@ -8220,6 +8235,7 @@ html:has(dialog.ts-modal[open]){overflow:hidden}
       <button class="x" id="mmClose" aria-label="Закрыть">✕</button>
       <span class="md-rar" id="mmRar"></span><h2 id="mmT"></h2>
       <p class="mm-lore" id="mmLore" hidden></p>
+      <div class="mm-info" id="mmInfo" hidden></div>
       <p class="mm-st" id="mmSt"></p>
       <div class="mm-per" id="mmPer" role="radiogroup" aria-label="Срок"></div>
       <p class="mm-end" id="mmEnd"></p>
@@ -11929,6 +11945,27 @@ document.addEventListener("click",e=>{if(!e.target.closest("#cosBox"))return;let
 // вкладка магазина «Модели»: подвкладки «Модели игроков» и «Модели оружия»
 // модели персонажей: крупные карточки с фото (img/models/<v>.jpg, когда у предмета img:1), без фото — силуэт
 // фото моделей: img/models/<v>.webp — персонаж без фона (фон общий, у карточки)
+// описание, эффекты и анимации модели (видны в окне покупки)
+var MDL_INFO={
+ zerorem:{d:"Рем из Re:Zero — горничная особняка Розвааль с голубыми волосами и неизменной заколкой."},
+ santa:{d:"Санта-Клаус в красной шубе с белой опушкой. Новогодняя модель."},
+ gandrayda:{d:"Гандрейда — охотница за головами из Metroid Prime 3 в фиолетово-зелёной броне."},
+ omon1:{d:"Боец ОМОН в тёмной форме и шлеме."},
+ omon2:{d:"Штурмовик ОМОН в тяжёлой броне и шлеме с забралом."},
+ xxxtentacion:{d:"Модель в образе американского рэпера XXXTentacion."},
+ nagiev:{d:"Модель в образе Дмитрия Нагиева."},
+ vercetti:{d:"Томми Версетти из GTA: Vice City — гавайская рубашка и джинсы."},
+ ishowspeed:{d:"Модель в образе стримера IShowSpeed."},
+ arthurshelby:{d:"Артур Шелби из «Острых козырьков» — старший из братьев Шелби."},
+ thomasshelby:{d:"Томас Шелби из «Острых козырьков» — кепка, пальто и бритва в козырьке."},
+ mikuxmas:{d:"Хацунэ Мику в новогоднем наряде."},
+ wriothesley:{d:"Ризли из Genshin Impact — герцог и управляющий крепостью Меропид."},
+ chevreuse:{d:"Шеврёз из Genshin Impact — капитан особого патруля Фонтейна."},
+ neptune:{d:"Нептуна из серии Hyperdimension Neptunia."},
+ kujousara:{d:"Кудзё Сара из Genshin Impact — генерал комиссии Тэнрё."},
+ nier2b:{d:"2B из NieR:Automata — андроид отряда YoRHa в чёрном платье и с повязкой на глазах."},
+ jokechrist:{d:"Джокер в новогоднем костюме."}
+};
 var MDL_IMG=new Set(["neptune","kujousara","nier2b","violinist","jokechrist","arthurshelby","bluetiger","chevreuse","gandrayda","ishowspeed","logoking","mikuxmas","nagiev","omon1","omon2","santa","thomasshelby","vercetti","wriothesley","xxxtentacion","zerorem"]); // фото img/models/<ключ>.webp, 600×800
 var MDL_ALT={omon2:"omon2_ct",santa:"santa_ct"}; // вторая версия модели (за спецназ) — показывается при наведении
 // модели на срок (как на сервере: MDL_DAYS в app.js): неделя 35 % базовой цены, месяц 70 %, год — 5 цен
@@ -11996,7 +12033,10 @@ let MM=null;
 function mmDraw(){const it=MM.it,till=COS.until&&COS.until[it.id],k=MM.k,hs=MM.h!=null,cur=hs?HSI:" ₽",price=i=>hs?wmH(MM.h,i):mdlPrice(it,i),pr=price(k),base=Math.max(Date.now(),till||0),end=new Date(base+MDL_PER[k][0]*864e5);
   const isW=it.cat!=="model";
   $("mdlModal").querySelector(".mm").className="sheet mm "+(isW?WP_RAR[wpRk(it)][1]+" wp":mdlTier(it));
-  $("mmLore").hidden=!it.lore;$("mmLore").textContent=it.lore||"";
+  {const inf=!isW&&MDL_INFO[it.v]||{},d=it.lore||inf.d||"";$("mmLore").hidden=!d;$("mmLore").textContent=d;
+   const row=(t,ic,l)=>l&&l.length?`<div class="mm-ir"><h3>${t}</h3><ul>${l.map(x=>`<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ic}"/></svg>${esc(x)}</li>`).join("")}</ul></div>`:"";
+   const h=row("Эффекты","M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z",inf.fx)+row("Анимации","M4 12c2.5-5 5.5-5 8 0s5.5 5 8 0",inf.an);
+   $("mmInfo").hidden=!h;$("mmInfo").innerHTML=h}
   $("mmPh").innerHTML=isW?wpPortrait(it):MDL_IMG.has(it.v)?`<img src="img/models/${esc(it.v)}.webp?v=3" alt="">`:`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.2" r="2.7"/><path d="M8.4 21v-6.3L6.3 10l3.4-1.7h4.6l3.4 1.7-2.1 4.7V21M10.6 21v-4.8h2.8V21"/></svg>`;
   $("mmRar").textContent=isW?wpRar(it)+(it.base?" · "+it.base:""):mdlRar(it);$("mmT").textContent=it.n;
   $("mmSt").innerHTML=till?`Модель твоя до <b>${new Date(till).toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"})}</b> — продление добавит дни к сроку`:isW?`Модель сразу наденется — появится, когда возьмёшь ${esc(it.base||"это оружие")}`:"Модель сразу наденется — меняется со следующего возрождения";
