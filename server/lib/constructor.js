@@ -10,6 +10,7 @@ const CFG = require("../data/ctor.json");
 
 const EDGE = 0.9;                        // 17.12.2026: прокрутка −10% от средней стоимости части; доход сайта — штраф за разные части (возврат игроку ≤ ~100% при любой тактике)
 const PEN_ALL_DIFF = 0.20, PEN_SOME = 0.08; // все разные −20%, есть совпадения −8%, все одинаковые — без штрафа
+const CUT_CHEAP = 3;                     // 20.12.2026: из каждой категории убраны 3 самых дешёвых скина
 const MIN_SPIN = 5, ALPHA = 2.5;          // 19.12.2026: топ-скины выпадают примерно в 4 раза чаще, прокрутка +7% (было 3)
 // самые некрасивые камуфляжи не выпадают в сборке (их почти никто не хочет)
 const BAD_SKINS = new Set(["Safari Mesh", "Boreal Forest", "Forest DDPAT", "Urban Masked", "Scorched", "Rust Coat", "Stained", "Night", "Black Laminate", "Blue Steel"]);
@@ -37,6 +38,7 @@ for (const c of CFG) {
   const A = c.bb ? aspectOf(c.bb) : median(pool.map(x => aspectOf(x.bb)));
   for (const x of pool) if (x.bb) x.bb = fitBB(x.bb, A);
   pool.sort((a, b) => a.p - b.p);
+  pool.splice(0, CUT_CHEAP);                                  // 20.12.2026: самые дешёвые ножи убраны из каждой категории
   const inv = pool.reduce((s, x) => s + Math.pow(x.p, -ALPHA), 0);
   for (const x of pool) x.ch = Math.pow(x.p, -ALPHA) / inv;  // шанс выпасть в одной прокрутке
   const hm = pool.reduce((s, x) => s + x.ch * x.p, 0);         // средняя цена скина в прокрутке

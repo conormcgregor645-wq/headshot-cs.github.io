@@ -20,7 +20,7 @@ for (const P of POOLS.values()) {
   ok(Math.abs(P.pool.reduce((a, x) => a + x.ch, 0) - 1) < 1e-9, P.n + ": шансы в сумме 100%");
 }
 const P = POOLS.get("karambit");
-ok(P.pool.length >= 24 && P.by.has("Керамбит|Fade") && P.parts.length === 3, "Керамбит: 3 части, пул скинов", P.pool.length);
+ok(P.pool.length >= 20 && P.by.has("Керамбит|Fade") && P.parts.length === 3, "Керамбит: 3 части, пул скинов", P.pool.length);
 ok(P.pool[0].ch > P.pool.at(-1).ch * 5, "дорогие скины выпадают реже дешёвых", P.pool[0].ch / P.pool.at(-1).ch);
 const [a, b, c] = [P.pool[3].k, P.pool[5].k, P.pool[7].k];
 const full = evalParts(P, [a, a, a]); ok(full.full && full.pen === 0 && full.value === P.by.get(a).p, "все части одного скина = скин целиком", full);
