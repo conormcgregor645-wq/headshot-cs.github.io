@@ -1166,6 +1166,7 @@ post("/api/shop/cos", ctx => {
   const u = needUser(ctx); rateLimit("cos:" + u.id, 30, 60e3);
   const out = (() => {
   const it = COSM.get(String(ctx.body.id || "")); if (!it || !COS_EQ_CATS.includes(it.cat) || it.cat === "tag") bad("Такого предмета нет");
+  if (it.previewOnly) bad("Предмет пока доступен только для примерки", 409);
   if (it.v === "img:custom") bad("Загрузи свою картинку кнопкой на карточке — это и есть покупка", 409);
   if (it.vip) bad(`«${it.n}» не продаётся — это модель привилегии ${it.vip}`, 403);
   if (MDL_CATS.includes(it.cat) && !db.prepare("SELECT 1 FROM cos_own WHERE user_id=? AND item_id=?").get(u.id, it.id)) bad("Модели покупаются на срок — выбери срок на карточке", 409);
@@ -1490,7 +1491,7 @@ async function authRoutes(req, res, url) {
 }
 
 // ---------- статика сайта ----------
-const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json", ".xml": "application/xml; charset=utf-8", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".avif": "image/avif", ".svg": "image/svg+xml", ".ico": "image/x-icon", ".txt": "text/plain; charset=utf-8", ".woff2": "font/woff2", ".woff": "font/woff", ".mp4": "video/mp4", ".webm": "video/webm" };
+const MIME = { ".wav": "audio/wav", ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json", ".xml": "application/xml; charset=utf-8", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".avif": "image/avif", ".svg": "image/svg+xml", ".ico": "image/x-icon", ".txt": "text/plain; charset=utf-8", ".woff2": "font/woff2", ".woff": "font/woff", ".mp4": "video/mp4", ".webm": "video/webm" };
 const DENY = /^\/(server|tools|\.git|\.github|node_modules)(\/|$)|\/\.[^/]/;
 // несуществующий адрес: людям показываем страницу 404 (она же перенаправляет /shop на /#shop), программам — короткий текст
 function notFound(req, res) {
@@ -1516,7 +1517,7 @@ function serveStatic(req, res, url) {
     if (since && Math.floor(st.mtimeMs / 1000) * 1000 <= since) { res.writeHead(304, head); return res.end(); }
     // видео (превью танцев): Safari запрашивает кусками — отвечаем на Range
     const rg = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || "");
-    if (rg && (ext === ".mp4" || ext === ".webm")) {
+    if (rg && (ext === ".mp4" || ext === ".webm" || ext === ".wav")) {
       let a = rg[1] === "" ? st.size - Number(rg[2]) : Number(rg[1]), b = rg[1] !== "" && rg[2] !== "" ? Number(rg[2]) : st.size - 1;
       a = Math.max(0, a); b = Math.min(st.size - 1, b);
       if (a > b) { res.writeHead(416, { "content-range": `bytes */${st.size}` }); return res.end(); }
