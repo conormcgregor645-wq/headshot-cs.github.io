@@ -2225,7 +2225,6 @@ nav a.on svg{filter:drop-shadow(0 0 6px rgba(181,232,83,0.800))}
 .skw{position:relative;display:inline-grid;place-items:center;line-height:0}
 .skw>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
 .skw.ok>svg{visibility:hidden}
-.skw-stk{position:absolute;inset:0;pointer-events:none;z-index:1;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}.skw-stk svg{width:100%;height:100%}.skw-stk:not(.sel) svg>g{opacity:.96}
 .pic .skw,.cs-win .pic .skw{width:100%;height:100%}.pic .skw>svg{width:100%;height:100%}
 
 /* итог открытия кейса */
@@ -7453,6 +7452,103 @@ html:has(dialog.ts-modal[open]){overflow:hidden}
 #v-wheel .fw-li img{width:54px;height:54px;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.6))}
 @media (max-width:560px){#v-wheel .fw-stage{padding:4px 6px 16px}#v-wheel .fw-chest{width:92px;top:20px}}
 </style>
+<style>/* TASHER STICKERS V2 91050a6b213b */
+/* Полупрозрачная краска и img всегда занимают один и тот же прямоугольник. */
+.skw.ts-decorated>.ts-ink{display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;object-position:center;pointer-events:none;z-index:1;background:none;filter:none}
+.skw.ts-decorated>img{object-fit:contain;object-position:center;max-width:none;max-height:none}
+.skw.ts-decorated:not(.ok)>.ts-ink{visibility:hidden}
+.m2-card .m2-pic .skw.ts-decorated{transition:scale .35s,translate .35s}
+.m2-card:hover .m2-pic .skw.ts-decorated{scale:1.08;translate:0 -2px}
+.m2-card:hover .m2-pic .skw.ts-decorated>img{scale:none;translate:none}
+#stkPrev{position:relative;overflow:hidden;isolation:isolate;min-width:0;width:100%;min-height:0;user-select:none;-webkit-user-select:none}
+#stkPrev>.skw{position:absolute;min-width:0;min-height:0;max-width:none;max-height:none;left:0;top:0;width:100%;height:100%}
+#stkPrev>.skw>img{pointer-events:none;filter:drop-shadow(0 12px 9px rgb(0 0 0/.5))}
+#stkPrev>svg,#stkPrev>.skw>svg{width:100%;max-width:100%;height:100%}
+#stkPrev.ts-clean .ts-pins,#stkPrev.ts-clean .ts-svg-sel{display:none}
+.ts-pins{display:block;position:absolute;inset:0;z-index:2;pointer-events:none}
+.ts-pins [data-ts-place]{position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);color:#b5e853;pointer-events:auto;cursor:pointer;border:none;background:none;box-shadow:none;outline:0;margin:0;padding:0;border-radius:0;touch-action:manipulation}
+.ts-pins [data-ts-place]::after{content:"";position:absolute;inset:0;opacity:0;--ts-line:linear-gradient(currentColor,currentColor);background:var(--ts-line) left top,var(--ts-line) left top,var(--ts-line) right top,var(--ts-line) right top,var(--ts-line) left bottom,var(--ts-line) left bottom,var(--ts-line) right bottom,var(--ts-line) right bottom;background-repeat:no-repeat;background-size:22% 2px,2px 22%;filter:drop-shadow(0 1px 2px #080a07)}
+.ts-pins [data-ts-place][aria-pressed=true]::after{opacity:1}
+@media(hover:hover){.ts-pins [data-ts-place]:hover::after{opacity:.75}}
+.ts-pins .free::before{content:"+";display:grid;place-items:center;box-sizing:border-box;width:clamp(15px,65%,25px);aspect-ratio:1;border:1px dashed #e8eee6ad;border-radius:50%;background:#10120ed9;color:white;font:600 13px/1 sans-serif}
+.ts-pins .free[aria-pressed=true]::before{background:#b5e853;color:#19200d;border-color:#b5e853}
+.ts-toolbar{display:flex;gap:6px;justify-content:flex-end}
+.ts-toolbar button{display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;background:#151815e0;color:#d5d9d0;border:1px solid #ffffff21;font:inherit;font-weight:650;font-size:12px;white-space:nowrap;border-radius:9px;min-height:34px;padding:6px 11px}
+.ts-toolbar button svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ts-toolbar button[aria-pressed=true]{background:#b5e85317;color:#c1f264;border-color:#b5e85366}
+.ts-toolbar button:hover{border-color:#b5e85385}
+.ts-toolbar button:disabled{opacity:.4;cursor:default}
+#stkModal .stk-sheet{box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(350px,1fr);grid-template-rows:auto minmax(306px,1fr) auto auto auto;grid-template-areas:"title title" "stage gallery" "info gallery" "price gallery" "foot gallery";gap:12px 18px;max-height:94vh;max-height:94dvh;width:min(1232px,100%);height:min(790px,94vh);height:min(790px,94dvh);padding:20px}
+#stkModal .skm-top{grid-area:title;align-items:center}
+#stkModal .skm-top>div{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+#stkModal .skm-top small{font-size:16px;font-weight:600}
+#stkModal .stk-stage{grid-area:stage;min-width:0;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;position:relative;padding:12px;gap:0;border:1px solid #ffffff17;background:radial-gradient(ellipse at 50% 38%,#b5e85313,transparent 76%),radial-gradient(#f1ffea11 .75px,transparent .95px) 0 0/15px 15px,#101311;overflow:hidden}
+#stkModal .stk-slots{flex-direction:row;justify-content:center;order:2;gap:7px;min-width:0}
+#stkModal .stk-slots button{display:grid;place-items:center;position:relative;box-sizing:border-box;padding:0;width:clamp(38px,10vw,64px);height:54px;background:#131611;color:#b3b9b0;overflow:hidden;min-width:0;flex-shrink:1}
+#stkModal .stk-slots button:has(.stki)::before{content:attr(data-ts-number);position:absolute;left:5px;top:4px;font:600 10px/1 monospace;color:#aaa}
+#stkModal .stk-slots button[aria-pressed=true]{background:#b5e85315;color:#c4fb61}
+#stkModal .stk-slots .stki{display:grid;width:88%;height:90%;background:none}
+#stkModal .stk-info{grid-area:info;min-width:0;gap:10px;min-height:60px}
+#stkModal .stk-info .si-l{min-width:150px}
+#stkModal .si-l b{overflow-wrap:anywhere}
+#stkModal .si-w{flex-wrap:wrap;max-width:100%}
+#stkModal .si-w input{min-width:75px;max-width:114px}
+#stkModal .stk-price{grid-area:price;align-self:center;font-size:12px}
+#stkModal .stk-price:empty{display:none}
+#stkModal .stk-sheet>.row{grid-area:foot}
+#stkModal .ts-browser{grid-area:gallery;min-width:0;min-height:0;display:flex;flex-direction:column;gap:10px}
+#stkModal .stk-tools{width:100%;min-width:0;display:flex;gap:6px}
+#stkModal .stk-tools input{min-width:0;width:100%}
+#stkModal .stk-tools .seg{padding:0;display:flex;flex-wrap:wrap;gap:2px;max-width:100%;border:0;background:none!important}
+#stkModal .stk-tools .seg button{font-size:11px;padding:7px 6px}
+#stkModal .stk-list{grid-template-columns:repeat(3,minmax(0,1fr));max-height:none;flex:1 1 0;min-height:0;gap:7px;overscroll-behavior:contain;align-content:start}
+#stkModal .stk-o{justify-content:flex-start;padding:8px;min-width:0;overflow:hidden;gap:3px;transform:none}
+#stkModal .stk-o b{font-size:12px;white-space:nowrap;overflow:hidden;max-width:100%;text-overflow:ellipsis}
+#stkModal .stk-o small{font-size:10px;max-width:100%;overflow-wrap:anywhere}
+#stkModal .stk-o .stki{max-width:100%;height:70px;width:78px}
+#stkModal .stki:has(img)>b{visibility:hidden}
+#stkModal .stk-o[data-ts-on]{border-color:var(--accent)}
+#stkModal button:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+@media(max-width:920px){
+  #stkModal .stk-sheet{display:flex;flex-direction:column;width:min(720px,100%);height:auto;max-height:95dvh;overflow:auto;gap:10px;padding:14px}
+  #stkModal .skm-top{order:0}
+  #stkModal .stk-stage{order:1;height:clamp(264px,43vh,395px)}
+  #stkModal .stk-info{order:2}
+  #stkModal .stk-price{order:3;align-self:flex-start}
+  #stkModal .stk-sheet>.row{order:4}
+  #stkModal .ts-browser{order:5}
+  #stkModal .stk-list{max-height:330px;min-height:190px;flex-basis:auto;overscroll-behavior:auto;grid-template-columns:repeat(auto-fill,minmax(min(105px,100%),1fr))}
+}
+@media(max-width:520px){
+  #stkModal{padding:6px}
+  #stkModal .stk-sheet{padding:10px;gap:8px}
+  #stkModal .skm-top>div{gap:2px 8px}
+  #stkModal .skm-top small{font-size:13px}
+  #stkModal .stk-info{padding:8px}
+  #stkModal .stk-stage{padding:8px;height:clamp(240px,36dvh,326px)}
+  #stkModal .stk-slots button{height:42px}
+  #stkModal .stk-slots{gap:6px}
+  #stkModal .stk-slots button:has(.stki)::before{display:none}
+  #stkModal .ts-browser{min-height:0}
+  #stkModal .stk-sheet>.row button{font-size:13px}
+  #stkModal .stk-o .stki{height:55px}
+  #stkModal .stk-o{padding:7px}
+}
+#stkModal .stk-list{grid-auto-rows:max-content}
+#stkModal .stk-o>*{flex:none}
+#stkModal .stk-sheet{background:#10120ffb!important;border-color:#53584c85!important;box-shadow:0 28px 110px #000a}
+#stkModal .stk-sheet h2{font-weight:900}
+#stkModal .stk-tools input{background:#191c19}
+#stkModal .stk-stage{background:radial-gradient(ellipse at 50% 44%,#b5e85312,transparent 78%),radial-gradient(#f1ffea12 .75px,transparent .95px) 0 0/16px 16px,#141715}
+#stkModal .stk-o{border:1px solid #ffffff0e;border-bottom-color:color-mix(in srgb,var(--rc) 40%,#191b19);background:radial-gradient(ellipse at 50% 24%,color-mix(in srgb,var(--rc) 11%,transparent),transparent 76%),#181b19}
+#stkModal .stk-o:is(:hover,[data-ts-on]){border-color:var(--accent)}
+#stkModal .ts-toolbar{align-items:center}
+#stkModal .ts-toolbar:before{content:"Выбери место на оружии";margin-right:auto;font-size:12px;font-weight:600;color:#aaafa6}
+#stkModal .stk-slots .stki{background:none}
+@media(max-width:580px){#stkModal .ts-toolbar:before{content:"Наклейки";font-weight:800;font-style:italic;color:var(--fg)}}
+@media(max-width:350px){#stkModal .ts-toolbar:before{content:none}}
+#stkModal.modal{z-index:61}
+</style>
 </head>
 <body>
 <a class="skip" href="#" id="skipLink">Перейти к содержимому</a>
@@ -8048,10 +8144,13 @@ html:has(dialog.ts-modal[open]){overflow:hidden}
 <div class="modal" id="stkModal" hidden>
   <div class="sheet stk-sheet" role="dialog" aria-modal="true" aria-labelledby="stkT">
     <div class="skm-top"><div><h2 id="stkT">AK-47</h2><small id="stkSub"></small></div><button class="x" id="stkClose" aria-label="Закрыть">✕</button></div>
-    <div class="stk-stage"><div class="stk-slots" id="stkSlots"></div><div class="stk-prev" id="stkPrev"></div></div>
+    <div class="stk-stage"><div class="ts-toolbar">
+<button type="button" id="tsEye" title="Показать или скрыть метки слотов" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12S6 5 12 5s10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>Без меток</button>
+<button type="button" id="tsZoom" title="Увеличить выбранный слот" aria-label="Увеличить выбранный слот в два раза" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>2×</button>
+</div><div class="stk-slots" id="stkSlots"></div><div class="stk-prev" id="stkPrev"></div></div>
     <div class="stk-info" id="stkInfo"></div>
-    <div class="stk-tools"><input type="search" id="stkQ" placeholder="Поиск по названию"><div class="seg" id="stkType" role="group" aria-label="Категория"></div><div class="seg" id="stkVar" role="group" aria-label="Тип наклейки"></div></div>
-    <div class="stk-list" id="stkList"></div>
+    <div class="ts-browser"><div class="stk-tools"><input type="search" id="stkQ" aria-label="Поиск наклеек" placeholder="Поиск по названию"><div class="seg" id="stkType" role="group" aria-label="Категория"></div><div class="seg" id="stkVar" role="group" aria-label="Тип наклейки"></div></div>
+    <div class="stk-list" id="stkList"></div></div>
     <p class="stk-price" id="stkPrice"></p>
     <div class="row"><button type="button" id="stkClear">Снять все</button><button type="button" class="primary" id="stkSave">Сохранить</button></div>
   </div>
@@ -8971,75 +9070,303 @@ function stkLoad(){if(STKREADY||stkLoad.p)return;stkLoad.p=1;fetch("img/stk.json
 const stkNeed=f=>{if(STKREADY)return f();STKWAIT.push(f);stkLoad()};
 if(STKINL)stkSet(STKINL);
 const STK_OK=w=>!["knife","gloves","agent","item","equip"].includes(w.c);
-const SX=[36,48,60,72,84];
 const SKLOCAL=1;
 function skId(h){let a=0x811c9dc5,b=0x5bd1e995;for(let i=0;i<h.length;i++){const c=h.charCodeAt(i);a=Math.imul(a^c,16777619)>>>0;b=Math.imul(b^c,2246822519)>>>0}return a.toString(16).padStart(8,"0")+b.toString(16).padStart(8,"0")}
 const stkSteam=k=>k.img.startsWith("http")?k.img:SKPRE+k.img+"/128fx128f";
 const stkUrl=k=>SKLOCAL?`img/sk/${skId(k.img)}.webp`:stkSteam(k);
 const IMGFB=`onerror="if(this.dataset.s&&this.src!==this.dataset.s){this.src=this.dataset.s}else this.remove()"`;
-function stkInner(i,scr){const k=STK[i];if(!k)return"";return`<image href="${stkUrl(k)}" x="0" y="0" width="48" height="48" opacity="${(1-(scr||0)*.75).toFixed(2)}"/>`}
 const stkSvg=(i,scr)=>{const k=STK[i];if(!k)return"";return`<span class="stki" style="--sc:${STK_VAR[k.v][1]};opacity:${(1-(scr||0)*.6).toFixed(2)}"><b>${esc(k.n.split(" | ")[0].slice(0,2).toUpperCase())}</b><img src="${stkUrl(k)}" data-s="${stkSteam(k)}" alt="" loading="lazy" ${IMGFB}></span>`};
-function stkLayer(stk,sel){return(stk||[]).map((x,k)=>(x?`<svg x="${SX[k]-5.5}" y="11.5" width="11" height="11" viewBox="0 0 48 48">${stkInner(x.i,x.wear)}</svg>`:"")+(sel===k?`<circle cx="${SX[k]}" cy="17" r="6.6" fill="none" stroke="#b5e853" stroke-width=".7" stroke-dasharray="1.6 1.2"/>`:"")).join("")}
 const skSteam=sk=>sk[6].startsWith("http")?sk[6]:SKPRE+sk[6]+"/360fx270f";
 const skImg=sk=>SKLOCAL&&!sk[6].startsWith("http")?`img/sk/${skId(sk[6])}.webp`:skSteam(sk);
-// у скина с картинкой наклейки рисуются отдельным слоем поверх неё — сразу видно, как пушка выглядит с наклейками
-// слой наклеек над картинкой скина: по ствольной коробке, слева направо; подгоняется под реальный размер картинки (skwFit)
-const SXI=[36,47,58,69,80];
-function stkLayerImg(stk){return(stk||[]).map((x,k)=>x?`<g data-k="${k}"><svg x="${SXI[k]-6.5}" y="26" width="13" height="13" viewBox="0 0 48 48">${stkInner(x.i,x.wear)}</svg></g>`:"").join("")}
-function stkSelImg(sel){return sel==null?"":`<circle data-k="${sel}" cx="${SXI[sel]}" cy="32.5" r="7.8" fill="none" stroke="#b5e853" stroke-width=".7" stroke-dasharray="1.6 1.2"/>`}
-// места наклеек как в игре: для каждой пушки — 5 точек на её картинке (x и y в % ширины/высоты картинки) и размер наклейки (% ширины).
-// Картинки Valve у одной модели всегда в одной позе, поэтому точки подходят ко всем её скинам. Нет в таблице — ищем места по картинке.
-const STK_SLOTS={
- "CZ75-Auto":[8,[25,24],[35,24],[46,26],[58,40],[74,55]],"Desert Eagle":[8,[25,26],[38,27],[52,28],[66,30],[77,60]],
- "Dual Berettas":[7,[37,30],[31,45],[25,60],[62,30],[68,45]],"Five-SeveN":[8,[20,22],[33,25],[46,28],[58,30],[70,62]],
- "Glock-18":[8,[18,25],[32,25],[46,25],[60,25],[63,62]],"P2000":[8,[25,22],[38,24],[51,26],[64,28],[56,65]],
- "P250":[8,[25,20],[38,22],[51,24],[63,26],[63,60]],"R8 Revolver":[7,[20,20],[35,20],[50,25],[62,35],[76,70]],
- "Tec-9":[7,[30,22],[42,28],[55,32],[68,35],[60,60]],"USP-S":[7,[55,38],[65,39],[75,40],[86,41],[82,65]],
- "MAC-10":[8,[28,18],[40,22],[52,25],[64,28],[44,56]],"MP5-SD":[6,[48,32],[58,34],[68,37],[78,40],[87,44]],
- "MP7":[7,[30,24],[42,27],[54,30],[66,33],[50,52]],"MP9":[6.5,[25,20],[34,23],[43,26],[52,29],[61,32]],
- "P90":[7,[28,40],[40,42],[52,45],[64,48],[78,58]],"PP-Bizon":[6,[25,40],[38,41],[51,43],[64,46],[76,48]],
- "UMP-45":[6.5,[25,26],[36,28],[47,30],[58,33],[70,36]],"AK-47":[6,[38,33],[47,35],[56,38],[65,41],[76,46]],
- "AUG":[6,[65,34],[73,36],[81,39],[89,42],[60,45]],"FAMAS":[6,[40,25],[52,28],[64,33],[76,38],[86,45]],
- "Galil AR":[6,[42,32],[51,34],[60,37],[69,40],[78,44]],"M4A1-S":[5.5,[52,38],[60,40],[68,42],[76,45],[86,48]],
- "M4A4":[6,[40,32],[50,35],[60,38],[70,42],[82,48]],"SG 553":[5.5,[50,35],[60,38],[70,42],[80,46],[89,50]],
- "AWP":[5.5,[58,44],[66,46],[74,49],[82,52],[89,56]],"G3SG1":[6,[40,35],[50,40],[60,45],[70,50],[80,55]],
- "SCAR-20":[6,[42,38],[52,40],[62,43],[72,46],[82,50]],"SSG 08":[5.5,[45,40],[55,42],[65,45],[75,48],[85,51]],
- "M249":[7,[45,45],[55,50],[62,55],[68,62],[58,70]],"MAG-7":[6,[40,28],[52,32],[64,35],[76,39],[88,43]],
- "Negev":[6,[44,30],[54,35],[64,40],[74,45],[55,62]],"Nova":[5.5,[52,40],[58,42],[64,44],[70,46],[76,49]],
- "Sawed-Off":[6,[35,42],[60,40],[68,42],[76,45],[84,50]],"XM1014":[5.5,[47,42],[56,44],[65,46],[74,48],[83,52]]};
-const STK_SCALE=1.6; // наклейки крупнее, как в игре
-function stkSpotsW(name,ar){const t=STK_SLOTS[name];if(!t)return null;const sz=t[0]*STK_SCALE,vh=100/ar,P=t.slice(1).map(([x,y])=>({x,y:y*vh/100}));
-  return P.map((q,k)=>{const a=P[Math.max(0,k-1)],b=P[Math.min(P.length-1,k+1)],ang=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;return{x:q.x,y:q.y,s:sz,r:Math.max(-25,Math.min(25,ang*.6))}})}
-// места под наклейки по картинке: 5 точек вдоль корпуса, в каждой — середина самой широкой непрозрачной полосы; размер — по её толщине
-const STKSPOT=new Map();
-// места под наклейки: идём вдоль верхнего края корпуса (затвор, ствольная коробка), наклейка встаёт сразу под краем
-// и поворачивается по наклону пушки; размер один на все 5 и такой, чтобы наклейки не налезали друг на друга
-function stkSpots(img){const key=img.currentSrc||img.src;if(STKSPOT.has(key))return STKSPOT.get(key);let r=null;
-  try{const cw=200,ch=Math.round(200*img.naturalHeight/img.naturalWidth),c=document.createElement("canvas");c.width=cw;c.height=ch;const g=c.getContext("2d",{willReadFrequently:true});g.drawImage(img,0,0,cw,ch);
-    const a=g.getImageData(0,0,cw,ch).data,op=(x,y)=>a[(y*cw+x)*4+3]>170,top=new Array(cw).fill(-1),len=new Array(cw).fill(0);let x0=cw,x1=-1,y0=ch,y1=-1;
-    // в каждом столбце берём самую толстую часть корпуса (у винтовок это коробка, а не ручка или ствол)
-    for(let x=0;x<cw;x++){for(let y=0;y<ch;){if(!op(x,y)){y++;continue}let n=0;while(y+n<ch&&op(x,y+n))n++;if(n>len[x]){len[x]=n;top[x]=y}if(y<y0)y0=y;if(y+n>y1)y1=y+n;y+=n}if(top[x]>=0){if(x<x0)x0=x;x1=x}}
-    if(x1>x0){const xa=Math.round(x0+(x1-x0)*.24),xb=Math.round(x0+(x1-x0)*.9),L=[];for(let x=xa;x<=xb;x++)if(len[x]>0)L.push(len[x]);L.sort((p,q)=>p-q);
-      let sz=Math.max(7,Math.min(20,(L[L.length>>1]||10)*.8));const ym=y0+(y1-y0)*.5,ok=x=>x>=xa&&x<=xb&&len[x]>=sz*.95&&top[x]<=ym; // рукоять и магазин — ниже середины, туда не клеим
-      let cand=[];for(let x=xa;x<=xb;x++)if(ok(x))cand.push(x);
-      if(cand.length){const c0=cand[0],c1=cand[cand.length-1];let step=(c1-c0)/4;if(step<sz*1.08)sz=Math.max(6,step/1.08);const sc=100/cw;
-        const near=x=>{let b=null;for(const q of cand)if(b==null||Math.abs(q-x)<Math.abs(b-x))b=q;return b};
-        r=[0,1,2,3,4].map(k=>{const x=near(Math.round(c0+k*step)),xl=Math.max(x0,x-6),xr=Math.min(x1,x+6);
-          const ang=Math.atan2((top[xr]>=0?top[xr]:top[x])-(top[xl]>=0?top[xl]:top[x]),xr-xl)*180/Math.PI;
-          return{x:x*sc,y:(top[x]+sz/2+1)*sc,s:sz*sc,r:Math.max(-35,Math.min(35,ang))}})}}}catch(e){r=null}
-  STKSPOT.set(key,r);return r}
-// наклейки обрезаются по силуэту пушки: маской служит сама картинка скина (прозрачный фон — наклейка там не видна)
-function skwFit(img){const p=img.parentNode;p.classList.add("ok");const ls=p.querySelectorAll(".skw-stk");if(!ls.length||!img.naturalWidth)return;
-  const W=img.clientWidth,H=img.clientHeight,ar=img.naturalWidth/img.naturalHeight;if(!W||!H)return;const rw=W/H>ar?H*ar:W,rh=rw/ar,vh=100/ar;
-  const same=(()=>{try{return new URL(img.currentSrc||img.src,location.href).origin===location.origin}catch(e){return false}})();
-  ls.forEach(l=>{l.style.cssText=`left:${(W-rw)/2/W*100}%;top:${(H-rh)/2/H*100}%;width:${rw/W*100}%;height:${rh/H*100}%`;
-    if(same&&!l.classList.contains("sel")){const u=`url("${img.currentSrc||img.src}")`;l.style.webkitMaskImage=u;l.style.maskImage=u;l.style.webkitMaskSize=l.style.maskSize="100% 100%"}
-    const sv=l.querySelector("svg");sv.setAttribute("viewBox",`0 0 100 ${vh.toFixed(2)}`);
-    const sp=stkSpotsW(p.dataset.w,ar)||(same?stkSpots(img):null);
-    sv.querySelectorAll(":scope>g").forEach(gr=>{const s=gr.firstElementChild,q=sp&&sp[+gr.dataset.k];if(q){s.setAttribute("x",(q.x-q.s/2).toFixed(2));s.setAttribute("y",(q.y-q.s/2).toFixed(2));s.setAttribute("width",q.s.toFixed(2));s.setAttribute("height",q.s.toFixed(2));gr.setAttribute("transform",`rotate(${q.r.toFixed(1)} ${q.x.toFixed(2)} ${q.y.toFixed(2)})`)}else s.setAttribute("y",(vh*.44-6.5).toFixed(2))});
-    sv.querySelectorAll("circle").forEach(c=>{const q=sp&&sp[+c.dataset.k];if(q){c.setAttribute("cx",q.x.toFixed(2));c.setAttribute("cy",q.y.toFixed(2));c.setAttribute("r",(q.s*.62).toFixed(2))}else c.setAttribute("cy",(vh*.44).toFixed(2))})})}
-function art(w,skin,wear,stk,sel){const sl=(stk&&stk.some(Boolean)?`<i class="skw-stk" aria-hidden="true"><svg viewBox="0 0 100 75">${stkLayerImg(stk)}</svg></i>`:"")+(sel!=null?`<i class="skw-stk sel" aria-hidden="true"><svg viewBox="0 0 100 75">${stkSelImg(sel)}</svg></i>`:"");
-  if(skin&&skin[6])return`<span class="skw" data-w="${esc(w&&w.n||"")}">${artBase(w,skin,wear)}<img src="${skImg(skin)}" data-s="${skSteam(skin)}" alt="" loading="lazy" decoding="async" onload="skwFit(this)" ${IMGFB}>${sl}</span>`;let h=artBase(w,skin,wear);if((stk&&stk.some(Boolean))||sel!=null)h=h.replace(/<\/svg>$/,stkLayer(stk||[],sel)+"</svg>");return h}
+// TASHER STICKERS V2 91050a6b213b
+// Опорная плоскость 360 × 270, слева направо по номерам серверных слотов.
+// [x центра, y центра, длина видимой стороны, угол по часовой стрелке в градусах, сжатие по горизонтали (необязательно)].
+// Угол следует поверхности. Затвор, приклад и рукоять размечены независимо.
+const tsStkAnchors = {
+  "CZ75-Auto":      [[119,57,32,9],[155,66,33,9],[195,72,34,9],[237,79,35,9],[262,153,37,1]],
+  "Desert Eagle":   [[107,77,38,8],[149,83,38,8],[191,89,38,8],[233,95,38,8],[253,170,40,5]],
+  "Dual Berettas":  [[149,64,26,20,0.85],[136,100,27,20,0.85],[123,136,28,20,0.85],[204,64,26,-20,0.85],[217,100,27,-20,0.85]],
+  "Five-SeveN":     [[90,69,37,10],[134,77,37,10],[178,85,37,10],[222,93,37,10],[251,182,40,4]],
+  "Glock-18":       [[96,73,40,4],[144,76,40,4],[192,79,40,4],[240,83,40,4],[252,164,45,-5]],
+  "P2000":          [[107,70,38,6],[151,74,38,6],[195,78,38,6],[239,82,38,6],[242,179,44,-3]],
+  "P250":           [[109,65,37,10],[151,72,37,10],[193,79,37,10],[235,86,37,10],[246,171,41,-1]],
+  "R8 Revolver":    [[86,56,33,10],[124,63,33,10],[162,70,33,10],[225,97,40,10],[277,190,36,-4]],
+  "Tec-9":          [[157,62,23,13],[186,68,24,13],[217,75,24,13],[248,82,24,13],[259,145,27,-8]],
+  "USP-S":          [[213,95,24,6],[241,102,24,6],[269,105,24,6],[297,108,24,6],[316,167,30,1]],
+  "MAC-10":         [[128,43,28,18],[162,54,29,18],[196,65,30,18],[230,76,31,18],[205,135,32,0]],
+  "MP5-SD":         [[167,86,26,8],[198,91,26,8],[229,96,26,8],[260,101,26,8],[289,106,25,8]],
+  "MP7":            [[128,66,32,10],[166,73,32,10],[204,80,32,10],[242,87,32,10],[221,145,28,4]],
+  "MP9":            [[76,56,28,10],[108,62,28,10],[140,68,28,10],[172,74,28,10],[204,80,28,10]],
+  "P90":            [[99,126,33,10],[140,133,33,10],[181,140,33,10],[239,148,31,10],[296,163,38,10]],
+  "PP-Bizon":       [[105,101,17,9],[131,105,20,9],[157,109,21,9],[183,113,22,9],[209,117,22,9]],
+  "UMP-45":         [[72,65,32,9],[108,71,32,9],[144,77,32,9],[180,83,32,9],[216,89,32,9]],
+  "AK-47":          [[138,94,25,10],[166,99,24,10],[193,104,24,10],[222,109,27,10],[253,115,27,10]],
+  "AUG":            [[198,100,24,13],[226,107,24,13],[254,114,24,13],[282,121,24,13],[315,136,30,13]],
+  "FAMAS":          [[128,99,24,13],[157,106,24,13],[186,112,24,13],[237,122,28,13],[303,144,39,13]],
+  "Galil AR":       [[149,94,26,12],[180,101,26,12],[212,108,26,12],[243,115,26,12],[271,126,26,12]],
+  "M4A1-S":         [[180,113,22,11],[207,118,22,11],[234,123,22,11],[261,129,22,11],[323,143,18,11]],
+  "M4A4":           [[119,89,26,11],[149,95,26,11],[179,102,26,11],[219,110,29,11],[250,117,29,11]],
+  "SG 553":         [[134,93,26,15],[165,101,26,15],[196,110,26,15],[227,118,26,15],[258,126,26,15]],
+  "AWP":            [[208,122,22,11],[234,127,22,11],[260,132,22,11],[286,137,22,11],[328,154,27,11]],
+  "G3SG1":          [[153,102,28,15],[187,111,28,15],[221,122,28,15],[255,130,28,15],[329,163,30,15]],
+  "SCAR-20":        [[181,110,25,15],[210,118,25,15],[239,126,25,15],[268,133,25,15],[297,141,25,15]],
+  "SSG 08":         [[163,102,16,13],[190,108,15,13],[224,118,20,13],[249,124,24,13],[334,157,20,13]],
+  "M249":           [[154,115,32,27],[187,136,32,27],[220,153,32,27],[254,170,32,27],[232,211,36,-5]],
+  "MAG-7":          [[129,85,31,15],[166,95,31,15],[211,111,35,15],[252,122,35,15],[293,133,35,15]],
+  "Negev":          [[155,97,32,19],[192,110,32,19],[229,122,32,19],[266,135,32,19],[216,182,42,0]],
+  "Nova":           [[125,106,20,15],[153,113,20,15],[181,120,20,15],[244,134,23,15],[268,141,22,15]],
+  "Sawed-Off":      [[80,110,31,8],[119,116,31,8],[235,122,28,10],[267,128,28,10],[325,163,25,16]],
+  "XM1014":         [[156,113,22,12],[183,119,22,12],[210,123,22,12],[237,128,22,12],[261,139,22,12]]
+};
+
+// Вся геометрия задаётся в координатах изображения, независимо от размеров карточки.
+// В массиве данных остаются исходные номера слотов. На сервер передаются только имя и износ.
+const tsInkCache=new Map(), tsExtentCache=new Map();
+function tsRemember(cache,id,value,limit) {
+  if(cache.size>=limit)cache.delete(cache.keys().next().value);
+  cache.set(id,value);
+  return value;
+}
+function tsReadPixels(img,w,h) {
+  const c=document.createElement("canvas");
+  c.width=w;c.height=h;
+  const g=c.getContext("2d",{willReadFrequently:true});
+  g.drawImage(img,0,0,w,h);
+  return g.getImageData(0,0,w,h).data;
+}
+function tsBounds(data,w,h,threshold) {
+  let l=w,r=-1,t=h,b=-1;
+  for(let i=3,j=0;i<data.length;i+=4,j++){
+    if(data[i]<threshold)continue;
+    const x=j%w,y=(j/w)|0;
+    if(x<l)l=x;if(y<t)t=y;if(x>r)r=x;if(y>b)b=y;
+  }
+  return r<l?[0,0,w,h]:[l,t,r+1-l,b+1-t];
+}
+function tsDecal(k) {
+  if(!k)return Promise.resolve(null);
+  const key=stkUrl(k);
+  if(tsInkCache.has(key))return tsInkCache.get(key);
+  const task=new Promise(resolve=>{
+    const im=new Image();
+    let switched=false;
+    im.onload=()=>{
+      const w=im.naturalWidth,h=im.naturalHeight;
+      let box=[0,0,w,h];
+      try{
+        const a=Math.min(256,w),b=Math.min(256,h);
+        box=tsBounds(tsReadPixels(im,a,b),a,b,38).map((z,i)=>z*(i%2?h/b:w/a));
+      }catch{} // Резервный CDN без CORS: картинка целиком.
+      resolve({im,box});
+    };
+    im.onerror=()=>{
+      const other=stkSteam(k);
+      if(!switched&&other&&other!==key){switched=true;im.src=other;return}
+      tsInkCache.delete(key);resolve(null);
+    };
+    im.src=key;
+  });
+  return tsRemember(tsInkCache,key,task,96);
+}
+// Неизвестное оружие. Берём кандидатов на непрозрачных участках и разводим их по горизонтали.
+function tsAutoAnchors(data) {
+  const list=[];
+  for(let x=4;x<356;x+=3){
+    for(let y=2;y<268;){
+      if(data[4*(360*y+x)+3]<200){y++;continue}
+      const start=y;
+      while(y<268&&data[4*(360*y+x)+3]>=200)y++;
+      const len=y-start;
+      if(len>=12)list.push([x,start+Math.min(16,len/2),Math.min(23,len*.72),0]);
+    }
+  }
+  const out=[];
+  for(const p of list.sort((a,b)=>b[2]-a[2]||a[1]-b[1])){
+    if(out.every(q=>Math.abs(p[0]-q[0])>(p[2]+q[2])/2+4))out.push(p);
+    if(out.length===5)break;
+  }
+  return out.sort((a,b)=>a[0]-b[0]);
+}
+function tsLayout(img,name,editor){
+  const known=Object.prototype.hasOwnProperty.call(tsStkAnchors,name)?tsStkAnchors[name]:null;
+  const key=name+"|"+(img.currentSrc||img.src);
+  if(tsExtentCache.has(key))return tsExtentCache.get(key);
+  if(known&&!editor)return {anchors:known};
+  let bounds=[0,0,360,270],anchors=known;
+  try{
+    const a=tsReadPixels(img,360,270);
+    bounds=tsBounds(a,360,270,48);
+    if(!anchors)anchors=tsAutoAnchors(a);
+  }catch{}
+  if(!anchors||anchors.length!==5)anchors=Array.from({length:5},(_,i)=>[120+34*i,110,23,0]);
+  return tsRemember(tsExtentCache,key,{anchors,bounds},96);
+}
+function tsSlotData(stk){
+  return Array.from({length:5},(_,i)=>{
+    const v=stk&&stk[i];
+    return v&&Number.isInteger(v.i)&&v.i>=0?[v.i,Math.min(1,Math.max(0,+v.wear||0))]:null;
+  });
+}
+function tsDrawInk(g,pic,anchor,wear) {
+  const [x,y,side,angle,ratio=.93]=anchor;
+  const [l,t,w,h]=pic.box,s=side/Math.max(w,h);
+  g.save();
+  g.translate(x,y);g.rotate(angle*Math.PI/180);g.scale(ratio,1);
+  g.globalAlpha=.97*(1-.75*wear);
+  // Центрируем видимую область. Исходные пропорции сохраняются до проекции.
+  g.drawImage(pic.im,-(l+w/2)*s,-(t+h/2)*s,pic.im.naturalWidth*s,pic.im.naturalHeight*s);
+  g.restore();
+}
+async function tsPaint(img,layer,layout){
+  const epoch=(layer.tsEpoch||0)+1;
+  layer.tsEpoch=epoch;
+  const slots=JSON.parse(layer.dataset.tsSlots);
+  const pics=await Promise.all(slots.map(v=>v?tsDecal(STK[v[0]]):null));
+  if(layer.tsEpoch!==epoch||layer.parentElement!==img.parentElement)return;
+  const d=layer.dataset.tsSel!==""?4:img.clientWidth>240?2:1;
+  const width=360*d,height=Math.round(width*img.naturalHeight/img.naturalWidth);
+  if(!height||height>width*4)return;
+  if(layer.width!==width)layer.width=width;
+  if(layer.height!==height)layer.height=height;
+  const g=layer.getContext("2d");
+  if(!g)return;
+  g.setTransform(1,0,0,1,0,0);
+  g.clearRect(0,0,width,height);
+  g.save();
+  g.scale(width/360,height/270);
+  g.imageSmoothingEnabled=true;g.imageSmoothingQuality="high";
+  pics.forEach((pic,k)=>{if(pic&&layout.anchors[k])tsDrawInk(g,pic,layout.anchors[k],slots[k][1])});
+  // Силуэт и краска имеют один и тот же прямоугольник даже при смене ориентации экрана.
+  // Немного исходной фактуры поверх краски. Прозрачный фон остаётся пустым.
+  g.globalCompositeOperation="source-atop";g.globalAlpha=.11;
+  g.drawImage(img,0,0,360,270);g.globalAlpha=1;
+  g.globalCompositeOperation="destination-in";
+  g.drawImage(img,0,0,360,270);
+  g.restore();
+  layer.dataset.tsReady="1";
+}
+function skwFit(img){
+  const p=img.parentElement;
+  if(!p||!img.naturalWidth)return;
+  p.classList.add("ok");
+  const layer=p.querySelector(".ts-ink");
+  if(!layer)return;
+  const editor=layer.dataset.tsSel!=="";
+  const layout=tsLayout(img,p.dataset.w,editor);
+  layer.tsLayout=layout;
+  if(editor)tsMount(p,layer);
+  void tsPaint(img,layer,layout);
+}
+function tsPlainArt(base,w,stk,sel){
+  const [start,step,y,size]=({pistol:[30,14,16,9.2],smg:[26,14,17.5,8.2],
+    rifle:[35,12,18,9],heavy:[36,12,18.5,8.2],sniper:[36,12,18.5,8.2]})[w.c]||[36,12,18,8];
+  let h="";
+  tsSlotData(stk).forEach((v,i)=>{
+    const x=start+step*i;
+    if(v&&STK[v[0]])h+=`<image href="${esc(stkUrl(STK[v[0]]))}" x="${x-size/2}" y="${y-size/2}" width="${size}" height="${size}" opacity="${1-v[1]*.75}"/>`;
+    if(sel===i)h+=`<circle class="ts-svg-sel" cx="${x}" cy="${y}" r="${size*.57}" fill="none" stroke="#b5e853" stroke-width=".55" stroke-dasharray="1.2 1"/>`;
+  });
+  return base.replace(/<\/svg>$/,()=>h+"</svg>");
+}
+function tsArtError(img){
+  const p=img.parentElement;
+  if(!p)return;
+  if(img.dataset.s&&img.src!==img.dataset.s&&!img.dataset.tsTried){
+    img.dataset.tsTried="1";img.src=img.dataset.s;return;
+  }
+  const layer=p.querySelector(".ts-ink"),base=p.querySelector(":scope>svg");
+  if(layer&&base){
+    const slots=JSON.parse(layer.dataset.tsSlots).map(x=>x?{i:x[0],wear:x[1]}:null);
+    base.outerHTML=tsPlainArt(base.outerHTML,{c:p.dataset.tsCat},slots,layer.dataset.tsSel===""?null:+layer.dataset.tsSel);
+    layer.remove();
+  }
+  p.classList.remove("ok");p.querySelector(".ts-pins")?.remove();
+  img.remove();
+  if(p.parentElement?.id==="stkPrev")tsEditorState(false);
+}
+function art(w,skin,wear,stk,sel){
+  const base=artBase(w,skin,wear);
+  const decorated=sel!=null||!!(stk&&stk.some(Boolean));
+  if(!skin||!skin[6])return decorated?tsPlainArt(base,w,stk,sel):base;
+  const ink=decorated?`<canvas aria-hidden="true" class="ts-ink" data-ts-slots='${JSON.stringify(tsSlotData(stk))}' data-ts-sel="${sel==null?"":Number(sel)}"></canvas>`:"";
+  const loading=sel==null?'loading="lazy"':'loading="eager"';
+  return `<span class="skw${decorated?" ts-decorated":""}" data-w="${esc(w&&w.n||"")}" data-ts-cat="${esc(w&&w.c||"")}">${base}<img src="${esc(skImg(skin))}" data-s="${esc(skSteam(skin))}" alt="" ${loading} decoding="async" onload="skwFit(this)" onerror="tsArtError(this)">${ink}</span>`;
+}
+
+// Управление только визуальной примеркой. Состояние покупки и операции с инвентарём остаются на сайте.
+let tsZoom=false,tsClean=false,tsObserved=null;
+function tsEditorState(canZoom){
+  const prev=$("stkPrev"),btn=$("tsZoom"),eye=$("tsEye");
+  if(!prev||!btn||!eye)return;
+  btn.disabled=!canZoom;
+  btn.setAttribute("aria-pressed",String(canZoom&&tsZoom));
+  eye.setAttribute("aria-pressed",String(tsClean));
+  prev.classList.toggle("ts-clean",tsClean);
+}
+function tsPosition(){
+  const prev=$("stkPrev"),p=prev?.querySelector(".skw"),layer=p?.querySelector(".ts-ink");
+  if(!layer?.tsLayout||!prev.clientWidth||!prev.clientHeight)return;
+  const {anchors,bounds}=layer.tsLayout;
+  const [l,t,w,h]=bounds;
+  const W=prev.clientWidth,H=prev.clientHeight,pad=W<500?10:18;
+  const s=Math.min((W-2*pad)/w,(H-2*pad)/h)*(tsZoom?2:1);
+  const [x,y]=tsZoom&&anchors[+layer.dataset.tsSel]?anchors[+layer.dataset.tsSel]:[l+w/2,t+h/2];
+  p.style.width=360*s+"px";p.style.height=270*s+"px";
+  p.style.left=W/2-x*s+"px";p.style.top=H/2-y*s+"px";
+  p.querySelectorAll("[data-ts-place]").forEach((b,i)=>{
+    const q=anchors[i];
+    const edge=Math.max(23,q[2]*s+8);
+    b.style.width=b.style.height=edge+"px";
+  });
+}
+function tsMount(p,layer){
+  const prev=$("stkPrev");
+  if(p.parentElement!==prev)return;
+  if(!tsObserved){
+    if(typeof ResizeObserver==="function"){
+      tsObserved=new ResizeObserver(tsPosition);tsObserved.observe(prev);
+    }else {tsObserved=true;window.addEventListener("resize",tsPosition)}
+  }
+  const slots=JSON.parse(layer.dataset.tsSlots),current=+layer.dataset.tsSel;
+  let pins=p.querySelector(".ts-pins");
+  if(!pins){
+    pins=document.createElement("span");pins.className="ts-pins";p.appendChild(pins);
+    pins.innerHTML=layer.tsLayout.anchors.map(([x,y],i)=>`<button type="button" data-ts-place="${i}" aria-label="Слот ${i+1}" title="Слот ${i+1}" tabindex="-1" style="left:${x/3.6}%;top:${y/2.7}%"></button>`).join("");
+  }
+  Array.from(pins.children).forEach((b,i)=>{
+    b.setAttribute("aria-pressed",String(i===current));b.classList.toggle("free",!slots[i]);
+  });
+  tsEditorState(true);tsPosition();
+}
+function tsPreview(w,skin,wear,stk,sel){
+  const prev=$("stkPrev"),p=prev.querySelector(".skw"),layer=p?.querySelector(".ts-ink");
+  const key=JSON.stringify([w.n,skin&&skin[6],wear]);
+  if(layer&&prev.tsKey===key){
+    layer.dataset.tsSlots=JSON.stringify(tsSlotData(stk));
+    layer.dataset.tsSel=String(sel);
+    if(layer.tsLayout){
+      tsMount(p,layer);
+      void tsPaint(p.querySelector(":scope>img"),layer,layer.tsLayout);
+    }
+    return;
+  }
+  prev.tsKey=key;
+  tsEditorState(false);
+  prev.innerHTML=art(w,skin,wear,stk,sel);
+}
+function tsOpenEditor(){
+  tsZoom=false;tsClean=false;
+  sts=Array.from({length:5},(_,i)=>sts[i]||null);
+  ssel=Math.max(0,sts.findIndex(x=>!x));
+  tsEditorState(false);
+}
+$("stkPrev").addEventListener("click",e=>{
+  const b=e.target.closest("[data-ts-place]");
+  if(!b||tsClean)return;
+  $("stkSlots").querySelector('[data-slot="'+Number(b.dataset.tsPlace)+'"]')?.click();
+});
+$("tsZoom").onclick=()=>{tsZoom=!tsZoom;tsEditorState(true);tsPosition()};
+$("tsEye").onclick=()=>{tsClean=!tsClean;tsEditorState(!!$("stkPrev").querySelector(".ts-pins"))};
 function needLogin(){if(logged)return true;toast("Сначала войди через Steam");return false}
 function syncActive(){SKST.cols[SKST.active].sets=JSON.parse(JSON.stringify(SKST.sets));SKST.cols[SKST.active].setsT=JSON.parse(JSON.stringify(SKST.setsT||{}));skSave()}
 document.addEventListener("keydown",e=>{if(e.key==="Escape")$("tierModal").hidden=true});
@@ -9534,13 +9861,13 @@ function stkPrLoad(){if(STKPR.p||stkPrLoad.p||!SRV)return;stkPrLoad.p=1;api("/ap
 function stkPr(i){const k=STK[i];if(!k)return 0;const v=STKPR.p&&STKPR.p[k.n];return v||STK_DEFP[k.v]||STK_DEFP[0]}
 function stkDiscNow(){return SRV?STKPR.disc:(logged&&ME.vip?STKPR.discs[ME.vip.tier]||0:0)}
 function stkCost(){if(!stkIt)return{full:0,cost:0,n:0};const old=stkIt.stk||[];const add=sts.filter((x,k)=>x&&!(old[k]&&STK[old[k].i]&&STK[old[k].i].n===STK[x.i].n));const full=add.reduce((a,x)=>a+stkPr(x.i),0);return{full,cost:Math.ceil(full*(100-stkDiscNow())/100),n:add.length}}
-function openStkItem(it){if(it.sv){toast("На сувенирном предмете наклейки турнира — их нельзя менять");return}if(!STKREADY){toast("Загружаем наклейки…");return stkNeed(()=>openStkItem(it))}stkIt=it;stkPrLoad();stw=invW(it);const s=SKST.sets[stw.n];const src=it.stk||(isOnIt(it)&&s&&s.stk)||null;sts=src?src.map(x=>x?{...x}:null):[null,null,null,null,null];ssel=Math.max(0,sts.findIndex(x=>!x));$("stkQ").value="";drawStk();$("stkModal").hidden=false}
+function openStkItem(it){if(it.sv){toast("На сувенирном предмете наклейки турнира — их нельзя менять");return}if(!STKREADY){toast("Загружаем наклейки…");return stkNeed(()=>openStkItem(it))}stkIt=it;stkPrLoad();stw=invW(it);const s=SKST.sets[stw.n];const src=it.stk||(isOnIt(it)&&s&&s.stk)||null;sts=src?src.map(x=>x?{...x}:null):[null,null,null,null,null];ssel=Math.max(0,sts.findIndex(x=>!x));tsOpenEditor();$("stkQ").value="";drawStk();$("stkModal").hidden=false;tsPosition()}
 function openStk(i){if(!STKREADY)return stkNeed(()=>openStk(i));stkIt=null;stw=W[i];const s=SKST.sets[stw.n];sts=s&&s.stk?s.stk.map(x=>x?{...x}:null):[null,null,null,null,null];ssel=Math.max(0,sts.findIndex(x=>!x));if(ssel<0)ssel=0;
-  $("stkQ").value="";drawStk();$("stkModal").hidden=false}
+  tsOpenEditor();$("stkQ").value="";drawStk();$("stkModal").hidden=false;tsPosition()}
 function drawStk(){const s=stkIt?{wear:stkIt.wear}:SKST.sets[stw.n];const skin=stkIt?invSk(stkIt):(s&&s.name?stw.skins.find(x=>x[0]===s.name):null);
   $("stkT").textContent=stw.n;$("stkSub").textContent=skin?skin[0]:"Стандартный";
-  $("stkPrev").innerHTML=art(stw,skin,s?s.wear:0,sts,ssel);
-  $("stkSlots").innerHTML=sts.map((x,k)=>`<button type="button" data-slot="${k}" aria-pressed="${k===ssel}" title="Слот ${k+1}">${x?stkSvg(x.i,x.wear):`<span>${k+1}</span>`}</button>`).join("");
+  tsPreview(stw,skin,s?s.wear:0,sts,ssel);
+  $("stkSlots").innerHTML=sts.map((x,k)=>`<button type="button" data-slot="${k}" data-ts-number="${k+1}" aria-label="Слот ${k+1}" aria-pressed="${k===ssel}" title="Слот ${k+1}">${x?stkSvg(x.i,x.wear):`<span>${k+1}</span>`}</button>`).join("");
   const cur=sts[ssel];
   $("stkInfo").innerHTML=cur?`<div class="si-l">${stkSvg(cur.i,cur.wear)}<div><b>Слот ${ssel+1} · ${esc(STK[cur.i].n)}</b><small style="color:${STK_VAR[STK[cur.i].v][1]}">${STK_VAR[STK[cur.i].v][0]}</small></div></div><label class="si-w">Потёртость <span>${Math.round(cur.wear*100)}%</span><input type="range" id="stkWear" min="0" max="1" step="0.05" value="${cur.wear}"></label><button type="button" id="stkDel">Снять</button>`
     :`<div class="si-l"><div><b>Слот ${ssel+1}</b><small>Выбери наклейку в списке ниже</small></div></div>`;
@@ -9550,8 +9877,8 @@ function drawStk(){const s=stkIt?{wear:stkIt.wear}:SKST.sets[stw.n];const skin=s
   $("stkType").innerHTML=[["Все",-1],["Команды",1],["Автографы",2],["Турниры",3],["Прочие",0]].map(([n,k])=>`<button type="button" data-t="${k}" aria-pressed="${k===sTy}">${n}</button>`).join("");
   $("stkVar").innerHTML=[["Любые",-1],...STK_VAR.map((v,k)=>[v[3],k])].map(([n,k])=>`<button type="button" data-v="${k}" aria-pressed="${k===sVar}">${n}</button>`).join("");
   const sl=STK.filter(k=>(sVar<0||k.v===sVar)&&(sTy<0||k.t===sTy)&&(!q||k.n.toLowerCase().includes(q)));
-  $("stkList").innerHTML=sl.slice(0,sLim).map(k=>`<button type="button" class="stk-o" data-si="${k.i}" style="--rc:${STK_VAR[k.v][1]}">${stkSvg(k.i)}<b>${esc(k.n)}</b><small>${STK_VAR[k.v][0]}${stkIt?` · ${fmt(stkPr(k.i))}${TKI}`:""}</small></button>`).join("")+(sl.length>sLim?`<button type="button" class="ghost stk-more" data-smore>Показать ещё · всего ${fmt(sl.length)}</button>`:"")||'<div class="note">Ничего не найдено</div>';
-  const wr=$("stkWear");if(wr)wr.oninput=e=>{sts[ssel].wear=+e.target.value;$("stkPrev").innerHTML=art(stw,skin,s?s.wear:0,sts,ssel);e.target.previousElementSibling.textContent=Math.round(sts[ssel].wear*100)+"%";$("stkSlots").children[ssel].innerHTML=stkSvg(sts[ssel].i,sts[ssel].wear)};
+  $("stkList").innerHTML=sl.slice(0,sLim).map(k=>`<button type="button" class="stk-o" data-si="${k.i}" ${cur&&cur.i===k.i?"data-ts-on":""} title="${esc(k.n)}" style="--rc:${STK_VAR[k.v][1]}">${stkSvg(k.i)}<b>${esc(k.n)}</b><small>${STK_VAR[k.v][0]}${stkIt?` · ${fmt(stkPr(k.i))}${TKI}`:""}</small></button>`).join("")+(sl.length>sLim?`<button type="button" class="ghost stk-more" data-smore>Показать ещё · всего ${fmt(sl.length)}</button>`:"")||'<div class="note">Ничего не найдено</div>';
+  const wr=$("stkWear");if(wr)wr.oninput=e=>{sts[ssel].wear=+e.target.value;tsPreview(stw,skin,s?s.wear:0,sts,ssel);e.target.previousElementSibling.textContent=Math.round(sts[ssel].wear*100)+"%";$("stkSlots").children[ssel].innerHTML=stkSvg(sts[ssel].i,sts[ssel].wear)};
   const dl=$("stkDel");if(dl)dl.onclick=()=>{sts[ssel]=null;drawStk()}}
 $("stkSlots").onclick=e=>{const b=e.target.closest("[data-slot]");if(!b)return;ssel=+b.dataset.slot;drawStk()};
 $("stkVar").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;sVar=+b.dataset.v;sLim=120;drawStk()};
