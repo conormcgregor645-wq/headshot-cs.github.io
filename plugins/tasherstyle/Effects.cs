@@ -181,7 +181,11 @@ public partial class TasherStyle
             if (vp is { IsValid: true } && vp.AbsOrigin is { } o)
             {
                 _killFxOwner = a.SteamID;
-                try { KillEffect(s.KillFx, o.X, o.Y, o.Z); }
+                try
+                {
+                    if (!TryStyleScene(s.KillFx, o.X, o.Y, o.Z, a.PlayerPawn.Value?.AbsOrigin))
+                        KillEffect(s.KillFx, o.X, o.Y, o.Z);
+                }
                 finally { _killFxOwner = 0; }
             }
         }

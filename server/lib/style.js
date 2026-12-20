@@ -21,8 +21,8 @@ const fxColor = h => { const a = /^anim:([a-z]+)$/.exec(h || ""); return a && AN
 const cleanTag = s => String(s || "").replace(/[^0-9A-Za-zА-Яа-яЁё _\-.!?*#]/g, "").replace(/\s+/g, " ").trim().slice(0, 12);
 const STEAM64 = 76561197960265728n;
 
-const KILL_FX = new Set(["spark", "bolt", "conf", "ring", "frost", "fire", "tornado", "star", "rainbow", "nova", "storm"]);
-const KILL_SND = new Set(["ding", "drum", "bell", "8bit", "coin"]);
+const KILL_FX = new Set(["torii","shard","claw","helix","regal","signal", "spark", "bolt", "conf", "ring", "frost", "fire", "tornado", "star", "rainbow", "nova", "storm"]);
+const KILL_SND = new Set(["latch","glass","wax","blade","pixel","sonar","drop","polar", "ding", "drum", "bell", "8bit", "coin"]);
 // звук MVP раунда (слышат все на сервере)
 const MVP_SND = new Set(["csgo", "crimson", "sharpened", "highnoon", "iam", "diamonds", "moments", "disgusting", "wops"]);
 // rows: [{sid, tier, clanTag, clanColor, nick (id), tag (свой тег), smokeHex, killFx, killSnd, trailHex, tracerHex, mvpSnd}]
