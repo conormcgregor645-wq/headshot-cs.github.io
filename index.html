@@ -7362,6 +7362,77 @@ html:has(dialog.ts-modal[open]){overflow:hidden}
 #v-shop>[data-pane=style]:not([hidden]){flex:1 0 100%;width:100%;max-width:100%;min-width:0}
 @media(max-width:810px){#v-shop:has(>[data-pane=style]:not([hidden]))>.stabs{width:100%;max-width:490px}}
 
+/* сцена кейса на всю высоту блока — без пустых полос сверху и снизу */
+@media (min-width:681px){#v-case .cx-det.v5{align-items:stretch}#v-case .cx-det.v5 .cx-disp{align-self:stretch;display:flex;justify-content:flex-end}#v-case .cx-det.v5 .cx-scene{height:100%;aspect-ratio:auto;min-height:300px;width:100%;max-width:640px;background-size:cover}#v-case .cx-det.v5 .cx-setup{align-self:center}}
+/* ===== Главная v2 ===== */
+#v-play .hx{min-height:0;aspect-ratio:3.2;max-height:470px;min-height:320px;padding:0 0 0 clamp(22px,4vw,64px);margin:4px 0 8px;border-radius:22px;overflow:hidden;background:#121412;container-type:inline-size}
+#v-play .hx::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.11);pointer-events:none;z-index:3}
+#v-play .hx-bg{inset:0;-webkit-mask-image:none;mask-image:none;background-position:62% 40%;transform:scale(1.035);transition:opacity .7s ease,transform 7s linear}
+#v-play .hx-bg.on{transform:none}
+#v-play .hx-bg::after{background:linear-gradient(90deg,rgba(8,10,8,.86) 0,rgba(9,13,8,.6) 22%,rgba(8,11,8,.3) 36%,transparent 52%),linear-gradient(0deg,rgba(8,13,8,.45),transparent 22%)}
+#v-play .hx-dust{inset:0;-webkit-mask-image:linear-gradient(90deg,transparent 8%,#000 45%,transparent 80%);mask-image:linear-gradient(90deg,transparent 8%,#000 45%,transparent 80%)}
+#v-play .hx h1{font-size:clamp(60px,7.3cqw,116px);margin:10px 0 10px -3px;line-height:.97;filter:drop-shadow(0 5px 15px #0006)}
+#v-play .hx h1.other{font-size:clamp(38px,4.8cqw,78px)}
+#v-play .hx p{max-width:min(42%,440px)}
+#v-play .hx-act{margin-top:clamp(18px,2cqw,30px);gap:12px}
+#v-play .hx-online{position:absolute;margin:0;align-self:auto;display:flex;align-items:center;top:clamp(14px,5%,24px);left:auto;right:clamp(14px,1.6%,24px);bottom:auto;z-index:4;height:41px;padding:5px 15px;gap:9px;border-radius:40px;background:rgba(12,16,11,.7);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.16);font-size:12px}
+#v-play .hx-online::before{content:none}
+#v-play .hx-online>i{width:7px;height:7px;border-radius:50%;background:var(--hl);box-shadow:0 0 10px #beff59a1;flex:none}
+#v-play .hx-avs{display:flex}#v-play .hx-avs .sm-av{width:26px;height:26px;border-radius:50%;margin-left:-7px;border:2px solid #10140f;font-size:9px}#v-play .hx-avs .sm-av:first-child{margin-left:0}
+#v-play .hx-pg{left:auto;right:clamp(14px,1.6%,24px);bottom:clamp(12px,4.5%,22px);gap:6px}
+#v-play .hx-ar{width:36px;height:36px;border-radius:10px;margin:0!important}
+#v-play .hx-ar.nx svg{transform:none}
+#v-play .hx-dot{width:22px;height:36px}#v-play .hx-dot.on{width:40px}
+#v-play .hx-ps{display:grid;place-items:center;width:36px;height:36px;margin-left:4px;border-radius:10px;border:1px solid rgba(255,255,255,.19);background:rgba(16,19,16,.66);backdrop-filter:blur(12px);color:#f2f5ec;cursor:pointer}
+#v-play .hx-ps svg{width:15px;height:15px;fill:currentColor;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#v-play .hx-ps:hover{border-color:var(--hl);color:var(--hl)}
+#v-play .hx-m{min-height:0;aspect-ratio:2.5;justify-content:center;padding:0 0 0 clamp(18px,5.6%,34px);border-radius:18px;background:radial-gradient(ellipse at 84% 50%,var(--hue),var(--dk) 78%);container-type:inline-size}
+#v-play .hx-m::before{background:var(--art) center right/100% auto no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 5%,rgba(0,0,0,.45) 31%,#000 52%);mask-image:linear-gradient(90deg,transparent 5%,rgba(0,0,0,.45) 31%,#000 52%)}
+#v-play .hx-m::after{background:linear-gradient(90deg,var(--dk) 0,transparent 62%);opacity:.6;border:1px solid rgba(255,255,255,.1)}
+#v-play .hx-m.public{--art:url(img/home/v2/isl-public.webp?v=1);--dk:#11160b;--hue:#46521f}
+#v-play .hx-m.fun{--art:url(img/home/v2/isl-fun.webp?v=1);--dk:#130c1a;--hue:#44104c;--ac:#d98cff}
+#v-play .hx-m.war{--art:url(img/home/v2/isl-war.webp?v=1);--dk:#190f0b;--hue:#74320d;--ac:#ff9d5d}
+#v-play .hx-m.public::after{border-color:rgba(183,243,85,.45);opacity:1;background:linear-gradient(90deg,rgba(17,22,11,.55) 0,transparent 62%)}
+#v-play .hx-m:hover::before{transform:scale(1.06) translateX(-1%)}
+#v-play .hx-badge{margin:0;align-self:flex-start;height:clamp(24px,6.9cqw,32px);padding:0 9px;border-radius:7px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);font-size:clamp(10px,2.6cqw,13px);font-weight:720;color:#e1e0dd}
+#v-play .hx-badge.live{color:var(--hl);background:rgba(187,253,80,.07);border-color:rgba(190,243,91,.18)}
+#v-play .hx-m h3{display:flex;align-items:center;gap:.2em;font-size:clamp(26px,8.8cqw,50px);margin:4.4cqw 0 1.6cqw;text-shadow:0 2px 10px #0007}
+#v-play .hx-m h3 svg{width:.7em;height:.7em;fill:none;stroke:var(--ac,var(--hl));stroke-width:2.7;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+#v-play .hx-m:hover h3 svg{transform:translateX(4px)}
+#v-play .hx-m p{margin:0;font-size:clamp(11px,3cqw,15px);color:#d6d8d3}
+#v-play .hx-m.soon p{margin:0}
+#v-play .hv-links{margin-top:16px;gap:16px}
+.hv-s{position:relative;display:flex;align-items:center;gap:clamp(10px,1vw,18px);height:clamp(74px,6vw,88px);padding:0 clamp(13px,1.5vw,24px);border-radius:14px;border:1px solid rgba(255,255,255,.09);background:radial-gradient(ellipse 38% 210% at 5% 63%,color-mix(in srgb,var(--a) 13%,transparent),transparent),#151716;color:#fff;text-decoration:none;transition:transform .26s cubic-bezier(.23,1,.32,1),border-color .2s}
+.hv-s:hover{transform:translateY(-3px);border-color:var(--a);color:#fff}
+.hv-s.pass{--a:#5bc4fc;--pic:url(img/home/v2/ic-pass.webp?v=1)}.hv-s.cases{--a:#d479ff;--pic:url(img/home/v2/ic-cases.webp?v=1)}.hv-s.rating{--a:#ffd05e;--pic:url(img/home/v2/ic-rating.webp?v=1)}
+.hv-ic{flex:none;width:clamp(50px,4.6vw,68px);height:86%;background:var(--pic) center/contain no-repeat;mix-blend-mode:screen;transition:transform .36s cubic-bezier(.23,1,.32,1)}
+.hv-s.cases .hv-ic{-webkit-mask-image:radial-gradient(ellipse 65% 63%,#000 61%,transparent 99%);mask-image:radial-gradient(ellipse 65% 63%,#000 61%,transparent 99%);transform:rotate(-7deg)}
+.hv-s:hover .hv-ic{transform:rotate(-7deg) scale(1.09)}
+.hv-s span{display:flex;flex-direction:column;min-width:0}
+.hv-s b{font-size:clamp(15px,1.3vw,21px);font-weight:850;font-style:italic;letter-spacing:-.035em}
+.hv-s small{display:flex;align-items:center;gap:7px;margin-top:5px;font-size:clamp(11px,.85vw,13px);color:#acb1ad;font-weight:600;white-space:nowrap}
+.hv-s small em{font-style:normal;color:var(--a);font-weight:800}
+.hv-tr{display:block;width:clamp(42px,4.5vw,76px);height:4px;border-radius:8px;background:rgba(255,255,255,.13);overflow:hidden}.hv-tr i{display:block;height:100%;background:var(--a);border-radius:8px}
+.hv-dot{width:6px;height:6px;border-radius:50%;background:var(--hl);box-shadow:0 0 8px #beff59a1}
+.hv-go{width:18px;height:18px;margin-left:auto;flex:none;fill:none;stroke:#a6a9a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.hv-s:hover .hv-go{stroke:var(--a)}
+@media (max-width:1199px){#v-play .hv-links{gap:12px}.hv-s{padding:0 12px;gap:9px}.hv-go{display:none}}
+@media (max-width:680px){
+ #v-play .hx{aspect-ratio:auto;min-height:340px;max-height:none;justify-content:flex-end;padding:0 18px 66px;border-radius:16px}
+ #v-play .hx-bg{inset:0;background-size:cover;background-position:72% 30%}
+ #v-play .hx-bg::after{background:linear-gradient(0deg,#0a0e07 0,rgba(10,14,7,.8) 30%,rgba(10,14,7,.25) 60%,transparent 80%)}
+ #v-play .hx h1{font-size:clamp(48px,14vw,64px)}#v-play .hx h1.other{font-size:clamp(30px,8.4vw,40px)}
+ #v-play .hx p{max-width:none;font-size:12.5px}
+ #v-play .hx-act>*{flex:1;padding:0 10px}
+ #v-play .hx-online{top:14px;right:14px;height:34px;padding:4px 12px;font-size:11px}
+ #v-play .hx-pg{left:18px;right:18px;bottom:14px;justify-content:flex-start}#v-play .hx-ar{display:none}#v-play .hx-ps{margin-left:auto}
+ #v-play .hx-modes{grid-template-columns:1fr;gap:10px}
+ #v-play .hx-m,#v-play .hx-m.public{grid-column:auto;min-height:0;aspect-ratio:2.4;padding-left:18px}
+ #v-play .hx-m.soon::after{background:linear-gradient(90deg,var(--dk) 0,transparent 62%)}
+ #v-play .hx-m.public::before,#v-play .hx-m.soon::before{background-size:100% auto;background-position:center right}
+ #v-play .hv-links{grid-template-columns:1fr;gap:9px}
+ .hv-s{height:72px}.hv-go{display:block}
+}
+
 </style>
 </head>
 <body>
@@ -7423,11 +7494,7 @@ html:has(dialog.ts-modal[open]){overflow:hidden}
       <section class="hx" id="hmBan" aria-roledescription="карусель" aria-label="Главное на сайте"></section>
       <div class="hx-hd"><h2>Режимы игры</h2><a class="hx-help" href="#public" data-hgo="public"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 3q-1 0-1 2m0 3h.01"/></svg><span>Как играть?</span></a></div>
       <section class="hx-modes" id="hmModes" aria-label="Режимы"></section>
-      <section class="hx-links" aria-label="Разделы">
-        <a class="hx-tile t1" href="#pass" data-hgo="pass"><span><b>Зимний пропуск</b><small>Задания и награды</small></span><img src="img/home/tile-pass.webp" alt="" loading="lazy"></a>
-        <a class="hx-tile t2" href="#stats" data-hgo="stats"><span><b>Рейтинг месяца</b><small>Топ-10 и призы</small></span><img src="img/home/tile-rating.webp" alt="" loading="lazy"></a>
-        <a class="hx-tile t3" href="#skins" data-hgo="skins"><span><b>Кейсы</b><small>Скины для серверов</small></span><img src="img/home/tile-cases.webp" alt="" loading="lazy"></a>
-      </section>
+      <section class="hx-links hv-links" id="hxLinks" aria-label="Разделы"></section>
       <div class="hm-mid" hidden>
         <section class="hm-cs" id="hmCs" aria-label="Кейсы"></section>
         <aside class="hm-top" id="hmTop" aria-label="Топ игроков"></aside>
@@ -8291,25 +8358,27 @@ function drawLobby(){const box=$("hmModes");if(!box)return;
   const by=k=>SERVERS.filter(s=>modeOf(s).k===k);
   setHTML(box,MODES.map(m=>{const l=by(m.k),live=l.length>0,n=lbOn(l),best=lbBest(l),mx=l.filter(s=>s.on!==false).reduce((a,s)=>a+(s.max|0),0),mp=(best||l[0]||{}).map;
     return`<div class="hx-m ${m.k}${live?"":" soon"}"${live?` data-hgo="public" role="link" tabindex="0" aria-label="${m.n}: все сервера"`:""}><span class="hx-badge${live?" live":""}">${live?`${fmt(n)} / ${fmt(mx)} в игре`:`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3M12 15v2"/></svg>Скоро`}</span>
-      <h3>${m.n}</h3><p>${live?`${esc(mp||"")}${mp?" · ":""}5 × 5`:m.k==="fun"?"Особые правила":"Командные бои"}</p>
-      ${live?`<button type="button" class="hx-play" data-hxq="${m.k}">${best?"Играть":"Сервера"}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>`:""}</div>`}).join(""));
-  {const t=$("hxOnline"),on=lbOn(SERVERS.filter(s=>s.on!==false));if(t){t.hidden=!SERVERS.length;t.textContent=`${fmt(on)} ${plural(on,"игрок","игрока","игроков")} онлайн`}}
+      <h3>${m.n}${live?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>':""}</h3><p>${live?"Классика 5 × 5":m.k==="fun"?"Особые правила":"Командные бои"}</p></div>`}).join(""));
+  try{hxShortDraw()}catch(e){}
+  {const t=$("hxOnline"),live=SERVERS.filter(s=>s.on!==false),on=lbOn(live),hum=live.flatMap(s=>(s.list||[]).filter(p=>!p.bot)).slice(0,3);if(t){t.hidden=!SERVERS.length;t.innerHTML=`${hum.length?`<span class="hx-avs">${hum.map(srvAv).join("")}</span>`:""}<i></i>${fmt(on)} ${plural(on,"игрок","игрока","игроков")} онлайн`}}
   try{hmCsDraw()}catch(e){}
   {const live=SERVERS.filter(s=>s.on!==false);const a=$("ssNow"),b=$("ssSrv");if(a)a.textContent=fmt(lbOn(live));if(b)b.textContent=fmt(live.length)}
   try{hmTopDraw()}catch(e){}
 }
 // ---------- главная: баннер-карусель и топ игроков ----------
 const HM_SL=[
-  {tag:"Counter-Strike 2",h:"TASHER<i>//</i>",d:"Играй 5×5, поднимайся в рейтинге и получай призы каждый месяц.",img:"img/home/hero-tasher.webp?v=1",main:1},
-  {tag:"Зимний сезон",h:"Боевой пропуск",d:"Выполняй задания и открывай новые модели, скины и награды.",b:"К пропуску",go:"pass",img:"img/home/hero-pass.webp?v=1"},
-  {tag:"Топ-10",h:"Рейтинг месяца",d:"Следи за своим местом и узнай, кто получит KING и TITAN.",b:"Смотреть рейтинг",go:"stats",img:"img/home/hero-rating.webp?v=1"}];
+  {tag:"Counter-Strike 2",h:"TASHER<i>//</i>",d:"Играй 5 на 5, поднимайся в рейтинге и забирай призы каждый месяц.",img:"img/home/v2/hero-tasher.webp?v=1",main:1},
+  {tag:"Зимний сезон",h:"Боевой пропуск",d:"Выполняй задания и открывай новые модели, скины и награды.",b:"К пропуску",go:"pass",img:"img/home/v2/hero-pass.webp?v=1"},
+  {tag:"Кейсы",h:"Открывай кейсы",d:"Ножи, перчатки и редкие раскраски для серверов TASHER. Бесплатный кейс каждый день.",b:"К кейсам",go:"skins",img:"img/home/v2/hero-cases.webp?v=1"},
+  {tag:"Топ-10",h:"Рейтинг месяца",d:"Следи за своим местом и узнай, кто получит KING и TITAN.",b:"Смотреть рейтинг",go:"stats",img:"img/home/v2/hero-rating.webp?v=1"}];
+let hmPause=false;
 let hmI=0,hmT=0;
 const HX_AR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>';
-function hxText(){const x=HM_SL[hmI];return`<div class="hx-in"><span class="hx-tag">${x.tag}</span><h1 class="${x.main?"":"other"}">${x.h}</h1><p>${x.d}</p><div class="hx-act">${x.main?`<button type="button" class="hx-btn" data-hxq="public"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8z" fill="currentColor"/></svg>Быстрая игра</button>`:`<a class="hx-btn" href="#${x.go}" data-hgo="${x.go}">${x.b}${HX_AR}</a>`}</div></div>`}
+function hxText(){const x=HM_SL[hmI];return`<div class="hx-in"><span class="hx-tag">${x.tag}</span><h1 class="${x.main?"":"other"}">${x.h}</h1><p>${x.d}</p><div class="hx-act">${x.main?`<button type="button" class="hx-btn" data-hxq="public"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8z" fill="currentColor"/></svg>Быстрая игра</button><a class="hx-glass" href="#public" data-hgo="public"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v7H4zM4 13h16v7H4zM8 7.5h.01M8 16.5h.01"/></svg>Серверы</a>`:`<a class="hx-btn" href="#${x.go}" data-hgo="${x.go}">${x.b}${HX_AR}</a>`}</div></div>`}
 function hmBanDraw(){const el=$("hmBan");if(!el)return;
   el.innerHTML=HM_SL.map((x,i)=>`<i class="hx-bg${i===hmI?" on":""}" data-bg="${x.img}"${i===hmI?` style="background-image:url(${x.img})"`:""} aria-hidden="true"></i>`).join("")
     +`<span class="hx-online" id="hxOnline" hidden></span><div class="hx-tx" id="hxTx" aria-live="polite">${hxText()}</div>`
-    +`<div class="hx-pg">${HM_SL.map((_,i)=>`<button type="button" class="hx-dot${i===hmI?" on":""}" data-hxn="${i}" aria-label="Слайд ${i+1}" aria-pressed="${i===hmI}"></button>`).join("")}<button type="button" class="hx-ar" data-hb="-1" aria-label="Предыдущий слайд"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><button type="button" class="hx-ar nx" data-hb="1" aria-label="Следующий слайд"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button></div>`
+    +`<div class="hx-pg"><button type="button" class="hx-ar" data-hb="-1" aria-label="Предыдущий слайд"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>${HM_SL.map((_,i)=>`<button type="button" class="hx-dot${i===hmI?" on":""}" data-hxn="${i}" aria-label="Слайд ${i+1}" aria-pressed="${i===hmI}"></button>`).join("")}<button type="button" class="hx-ar nx" data-hb="1" aria-label="Следующий слайд"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><button type="button" class="hx-ps" data-hxp aria-pressed="${hmPause}" aria-label="${hmPause?"Продолжить":"Пауза"}">${hmPause?'<svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>'}</button></div>`
     +`<div class="hx-dust" aria-hidden="true">${Array.from({length:30},(_,i)=>`<i style="left:${(i*47)%103}%;animation-duration:${7+i%8}s;animation-delay:-${((i*2.37)%14).toFixed(2)}s"></i>`).join("")}</div>`;
   try{drawLobby()}catch(e){}}
 function hmSet(n){const el=$("hmBan");if(!el)return;hmI=(n+HM_SL.length)%HM_SL.length;
@@ -8317,12 +8386,20 @@ function hmSet(n){const el=$("hmBan");if(!el)return;hmI=(n+HM_SL.length)%HM_SL.l
   el.querySelectorAll(".hx-dot").forEach((b,i)=>{b.classList.toggle("on",i===hmI);b.setAttribute("aria-pressed",i===hmI)});$("hxTx").innerHTML=hxText()}
 function hmGo(d){hmSet(hmI+d)}
 function hmAuto(){if(hmT)return;hmT=1;const el=$("hmBan");if(!el)return;
-  setInterval(()=>{if(document.hidden||!el.offsetParent||el.matches(":hover"))return;hmGo(1)},7000);
+  setInterval(()=>{if(hmPause||document.hidden||!el.offsetParent||el.matches(":hover"))return;hmGo(1)},7000);
   let x0=null;el.addEventListener("touchstart",e=>{x0=e.touches[0]},{passive:true});el.addEventListener("touchend",e=>{if(!x0)return;const t=e.changedTouches[0],dx=x0.clientX-t.clientX;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(t.clientY-x0.clientY)*1.5)hmGo(Math.sign(dx));x0=null})}
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches&&e.target.matches(".hx-m[data-hgo]"))go("public")});
-document.addEventListener("click",e=>{const n=e.target.closest("[data-hxn]");if(n){hmSet(+n.dataset.hxn);return}const q=e.target.closest("[data-hxq]");if(q){const b=lbBest(SERVERS.filter(s=>modeOf(s).k===q.dataset.hxq));if(b)connect(SERVERS.indexOf(b));else go("public");return}
+document.addEventListener("click",e=>{const n=e.target.closest("[data-hxn]");if(n){hmSet(+n.dataset.hxn);return}
+  const ps=e.target.closest("[data-hxp]");if(ps){hmPause=!hmPause;ps.setAttribute("aria-pressed",hmPause);ps.setAttribute("aria-label",hmPause?"Продолжить":"Пауза");ps.innerHTML=hmPause?'<svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>';return}const q=e.target.closest("[data-hxq]");if(q){const b=lbBest(SERVERS.filter(s=>modeOf(s).k===q.dataset.hxq));if(b)connect(SERVERS.indexOf(b));else go("public");return}
   const a=e.target.closest("[data-hb]");if(a){hmGo(+a.dataset.hb);return}
   const g=e.target.closest("[data-hgo]");if(g){e.preventDefault();if(g.dataset.tab)shopTab=g.dataset.tab;go(g.dataset.hgo)}});
+function hxShortDraw(){const el=$("hxLinks");if(!el)return;const ps=typeof PS!=="undefined"&&PS||(SRV&&SRV.pass),pm=ps&&ps.me,lv=pm?pm.lv:0,mx=ps&&ps.levels||0;
+  let place=0;try{if(logged){const b=board().filter(p=>monthPts(p)>0);place=b.findIndex(p=>p===ME||(ME.steamid&&p.sid===ME.steamid))+1}}catch(e){}
+  let freeOk=false;try{freeOk=logged&&typeof csDay!=="undefined"&&csDay!==mskDay()}catch(e){}
+  const ar='<svg class="hv-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+  el.innerHTML=`<a class="hv-s pass" href="#pass" data-hgo="pass"><i class="hv-ic"></i><span><b>Боевой пропуск</b><small>${lv?`Уровень ${lv}${mx?`<em class="hv-tr"><i style="width:${Math.min(100,lv/mx*100).toFixed(0)}%"></i></em>`:""}`:"Задания и награды"}</small></span>${ar}</a>
+  <a class="hv-s cases" href="#skins" data-hgo="skins"><i class="hv-ic"></i><span><b>Кейсы</b><small>${freeOk?'<i class="hv-dot"></i>Бесплатный кейс доступен':"Скины для серверов"}</small></span>${ar}</a>
+  <a class="hv-s rating" href="#stats" data-hgo="stats"><i class="hv-ic"></i><span><b>Рейтинг месяца</b><small>${place?`Твоё место <em>№ ${place}</em>`:"Топ-10 и призы"}</small></span>${ar}</a>`}
 // кейсы на главной: четыре самых эффектных по обложке (разные цвета), клик открывает страницу кейса
 const HM_CS=["cblackpearl","cfade","croyal","ctigertooth"];
 function hmCsDraw(){const el=$("hmCs");if(!el||typeof CASES==="undefined")return;let l=HM_CS.map(k=>CASES.findIndex(c=>c.k===k)).filter(i=>i>=0).map(i=>[CASES[i],i]);if(l.length<4)l=CASES.map((c,i)=>[c,i]).filter(([c])=>c.sec!=="chance").slice(0,4);
