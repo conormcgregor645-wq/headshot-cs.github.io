@@ -1491,7 +1491,7 @@ async function authRoutes(req, res, url) {
 }
 
 // ---------- статика сайта ----------
-const MIME = { ".glb": "model/gltf-binary", ".wav": "audio/wav", ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json", ".xml": "application/xml; charset=utf-8", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".avif": "image/avif", ".svg": "image/svg+xml", ".ico": "image/x-icon", ".txt": "text/plain; charset=utf-8", ".woff2": "font/woff2", ".woff": "font/woff", ".mp4": "video/mp4", ".webm": "video/webm" };
+const MIME = { ".wav": "audio/wav", ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json", ".xml": "application/xml; charset=utf-8", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".avif": "image/avif", ".svg": "image/svg+xml", ".ico": "image/x-icon", ".txt": "text/plain; charset=utf-8", ".woff2": "font/woff2", ".woff": "font/woff", ".mp4": "video/mp4", ".webm": "video/webm" };
 const DENY = /^\/(server|tools|\.git|\.github|node_modules)(\/|$)|\/\.[^/]/;
 // несуществующий адрес: людям показываем страницу 404 (она же перенаправляет /shop на /#shop), программам — короткий текст
 function notFound(req, res) {
@@ -1500,14 +1500,6 @@ function notFound(req, res) {
     if (e) return send(res, 404, "Not found");
     res.writeHead(404, { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache", "content-length": buf.length }); res.end(req.method === "HEAD" ? undefined : buf);
   });
-}
-// 3D-модели (.glb) сжимаются в 5–6 раз: сжимаем один раз и держим в памяти (моделей немного)
-const GLB_GZ = new Map();
-function serveGlb(req, res, file, st, head) {
-  const out = buf => { res.writeHead(200, { ...head, "content-encoding": "gzip", vary: "Accept-Encoding", "content-length": buf.length }); res.end(req.method === "HEAD" ? undefined : buf); };
-  const hit = GLB_GZ.get(file); if (hit && hit.m === st.mtimeMs) return out(hit.buf);
-  fs.readFile(file, (e, raw) => { if (e) return send(res, 404, "Not found");
-    require("node:zlib").gzip(raw, (e2, buf) => { if (e2) return send(res, 500, "error"); if (GLB_GZ.size > 40) GLB_GZ.clear(); GLB_GZ.set(file, { m: st.mtimeMs, buf }); out(buf); }); });
 }
 function serveStatic(req, res, url) {
   let p; try { p = decodeURIComponent(url.pathname); } catch (e) { return send(res, 400, "bad path"); }
@@ -1523,7 +1515,6 @@ function serveStatic(req, res, url) {
     const head = { "content-type": MIME[ext] || "application/octet-stream", "cache-control": ext === ".html" ? "no-cache" : longCache ? "public, max-age=31536000, immutable" : "public, max-age=3600", "last-modified": st.mtime.toUTCString() };
     const since = Date.parse(req.headers["if-modified-since"] || "");
     if (since && Math.floor(st.mtimeMs / 1000) * 1000 <= since) { res.writeHead(304, head); return res.end(); }
-    if (ext === ".glb" && /\bgzip\b/.test(String(req.headers["accept-encoding"] || ""))) return serveGlb(req, res, file, st, head);
     // видео (превью танцев): Safari запрашивает кусками — отвечаем на Range
     const rg = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || "");
     if (rg && (ext === ".mp4" || ext === ".webm" || ext === ".wav")) {
