@@ -18,9 +18,12 @@ function loginUrl(siteUrl, ret) {
 
 // проверка ответа Steam. Возвращает steamid64 или null.
 async function verify(siteUrl, query, fetchImpl = fetch) {
+  // каждое поле ответа — ровно один раз: проверяем и отправляем в Steam одни и те же значения
+  const seen = new Set();
+  for (const k of query.keys()) if (k.startsWith("openid.")) { if (seen.has(k)) return null; seen.add(k); }
   if (query.get("openid.mode") !== "id_res") return null;
   const ret = query.get("openid.return_to") || "";
-  if (!ret.startsWith(siteUrl + "/auth/steam/return")) return null;
+  if (ret !== siteUrl + "/auth/steam/return" && !ret.startsWith(siteUrl + "/auth/steam/return?")) return null;
   if ((query.get("openid.op_endpoint") || "") !== OPENID) return null;
   const claimed = query.get("openid.claimed_id") || "";
   const m = claimed.match(/^https:\/\/steamcommunity\.com\/openid\/id\/(\d{17})$/);

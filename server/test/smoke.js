@@ -166,6 +166,7 @@ const call = async (cookie, p, body, h = {}) => { const r = await fetch(B + p, b
     ok(await steam.verify(SITE, mkq({ "openid.return_to": "https://evil.example/auth/steam/return" }), yes) === null, "Steam: ответ для другого сайта отклонён");
     ok(await steam.verify(SITE, mkq({ "openid.claimed_id": "https://steamcommunity.com.evil.example/openid/id/76561190000000042", "openid.identity": "https://steamcommunity.com.evil.example/openid/id/76561190000000042" }), yes) === null, "Steam: поддельный адрес профиля отклонён");
     ok(await steam.verify(SITE, mkq({ "openid.mode": "cancel" }), yes) === null, "Steam: отменённый вход не принимается");
+    { const q = new URLSearchParams([...mkq({})]); q.append("openid.claimed_id", q.get("openid.claimed_id")); ok(await steam.verify(SITE, q, yes) === null, "Steam: ответ с повторяющимися полями отклонён"); }
     const lu = new URL(steam.loginUrl(SITE, "/#shop")); ok(lu.origin + lu.pathname === "https://steamcommunity.com/openid/login" && lu.searchParams.get("openid.realm") === SITE && lu.searchParams.get("openid.return_to") === SITE + "/auth/steam/return?ret=" + encodeURIComponent("/#shop"), "Steam: ссылка на вход ведёт на steamcommunity.com и возвращает на свой сайт", String(lu));
   }
   // надеть / снять скин: хранится на сервере и уходит в базу WeaponPaints
