@@ -4,16 +4,12 @@
 
 const { cleanNick } = require("./nick");
 const STEAM64 = 76561197960265728n;
-const TOKEN = /"(.*?)<(\d+)><([^<>]*)><([^<>]*)>"/; // "Ник<2><[U:1:1618774009]><CT>"
+// номер, SteamID и команда — последние скобки: ник с такими же скобками внутри не подменит SteamID
+const TOKEN = /^"(.*)<(\d+)><([^<>]*)><([^<>]*)>"$/; // "Ник<2><[U:1:1618774009]><CT>"
 function who(s) {
   const m = s.match(TOKEN); if (!m) return null;
   const id = m[3], u = id.match(/^\[U:1:(\d+)\]$/);
   return { n: cleanNick(m[1]) || "Игрок", uid: +m[2], bot: id === "BOT", sid: u ? String(STEAM64 + BigInt(u[1])) : null, team: m[4] === "CT" ? "ct" : m[4] === "TERRORIST" ? "t" : "" };
-}
-function splitTokens(s) { // два участника: "A<..>" ... "B<..>"
-  const re = new RegExp(TOKEN.source, "g"); const out = []; let m;
-  while ((m = re.exec(s))) out.push(who(m[0]));
-  return out;
 }
 
 // разбор одной строки -> событие или null
@@ -26,7 +22,7 @@ function parseLine(line) {
     const [a, v] = [who(r[1]), who(r[2])]; if (!a || !v) return null;
     return { t, e: "kill", a, v, w: r[3], hs: /\bheadshot\b/.test(r[4] || "") };
   }
-  if ((r = s.match(/^(".*") assisted killing (".*")\s*$/))) { const [a, v] = splitTokens(s); return a && v ? { t, e: "assist", a, v } : null; }
+  if ((r = s.match(/^(".*") assisted killing (".*")\s*$/))) { const [a, v] = [who(r[1]), who(r[2])]; return a && v ? { t, e: "assist", a, v } : null; }
   if (/^".*" flash-assisted killing /.test(s)) return null;
   if ((r = s.match(/^(".*") \[[^\]]*\] (?:committed suicide|was killed by the bomb|was killed) /))) { const a = who(r[1]); return a ? { t, e: "suicide", a } : null; }
   if ((r = s.match(/^(".*") entered the game\s*$/))) { const a = who(r[1]); return a ? { t, e: "enter", a } : null; }

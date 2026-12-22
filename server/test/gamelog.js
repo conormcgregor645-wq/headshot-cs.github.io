@@ -139,4 +139,8 @@ ok(GL.parseLine("garbage") === null && GL.parseLine("L 11/18/2026 - 23:55:12: so
   X.serverStop(Date.UTC(2026, 10, 18, 10, 5), 1);
   ok(X.state.sess.size === 1 && X.inGame(0).length === 1, "остановка второго сервера не трогает первый");
 }
+{ // ник со скобками внутри не подменяет SteamID
+  const e = GL.parseLine('L 11/18/2026 - 10:00:05: "x<1><[U:1:77]><CT><2><[U:1:5]><CT>" [0 0 0] killed "y<9><[U:1:88]><CT><3><[U:1:9]><TERRORIST>" [0 0 0] with "ak47"');
+  ok(e && e.a.sid === String(76561197960265728n + 5n) && e.v.sid === String(76561197960265728n + 9n), "ник со скобками не подменяет SteamID", e);
+}
 console.log(fails ? `\nОШИБОК: ${fails}` : "\nСтатистика считается верно"); process.exit(fails ? 1 : 0);

@@ -109,7 +109,7 @@ const call = async (cookie, p, body, h = {}) => { const r = await fetch(B + p, b
   r = await call(P, "/api/admin/users"); ok(r.s === 200, "новый админ видит список");
   r = await call(P, "/api/admin/role", { user: 1, role: "player" }); ok(r.s === 403, "админ не меняет роли");
   // статика
-  for (const p of ["/server/app.js", "/.env", "/..%2f..%2fetc/passwd", "/%2e%2e/%2e%2e/etc/passwd", "/tools/x"]) { const x = await fetch(B + p); ok(x.status === 404 || x.status === 400, "закрыт путь " + p, x.status); }
+  for (const p of ["/server/app.js", "/.%2Fserver/app.js", "/%2Fserver/app.js", "/%2Ftools/x", "/.env", "/..%2f..%2fetc/passwd", "/%2e%2e/%2e%2e/etc/passwd", "/tools/x"]) { const x = await fetch(B + p); ok(x.status === 404 || x.status === 400, "закрыт путь " + p, x.status); }
   let x = await fetch(B + "/", { headers: { cookie: A } }); let t = await x.text(); ok(/window\.TSRV=\{"user":\{/.test(t), "данные игрока вписаны в страницу");
   x = await fetch(B + "/"); t = await x.text(); ok(t.includes('window.TSRV={"user":null') && !/"items"|"loadout"|"myStats"/.test(t.slice(t.indexOf('window.TSRV'), t.indexOf('</script>', t.indexOf('window.TSRV')))), "гостю личные данные не отдаются");
   // повторная загрузка: страница и файлы не качаются заново, если не менялись
