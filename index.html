@@ -8053,12 +8053,6 @@ html:has(#tfDialog[open]){overflow:hidden}
 <!-- TASHER / Home 3D • 0a1c809b1711 -->
 <link rel="stylesheet" href="assets/home8.css?v=0a1c809b1711">
 <script defer src="js/home8.js?v=0a1c809b1711"></script>
-<!-- TASHER / case11 -->
-<link rel="stylesheet" href="assets/case11.css?v=4ffefa6c27a5">
-<link rel="stylesheet" href="assets/shelf11.css?v=4ffefa6c27a5">
-<script src="js/case11.js?v=4ffefa6c27a5" defer></script>
-<script src="js/orbit11.js?v=4ffefa6c27a5" defer></script>
-<script src="js/shelf11.js?v=4ffefa6c27a5" defer></script>
 <!-- TASHER / Public Air 2788f26e3983 -->
 <link rel="stylesheet" href="assets/public-air.css?v=01fff0bcca8c">
 <script defer src="js/public-air.js?v=01fff0bcca8c"></script>
@@ -10050,7 +10044,6 @@ function drawCases(){cxHero();
     return`<article class="cx-card${c.k==="king"||c.k==="croyal"?" gold":""}" style="--c:${c.c}"><button class="cx-open" data-cprev="${i}" aria-label="${esc(c.n)}${c.d?": "+esc(c.d):""}">${fn?`<span class="cx-badge">×${fn}</span>`:""}<img class="cx-pic v5" src="img/case/card/${c.k}.webp?v=1" alt="" loading="lazy" decoding="async" width="548" height="338"><h3>${c.n}</h3>
     <span class="cx-price${free||fn?" free":""}">${fn?"Из пропуска":free?(used?`через <b class="csLeft">${csLeft()}</b>`:"Бесплатно"):`${fmt(c.p)}${TKI}`}</span></button><button class="cx-fav" data-fav="${c.k}" aria-pressed="${fav}" aria-label="${fav?"Убрать из избранного":"В избранное"}">${CXI.star}</button></article>`}).join("")||
     `<div class="cx-empty">${cxF==="fav"&&!CXFAV.size?"Тут пока пусто. Нажми на звёздочку у кейса, чтобы добавить его в избранное.":"Ничего не нашлось."}<button class="cx-ghost" id="cxReset">Показать все кейсы</button></div>`;
-  try{window.TasherShelf?.draw(CASES)}catch(_){}
   const r=$("cxReset");if(r)r.onclick=()=>{cxF="all";$("cxQ").value="";drawCases()}}
 $("cxF").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;cxF=b.dataset.f;drawCases()});
 $("cxQ").addEventListener("input",drawCases);$("cxSort").addEventListener("change",drawCases);
@@ -10150,7 +10143,7 @@ function czTopHTML(c,free,used){
     <div class="cx-acts"><button class="cx-btn" id="czGo" ${used?"disabled":""}>${used?`Следующий через <span class="csLeft">${csLeft()}</span>`:free?"Открыть бесплатно":`Открыть ×${czN} за ${fmt(c.p*czN)}${TKI}`}</button>${freeN(c)?`<button class="cx-btn grant" id="czPs" type="button">Из пропуска ×${Math.min(czN,freeN(c))}</button>`:""}<button class="cx-fast" id="czFastB" type="button" role="switch" aria-checked="${czFast}" title="Быстрое открытие: прокрутка за 1,5 секунды"><i></i>Быстро</button></div>
     <span class="cx-funds">${logged?`Баланс <b>${fmt(ME.tk)}${TKI}</b>${freeN(c)?` · из пропуска <b>${freeN(c)}</b>`:""}`:"Войди через Steam, чтобы открывать кейсы"}</span></div></div>`}
 function czRenderTop(){const c=CASES[CZ],free=!c.p,used=free&&csDay===mskDay();$("czTop").innerHTML=czTopHTML(c,free,used);czBind()}
-function czBind(){try{window.TasherCaseMotion?.bind($("czTop"),CASES[CZ],czState,czFast)}catch(_){}{const f=$("czFastB");if(f)f.onclick=()=>{czFast=!czFast;try{localStorage.setItem("czFast",czFast?"1":"0")}catch(e){}f.setAttribute("aria-checked",czFast)};const k=$("czSkip");if(k)k.onclick=czSkip}const x=$("czX");if(x)x.onclick=e=>{const b=e.target.closest("[data-n]");if(!b)return;czN=+b.dataset.n;czRenderTop()};
+function czBind(){{const f=$("czFastB");if(f)f.onclick=()=>{czFast=!czFast;try{localStorage.setItem("czFast",czFast?"1":"0")}catch(e){}f.setAttribute("aria-checked",czFast)};const k=$("czSkip");if(k)k.onclick=czSkip}const x=$("czX");if(x)x.onclick=e=>{const b=e.target.closest("[data-n]");if(!b)return;czN=+b.dataset.n;czRenderTop()};
   const g=$("czGo");if(g)g.onclick=()=>czOpen(false);const gp=$("czPs");if(gp)gp.onclick=()=>czOpen(true);const a=$("czSell");if(a)a.onclick=()=>{const l=csCur.wins.filter(w=>INV.some(x=>x.id===w.id)),n=l.length,sum=dust(l);czState="idle";czRenderTop();drawInv();toast(`Продано сайту ${n} ${plural(n,"предмет","предмета","предметов")}: +${fmt(sum)} ${tcw(sum)}`)};
   const t=$("czTake");if(t)t.onclick=()=>{czState="idle";czRenderTop()};
   const ag=$("czAgain");if(ag)ag.onclick=()=>{czN=csCur.wins.length;czState="idle";czRenderTop();czOpen(false)}}
