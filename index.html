@@ -20,15 +20,15 @@
 <link rel="apple-touch-icon" href="img/favicon.png?v=8cce89a9">
 <meta name="theme-color" content="#0d090b">
 <link rel="icon" type="image/png" href="img/favicon.png?v=8cce89a9">
-<link rel="preload" href="assets/fonts/montserrat.woff?v=1" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/fonts/montserrat.woff2?v=1" as="font" type="font/woff2" crossorigin>
 <style>
 .modal h2{font-size:1em;margin-block:1.33em}/* шрифты лежат на нашем сервере: без запросов к Google (152-ФЗ, трансграничная передача IP) */
-@font-face{font-family:"Tektur";font-style:normal;font-weight:400 900;font-stretch:75% 100%;font-display:swap;src:url(assets/fonts/tektur.woff?v=1) format("woff")}
-@font-face{font-family:"Tektur";font-style:italic;font-weight:400 900;font-stretch:75% 100%;font-display:swap;src:url(assets/fonts/tektur.woff?v=1) format("woff")}
-@font-face{font-family:"Golos Text";font-style:normal;font-weight:400 900;font-display:swap;src:url(assets/fonts/golos.woff?v=1) format("woff")}
-@font-face{font-family:"Golos Text";font-style:italic;font-weight:400 900;font-display:swap;src:url(assets/fonts/golos.woff?v=1) format("woff")}
-@font-face{font-family:"Montserrat";font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/montserrat.woff?v=1) format("woff")}
-@font-face{font-family:"Montserrat";font-style:italic;font-weight:100 900;font-display:swap;src:url(assets/fonts/montserrat-italic.woff?v=1) format("woff")}/* ===== документы, согласие, cookies ===== */
+@font-face{font-family:"Tektur";font-style:normal;font-weight:400 900;font-stretch:75% 100%;font-display:swap;src:url(assets/fonts/tektur.woff2?v=1) format("woff2"),url(assets/fonts/tektur.woff?v=1) format("woff")}
+@font-face{font-family:"Tektur";font-style:italic;font-weight:400 900;font-stretch:75% 100%;font-display:swap;src:url(assets/fonts/tektur.woff2?v=1) format("woff2"),url(assets/fonts/tektur.woff?v=1) format("woff")}
+@font-face{font-family:"Golos Text";font-style:normal;font-weight:400 900;font-display:swap;src:url(assets/fonts/golos.woff2?v=1) format("woff2"),url(assets/fonts/golos.woff?v=1) format("woff")}
+@font-face{font-family:"Golos Text";font-style:italic;font-weight:400 900;font-display:swap;src:url(assets/fonts/golos.woff2?v=1) format("woff2"),url(assets/fonts/golos.woff?v=1) format("woff")}
+@font-face{font-family:"Montserrat";font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/montserrat.woff2?v=1) format("woff2"),url(assets/fonts/montserrat.woff?v=1) format("woff")}
+@font-face{font-family:"Montserrat";font-style:italic;font-weight:100 900;font-display:swap;src:url(assets/fonts/montserrat-italic.woff2?v=1) format("woff2"),url(assets/fonts/montserrat-italic.woff?v=1) format("woff")}/* ===== документы, согласие, cookies ===== */
 .pd-chk{display:flex;gap:10px;align-items:flex-start;margin:4px 0 2px;font-size:14px;line-height:1.5;color:var(--fg);cursor:pointer}
 .pd-chk input{width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:var(--accent)}
 .pd-chk a,.ck-bar a,.legal a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
@@ -9003,8 +9003,10 @@ let hmPause=false;
 let hmI=0,hmT=0;
 const HX_AR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>';
 function hxText(){const x=HM_SL[hmI];return`<div class="hx-in"><span class="hx-tag">${x.tag}</span><h1 class="${x.main?"":"other"}">${x.h}</h1><p>${x.d}</p><div class="hx-act">${x.main?`<button type="button" class="hx-btn" data-hxq="public"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8z" fill="currentColor"/></svg>Быстрая игра</button><a class="hx-glass" href="#public" data-hgo="public"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v7H4zM4 13h16v7H4zM8 7.5h.01M8 16.5h.01"/></svg>Серверы</a>`:`<a class="hx-btn" href="#${x.go}" data-hgo="${x.go}">${x.b}${HX_AR}</a>`}</div></div>`}
+// на телефоне баннеры меньше размером: та же картинка, в 2–3 раза легче
+const hmImg=u=>matchMedia("(max-width:680px)").matches&&u.startsWith("img/h8/")?u.replace(".webp","-m.webp"):u;
 function hmBanDraw(){const el=$("hmBan");if(!el)return;
-  el.innerHTML=HM_SL.map((x,i)=>`<i class="hx-bg${i===hmI?" on":""}" data-bg="${x.img}"${i===hmI?` style="background-image:url(${x.img})"`:""} aria-hidden="true"></i>`).join("")
+  el.innerHTML=HM_SL.map((x,i)=>`<i class="hx-bg${i===hmI?" on":""}" data-bg="${hmImg(x.img)}"${i===hmI?` style="background-image:url(${hmImg(x.img)})"`:""} aria-hidden="true"></i>`).join("")
     +`<span class="hx-online" id="hxOnline" hidden></span><div class="hx-tx" id="hxTx" aria-live="polite">${hxText()}</div>`
     +`<div class="hx-pg"><button type="button" class="hx-ar" data-hb="-1" aria-label="Предыдущий слайд"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>${HM_SL.map((_,i)=>`<button type="button" class="hx-dot${i===hmI?" on":""}" data-hxn="${i}" aria-label="Слайд ${i+1}" aria-pressed="${i===hmI}"></button>`).join("")}<button type="button" class="hx-ar nx" data-hb="1" aria-label="Следующий слайд"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><button type="button" class="hx-ps" data-hxp aria-pressed="${hmPause}" aria-label="${hmPause?"Продолжить":"Пауза"}">${hmPause?'<svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>'}</button></div>`
     +`<div class="hx-dust" aria-hidden="true">${Array.from({length:30},(_,i)=>`<i style="left:${(i*47)%103}%;animation-duration:${7+i%8}s;animation-delay:-${((i*2.37)%14).toFixed(2)}s"></i>`).join("")}</div>`;
@@ -11667,7 +11669,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches(".r
 $("q-stats").oninput=drawStats;
 // таймер до итогов месяца (по Москве): цифра, которая сменилась, «падает» сверху; за сутки до итогов таймер подсвечен
 const RTT_MON=["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
-function rttSet(id,v){const el=$(id);if(!el||el.textContent===v)return;el.textContent=v;el.classList.remove("rtt-in");void el.offsetWidth;el.classList.add("rtt-in")}
+function rttSet(id,v){const el=$(id);if(!el||el.textContent===v)return;el.textContent=v;const vw=el.closest(".view");if(document.hidden||vw&&vw.hidden)return;el.classList.remove("rtt-in");void el.offsetWidth;el.classList.add("rtt-in")}
 function tickMonth(){const now=new Date(),msk=new Date(now.getTime()+3*3600e3);const st=Date.UTC(msk.getUTCFullYear(),msk.getUTCMonth(),1),end=Date.UTC(msk.getUTCFullYear(),msk.getUTCMonth()+1,1);const left=end-msk.getTime();
   const d=Math.floor(left/864e5),h=Math.floor(left%864e5/36e5),m=Math.floor(left%36e5/6e4),s=Math.floor(left%6e4/1e3);
   rttSet("tD",String(d));rttSet("tH",String(h).padStart(2,"0"));rttSet("tM",String(m).padStart(2,"0"));rttSet("tS",String(s).padStart(2,"0"));

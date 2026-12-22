@@ -1509,6 +1509,7 @@ function serveStatic(req, res, url) {
   if (DENY.test(p)) return send(res, 404, "Not found");
   if (p.endsWith("/")) p += "index.html";
   if (p === "/index.html") return serveIndex(req, res);
+  if (/^\/app-[0-9a-f]{12}\.(css|js)$/.test(p)) return serveApp(req, res, p);
   const file = path.join(CFG.staticDir, p);
   if (!file.startsWith(CFG.staticDir + path.sep)) return send(res, 404, "Not found");
   fs.stat(file, (err, st) => {
@@ -1518,6 +1519,9 @@ function serveStatic(req, res, url) {
     const head = { "content-type": MIME[ext] || "application/octet-stream", "cache-control": ext === ".html" ? "no-cache" : longCache ? "public, max-age=31536000, immutable" : "public, max-age=3600", "last-modified": st.mtime.toUTCString() };
     const since = Date.parse(req.headers["if-modified-since"] || "");
     if (since && Math.floor(st.mtimeMs / 1000) * 1000 <= since) { res.writeHead(304, head); return res.end(); }
+    // большие текстовые файлы (js, css, json) — сжатыми заранее
+    if ([".js", ".css", ".json", ".svg"].includes(ext) && st.size > 1024 && st.size < 4e6 && okBr(req) && !req.headers.range)
+      return fs.readFile(file, (e, raw) => e ? send(res, 404, "Not found") : sendText(req, res, p + "|" + st.mtimeMs, raw, head));
     // видео (превью танцев): Safari запрашивает кусками — отвечаем на Range
     const rg = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || "");
     if (rg && (ext === ".mp4" || ext === ".webm" || ext === ".wav")) {
@@ -1553,13 +1557,62 @@ function siteStats() {
 }
 // главная страница: сервер вписывает в неё данные вошедшего игрока, чтобы сайт сразу открылся в нужном состоянии
 let INDEX = { mtime: 0, a: "", b: "" };
-function serveIndex(req, res) {
-  const file = path.join(CFG.staticDir, "index.html");
-  let st; try { st = fs.statSync(file); } catch (e) { return send(res, 404, "Not found"); }
+// Стили и код лежат в index.html, но отдаём их отдельными файлами /app-<хеш>.css|js: страница с данными игрока меняется
+// при каждом заходе, а эти файлы браузер хранит у себя, пока сайт не обновится. Лежат в корне — чтобы работали url(img/…).
+const APP = new Map(); // "/app-<хеш>.css" → { buf, type }
+function appFile(ext, text) {
+  const p = `/app-${sha(text).slice(0, 12)}.${ext}`;
+  if (!APP.has(p)) { if (APP.size > 24) APP.clear(); APP.set(p, { buf: Buffer.from(text), type: MIME["." + ext] }); brGet(p, APP.get(p).buf); }
+  return p;
+}
+function splitApp(html) {
+  const he = html.indexOf("</head>"); if (he < 0) return html;
+  // соседние блоки стилей — в один файл, порядок правил сохраняется
+  const head = html.slice(0, he).replace(/(?:<style>[\s\S]*?<\/style>\s*)+/g, m => {
+    if (m.length < 20000) return m;
+    const p = appFile("css", [...m.matchAll(/<style>([\s\S]*?)<\/style>/g)].map(x => x[1]).join("\n"));
+    return `<link rel="stylesheet" href="${p}">\n`;
+  });
+  let body = html.slice(he);
+  const a = body.lastIndexOf("<script>"), z = a < 0 ? -1 : body.indexOf("</script>", a);
+  if (z - a > 20000) {
+    const p = appFile("js", body.slice(a + 8, z));
+    body = body.slice(0, a) + `<script src="${p}">` + body.slice(z);
+  }
+  return head + body;
+}
+// сжатие brotli один раз на файл (сильнее, чем gzip на лету), результат — в памяти
+const BR = new Map();
+function brGet(key, raw) {
+  let p = BR.get(key);
+  if (!p) {
+    if (BR.size > 80) BR.clear();
+    const z = require("node:zlib");
+    p = new Promise((ok, no) => z.brotliCompress(raw, { params: { [z.constants.BROTLI_PARAM_QUALITY]: 10, [z.constants.BROTLI_PARAM_SIZE_HINT]: raw.length } }, (e, b) => e ? no(e) : ok(b)));
+    p.catch(() => BR.delete(key)); BR.set(key, p);
+  }
+  return p;
+}
+const okBr = req => /\bbr\b/.test(String(req.headers["accept-encoding"] || ""));
+async function sendText(req, res, key, raw, head) {
+  let buf = raw; const h = { ...head, vary: "Accept-Encoding" };
+  if (okBr(req)) { try { buf = await brGet(key, raw); h["content-encoding"] = "br"; } catch (e) { buf = raw; } }
+  res.writeHead(200, { ...h, "content-length": buf.length }); res.end(req.method === "HEAD" ? undefined : buf);
+}
+function serveApp(req, res, p) {
+  if (!APP.size || !APP.has(p)) { try { fs.accessSync(path.join(CFG.staticDir, "index.html")); indexLoad(); } catch (e) {} }
+  const f = APP.get(p); if (!f) return send(res, 404, "Not found");
+  return sendText(req, res, p, f.buf, { "content-type": f.type, "cache-control": "public, max-age=31536000, immutable" });
+}
+function indexLoad() {
+  const file = path.join(CFG.staticDir, "index.html"), st = fs.statSync(file);
   if (st.mtimeMs !== INDEX.mtime) {
     const html = fs.readFileSync(file, "utf8"); const i = html.indexOf("<head>") + 6;
-    INDEX = { mtime: st.mtimeMs, a: html.slice(0, i), b: html.slice(i), tag: sha(html).slice(0, 16) };
+    INDEX = { mtime: st.mtimeMs, a: html.slice(0, i), b: splitApp(html.slice(i)), tag: sha(html).slice(0, 16) };
   }
+}
+function serveIndex(req, res) {
+  try { indexLoad(); } catch (e) { return send(res, 404, "Not found"); }
   const u = sessionUser(req);
   const data = u ? { user: pubUser(u), tiers: CTL.tiersOf(u.steamid), items: userItems(u.id), loadout: userLoadout(u.id), cos: userCos(u), purchases: userPurchases(u.id), freeCases: freeCases(u.id), wheel: WHEEL.state(u), earn: EARN.today(u.steamid), quests: QUESTS.state(u.steamid), achPaid: (ACH.check(u.steamid), ACH.paid(u.steamid)), achProg: ACH.progress(u.steamid), pass: PASS.state(u.steamid), farm: FARM.state(u.steamid) } : { user: null, quests: QUESTS.state(null), pass: PASS.state(null), farm: FARM.state(null) };
   // джекпот без отметки времени сервера — иначе страница никогда не отдавалась бы из кэша (время сверит первый опрос)
@@ -1616,6 +1669,7 @@ const server = http.createServer(async (req, res) => {
 });
 server.headersTimeout = 15e3; server.requestTimeout = 30e3;
 if (require.main === module) {
+  try { indexLoad(); } catch (e) {} // стили и код готовим и сжимаем заранее
   server.listen(CFG.port, CFG.host, () => console.log(`TASHER server: ${CFG.site} (слушает ${CFG.host}:${CFG.port}), база ${CFG.db}, сайт из ${CFG.staticDir}, кейсов ${G.CASES.length}, скины в игру: ${CFG.wpCnf ? "включено, раскрасок " + PAINTS_N : "выключено"}, игровых серверов: ${CFG.gameServers.length}, статистика: ${CFG.gameLogUnit ? "из журнала " + CFG.gameLogUnit : "выключена"}`));
   const stop = () => { server.close(() => { try { db.close(); } catch (e) {} process.exit(0); }); setTimeout(() => process.exit(0), 5000).unref(); };
   process.on("SIGTERM", stop); process.on("SIGINT", stop);

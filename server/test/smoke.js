@@ -404,6 +404,16 @@ const call = async (cookie, p, body, h = {}) => { const r = await fetch(B + p, b
   // несуществующий адрес: человеку страница 404, программе короткий ответ, закрытые папки не раскрываются
   r = await fetch(B + "/shop", { headers: { accept: "text/html,*/*" } }); t = await r.text(); ok(r.status === 404 && t.includes("нет такой страницы"), "несуществующий адрес: страница 404", [r.status, t.slice(0, 60)]);
   r = await fetch(B + "/img/none.png", { headers: { accept: "image/*" } }); t = await r.text(); ok(r.status === 404 && t === "Not found", "несуществующий файл: короткий ответ", [r.status, t.slice(0, 60)]);
+  { // большие стили и код страницы отдаются отдельными файлами с долгим кэшем
+    const old = fs.readFileSync(path.join(dir, "index.html"), "utf8"), css = "a{b:c}/*" + "x".repeat(15000) + "*/", js = "window.zz=1;//" + "y".repeat(25000);
+    fs.writeFileSync(path.join(dir, "index.html"), `<!doctype html><html><head><style>${css}</style>\n<style>${css}</style></head><body><script>${js}</script></body></html>`);
+    const h = await (await fetch(B + "/")).text(), c = /href="(\/app-[0-9a-f]{12}\.css)"/.exec(h), j = /<script src="(\/app-[0-9a-f]{12}\.js)"><\/script>/.exec(h);
+    ok(c && j && !h.includes("xxxx") && !h.includes("yyyy"), "стили и код вынесены из страницы", h.slice(0, 200));
+    const rc = await fetch(B + c[1]), rj = await fetch(B + j[1]);
+    ok(rc.ok && /immutable/.test(rc.headers.get("cache-control")) && await rc.text() === css + "\n" + css && await rj.text() === js, "вынесенные файлы совпадают с исходником");
+    ok((await fetch(B + "/app-000000000000.js")).status === 404, "неизвестный файл — 404");
+    fs.writeFileSync(path.join(dir, "index.html"), old);
+  }
   r = await fetch(B + "/server/app.js", { headers: { accept: "text/html" } }); t = await r.text(); ok(r.status === 404 && t === "Not found", "закрытая папка не отдаёт страницу 404", [r.status, t.slice(0, 60)]);
   // чужие cookie с битой кодировкой не ломают сайт
   r = await fetch(B + "/", { headers: { cookie: "bad=%E0%A4%A; tsid=%; x=%zz" } }); ok(r.status === 200, "битые cookie: страница открывается", r.status);
