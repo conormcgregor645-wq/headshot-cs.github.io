@@ -8049,6 +8049,13 @@ html:has(#tfDialog[open]){overflow:hidden}
  #v-farm .tf-vis .tf-gpu{transform:scale(1.16)}
  #v-farm .tf-used:hover .tf-vis .tf-gpu{transform:scale(1.2)}
 }
+/* вход и покупка: видимая кнопка входа у гостя, главная кнопка привилегии в её цвете, компактная плашка cookies */
+.me-chip.guest .av{background:var(--accent);color:var(--on-accent)}.me-chip.guest .av svg{width:18px;height:18px}
+@media (max-width:820px){.me-chip.guest span.nm{display:block}.me-chip.guest .nm small,.me-chip.guest .chev{display:none}.me-chip.guest{padding-right:14px!important}}
+.tc5 .tc5-buy{background:var(--tc);color:#0b0c09}.tc5 .tc5-buy:hover{background:var(--tc);filter:brightness(1.08)}
+@media (max-width:520px){.ck-bar{flex-direction:row;align-items:center;gap:12px;padding:10px 10px 10px 14px;bottom:10px}.ck-bar p{font-size:12px;line-height:1.4}.ck-bar button{width:auto;min-height:44px;padding:10px 16px}}
+.toast{width:max-content;max-width:min(460px,calc(100vw - 32px));border-radius:18px;text-align:center;text-wrap:balance}
+.me-chip.guest .av svg{fill:none;stroke:currentColor;stroke-width:2}.me-chip.guest .nm{font-weight:800;text-align:left}
 </style>
 <!-- TASHER / Home 3D • 0a1c809b1711 -->
 <link rel="stylesheet" href="assets/home8.css?v=0a1c809b1711">
@@ -8746,7 +8753,7 @@ html:has(#tfDialog[open]){overflow:hidden}
 </div>
 
 <div class="ck-bar" id="ckBar" role="region" aria-label="Cookies" hidden>
-  <p>Сайт использует только необходимые cookies, чтобы ты мог войти в аккаунт. Аналитики и рекламы нет. <a href="#privacy">Подробнее</a></p>
+  <p>Только необходимые cookies: без них не работает вход. Аналитики и рекламы нет. <a href="#privacy">Подробнее</a></p>
   <button class="primary" id="ckOk">Понятно</button>
 </div>
 
@@ -9293,7 +9300,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")$("clanModal").hidde
 {const cb=$("clanBnrNew");if(cb)cb.onclick=tryNewClan}
 
 // ---------- общее: тосты ----------
-function toast(t){let el=$("toast");if(!el){el=document.createElement("div");el.id="toast";el.className="toast";el.setAttribute("role","status");document.body.appendChild(el)}el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,2600)}
+function toast(t,ms){let el=$("toast");if(!el){el=document.createElement("div");el.id="toast";el.className="toast";el.setAttribute("role","status");document.body.appendChild(el)}el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,ms||2600)}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function ini(n){const s=String(n==null?"":n),m=s.match(/[\p{L}\p{N}]/u);return esc((m?m[0]:[...s][0]||"?").toUpperCase())}
 const dstr=d=>d.toLocaleDateString("ru-RU",{day:"numeric",month:"long"});
@@ -9439,7 +9446,7 @@ function pfPanel(p,own,tab){
   if(tab==="mine")return pfMine();
   return""}
 function rescueSet(){const g=document.querySelector(".set-grid"),h=$("setHome");if(g&&h&&g.parentElement!==h)h.appendChild(g)}
-function pfAfter(){const t=$("pfTop");if(t)t.onclick=()=>toast("Пополнение заработает после подключения оплаты");const sl=$("setSlot");if(sl){sl.appendChild(document.querySelector(".set-grid"));drawSettings()}}
+function pfAfter(){const t=$("pfTop");if(t)t.onclick=()=>{toast("Оплата картой ещё не подключена. Напиши в поддержку, баланс пополнят вручную",5200);go("support")};const sl=$("setSlot");if(sl){sl.appendChild(document.querySelector(".set-grid"));drawSettings()}}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-pft]");if(!b)return;const box=b.closest("#meBody,#plBody");if(!box)return;const own=box.id==="meBody",p=own?ME:P(PFN);if(!p)return;PF={p,own};const k=b.dataset.pft;if(own)pfTab=k;else pfTabO=k;
   rescueSet();box.querySelectorAll("[data-pft]").forEach(x=>x.setAttribute("aria-selected",x===b));box.querySelector(".pf-panel").innerHTML=pfPanel(p,own,k);if(own)pfBigSet();pfAfter()});
 function drawPlayer(){rescueSet();const p=P(PFN);if(!p)return;PF={p,own:false};
@@ -9879,7 +9886,10 @@ $("stkPrev").addEventListener("click",e=>{
 });
 $("tsZoom").onclick=()=>{tsZoom=!tsZoom;tsEditorState(true);tsPosition()};
 $("tsEye").onclick=()=>{tsClean=!tsClean;tsEditorState(!!$("stkPrev").querySelector(".ts-pins"))};
-function needLogin(){if(logged)return true;toast("Сначала войди через Steam");return false}
+// гость нажал то, что требует аккаунта: сразу окно входа, а не только подсказка
+function needLogin(){if(logged)return true;const d=$("tpModal");if(d&&d.open)d.close();if(SRV&&window.pdLogin)pdLogin();else toast("Сначала войди через Steam");return false}
+// рублей не хватает: честно говорим, что картой пока нельзя
+function noRub(n){toast(`Не хватает ${fmt(n)} ₽. Оплата картой ещё не подключена, пополнить баланс можно через поддержку`,5200)}
 function syncActive(){SKST.cols[SKST.active].sets=JSON.parse(JSON.stringify(SKST.sets));SKST.cols[SKST.active].setsT=JSON.parse(JSON.stringify(SKST.setsT||{}));skSave()}
 document.addEventListener("keydown",e=>{if(e.key==="Escape")$("tierModal").hidden=true});
 // ---------- кейсы и инвентарь ----------
@@ -11154,7 +11164,7 @@ document.addEventListener("click",async e=>{const t=e.target.closest("[data-tpvi
     psClaim({track:s.fr?"f":"p",lv:l},t);return}
   if(t.dataset.tpprem!=null){const p=PS,on=p.me&&p.me.prem,top=pzTop(p);
     tpModal(on?"Премиум активен":"Премиум-пропуск",`${top?`<img class="tp-gift" src="img/models/${esc(top.v)}.webp?v=4" alt="">`:""}<p>Вторая ветка наград на всех ${p.levels} уровнях, включая уже пройденные${top?`. Среди наград — «${esc(top.n)}»`:""}.</p>${on?`<button class="tp-btn tp-acc" type="button" data-tpclose>Понятно</button>`:`<p>Цена — ${fmt(p.price)} ₽ с баланса сайта.</p><button class="tp-btn tp-prem" type="button" id="tpBuy">${tpi("crown")}Купить за ${fmt(p.price)} ₽</button>`}`);return}
-  if(t.id==="tpBuy"){if(!needLogin())return;if(ME.balance<PS.price){toast(`Не хватает ${fmt(PS.price-ME.balance)} ₽ — пополни баланс`);return}if(!armed(t,`Точно купить за ${fmt(PS.price)} ₽?`))return;t.disabled=true;
+  if(t.id==="tpBuy"){if(!needLogin())return;if(ME.balance<PS.price){noRub(PS.price-ME.balance);return}if(!armed(t,`Точно купить за ${fmt(PS.price)} ₽?`))return;t.disabled=true;
     try{const r=await api("/api/pass/buy",{});ME.balance=r.balance;PS=r.pass;srvPurchasesSet(r.purchases);drawChip();psNav();drawPass();$("tpModal").close();toast("Премиум-пропуск активен — забери премиум-награды")}catch(err){toast(err.message);t.disabled=false}}});
 
 document.addEventListener("click",e=>{const t=e.target.closest("[data-pzlv],[data-pzch]");if(!t||!$("v-pass")||!$("v-pass").contains(t))return;
@@ -11169,7 +11179,7 @@ async function psClaim(body,btn,pre){if(!needLogin())return;if(btn)btn.disabled=
 document.addEventListener("click",async e=>{const t=e.target.closest("[data-psclaim],#psAll,#psBuy");if(!t||!$("v-pass").contains(t)||t.disabled)return;
   if(t.id==="psAll"){psClaim({all:true},t);return}
   if(t.dataset.psclaim){psClaim({track:t.dataset.psclaim[0],lv:+t.dataset.psclaim.slice(1)},t);return}
-  if(t.id==="psBuy"){if(!needLogin())return;if(ME.balance<PS.price){toast(`Не хватает ${fmt(PS.price-ME.balance)} ₽ — пополни баланс`);return}if(!armed(t,`Купить за ${fmt(PS.price)} ₽?`))return;t.disabled=true;
+  if(t.id==="psBuy"){if(!needLogin())return;if(ME.balance<PS.price){noRub(PS.price-ME.balance);return}if(!armed(t,`Купить за ${fmt(PS.price)} ₽?`))return;t.disabled=true;
     try{const r=await api("/api/pass/buy",{});ME.balance=r.balance;PS=r.pass;srvPurchasesSet(r.purchases);drawChip();psNav();drawPass();toast("Премиум-пропуск активен — забери премиум-награды")}catch(err){toast(err.message);t.disabled=false}}});
 
 // ===== События по расписанию =====
@@ -11532,7 +11542,7 @@ $("tmBuy").onclick=()=>buyTier(false);$("tmGift").onclick=()=>buyTier(true);
 // оформление
 let order=null;
 document.addEventListener("click",e=>{const b=e.target.closest("[data-buy]");if(!b)return;const [kind,a,c]=b.dataset.buy.split(":");
-  if(!logged){toast("Сначала войди через Steam");return}
+  if(!needLogin())return;
   if(kind==="tier"){const t=T6[+a];order={t:`Статус ${t.n}`,s:`на ${PER[per][1]}`,p:priceOf(t.p),tier:t.n,days:PER[per][0]}}else return;
   $("buySum").innerHTML=`<div><b>${order.t}</b><small>${order.s}</small></div><strong>${fmt(order.p)} ₽</strong>`;
   $("buyForm").reset();$("buyMsg").textContent="";$("giftFld").hidden=true;$("giftSid").required=false;document.querySelectorAll("#buyFor button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f==="me"));
@@ -11890,11 +11900,11 @@ const TIER_ORD=["VIP","PREMIUM","ELITE","LEGEND","TITAN","KING"];
 function hasTier(t){const s=typeof ME!=="undefined"&&ME?srvStatusOf(ME):null;return!!s&&TIER_ORD.indexOf(s.t)>=TIER_ORD.indexOf(t)}
 async function srvCos(it){try{let r;
     if(it.vip&&COS.eq[it.cat]!==it.id&&!hasTier(it.vip)){setShopTab("tiers");toast(`${it.n} — модель привилегии ${it.vip}`);return}
-    if(it.v==="img:custom"&&!COS.own[it.id]){if(ME.balance<it.p){toast(`Не хватает ${fmt(it.p-ME.balance)} ₽`);return}cuOpen(it.cat);return}
+    if(it.v==="img:custom"&&!COS.own[it.id]){if(ME.balance<it.p){noRub(it.p-ME.balance);return}cuOpen(it.cat);return}
     if(COS.eq[it.cat]===it.id)r=await api("/api/cos/eq",{cat:it.cat,id:null});
     else if(it.vip)r=await api("/api/cos/eq",{cat:it.cat,id:it.id});
     else if(COS.own[it.id])r=await api("/api/cos/eq",{cat:it.cat,id:it.id});
-    else{if(ME.balance<it.p){toast(`Не хватает ${fmt(it.p-ME.balance)} ₽`);return}r=await api("/api/shop/cos",{id:it.id});ME.balance=r.balance;srvPurchasesSet(r.purchases)}
+    else{if(ME.balance<it.p){noRub(it.p-ME.balance);return}r=await api("/api/shop/cos",{id:it.id});ME.balance=r.balance;srvPurchasesSet(r.purchases)}
     srvCosSet(r.cos);cosRefresh();toast(COS.eq[it.cat]===it.id?`${it.n}: надето`:`${it.n}: снято`)}catch(e){toast(e.message)}}
 let cosTab="prof";
 var BADGES={flake:'<path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M9.5 3.5 12 6l2.5-2.5M9.5 20.5 12 18l2.5 2.5M3 10.5l3.3-.6L5.6 6.6M18.4 17.4l-.7-3.3 3.3-.6M3 13.5l3.3.6-.7 3.3M18.4 6.6l-.7 3.3 3.3.6"/>',skull:'<circle cx="12" cy="10" r="7"/><path d="M8 17v3h8v-3"/><circle cx="9.5" cy="10" r="1.6" fill="currentColor"/><circle cx="14.5" cy="10" r="1.6" fill="currentColor"/>',crown:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>',bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',aim:'<circle cx="12" cy="12" r="8"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/>',fire:'<path d="M12 22c4 0 7-3 7-7 0-4-3-6-4-10-2 2-3 4-3 6-1-1-2-2-2-4-2 2-5 5-5 8 0 4 3 7 7 7z"/>',gem:'<path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M9 3l3 18 3-18"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',wolf:'<path d="M4 3l4 5h8l4-5v9c0 5-4 9-8 9s-8-4-8-9z"/><circle cx="9" cy="12" r="1.2" fill="currentColor"/><circle cx="15" cy="12" r="1.2" fill="currentColor"/>',sword:'<path d="M14.5 3H21v6.5L9 21.5 2.5 15z"/><path d="M5 13l6 6M3 21l3-3"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',heart:'<path d="M12 20s-7-4.5-9-9c-1.5-3.5 1-7 4.5-7 2 0 3.5 1 4.5 2.5C13 5 14.5 4 16.5 4 20 4 22.5 7.5 21 11c-2 4.5-9 9-9 9z"/>',rocket:'<path d="M12 2c4 2 6 6 6 10l-3 4H9l-3-4c0-4 2-8 6-10z"/><circle cx="12" cy="10" r="2"/><path d="M9 16l-2 5 5-3 5 3-2-5"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',dragon:'<path d="M4 18c3 0 4-3 4-6s2-6 6-6c3 0 5 2 5 5 0 2-1 3-3 3h-3l3 4"/><path d="M15 6l2-3M18 8l3-1"/><circle cx="15" cy="10" r="1" fill="currentColor"/>'};
@@ -12798,19 +12808,19 @@ function mmDraw(){const it=MM.it,till=COS.until&&COS.until[it.id],k=MM.k,hs=MM.h
   const mo=price(1);
   $("mmPer").innerHTML=MDL_PER.map((p,i)=>{const v=price(i),save=i===2?Math.round((1-v/(mo*12))*100):0;return`<button type="button" role="radio" aria-checked="${i===k}" data-k="${i}"><span>${p[1]}</span><b>${fmt(v)}${cur}</b><small>${save>0?`выгода ${save}%`:`${fmt(Math.round(v/p[0]*10)/10)}${hs?" Хэш":" ₽"} в день`}</small></button>`}).join("");
   $("mmEnd").textContent="Будет действовать до "+end.toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"});
-  $("mmBuy").innerHTML=`${till?"Продлить":"Купить"} за ${fmt(pr)}${cur}`;$("mmBal").innerHTML=hs?`Баланс фермы: ${fmH(FM?FM.hash:0)}${HSI}`:`Баланс: ${fmt(ME.balance)} ₽`}
+  $("mmBuy").innerHTML=`${till?"Продлить":"Купить"} за ${fmt(pr)}${cur}`;$("mmBal").innerHTML=hs?`Баланс фермы: ${fmH(FM?FM.hash:0)}${HSI}`:logged?`Баланс: ${fmt(ME.balance)} ₽`:"Для покупки нужен вход через Steam"}
 // окно срока для модели с Крипторынка (за Хэши)
 async function wmOpen(id){const it=CI.find(x=>x.id===id);if(!it||!needLogin())return;if(!FM)await fmLoad();const x=FM&&FM.shop.find(s=>s.k===id);if(!x){toast("Крипторынок сейчас недоступен");return}
   MM={it,k:1,h:x.h};mmDraw();$("mdlModal").hidden=false;$("mmBuy").focus()}
-function mdlOpen(id){const it=CI.find(x=>x.id===id&&MDL_CATS.includes(x.cat));if(!it||it.vip)return;if(it.ex==="Крипторынок"){wmOpen(id);return}if(!needLogin())return;MM={it,k:1};mmDraw();$("mdlModal").hidden=false;$("mmBuy").focus()}
+function mdlOpen(id){const it=CI.find(x=>x.id===id&&MDL_CATS.includes(x.cat));if(!it||it.vip)return;if(it.ex==="Крипторынок"){wmOpen(id);return}MM={it,k:1};mmDraw();$("mdlModal").hidden=false;$("mmBuy").focus()}
 $("mmPer").onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;MM.k=+b.dataset.k;mmDraw()};
 $("mmPer").onkeydown=e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;e.preventDefault();MM.k=(MM.k+(e.key==="ArrowRight"?1:2))%3;mmDraw();$("mmPer").querySelector(`[data-k="${MM.k}"]`).focus()};
 $("mmClose").onclick=()=>$("mdlModal").hidden=true;
 $("mdlModal").onclick=e=>{if(e.target.id==="mdlModal")$("mdlModal").hidden=true};
-$("mmBuy").onclick=async()=>{const it=MM.it,k=MM.k,days=MDL_PER[k][0];
+$("mmBuy").onclick=async()=>{if(!needLogin())return;const it=MM.it,k=MM.k,days=MDL_PER[k][0];
   if(MM.h!=null){const pr=wmH(MM.h,k);if(!FM||FM.hash<pr){toast(`Не хватает ${fmH(pr-(FM?FM.hash:0))} Хэш`);return}const b=$("mmBuy");b.disabled=true;
     try{const r=await api("/api/farm/market",{k:it.id,days});if(r.cos)srvCosSet(r.cos);fmSet(r.farm);$("mdlModal").hidden=true;try{drawMe()}catch(_){}cosRefresh();if(curView==="farm")drawFarm();toast(`${it.n}: ${MDL_PER[k][1].toLowerCase()} — модель надета`)}catch(e){toast(e.message)}finally{b.disabled=false}return}
-  const pr=mdlPrice(it,k);if(ME.balance<pr){toast(`Не хватает ${fmt(pr-ME.balance)} ₽ — пополни баланс`);return}
+  const pr=mdlPrice(it,k);if(ME.balance<pr){noRub(pr-ME.balance);return}
   const b=$("mmBuy");b.disabled=true;try{
     if(SRV){const r=await api("/api/shop/model",{id:it.id,days});ME.balance=r.balance;srvCosSet(r.cos);srvPurchasesSet(r.purchases)}
     else{ME.balance-=pr;walletSave();COS.own[it.id]=1;COS.until=COS.until||{};COS.until[it.id]=Math.max(Date.now(),COS.until[it.id]||0)+days*864e5;if(it.cat==="model")COS.eq.model=it.id;else wpSlots(it).forEach(k=>{COS.eq[k]=it.id});cosSave()}
@@ -12835,7 +12845,7 @@ document.addEventListener("click",e=>{if(!e.target.closest("#cosBox,#mdlBox,#cla
     if(SRV){if(!COS_SRV.includes(it.cat)){toast("Этот эффект пока недоступен");return}if(b.disabled)return;b.disabled=true;srvCos(it).finally(()=>{b.disabled=false});return}
     if(COS.eq[it.cat]===it.id){delete COS.eq[it.cat];cosSave();cosRefresh();toast(`${it.n}: снято`);return}
     if(!COS.own[it.id]){if(it.cat==="tag"&&!/^[A-Za-z0-9]{1,6}$/.test(($("cosTagIn")||{}).value||COS.tag||"")){toast("Сначала впиши тег: латиница и цифры, до 6 символов");return}
-      if(srvSoon("Покупки в магазине"))return;if(ME.balance<it.p){toast(`Не хватает ${fmt(it.p-ME.balance)} ₽`);return}ME.balance-=it.p;walletSave();COS.own[it.id]=1;if(it.cat==="tag")COS.tag=$("cosTagIn").value.toUpperCase();try{notify("buy","Покупка в Стиле",`${CCAT[it.cat][0]}: ${it.n} за ${fmt(it.p)} ₽`)}catch(_){}}
+      if(srvSoon("Покупки в магазине"))return;if(ME.balance<it.p){noRub(it.p-ME.balance);return}ME.balance-=it.p;walletSave();COS.own[it.id]=1;if(it.cat==="tag")COS.tag=$("cosTagIn").value.toUpperCase();try{notify("buy","Покупка в Стиле",`${CCAT[it.cat][0]}: ${it.n} за ${fmt(it.p)} ₽`)}catch(_){}}
     COS.eq[it.cat]=it.id;cosSave();cosRefresh();toast(`${it.n}: надето`);if(it.cat==="snd"||it.cat==="mvp")cosPlay(it);return}
   if(b=e.target.closest("[data-csp]")){const it=cosI(b.dataset.csp);if(it&&(it.cat==="snd"||it.cat==="mvp"))cosPlay(it);if(it&&it.cat==="kill"){const k=b.querySelector(".kfx");if(k){k.classList.remove("go");void k.offsetWidth;k.classList.add("go")}}return}
   if(SRV){const sb=e.target.closest("[data-dep],[data-ccol],[data-cemb],[data-cslot],[data-ctag]");if(sb&&myClan){if(!needLogin())return;
@@ -12882,7 +12892,7 @@ document.addEventListener("click",async e=>{if(!e.target.closest("#emoBox"))retu
   if(b=e.target.closest("[data-emf]")){emoF=b.dataset.emf;drawEmotes();return}
   if(b=e.target.closest("[data-embind]")){const t=`bind x "css_e ${b.dataset.embind}"`;try{await navigator.clipboard.writeText(t);toast(`Скопировано: ${t} — вставь в консоль, x поменяй на свою клавишу`)}catch(_){toast(t)}return}
   if(b=e.target.closest("[data-embuy]")){if(!needLogin())return;const it=CI.find(x=>x.id===b.dataset.embuy);if(!it)return;if(!SRV){toast("Танцы покупаются на сайте сервера");return}
-    if(ME.balance<it.p){toast(`Не хватает ${fmt(it.p-ME.balance)} ₽ — пополни баланс`);return}if(!armed(b,`Купить за ${fmt(it.p)} ₽?`))return;b.disabled=true;
+    if(ME.balance<it.p){noRub(it.p-ME.balance);return}if(!armed(b,`Купить за ${fmt(it.p)} ₽?`))return;b.disabled=true;
     try{const r=await api("/api/shop/emote",{id:it.id});ME.balance=r.balance;srvCosSet(r.cos);srvPurchasesSet(r.purchases);drawChip();keepScroll(drawEmotes);const n=(COS.em||[]).indexOf(it.id)+1;toast(`«${it.n}» твой — в игре !e ${n}`)}catch(err){toast(err.message);if(b.isConnected)b.disabled=false}}});
 let shopTab="tiers";
 // волна появления карточек в контейнере (класс снимается, чтобы перерисовка при «Надеть» не мигала)
@@ -13103,7 +13113,7 @@ let newsSeen=0;try{newsSeen=+localStorage.getItem("newsSeen")||0}catch(e){}
 function drawChip(){
   const chev='<svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>';
   const chip=logged?`<button class="me-chip" id="meBtn" aria-haspopup="menu" aria-expanded="false"><i class="av${cosFrame(ME.n)}${cosAvInner(ME.n)?" hasav":""}" style="background:${ME.c}">${cosAvInner(ME.n)||ini(ME.n)}</i><span class="nm">${esc(ME.n)}<small>${ME.vip?ME.vip.tier:"Игрок"} · <span class="bal">${fmt(ME.tk)}${TKI}</span></small></span>${chev}</button>`
-    :`<button class="me-chip guest" id="meBtn" aria-haspopup="menu" aria-expanded="false"><i class="av">?</i><span class="nm">Гость<small>Войди через Steam</small></span>${chev}</button>`;
+    :`<button class="me-chip guest" id="meBtn" aria-haspopup="menu" aria-expanded="false"><i class="av">${ico("steam")}</i><span class="nm">Войти<small>через Steam</small></span>${chev}</button>`;
   const items=(logged?`<div class="bal-row"><span>Баланс</span><b>${fmt(ME.balance)} ₽</b></div><div class="bal-row"><span>TasherCoins</span><b class="tkc">${fmt(ME.tk)}${TKI}</b></div><a href="#me">${ico("u")}Мой профиль</a><a href="#quests">${ico("task")}Задания<span class="nv-qn" id="qNav" hidden></span></a>`:`<button class="login" data-login>${ico("steam")}Войти через Steam</button><div class="sep"></div>`)
     +`<a href="#ach">${ico("ach")}Достижения</a><a href="#settings" data-pfset>${ico("set")}Настройки</a>`
     +`<div class="sep"></div><a href="#rules">${ico("rules")}Правила</a><a href="#bans">${ico("bans")}Баны</a><a href="#support">${ico("help")}Поддержка</a>`
@@ -13144,7 +13154,7 @@ document.addEventListener("pointerdown",e=>{const b=e.target.closest(".steam,.tm
     M.hidden=false;chk.focus()}
   chk.onchange=()=>{go.disabled=!chk.checked};
   go.onclick=()=>{if(!chk.checked)return;
-    if(mode==="login"){location.href="/auth/steam?pd="+encodeURIComponent(VER)+"&ret="+encodeURIComponent("/"+location.hash);return}
+    if(mode==="login"){try{if(curView==="shop")sessionStorage.setItem("shopBack",JSON.stringify({t:shopTab,i:TCI,m:$("mdlModal").hidden||!MM?"":MM.it.id}))}catch(e){}location.href="/auth/steam?pd="+encodeURIComponent(VER)+"&ret="+encodeURIComponent("/"+location.hash);return}
     go.disabled=true;api("/api/consent",{ver:VER,agree:true}).then(()=>{M.hidden=true}).catch(e=>{go.disabled=false;try{toast(e.message)}catch(_){}})};
   $("pdNo").onclick=()=>{if(mode==="login"){M.hidden=true;return}api("/auth/logout",{}).catch(()=>{}).then(()=>location.reload())};
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!M.hidden&&mode==="login")M.hidden=true});
@@ -13187,7 +13197,11 @@ document.addEventListener("pointerdown",e=>{const b=e.target.closest(".steam,.tm
 })();
 // стартовая отрисовка: только после того, как весь код загружен
 [drawMe,drawTiers,drawStats,drawClans,drawOwnLink,drawSkins,drawTkAdm].forEach(f=>{try{f()}catch(e){console.error(e)}});
-addEventListener("hashchange",()=>{let h="";try{h=location.hash.slice(1)}catch(e){}if(viewFrom(h)!==curView)route()});route();
+addEventListener("hashchange",()=>{let h="";try{h=location.hash.slice(1)}catch(e){}if(viewFrom(h)!==curView)route()});
+// вернулись после входа: та же вкладка магазина, та же привилегия или модель
+let shopBack=null;try{shopBack=JSON.parse(sessionStorage.getItem("shopBack")||"null");sessionStorage.removeItem("shopBack")}catch(e){}
+if(shopBack&&logged&&location.hash==="#shop"){if(["tiers","models","style"].includes(shopBack.t))shopTab=shopBack.t;if(tcList().includes(shopBack.i))TCI=shopBack.i}else shopBack=null;
+route();if(shopBack&&shopBack.m)try{mdlOpen(shopBack.m)}catch(e){}
 
 // ===== серверный режим: то, что ещё не перенесено на сервер =====
 if(SRV){try{srvPurchasesSet(SRV.purchases);SRV_EARN=SRV.earn||null;if(SRV.quests)QS=SRV.quests;if(SRV.pass)PS=SRV.pass;psNav();if(SRV.farm)fmSet(SRV.farm)}catch(e){}
