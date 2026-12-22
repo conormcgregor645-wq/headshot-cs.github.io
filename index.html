@@ -8050,6 +8050,18 @@ html:has(#tfDialog[open]){overflow:hidden}
  #v-farm .tf-used:hover .tf-vis .tf-gpu{transform:scale(1.2)}
 }
 </style>
+<!-- TASHER / Home 3D • 0a1c809b1711 -->
+<link rel="stylesheet" href="assets/home8.css?v=0a1c809b1711">
+<script defer src="js/home8.js?v=0a1c809b1711"></script>
+<!-- TASHER / case11 -->
+<link rel="stylesheet" href="assets/case11.css?v=4ffefa6c27a5">
+<link rel="stylesheet" href="assets/shelf11.css?v=4ffefa6c27a5">
+<script src="js/case11.js?v=4ffefa6c27a5" defer></script>
+<script src="js/orbit11.js?v=4ffefa6c27a5" defer></script>
+<script src="js/shelf11.js?v=4ffefa6c27a5" defer></script>
+<!-- TASHER / Public Air 2788f26e3983 -->
+<link rel="stylesheet" href="assets/public-air.css?v=01fff0bcca8c">
+<script defer src="js/public-air.js?v=01fff0bcca8c"></script>
 </head>
 <body>
 <a class="skip" href="#" id="skipLink">Перейти к содержимому</a>
@@ -8103,14 +8115,15 @@ html:has(#tfDialog[open]){overflow:hidden}
     <section class="drops" id="drops" aria-label="Последние выпадения" hidden><div class="drops-h"><i></i><b>Live</b><small>выпадения</small></div><div class="drops-tr" id="dropsTr"></div></section>
 
     <!-- PLAY -->
-    <div class="view" id="v-play">
+    <div class="view th8" id="v-play">
       <!-- лобби: режимы слева (режим сервера — по названию, см. MODES), выбранный режим с картами и серверами, внизу игрок и «Найти игру» -->
       <!-- главная: режимы карточками, баннер + топ игроков, цифры проекта, затем сервера выбранного режима -->
       <h1 class="sr-only">TASHER — сервера CS2 Public с рейтингом, кейсами и пропуском</h1>
       <section class="hx" id="hmBan" aria-roledescription="карусель" aria-label="Главное на сайте"></section>
+      <section class="hx-links hv-links" id="hxLinks" aria-label="Разделы"></section>
       <div class="hx-hd"><h2>Режимы игры</h2><a class="hx-help" href="#public" data-hgo="public"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 3q-1 0-1 2m0 3h.01"/></svg><span>Как играть?</span></a></div>
       <section class="hx-modes" id="hmModes" aria-label="Режимы"></section>
-      <section class="hx-links hv-links" id="hxLinks" aria-label="Разделы"></section>
+      
       <div class="hm-mid" hidden>
         <section class="hm-cs" id="hmCs" aria-label="Кейсы"></section>
         <aside class="hm-top" id="hmTop" aria-label="Топ игроков"></aside>
@@ -8868,7 +8881,7 @@ function srvCounts(){totalOnline=SERVERS.reduce((a,s)=>a+s.cur,0);$("online").te
 const mapName=id=>{const raw=String(id||"").replace(/^workshop\/\d+\//,"").toLowerCase(),m=raw.replace(/^[a-z]+_/,"");if(!m)return"—";
   const K={dust2:"Dust2",mirage:"Mirage",inferno:"Inferno",ancient:"Ancient",nuke:"Nuke",anubis:"Anubis",vertigo:"Vertigo",overpass:"Overpass",train:"Train"};
   if(K[m])return K[m];const base=Object.keys(K).find(k=>m.startsWith(k+"_")||m.startsWith(k));return base?K[base]:m[0].toUpperCase()+m.slice(1)};
-function srvServersSet(l){SERVERS.length=0;l.forEach((x,i)=>SERVERS.push({name:String(x.name||"Сервер").slice(0,64),map:x.online?mapName(x.map):"Офлайн",mapId:x.online?String(x.map||""):"не отвечает",port:i,ip:String(x.addr||""),cur:x.online?Math.max(0,x.players|0):0,max:Math.max(1,x.max|0||10),t:0,ct:0,real:1,on:!!x.online,list:Array.isArray(x.list)?x.list.filter(p=>p&&typeof p.n==="string"):[],score:x.score&&Number.isInteger(x.score.ct)&&Number.isInteger(x.score.t)?{ct:x.score.ct,t:x.score.t,warm:!!x.score.warm}:null}));
+function srvServersSet(l){SERVERS.length=0;l.forEach((x,i)=>SERVERS.push({name:String(x.name||"Сервер").slice(0,64),map:x.online?mapName(x.map):"Офлайн",mapId:x.online?String(x.map||""):"не отвечает",port:i,ip:String(x.addr||""),airPing:Number.isFinite(x.ping)?x.ping:null,cur:x.online?Math.max(0,x.players|0):0,max:Math.max(1,x.max|0||10),t:0,ct:0,real:1,on:!!x.online,list:Array.isArray(x.list)?x.list.filter(p=>p&&typeof p.n==="string"):[],score:x.score&&Number.isInteger(x.score.ct)&&Number.isInteger(x.score.t)?{ct:x.score.ct,t:x.score.t,warm:!!x.score.warm}:null}));
   maps=["Все",...new Set(SERVERS.map(s=>s.map))];if(!maps.includes(mapF))mapF="Все";drawMapF();srvCounts();
   const sm=$("srvModal");if(!sm.hidden&&SERVERS[sm.dataset.i])openServer(+sm.dataset.i,1)}
 const REAL_SRV=!!(window.TSRV&&Array.isArray(window.TSRV.servers));
@@ -8906,7 +8919,7 @@ function svCard(s,k){const i=SERVERS.indexOf(s),[st,stT]=svState(s),img=PBIMG[s.
       <div class="pb-btns">${full||s.on===false?`<button class="pb-play off" type="button" disabled>${s.on===false?"Не отвечает":"Мест нет"}</button>`:`<button class="pb-play" data-connect="${i}" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Играть</button>`}<button class="pb-ic" data-copy="${i}" type="button" title="Скопировать команду подключения" aria-label="Скопировать адрес">${ICON_COPY}</button><button class="pb-ic" data-pbopen="${i}" type="button" title="Игроки на сервере" aria-label="Игроки на сервере">${PB_LIST}</button></div></div></article>`}
 function svRow(s,k){const i=SERVERS.indexOf(s),img=PBIMG[s.map]||MAPIMG[s.map],sc=s.score,full=s.cur>=s.max,fav=PBFAV.has(s.name);
   return`<article class="pb-row${full?" full":""}" data-s="${i}" tabindex="0" role="button"><span class="pb-no">#${String(k+1).padStart(2,"0")}</span>${img?`<img src="${img}" alt="" loading="lazy">`:"<i></i>"}<div class="pb-rn"><b>${esc(srvTitle(s.name))}</b><small>${esc(s.on!==false?s.map:"Офлайн")}${sc&&s.on!==false?` · ${sc.warm?"Разминка":`Раунд ${sc.ct+sc.t+1}`}`:""}</small></div>${s.on!==false&&sc&&!sc.warm?`<span class="pb-sc"><b class="t">${sc.t}</b><i>:</i><b class="ct">${sc.ct}</b></span>`:"<span></span>"}<span class="pb-n"><b>${s.cur}</b> / ${s.max}</span><button type="button" class="pb-star${fav?" on":""}" data-pbfav="${esc(s.name)}" aria-pressed="${fav}" aria-label="В избранное">${PB_STAR}</button>${full||s.on===false?`<button class="pb-play off" type="button" disabled>${s.on===false?"Офлайн":"Мест нет"}</button>`:`<button class="pb-play" data-connect="${i}" type="button">Играть</button>`}</article>`}
-function drawServers(){const hide=$("hideFull").checked;
+function drawServers(){window.dispatchEvent(new Event("tasher:public-refresh"));const hide=$("hideFull").checked;
   const groups=maps.slice(1).filter(m=>mapF==="Все"||m===mapF).map(m=>[m,SERVERS.filter(s=>s.map===m&&!(hide&&s.cur>=s.max)).sort((a,b)=>b.cur-a.cur)]).filter(g=>g[1].length);
   const all=groups.flatMap(g=>g[1]).sort((a,b)=>(b.on!==false)-(a.on!==false)||b.cur-a.cur);
   const sh=pbOnlyFav?all.filter(x=>PBFAV.has(x.name)):all;{const n=$("pbN");if(n)n.textContent=sh.length;const f=$("pbFav");if(f)f.setAttribute("aria-pressed",pbOnlyFav);document.querySelectorAll("[data-pbv]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.pbv===pbV))}
@@ -8987,10 +9000,11 @@ function drawLobby(){const box=$("hmModes");if(!box)return;
 }
 // ---------- главная: баннер-карусель и топ игроков ----------
 const HM_SL=[
-  {tag:"Counter-Strike 2",h:"TASHER<i>//</i>",d:"Играй 5 на 5, поднимайся в рейтинге и забирай призы каждый месяц.",img:"img/home/v2/hero-tasher.webp?v=1",main:1},
-  {tag:"Зимний сезон",h:"Боевой пропуск",d:"Выполняй задания и открывай новые модели, скины и награды.",b:"К пропуску",go:"pass",img:"img/home/v2/hero-pass.webp?v=1"},
-  {tag:"Кейсы",h:"Открывай кейсы",d:"Ножи, перчатки и редкие раскраски для серверов TASHER. Бесплатный кейс каждый день.",b:"К кейсам",go:"skins",img:"img/home/v2/hero-cases.webp?v=1"},
-  {tag:"Топ-10",h:"Рейтинг месяца",d:"Следи за своим местом и узнай, кто получит KING и TITAN.",b:"Смотреть рейтинг",go:"stats",img:"img/home/v2/hero-rating.webp?v=1"}];
+ {tag:"Counter-Strike 2",h:"TASHER<i>//</i>",d:"Играй 5 на 5, поднимайся в рейтинге и забирай призы каждый месяц.",img:"img/h8/operator.webp",main:1},
+ {tag:"Зимний сезон",h:"Боевой пропуск",d:"Выполняй задания, повышай уровень и открывай новые скины и модели.",b:"К пропуску",go:"pass",img:"img/h8/slide-pass.webp"},
+ {tag:"Коллекция TASHER",h:"Кейсы",d:"Открывай бесплатный кейс каждый день. Скины доступны на серверах TASHER.",b:"Выбрать кейс",go:"skins",img:"img/h8/slide-cases.webp"},
+ {tag:"Топ-10 игроков",h:"Рейтинг месяца",d:"Зарабатывай очки в матчах 5 на 5 и следи за своим местом в таблице.",b:"Смотреть рейтинг",go:"stats",img:"img/h8/slide-rating.webp"}
+];
 let hmPause=false;
 let hmI=0,hmT=0;
 const HX_AR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>';
@@ -9006,7 +9020,7 @@ function hmSet(n){const el=$("hmBan");if(!el)return;hmI=(n+HM_SL.length)%HM_SL.l
   el.querySelectorAll(".hx-dot").forEach((b,i)=>{b.classList.toggle("on",i===hmI);b.setAttribute("aria-pressed",i===hmI)});$("hxTx").innerHTML=hxText()}
 function hmGo(d){hmSet(hmI+d)}
 function hmAuto(){if(hmT)return;hmT=1;const el=$("hmBan");if(!el)return;
-  setInterval(()=>{if(hmPause||document.hidden||!el.offsetParent||el.matches(":hover"))return;hmGo(1)},7000);
+  setInterval(()=>{if(hmPause||document.hidden||!el.offsetParent||el.matches(":hover")||el.querySelector(":focus-visible")||document.querySelector("dialog[open]"))return;hmGo(1)},8500);
   let x0=null;el.addEventListener("touchstart",e=>{x0=e.touches[0]},{passive:true});el.addEventListener("touchend",e=>{if(!x0)return;const t=e.changedTouches[0],dx=x0.clientX-t.clientX;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(t.clientY-x0.clientY)*1.5)hmGo(Math.sign(dx));x0=null})}
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches&&e.target.matches(".hx-m[data-hgo]"))go("public")});
 document.addEventListener("click",e=>{const n=e.target.closest("[data-hxn]");if(n){hmSet(+n.dataset.hxn);return}
@@ -9017,9 +9031,9 @@ function hxShortDraw(){const el=$("hxLinks");if(!el)return;const ps=typeof PS!==
   let place=0;try{if(logged){const b=board().filter(p=>monthPts(p)>0);place=b.findIndex(p=>p===ME||(ME.steamid&&p.sid===ME.steamid))+1}}catch(e){}
   let freeOk=false;try{freeOk=logged&&typeof csDay!=="undefined"&&csDay!==mskDay()}catch(e){}
   const ar='<svg class="hv-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
-  el.innerHTML=`<a class="hv-s pass" href="#pass" data-hgo="pass"><i class="hv-ic"></i><span><b>Боевой пропуск</b><small>${lv?`Уровень ${lv}${mx?`<em class="hv-tr"><i style="width:${Math.min(100,lv/mx*100).toFixed(0)}%"></i></em>`:""}`:"Задания и награды"}</small></span>${ar}</a>
-  <a class="hv-s cases" href="#skins" data-hgo="skins"><i class="hv-ic"></i><span><b>Кейсы</b><small>${freeOk?'<i class="hv-dot"></i>Бесплатный кейс доступен':"Скины для серверов"}</small></span>${ar}</a>
-  <a class="hv-s rating" href="#stats" data-hgo="stats"><i class="hv-ic"></i><span><b>Рейтинг месяца</b><small>${place?`Твоё место <em>№ ${place}</em>`:"Топ-10 и призы"}</small></span>${ar}</a>`}
+  el.innerHTML=`<a class="hv-s pass" href="#pass" data-hgo="pass"><i class="hv-ic"></i><span><b><span class=th-long>Боевой пропуск</span><span class=th-mini>Пропуск</span></b><small>${lv?`Уровень ${lv}${mx?`<em class="hv-tr"><i style="width:${Math.min(100,lv/mx*100).toFixed(0)}%"></i></em>`:""}`:"<span class=th-long>Задания и награды</span><span class=th-mini>Награды</span>"}</small></span>${ar}</a>
+  <a class="hv-s cases" href="#skins" data-hgo="skins"><i class="hv-ic"></i><span><b>Кейсы</b><small>${freeOk?'<i class="hv-dot"></i><span class=th-long>Бесплатный кейс доступен</span><span class=th-mini>Кейс дня</span>':"<span class=th-long>Скины для серверов</span><span class=th-mini>Каталог</span>"}</small></span>${ar}</a>
+  <a class="hv-s rating" href="#stats" data-hgo="stats"><i class="hv-ic"></i><span><b><span class=th-long>Рейтинг месяца</span><span class=th-mini>Рейтинг</span></b><small>${place?`<span class=th-long>Твоё место</span><span class=th-mini>Место</span> <em>№ ${place}</em>`:"<span class=th-long>Топ-10 и призы</span><span class=th-mini>Топ-10</span>"}</small></span>${ar}</a>`}
 // кейсы на главной: четыре самых эффектных по обложке (разные цвета), клик открывает страницу кейса
 const HM_CS=["cblackpearl","cfade","croyal","ctigertooth"];
 function hmCsDraw(){const el=$("hmCs");if(!el||typeof CASES==="undefined")return;let l=HM_CS.map(k=>CASES.findIndex(c=>c.k===k)).filter(i=>i>=0).map(i=>[CASES[i],i]);if(l.length<4)l=CASES.map((c,i)=>[c,i]).filter(([c])=>c.sec!=="chance").slice(0,4);
@@ -10036,6 +10050,7 @@ function drawCases(){cxHero();
     return`<article class="cx-card${c.k==="king"||c.k==="croyal"?" gold":""}" style="--c:${c.c}"><button class="cx-open" data-cprev="${i}" aria-label="${esc(c.n)}${c.d?": "+esc(c.d):""}">${fn?`<span class="cx-badge">×${fn}</span>`:""}<img class="cx-pic v5" src="img/case/card/${c.k}.webp?v=1" alt="" loading="lazy" decoding="async" width="548" height="338"><h3>${c.n}</h3>
     <span class="cx-price${free||fn?" free":""}">${fn?"Из пропуска":free?(used?`через <b class="csLeft">${csLeft()}</b>`:"Бесплатно"):`${fmt(c.p)}${TKI}`}</span></button><button class="cx-fav" data-fav="${c.k}" aria-pressed="${fav}" aria-label="${fav?"Убрать из избранного":"В избранное"}">${CXI.star}</button></article>`}).join("")||
     `<div class="cx-empty">${cxF==="fav"&&!CXFAV.size?"Тут пока пусто. Нажми на звёздочку у кейса, чтобы добавить его в избранное.":"Ничего не нашлось."}<button class="cx-ghost" id="cxReset">Показать все кейсы</button></div>`;
+  try{window.TasherShelf?.draw(CASES)}catch(_){}
   const r=$("cxReset");if(r)r.onclick=()=>{cxF="all";$("cxQ").value="";drawCases()}}
 $("cxF").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;cxF=b.dataset.f;drawCases()});
 $("cxQ").addEventListener("input",drawCases);$("cxSort").addEventListener("change",drawCases);
@@ -10135,7 +10150,7 @@ function czTopHTML(c,free,used){
     <div class="cx-acts"><button class="cx-btn" id="czGo" ${used?"disabled":""}>${used?`Следующий через <span class="csLeft">${csLeft()}</span>`:free?"Открыть бесплатно":`Открыть ×${czN} за ${fmt(c.p*czN)}${TKI}`}</button>${freeN(c)?`<button class="cx-btn grant" id="czPs" type="button">Из пропуска ×${Math.min(czN,freeN(c))}</button>`:""}<button class="cx-fast" id="czFastB" type="button" role="switch" aria-checked="${czFast}" title="Быстрое открытие: прокрутка за 1,5 секунды"><i></i>Быстро</button></div>
     <span class="cx-funds">${logged?`Баланс <b>${fmt(ME.tk)}${TKI}</b>${freeN(c)?` · из пропуска <b>${freeN(c)}</b>`:""}`:"Войди через Steam, чтобы открывать кейсы"}</span></div></div>`}
 function czRenderTop(){const c=CASES[CZ],free=!c.p,used=free&&csDay===mskDay();$("czTop").innerHTML=czTopHTML(c,free,used);czBind()}
-function czBind(){{const f=$("czFastB");if(f)f.onclick=()=>{czFast=!czFast;try{localStorage.setItem("czFast",czFast?"1":"0")}catch(e){}f.setAttribute("aria-checked",czFast)};const k=$("czSkip");if(k)k.onclick=czSkip}const x=$("czX");if(x)x.onclick=e=>{const b=e.target.closest("[data-n]");if(!b)return;czN=+b.dataset.n;czRenderTop()};
+function czBind(){try{window.TasherCaseMotion?.bind($("czTop"),CASES[CZ],czState,czFast)}catch(_){}{const f=$("czFastB");if(f)f.onclick=()=>{czFast=!czFast;try{localStorage.setItem("czFast",czFast?"1":"0")}catch(e){}f.setAttribute("aria-checked",czFast)};const k=$("czSkip");if(k)k.onclick=czSkip}const x=$("czX");if(x)x.onclick=e=>{const b=e.target.closest("[data-n]");if(!b)return;czN=+b.dataset.n;czRenderTop()};
   const g=$("czGo");if(g)g.onclick=()=>czOpen(false);const gp=$("czPs");if(gp)gp.onclick=()=>czOpen(true);const a=$("czSell");if(a)a.onclick=()=>{const l=csCur.wins.filter(w=>INV.some(x=>x.id===w.id)),n=l.length,sum=dust(l);czState="idle";czRenderTop();drawInv();toast(`Продано сайту ${n} ${plural(n,"предмет","предмета","предметов")}: +${fmt(sum)} ${tcw(sum)}`)};
   const t=$("czTake");if(t)t.onclick=()=>{czState="idle";czRenderTop()};
   const ag=$("czAgain");if(ag)ag.onclick=()=>{czN=csCur.wins.length;czState="idle";czRenderTop();czOpen(false)}}
