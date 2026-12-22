@@ -1503,7 +1503,10 @@ function notFound(req, res) {
 }
 function serveStatic(req, res, url) {
   let p; try { p = decodeURIComponent(url.pathname); } catch (e) { return send(res, 400, "bad path"); }
-  if (DENY.test(p) || p.includes("\0")) return send(res, 404, "Not found");
+  if (p.includes("\0")) return send(res, 404, "Not found");
+  if (DENY.test(p)) return send(res, 404, "Not found");
+  p = path.posix.normalize("/" + p); // лишние «/» и «/./» убираем до проверки закрытых папок
+  if (DENY.test(p)) return send(res, 404, "Not found");
   if (p.endsWith("/")) p += "index.html";
   if (p === "/index.html") return serveIndex(req, res);
   const file = path.join(CFG.staticDir, p);

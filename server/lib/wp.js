@@ -125,12 +125,17 @@ function sqlFor(steamid, rows) {
 // onDone(steamid) вызывается после успешной записи — сайт просит игровой сервер сразу применить скины
 function makeSync({ cnf, bin = "mysql", db = "weaponpaints", log = console, onDone = null }) {
   const pending = new Map(), running = new Set();
+  // что уже записано: если надетое не изменилось (продал или поставил ненадетый скин), в игру не пишем — плагин при каждом
+  // обновлении забирает и заново выдаёт всё оружие, и посреди раунда игрок мог остаться без него
+  const last = new Map();
   function run(steamid, getLoadout) {
     running.add(steamid); pending.delete(steamid);
     let sql; try { sql = sqlFor(steamid, rowsFor(getLoadout())); } catch (e) { running.delete(steamid); log.error("[wp]", e.message); return; }
+    if (last.get(steamid) === sql) { running.delete(steamid); if (pending.has(steamid)) run(steamid, pending.get(steamid)); return; }
     const p = execFile(bin, [`--defaults-extra-file=${cnf}`, db], { timeout: 15000 }, (err, out, errOut) => {
-      if (err) log.error("[wp] запись в базу скинов не прошла:", String(errOut || err.message).trim().slice(0, 300));
-      else if (onDone) { try { onDone(steamid); } catch (e) {} }
+      if (err) { last.delete(steamid); log.error("[wp] запись в базу скинов не прошла:", String(errOut || err.message).trim().slice(0, 300)); }
+      else { if (last.size > 5000) last.clear(); last.set(steamid, sql); }
+      if (!err && onDone) { try { onDone(steamid); } catch (e) {} }
       running.delete(steamid);
       if (pending.has(steamid)) run(steamid, pending.get(steamid));
     });
