@@ -25,6 +25,7 @@ body:has(#page>#publicAir) header .cash{background:none;box-shadow:none;border:n
 #publicAir .pa-stage{isolation:isolate;position:relative;display:flex;align-items:center;min-height:clamp(410px,36.6cqw,540px);--glow:#ffac51}
 #publicAir [data-scene=dust2]{--glow:#7bb4fc}
 #publicAir [data-scene=inferno]{--glow:#fa6730}
+#publicAir [data-scene=dust2d]{--glow:#ffb765}#publicAir [data-scene=nuke]{--glow:#7fd0ff}#publicAir [data-scene=ancient]{--glow:#6fd07a}#publicAir [data-scene=anubis]{--glow:#ffc55a}#publicAir [data-scene=vertigo]{--glow:#8fc4ff}#publicAir [data-scene=overpass]{--glow:#8ed47a}#publicAir [data-scene=train]{--glow:#ffa869}
 #publicAir .pa-picture{position:absolute;inset:-2% -2% 1% 36%;z-index:-1;touch-action:pan-y;user-select:none}
 #publicAir .pa-haze,#publicAir .pa-sky,#publicAir .pa-ring,#publicAir .pa-pop,#publicAir .pa-model{position:absolute;pointer-events:none}
 #publicAir .pa-haze{inset:-22% -13% -19% -30%;background:radial-gradient(ellipse 48% 48% at 54% 49%,color-mix(in srgb,var(--glow) 25%,transparent),transparent),radial-gradient(ellipse 40% 44% at 70% 54%,color-mix(in srgb,var(--glow) 12%,transparent),transparent);mask-image:linear-gradient(90deg,transparent,#000 19% 81%,transparent);animation:paFade .62s both}

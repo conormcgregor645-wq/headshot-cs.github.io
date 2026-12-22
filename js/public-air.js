@@ -166,7 +166,7 @@ function view(c,key){
  shader(gl.FRAGMENT_SHADER,'precision mediump float;varying vec3 v; varying vec3 point;uniform mediump float shadow;void main(){if(shadow>.5){if(length(point.xz/vec2(5.42,4.03))>=1.)discard;gl_FragColor=vec4(.12,.065,.12,.36);}else gl_FragColor=vec4(v,1.);}')
  gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error('WebGL link')
  gl.useProgram(p);gl.enable(gl.DEPTH_TEST)
- const data=mesh(key),buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW)
+ const data=root.tasherIslandX?.(key)||mesh(key),buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW)
  for(let [name,n] of [['pt',0],['col',12]]){
   const a=gl.getAttribLocation(p,name);gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,3,gl.FLOAT,false,24,n)
  }
@@ -183,11 +183,13 @@ function view(c,key){
  function resize(){const d=Math.min(2,devicePixelRatio);c.width=c.clientWidth*d;c.height=c.clientHeight*d;draw()}
  const ro=new ResizeObserver(resize);ro.observe(c);resize()
  const turn=(x,y)=>{yaw+=x;pitch=Math.max(.13,Math.min(1.28,pitch+y));draw()}
- c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]}
+ let spin=requestAnimationFrame(function go(){spin=requestAnimationFrame(go);if(!document.hidden&&c.clientWidth)turn(.0035,0)})
+ const still=()=>{cancelAnimationFrame(spin);spin=0}
+ c.onpointerdown=e=>{still();c.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]}
  c.onlostpointercapture=c.onpointercancel=c.onpointerup=()=>drag=null
  c.onpointermove=e=>{if(!drag)return;turn((e.clientX-drag[0])*5/c.clientWidth,(e.clientY-drag[1])*2/c.clientHeight);drag=[e.clientX,e.clientY]}
- c.onkeydown=e=>{const a=['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].indexOf(e.key);if(a<0)return;e.preventDefault();turn([-.2,.2,0,0][a],[0,0,.1,-.1][a])}
- return ()=>{ro.disconnect();gl.deleteBuffer(buf);gl.deleteProgram(p);gl.getExtension('WEBGL_lose_context')?.loseContext()}
+ c.onkeydown=e=>{const a=['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].indexOf(e.key);if(a<0)return;e.preventDefault();still();turn([-.2,.2,0,0][a],[0,0,.1,-.1][a])}
+ return ()=>{still();ro.disconnect();gl.deleteBuffer(buf);gl.deleteProgram(p);gl.getExtension('WEBGL_lose_context')?.loseContext()}
 }
 root.tasherIsland={mesh,view}
 })(typeof window==='undefined'?module.exports:window);
@@ -195,6 +197,11 @@ root.tasherIsland={mesh,view}
 ;(function(){
 'use strict'
 const assets={mirage:'img/public-air/mirage.webp',dust2:'img/public-air/dust2.webp',inferno:'img/public-air/inferno.webp'}
+// острова остальных карт — tools/islands (картинка + вращение из js/islands-x.js, файл грузится по кнопке)
+const more=['dust2d','nuke','ancient','anubis','vertigo','overpass','train'];for(const k of more)assets[k]='img/public-air/'+k+'.webp?v=1'
+let extra=null
+const needExtra=k=>more.includes(k)&&!window.tasherIslandX
+const loadExtra=()=>extra||(extra=new Promise((ok,no)=>{const j=document.createElement('script');j.src='js/islands-x.js?v=1';j.onload=ok;j.onerror=()=>{extra=null;j.remove();no()};document.head.append(j)}))
 const d={back:'M20 12H4m7-7-7 7 7 7',left:'m15 5-7 7 7 7',right:'m9 5 7 7-7 7',play:'M6 4v16l13-8z',copy:'M9 9h12v12H9zM15 6V3H3v12h3',fav:'m12 2 3 6.4 7 1-5 5 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5-5 7-1Z',cmd:'m4 6 6 6-6 6m9 0h7',ping:'M4 19v-2m5 2v-6m5 6V9m5 10V5',cube:'M12 2 2.5 7v10l9.5 5 9.5-5V7L12 2m0 20V12L2.5 7M12 12l9.5-5M7 5l9.5 5',people:'M15 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M3 21a8 7 0 0 1 16 0M18 5q6 4 0 7m1 3q3 2 3 6',list:'M8 6h13M8 12h13M8 18h13M3 6h.1M3 12h.1M3 18h.1',grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',t:'M22 12a10 10 0 1 0-20 0 10 10 0 1 0 20 0M12 5l2.1 4.4 4.9.7-3.5 3.4.8 5-4.3-2.4-4.3 2.4.8-5L5 10l4.9-.7z',ct:'M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM7 8l5 3 5-3m-10 4 5 3 5-3',bolt:'M13.5 2 4 14h7l-1 8 10-12h-8z',reset:'M4 10a8 8 0 1 1 1.5 7M4 4v6h6'}
 const svg=k=>`<svg aria-hidden="true" viewBox="0 0 24 24" class="pa-${k}"><path d="${d[k]}"/></svg>`
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
@@ -258,6 +265,7 @@ function mount(root,api){
   const stage=$('.pa-stage')
   stage.dataset.scene=k
   if(!art)model=false
+  if(model&&needExtra(k)){model=false;loadExtra().then(()=>{model=true;update()},()=>{})}
   const token=JSON.stringify([choice,k,model])
   if(token!==shown){
    kill();stop();stop=()=>{};shown=token
@@ -291,7 +299,7 @@ function mount(root,api){
   if(a==='hide')hide=!hide
   if(a==='only')only=!only
   if(a==='reset')hide=only=false
-  if(a==='model')model=!model
+  if(a==='model'){if(!model&&s&&needExtra(s.key)){loadExtra().then(()=>{model=true;update()},()=>api.noGL?.());return}model=!model}
   if(a==='grid'||a==='list'){layout=a;api.layoutSet?.(layout)}
   if(a.startsWith('save'))api.fav(all.find(x=>x.id===+a.slice(4)))
   if(a.startsWith('pick')){choose(all.find(x=>x.id===+a.slice(4)));if($('.pa-stage').getBoundingClientRect().top< -80)root.scrollIntoView({block:'start'});return}
@@ -342,7 +350,8 @@ window.publicAirMount=mount
   try{
    refresh=window.publicAirMount(root,{
     rows:()=>SERVERS.map((s,id)=>{
-     const key=({Dust2:'dust2',Mirage:'mirage',Inferno:'inferno'})[s.map]||'other'
+     // зимний Dust2 — в декабре и январе, потом обычный
+     const key=({Dust2:[11,0].includes(new Date().getMonth())?'dust2':'dust2d',Mirage:'mirage',Inferno:'inferno',Nuke:'nuke',Ancient:'ancient',Anubis:'anubis',Vertigo:'vertigo',Overpass:'overpass',Train:'train'})[s.map]||'other'
      return {id,key,title:s.map==='Dust2'?'Dust II':s.map,name:srvTitle(s.name),realName:s.name,online:s.on!==false,addr:s.ip,
       players:s.cur,max:s.max,score:s.score||(!s.real?{t:s.t,ct:s.ct}:null),list:s.list||[],saved:PBFAV.has(s.name),ping:s.airPing}
     }),layout:pbV,face:srvAv,
