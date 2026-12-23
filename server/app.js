@@ -67,7 +67,7 @@ const CFG = {
   // карты для смены из админки (пусто — стандартный список)
   gameMaps: (ENV.GAME_MAPS || "").split(/[,\s]+/).filter(Boolean),
   // владелец сайта и оператор персональных данных — для подвала, оферты и политики (заполняется в .env после регистрации ИП/самозанятости)
-  owner: { kind: ENV.OWNER_KIND || "", name: ENV.OWNER_NAME || "", inn: ENV.OWNER_INN || "", ogrn: ENV.OWNER_OGRN || "", email: ENV.OWNER_EMAIL || "", addr: ENV.OWNER_ADDR || "" },
+  owner: { kind: ENV.OWNER_KIND || "", name: ENV.OWNER_NAME || "", inn: ENV.OWNER_INN || "", ogrn: ENV.OWNER_OGRN || "", email: ENV.OWNER_EMAIL || "", addr: ENV.OWNER_ADDR || "", phone: ENV.OWNER_PHONE || "" },
 };
 // редакция согласия на обработку ПДн: при изменении текста согласия на сайте поменять и здесь — игроков попросят согласиться заново
 const PD_VER = "2026-11-27";
@@ -120,13 +120,17 @@ const fail = (res, code, msg, extra) => send(res, code, { error: msg, ...extra }
 class HttpError extends Error { constructor(code, msg) { super(msg); this.code = code; } }
 const bad = (msg, code = 400) => { throw new HttpError(code, msg); };
 
-function readBody(req, limit = 32 * 1024) {
+function readRaw(req, limit) {
   return new Promise((ok, no) => {
     let n = 0; const ch = [];
     req.on("data", c => { n += c.length; if (n > limit) { no(new HttpError(413, "Слишком большой запрос")); req.destroy(); } else ch.push(c); });
-    req.on("end", () => { if (!n) return ok({}); try { ok(JSON.parse(Buffer.concat(ch).toString("utf8"))); } catch (e) { no(new HttpError(400, "Неверный JSON")); } });
+    req.on("end", () => ok(Buffer.concat(ch).toString("utf8")));
     req.on("error", no);
   });
+}
+async function readBody(req, limit = 32 * 1024) {
+  const t = await readRaw(req, limit); if (!t) return {};
+  try { return JSON.parse(t); } catch (e) { throw new HttpError(400, "Неверный JSON"); }
 }
 function cookies(req) {
   // чужие cookie с битой кодировкой не должны ронять запрос
@@ -1130,20 +1134,18 @@ post("/api/admin/cosimg", ctx => {
   return { list: db.prepare("SELECT c.sid, c.cat, c.at, u.name FROM cos_img c LEFT JOIN users u ON u.steamid=c.sid WHERE c.status='wait' ORDER BY c.at").all() };
 });
 function userPurchases(uid) {
-  return db.prepare("SELECT delta, meta, created_at FROM ledger WHERE user_id=? AND kind='shop' ORDER BY id DESC LIMIT 50").all(uid)
+  return db.prepare("SELECT delta, meta, created_at FROM ledger WHERE user_id=? AND kind IN('shop','topup') AND cur='rub' ORDER BY id DESC LIMIT 50").all(uid)
     .map(r => { let m = {}; try { m = JSON.parse(r.meta || "{}"); } catch (e) {} return { t: r.created_at, what: String(m.what || "Покупка"), p: -r.delta }; });
 }
-post("/api/shop/tier", ctx => {
-  const u = needUser(ctx); rateLimit("shop:" + u.id, 10, 60e3);
-  const tier = Object.hasOwn(TIER_P, ctx.body.tier) ? ctx.body.tier : bad("Неизвестный статус");
-  const days = Number(ctx.body.days); if (!Object.hasOwn(PERIODS, days)) bad("Срок: 30, 90, 180 или 365 дней");
-  let sid = u.steamid, gname = "";
-  if (ctx.body.gift != null && String(ctx.body.gift).trim()) {
-    const r = CTL.resolve(ctx.body.gift); if (r.error) bad(r.error);
-    if (r.sid === u.steamid) bad("Это твой SteamID — выбери «Себе»");
-    sid = r.sid; gname = r.name || "Игрок";
-  }
-  const price = tierPrice(tier, days);
+// кому покупка: себе или другу (SteamID, ссылка или ник)
+function giftTo(u, gift) {
+  if (gift == null || !String(gift).trim()) return { sid: u.steamid, gname: "" };
+  const r = CTL.resolve(gift); if (r.error) bad(r.error);
+  if (r.sid === u.steamid) bad("Это твой SteamID — выбери «Себе»");
+  return { sid: r.sid, gname: r.name || "Игрок" };
+}
+// покупка привилегии с баланса; price — цена, зафиксированная при оплате картой
+function buyTier(u, { tier, days, sid, gname, price = tierPrice(tier, days) }) {
   const what = `Статус ${tier} на ${days} дней` + (gname ? ` в подарок ${gname}` : "");
   const out = tx(db, () => {
     const balance = addMoney(u.id, "rub", -price, "shop", "tier:" + tier, { what, tier, days, sid });
@@ -1152,6 +1154,50 @@ post("/api/shop/tier", ctx => {
   });
   console.log(`[shop] ${u.name}(${u.id}) ${what} за ${price} ₽`);
   vipSync();
+  return { ...out, price, what };
+}
+
+// ---------- оплата картой и СБП (Robokassa, lib/pay.js) ----------
+const PAY = require("./lib/pay").makePay({ db, tx: fn => tx(db, fn), env: ENV, addMoney,
+  fulfil: (uid, b) => buyTier(db.prepare("SELECT * FROM users WHERE id=?").get(uid), b) });
+if (require.main === module && PAY.ready) setInterval(() => PAY.sweep().catch(e => console.error("[pay]", e.message)), 60e3).unref();
+post("/api/pay/create", ctx => {
+  const u = needUser(ctx); rateLimit("pay:" + u.id, 10, 10 * 60e3);
+  if (!PAY.can(u)) bad("Оплата картой пока не подключена", 503);
+  if (ctx.body.agree !== true) bad("Нужно принять оферту");
+  const email = String(ctx.body.email || "").trim(); if (email.length > 100 || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) bad("Проверь почту — на неё придёт чек");
+  if (ctx.body.tier != null) { // сразу привилегия: платёж на её полную цену
+    const tier = Object.hasOwn(TIER_P, ctx.body.tier) ? ctx.body.tier : bad("Неизвестный статус");
+    const days = Number(ctx.body.days); if (!Object.hasOwn(PERIODS, days)) bad("Срок: 30, 90, 180 или 365 дней");
+    const { sid, gname } = giftTo(u, ctx.body.gift), price = tierPrice(tier, days);
+    return PAY.create(u, price, `Привилегия ${tier} на ${days} дней`, { tier, days, sid, gname, price }, email);
+  }
+  const sum = Number(ctx.body.sum); if (!Number.isInteger(sum) || sum < PAY.MIN || sum > PAY.MAX) bad(`Сумма от ${PAY.MIN} до ${PAY.MAX.toLocaleString("ru-RU")} ₽`);
+  return PAY.create(u, sum, "Пополнение баланса на сайте TASHER", null, email);
+});
+get("/api/pay/order", ctx => {
+  const u = needUser(ctx); rateLimit("payo:" + u.id, 60, 60e3);
+  const o = PAY.order(+ctx.query.get("id") || 0, u.id) || bad("Заказ не найден", 404);
+  return { state: o.state, sum: o.sum, what: o.what, buy: !!o.buy, done: !!o.done };
+});
+// запросы от Robokassa и возврат покупателя: здесь нет ни заголовка x-tasher, ни JSON
+async function payRoutes(req, res, url) {
+  if (url.pathname === "/pay/result") {
+    let q = Object.fromEntries(url.searchParams);
+    if (req.method === "POST") q = Object.fromEntries(new URLSearchParams(await readRaw(req, 16 * 1024)));
+    const ok = PAY.result(q);
+    return ok ? send(res, 200, ok) : send(res, 400, "bad sign");
+  }
+  const id = String(url.searchParams.get("InvId") || "").replace(/\D/g, "").slice(0, 15);
+  if (url.pathname === "/pay/ok" || url.pathname === "/pay/fail") { res.writeHead(303, { location: `/?${url.pathname === "/pay/ok" ? "pay" : "payfail"}=${id || 0}#me`, "cache-control": "no-store" }); return res.end(); }
+  return send(res, 404, "Not found");
+}
+post("/api/shop/tier", ctx => {
+  const u = needUser(ctx); rateLimit("shop:" + u.id, 10, 60e3);
+  const tier = Object.hasOwn(TIER_P, ctx.body.tier) ? ctx.body.tier : bad("Неизвестный статус");
+  const days = Number(ctx.body.days); if (!Object.hasOwn(PERIODS, days)) bad("Срок: 30, 90, 180 или 365 дней");
+  const { sid, gname } = giftTo(u, ctx.body.gift);
+  const { price, what, ...out } = buyTier(u, { tier, days, sid, gname });
   return { ...out, price, what, statuses: CTL.statuses(), tiers: CTL.tiersOf(u.steamid), purchases: userPurchases(u.id) };
 });
 // переключить включённую привилегию на другую свою (у прежней время встаёт на паузу); выключить все нельзя
@@ -1616,6 +1662,7 @@ function serveIndex(req, res) {
   const u = sessionUser(req);
   const data = u ? { user: pubUser(u), tiers: CTL.tiersOf(u.steamid), items: userItems(u.id), loadout: userLoadout(u.id), cos: userCos(u), purchases: userPurchases(u.id), freeCases: freeCases(u.id), wheel: WHEEL.state(u), earn: EARN.today(u.steamid), quests: QUESTS.state(u.steamid), achPaid: (ACH.check(u.steamid), ACH.paid(u.steamid)), achProg: ACH.progress(u.steamid), pass: PASS.state(u.steamid), farm: FARM.state(u.steamid) } : { user: null, quests: QUESTS.state(null), pass: PASS.state(null), farm: FARM.state(null) };
   // джекпот без отметки времени сервера — иначе страница никогда не отдавалась бы из кэша (время сверит первый опрос)
+  data.pay = { on: PAY.can(u) || (PAY.ready && !PAY.test && !u), test: PAY.test, min: PAY.MIN, max: PAY.MAX };
   data.owner = CFG.owner; data.pdVer = PD_VER; if (u) data.pdOk = hasConsent(u.steamid);
   data.clans = clansOut(u); { const ev = EVENTS.state(); delete ev.now; data.events = ev; } { const v = JP.view(u); delete v.now; data.jackpot = v; }
   if (GS) data.servers = GS; else if (CFG.gameServers.length) data.servers = []; // опрос ещё не прошёл — страница сама запросит список
@@ -1643,6 +1690,7 @@ const server = http.createServer(async (req, res) => {
   if (url.pathname === "/" || url.pathname.startsWith("/api/")) siteSeen(req);
   try {
     if (url.pathname.startsWith("/auth/")) { if (await authRoutes(req, res, url)) return; return send(res, 404, "Not found"); }
+    if (url.pathname.startsWith("/pay/")) return await payRoutes(req, res, url);
     if (url.pathname === "/api/clans/img" && req.method === "GET") return clanImg(req, res, url);
     if (url.pathname === "/api/cos/img" && req.method === "GET") return cosImgServe(req, res, url);
     if (url.pathname.startsWith("/api/av/") && (req.method === "GET" || req.method === "HEAD")) return avServe(req, res, url);

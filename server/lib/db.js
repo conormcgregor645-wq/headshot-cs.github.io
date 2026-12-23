@@ -279,7 +279,11 @@ function open(file) {
     // 33: перерыв между сборками (до какого времени нельзя начать новую)
     `CREATE TABLE ctor_cd(user_id INTEGER PRIMARY KEY, until INTEGER NOT NULL);`,
     // 34: на сборку 3 часа с первой прокрутки — уже начатым сборкам часы пускаем с момента обновления
-    `UPDATE ctor SET t = CAST(strftime('%s','now') AS INTEGER) * 1000;`
+    `UPDATE ctor SET t = CAST(strftime('%s','now') AS INTEGER) * 1000;`,
+    // 35: оплата картой и СБП — заказы (sum в рублях; buy — что купить сразу после оплаты; done — покупка выполнена)
+    `CREATE TABLE pay_orders(id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL REFERENCES users(id), sum INTEGER NOT NULL CHECK(sum>0), what TEXT NOT NULL, buy TEXT,
+       test INTEGER NOT NULL DEFAULT 0, state TEXT NOT NULL DEFAULT 'new', done INTEGER NOT NULL DEFAULT 0, via TEXT, tries INTEGER NOT NULL DEFAULT 0, next_check INTEGER NOT NULL DEFAULT 0, created_at INTEGER NOT NULL, paid_at INTEGER);
+     CREATE INDEX pay_orders_state ON pay_orders(state, next_check);`
   ];
   for (let v = ver; v < MIG.length; v++) {
     db.exec("BEGIN");
