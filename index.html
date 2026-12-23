@@ -8056,6 +8056,12 @@ html:has(#tfDialog[open]){overflow:hidden}
 @media (max-width:520px){.ck-bar{flex-direction:row;align-items:center;gap:12px;padding:10px 10px 10px 14px;bottom:10px}.ck-bar p{font-size:12px;line-height:1.4}.ck-bar button{width:auto;min-height:44px;padding:10px 16px}}
 .toast{width:max-content;max-width:min(460px,calc(100vw - 32px));border-radius:18px;text-align:center;text-wrap:balance}
 .me-chip.guest .av svg{fill:none;stroke:currentColor;stroke-width:2}.me-chip.guest .nm{font-weight:800;text-align:left}
+/* пополнение баланса */
+.top-q{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 14px}
+.top-q button{min-height:46px;border-radius:12px;border:1px solid rgba(181,232,83,.22);background:rgba(181,232,83,.06);color:var(--fg);font:800 14px/1 inherit;font-family:inherit;cursor:pointer;transition:background .16s,border-color .16s,transform .1s}
+.top-q button:active{transform:scale(.97)}.top-q button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.top-why{margin:0 0 14px;color:var(--fg);font-weight:600}.top-note{margin:12px 0 0;font-size:12px;color:var(--muted);text-align:center}
+@media (max-width:430px){.top-q{grid-template-columns:repeat(2,1fr)}}
 </style>
 <!-- TASHER / Home 3D • 0a1c809b1711 -->
 <link rel="stylesheet" href="assets/home8.css?v=0a1c809b1711">
@@ -8447,7 +8453,7 @@ html:has(#tfDialog[open]){overflow:hidden}
     <div class="view" id="v-offer" hidden>
       <article class="legal">
         <h1>Публичная оферта</h1>
-        <p class="lmeta">Редакция от 27 ноября 2026 г.</p>
+        <p class="lmeta">Редакция от 23 декабря 2026 г.</p>
         <h2>1. Общие положения</h2>
         <p>1.1. <span data-own="who" data-cap></span> (далее — Исполнитель) предлагает любому дееспособному лицу (далее — Пользователь) заключить договор на условиях настоящей оферты. Несовершеннолетние в возрасте от 14 до 18 лет совершают покупки с согласия родителей или иных законных представителей.</p>
         <p>1.2. Акцептом оферты считается оплата любой услуги на сайте tashercs.ru (далее — Сайт). С момента оплаты договор считается заключённым.</p>
@@ -8459,12 +8465,13 @@ html:has(#tfDialog[open]){overflow:hidden}
         <p>2.3. Привилегия привязывается к Steam-аккаунту Пользователя, с которого выполнен вход на Сайт.</p>
         <p>2.4. На Сайте также можно приобрести оформление профиля (раздел «Стиль» в Магазине) и улучшения клана. Это внутриигровое оформление: оно действует только на Сайте и серверах проекта, его состав и стоимость указаны на Сайте.</p>
         <h2>3. Стоимость и порядок оплаты</h2>
-        <p>3.1. Стоимость Привилегий указана на Сайте в рублях. НДС не облагается в связи с применением упрощённой системы налогообложения [уточнить].</p>
-        <p>3.2. Оплата производится через платёжный сервис [название]. Чек направляется на указанный Пользователем адрес электронной почты.</p>
+        <p>3.1. Стоимость Привилегий указана на Сайте в рублях. НДС не облагается: Исполнитель применяет специальный налоговый режим «Налог на профессиональный доход».</p>
+        <p>3.2. Оплата производится банковской картой или через СБП с помощью платёжного сервиса Robokassa (ООО «РОБОКАССА»). Пользователь может оплатить Привилегию напрямую или пополнить баланс Сайта и расплачиваться с него. Чек направляется на указанный Пользователем адрес электронной почты.</p>
         <p>3.3. Привилегия активируется автоматически в течение 5 минут после оплаты. Если этого не произошло, Пользователь обращается в поддержку.</p>
         <h2>4. Срок действия и возврат</h2>
         <p>4.1. Привилегия действует указанное при покупке количество календарных дней. Повторная покупка продлевает срок.</p>
-        <p>4.2. Возврат денежных средств за неиспользованный период возможен по заявлению Пользователя в течение 14 дней с момента оплаты, если Привилегия не использовалась [уточнить у юриста].</p>
+        <p>4.2. Пользователь вправе отказаться от Привилегии в любое время. Исполнитель возвращает её стоимость пропорционально неиспользованным дням, за вычетом фактически понесённых расходов на исполнение заказа. Неизрасходованный остаток баланса, внесённый деньгами, возвращается по заявлению. Призовые рубли возврату не подлежат.</p>
+        <p>4.2.1. Заявление на возврат подаётся в разделе «Поддержка» или на электронную почту Исполнителя. Деньги возвращаются тем же способом, которым была произведена оплата, в течение 10 дней со дня получения заявления.</p>
         <p>4.3. При блокировке аккаунта за нарушение правил серверов срок Привилегии не приостанавливается, средства не возвращаются.</p>
         <h2>5. Права и обязанности сторон</h2>
         <p>5.1. Пользователь обязуется соблюдать правила серверов, размещённые на странице «Правила».</p>
@@ -8472,7 +8479,7 @@ html:has(#tfDialog[open]){overflow:hidden}
         <h2>6. Ежемесячные призы</h2>
         <p>6.1. По итогам каждого календарного месяца игрок, занявший 1 место в рейтинге, получает Привилегию «KING» на 30 дней, игроки на 2–3 местах — Привилегию «TITAN» на 30 дней, игроки на 4–10 местах — 500 рублей на баланс сайта (баланс расходуется только на покупки на сайте и не выводится). Все игроки из первой десятки получают памятную медаль в профиль.</p>
         <p>6.2. Перед выдачей призов победители проверяются на нарушение правил. Нарушители исключаются из рейтинга, приз переходит следующему игроку.</p>
-        <p>6.3. Баланс Сайта можно использовать только для оплаты услуг на Сайте. Вывод и обмен на деньги невозможен.</p>
+        <p>6.3. Баланс Сайта можно использовать только для оплаты услуг на Сайте. Вывод баланса невозможен, кроме возврата внесённых Пользователем денег по п. 4.2.</p>
         <p>6.4. TasherCoins (Тащер Коины) — внутренняя игровая валюта проекта. TasherCoins начисляются за игру на серверах, за достижения и в разделе «Фортуна». TasherCoins нельзя купить за деньги. TasherCoins не являются денежными средствами, не возвращаются и не обмениваются на рубли.</p>
         <p>6.5. Скины из раздела «Кейсы» — внутриигровое оформление, которое работает только на серверах проекта. Скины не являются предметами Steam, их нельзя вывести за пределы проекта, продать или обменять на деньги. Скин можно продать Сайту за TasherCoins или использовать в разделах «Апгрейд» и «Джекпот». Содержимое кейса, результат апгрейда и победитель джекпота определяются случайно с шансами, указанными на Сайте.</p>
         <p>6.6. Призы раздела «Фортуна» и клановые призы выдаются бесплатно. Исполнитель вправе менять их состав и шансы, публикуя актуальные условия на Сайте.</p>
@@ -8696,6 +8703,20 @@ html:has(#tfDialog[open]){overflow:hidden}
     <div class="skm-top"><div><h2 id="ctmT">Забрать сборку</h2><small id="ctmSub"></small></div><button class="x" id="ctmClose" aria-label="Закрыть">✕</button></div>
     <div id="ctmBody"></div>
   </div>
+</div>
+
+<div class="modal" id="topModal" hidden>
+  <form class="sheet buy-sheet" id="topForm" role="dialog" aria-modal="true" aria-labelledby="topT">
+    <h2 id="topT">Пополнить баланс</h2>
+    <p class="top-why" id="topWhy" hidden></p>
+    <div class="top-q" id="topQ" role="group" aria-label="Сумма"></div>
+    <label class="fld">Сумма, ₽<input id="topSum" type="number" inputmode="numeric" step="1" required></label>
+    <label class="fld">Почта для чека<input id="topMail" type="email" required maxlength="100" placeholder="you@mail.ru" autocomplete="email"></label>
+    <label class="chk"><input type="checkbox" id="topAgree" required> Принимаю <a href="#offer" style="color:var(--accent)">оферту</a></label>
+    <p class="fmsg" id="topMsg"></p>
+    <div class="row"><button type="button" id="topClose">Отмена</button><button class="primary" type="submit" id="topPay">Оплатить</button></div>
+    <p class="top-note">Картой или СБП, оплату принимает Robokassa. Данные карты к нам не попадают.</p>
+  </form>
 </div>
 
 <div class="modal" id="buyModal" hidden>
@@ -9441,12 +9462,12 @@ function pfPanel(p,own,tab){
     const left=Math.max(0,Math.round((st.u-today)/864e5)),tot=Math.max(left,Math.round((st.u-st.f)/864e5))||30;
     return`<h2>Услуги</h2><div class="pf-srv" style="--tc:${TCOL(st.t)}"><div><b>${st.t}</b><small>Привилегия на серверах Public</small></div><div class="pf-srv-r"><span>до ${dstr(st.u)}</span><div class="bar"><span style="width:${left/tot*100}%"></span></div><small>осталось ${left} ${plural(left,"день","дня","дней")}</small></div>${own?`<a class="steam" href="#shop">Продлить</a>`:""}</div>`}
   if(tab==="pay")return`<div class="pf-bal"><div><small>Баланс</small><b>${fmt(ME.balance)} ₽</b><button class="steam" id="pfTop">Пополнить</button></div><div><small>TasherCoins</small><b class="tkc">${fmt(ME.tk)}${TKI}</b><span>${SRV&&SRV_EARN?`Сегодня за игру: ${fmt(Math.round(SRV_EARN.base*SRV_EARN.mult))} ${tcw(Math.round(SRV_EARN.base*SRV_EARN.mult))}${SRV_EARN.mult>1?` (×${SRV_EARN.mult} за статус)`:""}${SRV_EARN.pending?` · ещё ${fmt(SRV_EARN.pending)} ${tcw(SRV_EARN.pending)} в пути`:""}`:"Только зарабатываются в игре, купить нельзя"}</span></div></div>
-    <h2 class="pf-h2">История пополнений и покупок</h2>${PURCHASES.length?`<div class="pf-rows pf-hist">${PURCHASES.map(([d,t,s])=>`<div><span><small>${dts(d)}</small>${esc(t)}</span><b class="${s?"":"gift"}">${s?"−"+fmt(s)+" ₽":"Приз"}</b></div>`).join("")}</div>`:`<div class="pf-empty">Пополнений и покупок пока не было</div>`}`;
+    <h2 class="pf-h2">История пополнений и покупок</h2>${PURCHASES.length?`<div class="pf-rows pf-hist">${PURCHASES.map(([d,t,s])=>`<div><span><small>${dts(d)}</small>${esc(t)}</span><b class="${s>0?"":"gift"}">${s>0?"−"+fmt(s)+" ₽":s<0?"+"+fmt(-s)+" ₽":"Приз"}</b></div>`).join("")}</div>`:`<div class="pf-empty">Пополнений и покупок пока не было</div>`}`;
   if(tab==="set")return`<h2>Настройки</h2><div id="setSlot"></div>`;
   if(tab==="mine")return pfMine();
   return""}
 function rescueSet(){const g=document.querySelector(".set-grid"),h=$("setHome");if(g&&h&&g.parentElement!==h)h.appendChild(g)}
-function pfAfter(){const t=$("pfTop");if(t)t.onclick=()=>{toast("Оплата картой ещё не подключена. Напиши в поддержку, баланс пополнят вручную",5200);go("support")};const sl=$("setSlot");if(sl){sl.appendChild(document.querySelector(".set-grid"));drawSettings()}}
+function pfAfter(){const t=$("pfTop");if(t)t.onclick=()=>{if(payOn()){topOpen(0);return}toast("Оплата картой ещё не подключена. Напиши в поддержку, баланс пополнят вручную",5200);go("support")};const sl=$("setSlot");if(sl){sl.appendChild(document.querySelector(".set-grid"));drawSettings()}}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-pft]");if(!b)return;const box=b.closest("#meBody,#plBody");if(!box)return;const own=box.id==="meBody",p=own?ME:P(PFN);if(!p)return;PF={p,own};const k=b.dataset.pft;if(own)pfTab=k;else pfTabO=k;
   rescueSet();box.querySelectorAll("[data-pft]").forEach(x=>x.setAttribute("aria-selected",x===b));box.querySelector(".pf-panel").innerHTML=pfPanel(p,own,k);if(own)pfBigSet();pfAfter()});
 function drawPlayer(){rescueSet();const p=P(PFN);if(!p)return;PF={p,own:false};
@@ -9888,8 +9909,28 @@ $("tsZoom").onclick=()=>{tsZoom=!tsZoom;tsEditorState(true);tsPosition()};
 $("tsEye").onclick=()=>{tsClean=!tsClean;tsEditorState(!!$("stkPrev").querySelector(".ts-pins"))};
 // гость нажал то, что требует аккаунта: сразу окно входа, а не только подсказка
 function needLogin(){if(logged)return true;const d=$("tpModal");if(d&&d.open)d.close();if(SRV&&window.pdLogin)pdLogin();else toast("Сначала войди через Steam");return false}
-// рублей не хватает: честно говорим, что картой пока нельзя
-function noRub(n){toast(`Не хватает ${fmt(n)} ₽. Оплата картой ещё не подключена, пополнить баланс можно через поддержку`,5200)}
+// ---------- оплата картой и СБП (Robokassa) ----------
+const payOn=()=>!!(SRV&&SRV.pay&&SRV.pay.on);
+// сервер создаёт подписанный заказ, браузер отправляет его формой на страницу оплаты
+async function payGo(body,mail){const r=await api("/api/pay/create",{...body,email:mail,agree:true});if(SET.mail!==mail){SET.mail=mail;saveSet()}
+  const f=document.createElement("form");f.method="POST";f.action=r.url;f.hidden=true;for(const [k,v] of Object.entries(r.fields)){const i=document.createElement("input");i.type="hidden";i.name=k;i.value=v;f.appendChild(i)}document.body.appendChild(f);f.submit()}
+// need — сколько не хватает на покупку (0 — просто пополнение)
+function topOpen(need){if(!needLogin())return;const P=SRV.pay,n=Math.max(P.min,need||0),q=[...new Set([need?n:100,300,500,1000].filter(x=>x>=(need||0)))].slice(0,4);
+  $("topForm").reset();$("topMsg").textContent=P.test?"Тестовый режим: деньги не списываются, оплату видит только администрация":"";
+  $("topWhy").hidden=!need;$("topWhy").textContent=need?`Не хватает ${fmt(need)} ₽. Пополни баланс и вернись к покупке.`:"";
+  $("topQ").innerHTML=q.map(x=>`<button type="button" data-v="${x}">${fmt(x)} ₽</button>`).join("");
+  const i=$("topSum");i.min=P.min;i.max=P.max;i.value=need?n:300;$("topMail").value=SET.mail||"";topDraw();document.querySelectorAll("dialog[open]").forEach(d=>d.close());document.body.appendChild($("topModal"));$("topModal").hidden=false;$("topSum").focus()}
+function topDraw(){const v=+$("topSum").value|0;$("topPay").textContent=v?`Оплатить ${fmt(v)} ₽`:"Оплатить";document.querySelectorAll("#topQ button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===v))}
+// вернулись со страницы оплаты: ждём, пока сервер получит подтверждение
+async function payBack(){const q=new URLSearchParams(location.search),ok=+q.get("pay"),no=q.has("payfail");if(!q.has("pay")&&!no)return;
+  history.replaceState(null,"",location.pathname+location.hash);
+  if(no){toast("Оплата не прошла, деньги не списаны. Можно попробовать ещё раз",5200);return}
+  if(!logged||!ok)return;toast("Проверяем оплату…",4000);
+  for(let i=0;i<15;i++){try{const o=await api("/api/pay/order?id="+ok);if(o.state==="paid"){await srvSync();drawChip();try{if(curView==="me")drawMe()}catch(_){}toast(o.done?`${o.what}: оплачено, уже действует`:o.buy?`Деньги пришли на баланс: ${fmt(o.sum)} ₽. Привилегию выдать не вышло, купи её с баланса`:`Баланс пополнен на ${fmt(o.sum)} ₽`,5200);return}}catch(e){if(i>2)break}
+    await new Promise(r=>setTimeout(r,i<5?2000:4000))}
+  toast("Банк ещё подтверждает платёж. Деньги придут на баланс сами, ждать на странице не нужно",6000)}
+// рублей не хватает: пока оплата не подключена, честно говорим об этом
+function noRub(n){if(payOn()){topOpen(n);return}toast(`Не хватает ${fmt(n)} ₽. Оплата картой ещё не подключена, пополнить баланс можно через поддержку`,5200)}
 function syncActive(){SKST.cols[SKST.active].sets=JSON.parse(JSON.stringify(SKST.sets));SKST.cols[SKST.active].setsT=JSON.parse(JSON.stringify(SKST.setsT||{}));skSave()}
 document.addEventListener("keydown",e=>{if(e.key==="Escape")$("tierModal").hidden=true});
 // ---------- кейсы и инвентарь ----------
@@ -11547,10 +11588,12 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-buy]");if(
   $("buySum").innerHTML=`<div><b>${order.t}</b><small>${order.s}</small></div><strong>${fmt(order.p)} ₽</strong>`;
   $("buyForm").reset();$("buyMsg").textContent="";$("giftFld").hidden=true;$("giftSid").required=false;document.querySelectorAll("#buyFor button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f==="me"));
   $("buyPay").textContent=`Оплатить ${fmt(order.p)} ₽`;buyHow="card";document.querySelectorAll("#buyHow button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.h==="card"));$("buyBalBtn").textContent=`С баланса (${fmt(ME.balance)} ₽)`;$("buyBalBtn").disabled=ME.balance<order.p;$("buyMail").closest("label").hidden=false;$("buyMail").required=true;$("buyModal").hidden=false;if(SRV){srvBuyModal();$("buyPay").focus()}else $("buyMail").focus()});
-// на сервере оплата пока только с баланса: картой — после подключения платёжной системы
-function srvBuyModal(){const card=document.querySelector('#buyHow [data-h="card"]');card.disabled=true;card.title="Оплата картой скоро появится";
+// пока оплата не подключена (SRV.pay.on=false), на сервере покупка только с баланса
+function srvBuyModal(){const card=document.querySelector('#buyHow [data-h="card"]');$("giftSid").removeAttribute("pattern");$("giftSid").placeholder="SteamID, ссылка на профиль или ник";
+  if(payOn()){card.disabled=false;card.title="";$("buyMail").value=SET.mail||"";$("buyBalBtn").disabled=ME.balance<order.p;(ME.balance>=order.p?$("buyBalBtn"):card).click();if(SRV.pay.test)$("buyMsg").textContent="Тестовый режим: деньги не списываются";return}
+  card.disabled=true;card.title="Оплата картой скоро появится";
   buyHow="bal";document.querySelectorAll("#buyHow button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.h==="bal"));$("buyBalBtn").disabled=false;
-  $("buyMail").closest("label").hidden=true;$("buyMail").required=false;$("giftSid").removeAttribute("pattern");$("giftSid").placeholder="SteamID, ссылка на профиль или ник";
+  $("buyMail").closest("label").hidden=true;$("buyMail").required=false;
   $("buyPay").textContent=`Оплатить ${fmt(order.p)} ₽`;
   $("buyMsg").textContent=ME.balance<order.p?`На балансе ${fmt(ME.balance)} ₽ — не хватает ${fmt(order.p-ME.balance)} ₽. Пополнение картой скоро появится, пока — через поддержку`:""}
 document.querySelectorAll("#buyFor button").forEach(b=>b.onclick=()=>{const g=b.dataset.f==="gift";document.querySelectorAll("#buyFor button").forEach(x=>x.setAttribute("aria-pressed",x===b));$("giftFld").hidden=!g;$("giftSid").required=g});
@@ -11560,6 +11603,7 @@ $("buyClose").onclick=()=>$("buyModal").hidden=true;
 $("buyModal").onclick=e=>{if(e.target.id==="buyModal")$("buyModal").hidden=true};
 async function srvBuyTier(){const gift=!$("giftFld").hidden,to=gift?$("giftSid").value.trim():"";
   if(gift&&!to){$("buyMsg").textContent="Впиши SteamID, ссылку на профиль или ник друга";return}
+  if(payOn()&&buyHow==="card"){const b=$("buyPay");b.disabled=true;$("buyMsg").textContent="Открываем страницу оплаты…";try{await payGo({tier:order.tier,days:order.days,gift:to||undefined},$("buyMail").value.trim())}catch(err){$("buyMsg").textContent=err.message}finally{b.disabled=false}return}
   if(ME.balance<order.p){$("buyMsg").textContent=`Не хватает ${fmt(order.p-ME.balance)} ₽ на балансе`;return}
   const btn=$("buyPay");btn.disabled=true;$("buyMsg").textContent="";
   try{const r=await api("/api/shop/tier",{tier:order.tier,days:order.days,gift:to||undefined});ME.balance=r.balance;srvVipsSet(r.statuses);srvTiersSet(r.tiers);srvPurchasesSet(r.purchases);$("buyModal").hidden=true;
@@ -11569,6 +11613,9 @@ async function srvBuyTier(){const gift=!$("giftFld").hidden,to=gift?$("giftSid")
 $("buyForm").onsubmit=e=>{e.preventDefault();if(SRV){if(order&&order.tier)srvBuyTier();return}$("buyModal").hidden=true;if(buyHow==="bal"){if(ME.balance<order.p){toast(`Не хватает ${fmt(order.p-ME.balance)} ₽`);return}const gift=!$("giftFld").hidden;ME.balance-=order.p;walletSave();
   if(order.tier&&!gift){if(ME.vip&&ME.vip.tier===order.tier)ME.vip.until=new Date(Math.max(+ME.vip.until,+today)+order.days*864e5);else ME.vip={tier:order.tier,from:new Date(today),until:daysFwd(order.days)};try{vipSync()}catch(_){}}
   PURCHASES.unshift([new Date(),order.t+" ("+order.s+")"+(gift?" · в подарок":""),order.p]);drawChip();drawMe();try{notify("pay","Покупка оплачена",`${order.t} (${order.s}) за ${fmt(order.p)} ₽ с баланса`)}catch(e){}toast(`Оплачено с баланса: ${order.t}. Осталось ${fmt(ME.balance)} ₽`)}else toast(`Демо: здесь откроется оплата ${fmt(order.p)} ₽. Платёжная система ещё не подключена`)};
+$("topQ").onclick=e=>{const b=e.target.closest("button");if(b){$("topSum").value=b.dataset.v;topDraw()}};$("topSum").oninput=topDraw;
+$("topClose").onclick=()=>$("topModal").hidden=true;$("topModal").onclick=e=>{if(e.target.id==="topModal")$("topModal").hidden=true};
+$("topForm").onsubmit=async e=>{e.preventDefault();const b=$("topPay");b.disabled=true;$("topMsg").textContent="Открываем страницу оплаты…";try{await payGo({sum:+$("topSum").value},$("topMail").value.trim())}catch(err){$("topMsg").textContent=err.message}finally{b.disabled=false}};
 drawTiers();
 
 // ---------- медали за топ-10 месяца ----------
@@ -13141,10 +13188,10 @@ document.addEventListener("pointerdown",e=>{const b=e.target.closest(".steam,.tm
 (function(){
   const O=(typeof SRV==="object"&&SRV&&SRV.owner)||{},has=!!O.name;
   const who=!has?"владелец проекта «Tasher» (сведения о нём будут опубликованы здесь после регистрации)":O.kind==="self"?`${O.name}, плательщик налога на профессиональный доход (самозанятый), ИНН ${O.inn||"—"}`:O.kind==="org"?`${O.name}, ИНН ${O.inn||"—"}, ОГРН ${O.ogrn||"—"}`:`индивидуальный предприниматель ${O.name}, ИНН ${O.inn||"—"}, ОГРНИП ${O.ogrn||"—"}`;
-  const card=has?[O.kind==="self"?`${O.name} (самозанятый)`:O.kind==="org"?O.name:`ИП ${O.name}`,`ИНН ${O.inn||"—"}`+(O.ogrn?`, ${O.kind==="org"?"ОГРН":"ОГРНИП"} ${O.ogrn}`:""),O.addr?`Адрес: ${O.addr}`:"",O.email?`Электронная почта: <a href="mailto:${esc(O.email)}">${esc(O.email)}</a>`:""].filter(Boolean).map(x=>x.startsWith("Электронная")?x:esc(x)).join("<br>"):"Сведения о владельце будут опубликованы здесь после регистрации. До этого обращения принимаются в разделе «Поддержка».";
+  const card=has?[O.kind==="self"?`${O.name} (самозанятый)`:O.kind==="org"?O.name:`ИП ${O.name}`,`ИНН ${O.inn||"—"}`+(O.ogrn?`, ${O.kind==="org"?"ОГРН":"ОГРНИП"} ${O.ogrn}`:""),O.addr?`Адрес: ${O.addr}`:"",O.phone?`Телефон: ${O.phone}`:"",O.email?`Электронная почта: <a href="mailto:${esc(O.email)}">${esc(O.email)}</a>`:""].filter(Boolean).map(x=>x.startsWith("Электронная")?x:esc(x)).join("<br>"):"Сведения о владельце будут опубликованы здесь после регистрации. До этого обращения принимаются в разделе «Поддержка».";
   document.querySelectorAll('[data-own="who"]').forEach(e=>e.textContent=e.hasAttribute("data-cap")?who[0].toUpperCase()+who.slice(1):who);
   document.querySelectorAll('[data-own="card"]').forEach(e=>e.innerHTML=card);
-  document.querySelectorAll('[data-own="line"]').forEach(e=>{if(has){e.textContent=(O.kind==="self"?`${O.name} (самозанятый)`:O.kind==="org"?O.name:`ИП ${O.name}`)+` · ИНН ${O.inn||"—"}`+(O.ogrn?` · ${O.kind==="org"?"ОГРН":"ОГРНИП"} ${O.ogrn}`:"")+(O.email?` · ${O.email}`:"");e.hidden=false}});
+  document.querySelectorAll('[data-own="line"]').forEach(e=>{if(has){e.textContent=(O.kind==="self"?`${O.name} (самозанятый)`:O.kind==="org"?O.name:`ИП ${O.name}`)+` · ИНН ${O.inn||"—"}`+(O.ogrn?` · ${O.kind==="org"?"ОГРН":"ОГРНИП"} ${O.ogrn}`:"")+(O.phone?` · ${O.phone}`:"")+(O.email?` · ${O.email}`:"");e.hidden=false}});
   // согласие
   const VER=(typeof SRV==="object"&&SRV&&SRV.pdVer)||"",M=$("pdModal"),chk=$("pdAgree"),go=$("pdGo");let mode="login";
   function openPd(m){mode=m;chk.checked=false;go.disabled=true;
@@ -13202,6 +13249,7 @@ addEventListener("hashchange",()=>{let h="";try{h=location.hash.slice(1)}catch(e
 let shopBack=null;try{shopBack=JSON.parse(sessionStorage.getItem("shopBack")||"null");sessionStorage.removeItem("shopBack")}catch(e){}
 if(shopBack&&logged&&location.hash==="#shop"){if(["tiers","models","style"].includes(shopBack.t))shopTab=shopBack.t;if(tcList().includes(shopBack.i))TCI=shopBack.i}else shopBack=null;
 route();if(shopBack&&shopBack.m)try{mdlOpen(shopBack.m)}catch(e){}
+payBack();
 
 // ===== серверный режим: то, что ещё не перенесено на сервер =====
 if(SRV){try{srvPurchasesSet(SRV.purchases);SRV_EARN=SRV.earn||null;if(SRV.quests)QS=SRV.quests;if(SRV.pass)PS=SRV.pass;psNav();if(SRV.farm)fmSet(SRV.farm)}catch(e){}

@@ -22,7 +22,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for t in frontend smoke features control gamelog a2s achievements farm ctor; do
+          for t in frontend smoke features control gamelog a2s achievements farm ctor pay; do
             echo "::group::${t}"
             node "server/test/${t}.js"
             echo "::endgroup::"
