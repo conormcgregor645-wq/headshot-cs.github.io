@@ -683,7 +683,7 @@ get("/api/fun", () => funOf(0).info());
 // ---------- ферма ----------
 get("/api/farm", ctx => FARM.state(ctx.user ? ctx.user.steamid : null));
 const farmOut = u => { try { ACH.check(u.steamid); } catch (e) {} const fresh = db.prepare("SELECT * FROM users WHERE id=?").get(u.id); return { farm: FARM.state(u.steamid), user: pubUser(fresh) }; };
-post("/api/farm/buy", ctx => { const u = needUser(ctx); rateLimit("farm:" + u.id, 30, 60e3); FARM.buy(u, String((ctx.body || {}).k || "")); return farmOut(u); });
+post("/api/farm/buy", ctx => { const u = needUser(ctx); rateLimit("farm:" + u.id, 30, 60e3); FARM.buy(u, String((ctx.body || {}).k || ""), (ctx.body || {}).cur === undefined ? "tk" : String(ctx.body.cur)); return farmOut(u); });
 post("/api/farm/slot", ctx => { const u = needUser(ctx); rateLimit("farm:" + u.id, 30, 60e3); FARM.slot(u); return farmOut(u); });
 post("/api/farm/cool", ctx => { const u = needUser(ctx); rateLimit("farm:" + u.id, 30, 60e3); FARM.cool(u); return farmOut(u); });
 post("/api/farm/repair", ctx => { const u = needUser(ctx); rateLimit("farm:" + u.id, 30, 60e3); const r = FARM.repair(u, (ctx.body || {}).id); return { ...farmOut(u), cost: r.cost }; });
@@ -694,7 +694,7 @@ post("/api/farm/starter", ctx => { const u = needUser(ctx); rateLimit("farm:" + 
 get("/api/farm/top", ctx => { const nm = db.prepare("SELECT name FROM users WHERE steamid=?"); const nameOf = sid => { const p = STATS.player(sid); return (p && p.n) || ((nm.get(sid) || {}).name) || "Игрок"; }; return { list: FARM.top(undefined, 20, nameOf), awards: require("./lib/farm").AWARDS, clans: FARM.clanTop(undefined, 20), clanAwards: require("./lib/farm").CLAN_AWARDS,
   myClan: ctx.user ? (CLANS.clanOfUser(ctx.user.id) || null) : null }; });
 get("/api/admin/farm", ctx => { needAdmin(ctx); return FARM.adminStats(); });
-post("/api/farm/sell", ctx => { const u = needUser(ctx); rateLimit("farm:" + u.id, 30, 60e3); const r = FARM.sell(u, (ctx.body || {}).id); return { ...farmOut(u), got: r.got }; });
+post("/api/farm/sell", ctx => { const u = needUser(ctx); rateLimit("farm:" + u.id, 30, 60e3); const r = FARM.sell(u, (ctx.body || {}).id); return { ...farmOut(u), got: r.got, cur: r.cur }; });
 
 const passCall = f => { try { return f(); } catch (e) { if (!(e instanceof HttpError) && Number.isInteger(e.code)) bad(e.message, e.code); throw e; } };
 get("/api/pass", ctx => PASS.state(ctx.user ? ctx.user.steamid : null));

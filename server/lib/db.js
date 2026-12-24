@@ -283,7 +283,9 @@ function open(file) {
     // 35: оплата картой и СБП — заказы (sum в рублях; buy — что купить сразу после оплаты; done — покупка выполнена)
     `CREATE TABLE pay_orders(id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL REFERENCES users(id), sum INTEGER NOT NULL CHECK(sum>0), what TEXT NOT NULL, buy TEXT,
        test INTEGER NOT NULL DEFAULT 0, state TEXT NOT NULL DEFAULT 'new', done INTEGER NOT NULL DEFAULT 0, via TEXT, tries INTEGER NOT NULL DEFAULT 0, next_check INTEGER NOT NULL DEFAULT 0, created_at INTEGER NOT NULL, paid_at INTEGER);
-     CREATE INDEX pay_orders_state ON pay_orders(state, next_check);`
+     CREATE INDEX pay_orders_state ON pay_orders(state, next_check);`,
+    // 36: видеокарты за Хэши — помним валюту покупки, чтобы при продаже вернуть её же
+    `ALTER TABLE farm_gpu ADD COLUMN cur TEXT NOT NULL DEFAULT 'tk';`
   ];
   for (let v = ver; v < MIG.length; v++) {
     db.exec("BEGIN");

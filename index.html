@@ -8062,6 +8062,10 @@ html:has(#tfDialog[open]){overflow:hidden}
 .top-q button:active{transform:scale(.97)}.top-q button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .top-why{margin:0 0 14px;color:var(--fg);font-weight:600}.top-note{margin:12px 0 0;font-size:12px;color:var(--muted);text-align:center}
 @media (max-width:430px){.top-q{grid-template-columns:repeat(2,1fr)}}
+/* видеокарта за ТК или за Хэши */
+.tf-two{display:inline-flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:flex-end}.tf-two>i:not(.tki){font:600 11px var(--f-body);opacity:.55}
+.tf-pays{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center}.tf-pays .tf-desc{margin:0;text-align:center}
+.tf-cards .tf-two{flex-direction:column;align-items:flex-end;gap:3px;flex:none}.tf-cards .tf-two>i:not(.tki){display:none}
 </style>
 <!-- TASHER / Home 3D • 0a1c809b1711 -->
 <link rel="stylesheet" href="assets/home8.css?v=0a1c809b1711">
@@ -10876,7 +10880,7 @@ function tfCatalog(f){
    const gap=c.w-free;
    return `<button type="button" data-tf="install:${esc(c.k)}" style="--tone:${tfCol(c.k)}">
    ${tfArt(c.k)}<span><b>${esc(c.n)}</b><small>+${fmR(c.rate)} Хэш/ч · ${fmt(c.w)} Вт</small>${!full&&gap>0?`<em>Не хватает ${fmt(gap)} Вт</em>`:""}</span>
-   <strong>${tfTK(c.p)}</strong>${tfI("go")}</button>`;
+   <strong class="tf-two">${tfTK(c.p)}<i>или</i>${tfH(c.h)}</strong>${tfI("go")}</button>`;
  }).join("")}</div>
  ${full?'<p class="tf-desc">Все слоты заняты. Освободи место или расширь стойку.</p>':""}
  ${f.starter&&!full?tfBtn('data-tf="starter"',"Первая GT 1030 бесплатно","tf-main"):""}`;
@@ -10894,14 +10898,14 @@ function tfDialogBody(f,cmd){
  const morePower=()=>p.next?tfBtn('data-tf="power"',"Улучшить питание","tf-main"):tfDesc("Отключи разгон или освободи мощность.");
  const goSlot=f.slots<f.maxSlots?tfBtn('data-tf="slot"',"Расширить стойку","tf-main"):tfDesc("Сначала освободи один из слотов.");
  if(act==="help")return ["Как работает ферма",tfDesc("Видеокарты добывают Хэши, пока ты активно играешь на сервере. За последние 10 минут нужен фраг, помощь в убийстве, установка или обезвреживание бомбы.")+
-   tfDetails([["Хэши","Покупки на крипторынке"],["TasherCoins","Видеокарты и слоты 3–6"],["Слоты 7 и 8","За Хэши"],["До ремонта",f.life+" ч игры"],["При разгоне","+25% добычи, износ ×2"]])+
+   tfDetails([["Хэши","Видеокарты, питание, ремонт, крипторынок"],["Видеокарты","За TasherCoins или Хэши"],["Слоты 3–6","За TasherCoins"],["Слоты 7 и 8","За Хэши"],["До ремонта",f.life+" ч игры"],["При разгоне","+25% добычи, износ ×2"]])+
    tfDesc("Нажми на установленную карту, чтобы включить разгон, починить или продать её. Задания и бонус за весь комплект начисляются автоматически.")+
-   tfDesc("Хэши действуют только в TASHER. Обмена на TasherCoins нет.")];
+   tfDesc("Хэши действуют только в TASHER, обмена на TasherCoins нет. Карта, купленная за Хэши, и продаётся за Хэши.")];
  if(act==="catalog")return ["Видеокарты",tfCatalog(f)];
  if(act==="install"||act==="starter"){
    const gift=act==="starter",c=fmCat(gift?"gt1030":key);if(!c)return null;
-   const action=full?tfDesc("Свободных слотов нет.")+goSlot:c.w>free?tfDesc("Не хватает "+fmt(c.w-free)+" Вт для этой карты.")+morePower():gift?accept("data-fmstart","Забрать бесплатно"):pay('data-fmbuy="'+esc(c.k)+'"',"Установить",c.p,true);
-   return [esc(c.n),`<div class="tf-big" style="--tone:${tfCol(c.k)}">${tfArt(c.k)}</div>`+tfDetails([["Добыча","+"+fmR(c.rate)+" Хэш/ч"],["Потребление",fmt(c.w)+" Вт"],["Цена",gift?"Бесплатно":tfTK(c.p)]])+action,gift?null:"catalog"];
+   const action=full?tfDesc("Свободных слотов нет.")+goSlot:c.w>free?tfDesc("Не хватает "+fmt(c.w-free)+" Вт для этой карты.")+morePower():gift?accept("data-fmstart","Забрать бесплатно"):`<div class="tf-pays">${pay('data-fmbuy="'+esc(c.k)+'"',"Купить",c.p,true)}${pay('data-fmbuy="'+esc(c.k)+'" data-cur="hash"',"Купить",c.h)}</div>`+tfDesc("За Хэши окупится примерно за "+Math.round(c.h/(c.rate*(1-(f.repairH||20)/(f.life*(f.cool?f.coolMult:1)))))+" ч игры с учётом ремонта. При продаже вернётся до 40% цены в той же валюте.");
+   return [esc(c.n),`<div class="tf-big" style="--tone:${tfCol(c.k)}">${tfArt(c.k)}</div>`+tfDetails([["Добыча","+"+fmR(c.rate)+" Хэш/ч"],["Потребление",fmt(c.w)+" Вт"],["Цена",gift?"Бесплатно":`<span class="tf-two">${tfTK(c.p)}<i>или</i>${tfH(c.h)}</span>`]])+action,gift?null:"catalog"];
  }
  if(act==="gpu"){
    const g=f.gpus.find(x=>String(x.id)===key);if(!g)return null;
@@ -10914,7 +10918,7 @@ function tfDialogBody(f,cmd){
    return [esc(c.n),`<div class="tf-big" style="--tone:${tfCol(c.k)}">${tfArt(c.k)}</div>`+
     tfDetails([["Добыча без турбо","+"+fmR(tfRate(g,c))+" Хэш/ч"],["Потребление",fmt(watt)+" Вт"],["До ремонта",g.broken?"Сломана":fmH(hr)+" ч игры"]])+
     (g.broken&&!g.oc?"":tfDesc("Разгон даёт +25% к добыче. Потребление растёт на 30%, износ удваивается.")+oc)+rep+
-    accept('data-fmsell="'+g.id+'"',g.sell?"Продать за "+fmt(g.sell)+" ТК":"Убрать без выплаты","tf-remove")];
+    accept('data-fmsell="'+g.id+'"',g.sell?"Продать за "+fmt(g.sell)+(g.cur==="hash"?" Хэш":" ТК"):"Убрать без выплаты","tf-remove")];
  }
  if(act==="power"){
    const nx=p.next;
@@ -11042,7 +11046,7 @@ document.addEventListener("click",async e=>{const tb=e.target.closest("[data-fmt
   if(t.dataset.fmgo){$("fmShop").scrollIntoView({behavior:"smooth",block:"start"});return}
   if(!needLogin())return;
   let url,body={},ok;
-  if(t.dataset.fmbuy){const c=fmCat(t.dataset.fmbuy);if(ME.tk<c.p){toast(`Не хватает ${fmt(c.p-ME.tk)} ТК`);return}if(t.dataset.armed!=="1"){t.dataset.armed="1";t.classList.add("arm");toast(`Нажми ещё раз — купить ${c.n} за ${fmt(c.p)} ТК`);setTimeout(()=>{t.dataset.armed="";t.classList.remove("arm")},3500);return}url="/api/farm/buy";body={k:c.k};ok=`${c.n} в стойке`}
+  if(t.dataset.fmbuy){const c=fmCat(t.dataset.fmbuy),hs=t.dataset.cur==="hash",pr=hs?c.h:c.p,un=hs?"Хэш":"ТК";if((hs?FM.hash:ME.tk)<pr){toast(`Не хватает ${hs?fmH(pr-FM.hash):fmt(pr-ME.tk)} ${un}`);return}if(t.dataset.armed!=="1"){t.dataset.armed="1";t.classList.add("arm");toast(`Нажми ещё раз — купить ${c.n} за ${fmt(pr)} ${un}`);setTimeout(()=>{t.dataset.armed="";t.classList.remove("arm")},3500);return}url="/api/farm/buy";body={k:c.k,cur:hs?"hash":"tk"};ok=`${c.n} в стойке`}
   else if(t.dataset.fmslot!==undefined){if(!armed(t,"Купить слот?"))return;url="/api/farm/slot";ok="Новый слот открыт"}
   else if(t.dataset.fmcool!==undefined){url="/api/farm/cool";ok="Охлаждение установлено"}
   else if(t.dataset.fmoc){const on=t.getAttribute("aria-pressed")!=="true";url="/api/farm/oc";body={id:+t.dataset.fmoc};ok=on?"Разгон включён: +25% добычи, износ ×2":"Разгон выключен"}
@@ -11050,7 +11054,7 @@ document.addEventListener("click",async e=>{const tb=e.target.closest("[data-fmt
   else if(t.dataset.fmrep){url="/api/farm/repair";body={id:+t.dataset.fmrep};ok="Карта как новая"}
   else if(t.dataset.fmsell){if(!armed(t,"Точно?"))return;url="/api/farm/sell";body={id:+t.dataset.fmsell};ok="Карта продана"}
   t.disabled=true;
-  try{const r=await api(url,body);if(r.user){ME.tk=r.user.tk;ME.balance=r.user.balance;drawChip()}fmSet(r.farm);toast(r.got?`${ok}: +${fmt(r.got)} ТК`:ok)}catch(err){toast(err.message);if(t.isConnected)t.disabled=false}});
+  try{const r=await api(url,body);if(r.user){ME.tk=r.user.tk;ME.balance=r.user.balance;drawChip()}fmSet(r.farm);toast(r.got?`${ok}: +${fmt(r.got)} ${r.cur==="hash"?"Хэш":"ТК"}`:ok)}catch(err){toast(err.message);if(t.isConnected)t.disabled=false}});
 const PS_TC={VIP:"#b8c0cc",PREMIUM:"#5aa9ff",ELITE:"#3ddc97",LEGEND:"#a78bfa",TITAN:"#ff8a3d",KING:"#f5c451"};
 function psSet(p){if(p&&p.rewards)PS=p;psNav();if(curView==="pass")drawPass()}
 function psNav(){const e=$("psNav");if(!e)return;if(!PS&&SRV&&SRV.pass)PS=SRV.pass;const p=PS;if(!p||!p.season||!p.me){e.hidden=true;return}e.textContent=p.me.unclaimed?"+"+p.me.unclaimed:"ур. "+p.me.lv;e.hidden=false}
