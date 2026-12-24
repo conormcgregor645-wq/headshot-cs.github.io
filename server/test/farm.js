@@ -2,7 +2,7 @@
 // Ферма: покупка карт и слотов, майнинг только за активную игру, износ, лимит в сутки, ремонт и продажа. node test/farm.js
 const os = require("node:os"), path = require("node:path"), fs = require("node:fs");
 const { open, tx } = require("../lib/db");
-const { makeFarm, LIFE_H, DAY_CAP, PSU, OC_RATE, TASK_REW, TASK_ALL, CLAN_AWARDS, tasksFor, weekOf } = require("../lib/farm");
+const { makeFarm, GPUS, REPAIR_H, LIFE_H, DAY_CAP, PSU, OC_RATE, TASK_REW, TASK_ALL, CLAN_AWARDS, tasksFor, weekOf } = require("../lib/farm");
 let fails = 0; const ok = (c, n, x) => { if (!c) fails++; console.log((c ? "  ok  " : "FAIL  ") + n + (c ? "" : " " + JSON.stringify(x))); };
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "tasher-farm-")), db = open(path.join(dir, "t.db"));
@@ -112,6 +112,19 @@ const play = (sid, min) => { for (let i = 0; i < min; i++) { T += 60e3; if (i % 
   db.prepare("INSERT INTO users(id,steamid,name,tk,rub,created_at,last_login) VALUES(9,'799','W',0,0,?,?)").run(T, T);
   for (let i = 0; i < 8; i++) db.prepare("INSERT INTO farm_gpu(sid,model,used,created_at) VALUES('799','rtx5090',0,?)").run(T);
   const st = F.state("799"); ok(Math.abs(st.rate - 14.4) < 0.02 && st.gpus[7].eff === 1.8, "8 × RTX 5090 = 14,4 Хэш/ч, восьмая карта добывает полностью", st.rate); }
+{ // видеокарта за Хэши: списание, продажа в той же валюте, окупаемость
+  db.prepare("INSERT INTO users(id,steamid,name,tk,rub,created_at,last_login) VALUES(20,'820','H',1000,0,?,?)").run(T, T);
+  const u4 = { id: 20, steamid: "820" }, tk4 = () => db.prepare("SELECT tk v FROM users WHERE id=20").get().v;
+  ok(throws(() => F.buy(u4, "gt1030", "hash"), /Не хватает 25 Хэш/), "без Хэшей карту за Хэши не купить");
+  ok(throws(() => F.buy(u4, "gt1030", "rub"), /валюта/), "другой валюты нет");
+  F.buy(u4, "gt1030"); db.prepare("UPDATE farm SET hash=300 WHERE sid='820'").run(); F.buy(u4, "rtx3060", "hash");
+  let s = F.state("820"); ok(s.hash === 225 && tk4() === 700, "RTX 3060 за 75 Хэш, ТК не тронуты", [s.hash, tk4()]);
+  ok(throws(() => F.buy(u4, "gt1030", "hash"), /слоты заняты/) && F.state("820").hash === 225, "нет слота — Хэши не списаны");
+  const [a, b] = s.gpus; ok(a.cur === "tk" && a.sell === 120 && b.cur === "hash" && b.sell === 30, "продажа: 40% в валюте покупки", [a, b]);
+  const r1 = F.sell(u4, b.id); ok(r1.cur === "hash" && F.state("820").hash === 255 && tk4() === 700, "карта за Хэши продаётся только за Хэши", r1);
+  const r2 = F.sell(u4, a.id); ok(r2.cur === "tk" && tk4() === 820 && F.state("820").hash === 255, "карта за ТК продаётся за ТК");
+  const pay = GPUS.map(g => g.h / (g.rate * (1 - REPAIR_H / LIFE_H))); ok(pay.every((x, i) => x > 70 && x < 215 && (!i || x > pay[i - 1])), "любая карта за Хэши окупается, мощная дольше", pay);
+  ok(GPUS.every(g => Math.floor(g.h * .4) < g.h && Math.ceil(g.rate * REPAIR_H) >= 1), "купить и сразу продать — всегда в минус"); }
 { // GTX 1660 убрана: старая карта становится RTX 3060
   db.prepare("INSERT INTO farm_gpu(sid,model,used,created_at) VALUES('799','gtx1660',12,?)").run(T);
   makeFarm({ db, tx: fn => tx(db, fn), addMoney, bad, now: () => T });
