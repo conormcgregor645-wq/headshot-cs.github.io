@@ -375,7 +375,7 @@ post("/api/cases/open", ctx => {
     const fresh = db.prepare("SELECT * FROM users WHERE id=?").get(u.id);
     if (fromPass) {
       const have = (db.prepare("SELECT n FROM case_free WHERE user_id=? AND k=?").get(u.id, c.k) || {}).n || 0;
-      if (have < n) bad(have ? `Из пропуска осталось только ${have}` : "Бесплатных кейсов из пропуска нет", 409);
+      if (have < n) bad(have ? `Бесплатных осталось только ${have}` : "Бесплатных кейсов нет", 409);
       db.prepare("UPDATE case_free SET n=n-? WHERE user_id=? AND k=?").run(n, u.id, c.k);
     } else if (!c.p) {
       if (fresh.daily_day === mskDay()) bad("Бесплатный кейс уже открыт сегодня", 409);
@@ -1134,7 +1134,7 @@ post("/api/admin/cosimg", ctx => {
   return { list: db.prepare("SELECT c.sid, c.cat, c.at, u.name FROM cos_img c LEFT JOIN users u ON u.steamid=c.sid WHERE c.status='wait' ORDER BY c.at").all() };
 });
 function userPurchases(uid) {
-  return db.prepare("SELECT delta, meta, created_at FROM ledger WHERE user_id=? AND kind IN('shop','topup') AND cur='rub' ORDER BY id DESC LIMIT 50").all(uid)
+  return db.prepare("SELECT delta, meta, created_at FROM ledger WHERE user_id=? AND kind IN('shop','topup','promo') AND cur='rub' ORDER BY id DESC LIMIT 50").all(uid)
     .map(r => { let m = {}; try { m = JSON.parse(r.meta || "{}"); } catch (e) {} return { t: r.created_at, what: String(m.what || "Покупка"), p: -r.delta }; });
 }
 // кому покупка: себе или другу (SteamID, ссылка или ник)
@@ -1157,8 +1157,24 @@ function buyTier(u, { tier, days, sid, gname, price = tierPrice(tier, days) }) {
   return { ...out, price, what };
 }
 
+// ---------- промокоды (lib/promo.js) ----------
+const PROMO = require("./lib/promo").makePromo({ db, tx: fn => tx(db, fn), addMoney, bad, caseByK: k => G.CASE_BY_K.get(k) });
+post("/api/promo", ctx => {
+  const u = needUser(ctx); rateLimit("promo:" + u.id, 10, 10 * 60e3); // перебирать коды бессмысленно
+  const r = PROMO.redeem(u, ctx.body.code), v = db.prepare("SELECT * FROM users WHERE id=?").get(u.id);
+  if (r.kind !== "pct") console.log(`[promo] ${u.name}(${u.id}) ${r.code}: ${r.what}`);
+  return { ...r, tk: v.tk, balance: v.rub, freeCases: freeCases(u.id) };
+});
+get("/api/admin/promo", ctx => { needAdmin(ctx); return { list: PROMO.list(), cases: G.CASES.filter(c => c.p).map(c => ({ k: c.k, n: c.n })) }; });
+post("/api/admin/promo", ctx => {
+  const a = needAdmin(ctx), op = ctx.body.op; rateLimit("promoa:" + a.id, 30, 60e3); let code = String(ctx.body.code || "");
+  if (op === "create") code = PROMO.create(a, ctx.body); else if (op === "toggle") PROMO.toggle(code, ctx.body.on === true); else if (op === "delete") PROMO.remove(code); else bad("Неизвестное действие");
+  console.log(`[admin] ${a.name}(${a.id}) промокод ${op} ${code.toUpperCase().slice(0, 24)}`);
+  return { code, list: PROMO.list() };
+});
+
 // ---------- оплата картой и СБП (Robokassa, lib/pay.js) ----------
-const PAY = require("./lib/pay").makePay({ db, tx: fn => tx(db, fn), env: ENV, addMoney,
+const PAY = require("./lib/pay").makePay({ db, tx: fn => tx(db, fn), env: ENV, addMoney, takePromo: PROMO.take,
   fulfil: (uid, b) => buyTier(db.prepare("SELECT * FROM users WHERE id=?").get(uid), b) });
 if (require.main === module && PAY.ready) setInterval(() => PAY.sweep().catch(e => console.error("[pay]", e.message)), 60e3).unref();
 post("/api/pay/create", ctx => {
@@ -1173,12 +1189,13 @@ post("/api/pay/create", ctx => {
     return PAY.create(u, price, `Привилегия ${tier} на ${days} дней`, { tier, days, sid, gname, price }, email);
   }
   const sum = Number(ctx.body.sum); if (!Number.isInteger(sum) || sum < PAY.MIN || sum > PAY.MAX) bad(`Сумма от ${PAY.MIN} до ${PAY.MAX.toLocaleString("ru-RU")} ₽`);
-  return PAY.create(u, sum, "Пополнение баланса на сайте TASHER", null, email);
+  const promo = ctx.body.promo ? PROMO.bonusFor(u, ctx.body.promo, sum) : null;
+  return PAY.create(u, sum, "Пополнение баланса на сайте TASHER", null, email, promo);
 });
 get("/api/pay/order", ctx => {
   const u = needUser(ctx); rateLimit("payo:" + u.id, 60, 60e3);
   const o = PAY.order(+ctx.query.get("id") || 0, u.id) || bad("Заказ не найден", 404);
-  return { state: o.state, sum: o.sum, what: o.what, buy: !!o.buy, done: !!o.done };
+  return { state: o.state, sum: o.sum, what: o.what, bonus: o.bonus, buy: !!o.buy, done: !!o.done };
 });
 // запросы от Robokassa и возврат покупателя: здесь нет ни заголовка x-tasher, ни JSON
 async function payRoutes(req, res, url) {

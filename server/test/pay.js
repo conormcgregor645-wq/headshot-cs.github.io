@@ -1,7 +1,7 @@
 "use strict";
 // Проверка оплаты (Robokassa): node test/pay.js — подписи, сумма, зачисление один раз, покупка после оплаты, сверка, тестовый режим
 const { spawn } = require("node:child_process"), crypto = require("node:crypto"), fs = require("node:fs"), os = require("node:os"), path = require("node:path");
-const DB = require("../lib/db"), { makePay } = require("../lib/pay");
+const DB = require("../lib/db"), { makePay } = require("../lib/pay"), { makePromo } = require("../lib/promo");
 const h = s => crypto.createHash("sha256").update(s).digest("hex");
 let bad = 0; const ok = (c, t) => { console.log(c ? "  ok  " + t : "  ОШИБКА  " + t); if (!c) bad++; };
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "tasher-pay-"));
@@ -33,6 +33,21 @@ async function unit() {
   T += 11 * 60e3; xml = X(100, "5.000000"); await P.sweep(); ok(rub() === 400, "сверка: чужая сумма не зачисляется");
   T += 60 * 60e3; xml = X(100, "500.000000"); await P.sweep(); ok(rub() === 900, "сверка зачисляет потерянный платёж");
   await P.sweep(); P.result(n("500.000000", "p2", s.id)); ok(rub() === 900, "после сверки уведомление не зачисляет второй раз");
+  // промокоды
+  { const er = (m => { throw new Error(m); }), no = (f, re) => { try { f(); return false; } catch (e) { return re.test(e.message); } }, got = {};
+    const M = makePromo({ db, tx: f => DB.tx(db, f), addMoney: (id, c, d) => { got[c] = (got[c] || 0) + d; if (c === "rub") addMoney(id, c, d); }, bad: er, caseByK: k => k === "pistol" ? { k, n: "Пистолетный", p: 3000 } : null, now: () => T });
+    const PP = makePay({ db, tx: f => DB.tx(db, f), env: E, addMoney, takePromo: M.take, fulfil() {}, log: quiet, now: () => T }), a = { id: 1, name: "adm" }, u2 = { id: 77 };
+    ok(/^[A-Z0-9]{8}$/.test(M.create(a, { kind: "tk", val: 10, max: 1 })), "код придумывается сам");
+    M.create(a, { kind: "pct", val: 15, max: 5, min: 200, code: "tg-15" }); M.create(a, { kind: "tk", val: 500, max: 1, code: "COINS" }); M.create(a, { kind: "case", val: 2, k: "pistol", max: 9, days: 1, code: "CASE" });
+    ok(no(() => M.create(a, { kind: "tk", val: 5, max: 5, code: "coins" }), /уже есть/) && no(() => M.create(a, { kind: "pct", val: 101, max: 5 }), /от 1 до 100/) && no(() => M.create(a, { kind: "rub", val: 1.5, max: 5 }), /Значение/), "неверные промокоды не создаются");
+    ok(M.redeem(u, " coins ").kind === "tk" && got.tk === 500 && no(() => M.redeem(u, "COINS"), /уже использовал/) && no(() => M.redeem(u2, "COINS"), /разобрали/), "подарок выдаётся один раз, лимит активаций работает");
+    M.redeem(u, "CASE"); ok(db.prepare("SELECT n FROM case_free WHERE k='pistol'").get().n === 2, "кейсы по промокоду"); T += 2 * 864e5; ok(no(() => M.redeem(u2, "CASE"), /Срок/), "срок промокода");
+    ok(no(() => M.bonusFor(u, "TG-15", 100), /от 200/) && M.redeem(u, "TG-15").val === 15, "процент: минимальная сумма, проверка не тратит код");
+    const w0 = rub(), mkO = () => PP.create(u, 333, "x", null, "", M.bonusFor(u, "TG-15", 333)), o1 = mkO(), o2 = mkO();
+    ok(rub() === w0, "до оплаты бонуса нет"); PP.result(n("333.00", "p2", o1.id)); PP.result(n("333.00", "p2", o1.id)); ok(rub() === w0 + 333 + 49, "бонус 15% приходит вместе с платежом, один раз");
+    PP.result(n("333.00", "p2", o2.id)); ok(rub() === w0 + 666 + 49 && PP.order(o2.id, u.id).bonus === 0, "второй заказ с тем же кодом — без бонуса");
+    ok(no(() => M.remove("COINS"), /только выключить/) && (M.toggle("TG-15", false), no(() => M.redeem(u2, "TG-15"), /нет/)), "использованный код не удалить, выключенный не работает");
+    db.prepare("UPDATE users SET rub=900").run(); }
   // тестовый режим
   const Q = mk({ ...E, ROBOKASSA_TEST: "1" }), live = P.create(u, 700, "x", null, ""), t = Q.create(u, 50, "x", null, "");
   ok(!Q.can(u) && Q.can({ role: "owner" }) && !Q.can(null), "тестовую оплату видит только администрация");
