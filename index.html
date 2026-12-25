@@ -8096,20 +8096,35 @@ html:has(#tfDialog[open]){overflow:hidden}
 .tp-card.nopay .tp-pay{display:none}
 @media (max-width:430px){.tp-hd{padding:20px 18px 16px}.tp-bd{padding:16px 18px 18px}.tp-sum{font-size:50px;margin-top:16px}}
 .pr-i.off{opacity:.55}.pr-i b,.pr-i small{white-space:normal!important;overflow:visible!important}.pr-i code{margin-right:10px;color:var(--accent);font:800 14px var(--f-mono)}.pr-i .btns2{flex-wrap:wrap;justify-content:flex-end}@media (max-width:640px){.pr-i{grid-template-columns:1fr}.pr-i .btns2{justify-content:flex-start}}
-footer.ft{display:block;border:0;padding:0;color:#a9b09e;font-size:13px}
-.ft-top{display:grid;grid-template-columns:minmax(0,1.5fr) auto auto minmax(0,1.1fr);gap:28px 56px;padding:30px 0 26px;border-top:1px solid transparent;border-image:linear-gradient(90deg,var(--accent),rgba(181,232,83,.12) 40%,transparent) 1}
-.ft-br>b{font:italic 900 30px/1 var(--f-display);color:#fff;letter-spacing:-.02em}.ft-br>b i{color:var(--accent)}.ft-br p{margin:12px 0 16px;max-width:300px;line-height:1.5}
-.ft .ft-tg{display:inline-flex;align-items:center;gap:9px;padding:9px 16px 9px 12px;border-radius:999px;background:rgba(42,171,238,.14);border:1px solid rgba(42,171,238,.36);color:#8fd3f7;font-weight:800}.ft-tg svg{width:17px;height:17px;fill:#37bbfe}.ft .ft-tg:hover{border-color:#37bbfe;color:#fff}
-.ft h3{margin:0 0 10px;font:italic 900 15px/1 var(--f-display);color:#fff}
-.ft nav,.ft-own:not([hidden]){display:flex;flex-direction:column;align-items:flex-start;gap:4px}.ft nav a,.ft-own a,.ft-own span,.ft-own b{padding:4px 0;color:#a9b09e;font-size:13px}
-.ft-own b{color:#fff;font-weight:700}.ft nav a:hover,.ft-own a:hover{color:var(--accent)}.ft-own a{overflow-wrap:anywhere}
-.ft-bot{display:flex;align-items:center;gap:14px;padding:16px 0 4px;border-top:1px solid rgba(255,255,255,.07);font-size:12px;line-height:1.5;color:#7f8678}.ft-bot p{margin:0}.ft-bot a{color:inherit;text-decoration:underline;text-underline-offset:3px}.ft .age-mark{border-color:rgba(181,232,83,.4);color:var(--accent)}
-@media (max-width:1100px){.ft-top{grid-template-columns:1fr 1fr;gap:26px 32px}}
-@media (max-width:640px){.ft-top{gap:24px 18px;padding-top:24px}.ft-br,.ft-own{grid-column:1/-1}.ft nav a,.ft-own a{min-height:32px;display:inline-flex;align-items:center}.ft-bot{align-items:flex-start}}
+footer.ft{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:6px 18px;border:0;padding:6px 0 0;color:#8b9382;font-size:12px;line-height:1.4}
+.ft>[data-own]{display:contents}.ft a{color:inherit;padding:4px 0}.ft a:hover{color:var(--accent)}.ft .age-mark{border-color:rgba(181,232,83,.4);color:var(--accent)}.ft .ft-doc{color:var(--accent);font-weight:700}
+@media (max-width:640px){footer.ft{gap:2px 14px;font-size:11.5px}}
+.doc-h{margin:0;font:italic 900 clamp(26px,4vw,38px)/1 var(--f-display)}.doc-tabs{display:flex;flex-direction:row;gap:6px;overflow-x:auto;scrollbar-width:none;margin:16px 0}
+.doc-tabs a{flex:none;padding:12px 18px;border-radius:12px;border:1px solid rgba(181,232,83,.16);background:rgba(181,232,83,.05);color:#c3cdb4;font-weight:700;font-size:14px;transition:background .16s,color .16s}.doc-tabs a:hover{color:#fff}.doc-tabs a[aria-current]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.legal .doc-t{margin:0;font:italic 800 clamp(18px,4vw,24px)/1.2 var(--f-display)}
+@media (max-width:480px){.doc-tabs a{padding:12px 13px;font-size:13px}}
 /* эффекты убийства: своя картинка на каждой карточке */
 .ts-root .ts-card.ts-kill{aspect-ratio:1.24}.ts-kill .ts-thumb .ts-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%!important;transition:transform .5s var(--ease)}
 .ts-kill .ts-thumb::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,rgba(5,7,5,.82))}
 @media (hover:hover){.ts-kill:hover .ts-photo{transform:scale(1.05)}}
+/* профиль с фоном: карточки прозрачные, за ними видно фото; без фона всё как было */
+.pf-big .pbx{-webkit-mask:linear-gradient(180deg,#000 78%,transparent);mask:linear-gradient(180deg,#000 78%,transparent)}
+.pf-big{-webkit-mask:linear-gradient(180deg,#000 75%,transparent 100%);mask:linear-gradient(180deg,#000 75%,transparent 100%)}
+:is(#meBody,#plBody).pfbig .pf-panel{background:rgba(6,8,6,.3)!important;border-color:rgba(255,255,255,.1)!important;backdrop-filter:none}
+:is(#meBody,#plBody).pfbig .pf-tabs{background:rgba(6,8,6,.42)!important;backdrop-filter:none}
+:is(#meBody,#plBody).pfbig .pf2-stats{background:rgba(6,8,6,.42)!important;backdrop-filter:none}
+:is(#meBody,#plBody).pfbig :is(.pf2-card,.pf-empty,.pf-bal>div,.set-sec,.pf-srv,.pf-stats>div,.co-it,.sk-it){background:rgba(6,8,6,.26)!important;border:1px solid rgba(255,255,255,.13);box-shadow:none}
+:is(#meBody,#plBody).pfbig .pf2-t{background:rgba(6,8,6,.24)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+:is(#meBody,#plBody).pfbig .pf-srv.on{background:color-mix(in srgb,var(--tc,#34d399) 16%,transparent)!important}
+:is(#meBody,#plBody).pfbig :is(.pf-panel,.pf2-stats,.pf-tabs){text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 12px rgba(0,0,0,.7)}
+:is(#meBody,#plBody).pfbig .pf-panel :is(small,p,.pf-rows span,.pf-empty){color:#dde2d6!important}
+:is(#meBody,#plBody).pfbig :is(.steam,.pf-tabs [aria-selected=true]){text-shadow:none}
+:is(#meBody,#plBody).pfbig :is(.pf2-q,.pf2-ps) img{mix-blend-mode:normal;-webkit-mask:radial-gradient(closest-side,#000 62%,transparent 98%);mask:radial-gradient(closest-side,#000 62%,transparent 98%)}
+:is(#meBody,#plBody).pfbig :is(.pf-tabs button:not([aria-selected=true]),.pf2-stats small,.pf-bal span){color:#edf0e8!important}
+:is(#meBody,#plBody).pfbig :is(.pf-tabs,.pf2-stats){background:rgba(6,8,6,.54)!important}
+@media (max-width:640px){.pf-big .pbx{aspect-ratio:auto;height:760px}.pf-big .pbx-im{background-size:cover!important;background-position:74% top!important}}
+/* пополнение: наклонная цифра не срезается краем поля */
+.tp-sum input{box-sizing:content-box;padding:.06em .2em .06em .1em!important;margin-right:-.14em}
 </style>
 <!-- TASHER / Home 3D • 0a1c809b1711 -->
 <link rel="stylesheet" href="assets/home8.css?v=0a1c809b1711">
@@ -8515,9 +8530,11 @@ footer.ft{display:block;border:0;padding:0;color:#a9b09e;font-size:13px}
 
 
     <!-- OFFER -->
-    <div class="view" id="v-offer" hidden>
+    <div class="view doc-v" id="v-offer" hidden>
+      <h1 class="doc-h">Документы</h1>
+      <nav class="doc-tabs" aria-label="Документы"><a href="#offer" aria-current="page">Оферта</a><a href="#privacy">Конфиденциальность</a><a href="#consent">Согласие на данные</a></nav>
       <article class="legal">
-        <h1>Публичная оферта</h1>
+        <h2 class="doc-t">Публичная оферта</h2>
         <p class="lmeta">Редакция от 25 декабря 2026 г.</p>
         <h2>1. Общие положения</h2>
         <p>1.1. <span data-own="who" data-cap></span> (далее — Исполнитель) предлагает любому дееспособному лицу (далее — Пользователь) заключить договор на условиях настоящей оферты. Несовершеннолетние в возрасте от 14 до 18 лет совершают покупки с согласия родителей или иных законных представителей.</p>
@@ -8528,16 +8545,16 @@ footer.ft{display:block;border:0;padding:0;color:#a9b09e;font-size:13px}
         <p>2.1. Исполнитель предоставляет Пользователю доступ к дополнительным игровым возможностям на серверах проекта (далее — Привилегия): ELITE, LEGEND, TITAN, KING. Состав каждой Привилегии указан на странице «Магазин».</p>
         <p>2.2. Привилегии могут включать игровые бонусы (дополнительное здоровье, снаряжение, игровую валюту) в объёме, указанном на странице «Магазин». Исполнитель вправе изменять баланс бонусов, уведомив Пользователей на Сайте.</p>
         <p>2.3. Привилегия привязывается к Steam-аккаунту Пользователя, с которого выполнен вход на Сайт.</p>
-        <p>2.4. На Сайте также можно приобрести оформление профиля (раздел «Стиль» в Магазине) и улучшения клана. Это внутриигровое оформление: оно действует только на Сайте и серверах проекта, его состав и стоимость указаны на Сайте.</p>
+        <p>2.4. На Сайте также можно приобрести модели персонажей на указанный при покупке срок, оформление профиля (раздел «Стиль» в Магазине), премиум-уровень боевого пропуска и улучшения клана. Это внутриигровое оформление: оно действует только на Сайте и серверах проекта, его состав и стоимость указаны на Сайте.</p>
         <h2>3. Стоимость и порядок оплаты</h2>
         <p>3.1. Стоимость Привилегий указана на Сайте в рублях. НДС не облагается: Исполнитель применяет специальный налоговый режим «Налог на профессиональный доход».</p>
         <p>3.2. Оплата производится банковской картой или через СБП с помощью платёжного сервиса Robokassa (ООО «РОБОКАССА»). Пользователь может оплатить Привилегию напрямую или пополнить баланс Сайта и расплачиваться с него. Чек направляется на указанный Пользователем адрес электронной почты.</p>
         <p>3.3. Привилегия активируется автоматически в течение 5 минут после оплаты. Если этого не произошло, Пользователь обращается в поддержку.</p>
         <h2>4. Срок действия и возврат</h2>
         <p>4.1. Привилегия действует указанное при покупке количество календарных дней. Повторная покупка продлевает срок.</p>
-        <p>4.2. Пользователь вправе отказаться от Привилегии в любое время. Исполнитель возвращает её стоимость пропорционально неиспользованным дням, за вычетом фактически понесённых расходов на исполнение заказа. Неизрасходованный остаток баланса, внесённый деньгами, возвращается по заявлению. Призовые и бонусные рубли, в том числе по промокодам, возврату не подлежат.</p>
+        <p>4.2. Пользователь вправе отказаться от Привилегии в любое время. Исполнитель возвращает её стоимость пропорционально неиспользованным дням, за вычетом фактически понесённых расходов на исполнение заказа. Тот же порядок действует для моделей персонажей. Неизрасходованный остаток баланса, внесённый деньгами, возвращается по заявлению. Призовые и бонусные рубли, в том числе по промокодам, возврату не подлежат.</p>
         <p>4.2.1. Заявление на возврат подаётся в разделе «Поддержка» или на электронную почту Исполнителя. Деньги возвращаются тем же способом, которым была произведена оплата, в течение 10 дней со дня получения заявления.</p>
-        <p>4.3. При блокировке аккаунта за нарушение правил серверов срок Привилегии не приостанавливается, средства не возвращаются.</p>
+        <p>4.3. При блокировке аккаунта за нарушение правил серверов срок Привилегии не приостанавливается, средства не возвращаются, если иное не следует из закона. Условия оферты не ограничивают права потребителя, установленные Законом РФ «О защите прав потребителей».</p>
         <h2>5. Права и обязанности сторон</h2>
         <p>5.1. Пользователь обязуется соблюдать правила серверов, размещённые на странице «Правила».</p>
         <p>5.2. Исполнитель вправе проводить технические работы на серверах. Если работы длятся больше 24 часов подряд, срок Привилегии продлевается на время работ.</p>
@@ -8545,18 +8562,22 @@ footer.ft{display:block;border:0;padding:0;color:#a9b09e;font-size:13px}
         <p>6.1. По итогам каждого календарного месяца игрок, занявший 1 место в рейтинге, получает Привилегию «KING» на 30 дней, игроки на 2–3 местах — Привилегию «TITAN» на 30 дней, игроки на 4–10 местах — 500 рублей на баланс сайта (баланс расходуется только на покупки на сайте и не выводится). Все игроки из первой десятки получают памятную медаль в профиль.</p>
         <p>6.2. Перед выдачей призов победители проверяются на нарушение правил. Нарушители исключаются из рейтинга, приз переходит следующему игроку.</p>
         <p>6.3. Баланс Сайта можно использовать только для оплаты услуг на Сайте. Вывод баланса невозможен, кроме возврата внесённых Пользователем денег по п. 4.2.</p>
-        <p>6.4. TasherCoins (Тащер Коины) — внутренняя игровая валюта проекта. TasherCoins начисляются за игру на серверах, за достижения и в разделе «Фортуна». TasherCoins нельзя купить за деньги. TasherCoins не являются денежными средствами, не возвращаются и не обмениваются на рубли.</p>
+        <p>6.4. TasherCoins (Тащер Коины) — внутренняя игровая валюта проекта. TasherCoins начисляются за игру на серверах, за достижения, в разделе «Фортуна» и по бесплатным промокодам. TasherCoins нельзя купить за деньги. Хэши — внутренняя валюта раздела «Ферма» с теми же ограничениями: их нельзя купить за деньги, вывести или обменять на рубли. TasherCoins не являются денежными средствами, не возвращаются и не обмениваются на рубли.</p>
         <p>6.5. Скины из раздела «Кейсы» — внутриигровое оформление, которое работает только на серверах проекта. Скины не являются предметами Steam, их нельзя вывести за пределы проекта, продать или обменять на деньги. Скин можно продать Сайту за TasherCoins или использовать в разделах «Апгрейд» и «Джекпот». Содержимое кейса, результат апгрейда и победитель джекпота определяются случайно с шансами, указанными на Сайте.</p>
         <p>6.6. Призы раздела «Фортуна» и клановые призы выдаются бесплатно. Исполнитель вправе менять их состав и шансы, публикуя актуальные условия на Сайте.</p>
         <h2>7. Реквизиты Исполнителя</h2>
         <p data-own="card"></p>
+        <h2>8. Правообладатели</h2>
+        <p>Озвучка серий убийств: Antti Saari, TripleSnail, <a href="https://opengameart.org/content/announcer-kill-sounds" target="_blank" rel="noopener noreferrer">Announcer kill sounds</a>, лицензия CC-BY 3.0.</p>
       </article>
     </div>
 
     <!-- PRIVACY -->
-    <div class="view" id="v-privacy" hidden>
+    <div class="view doc-v" id="v-privacy" hidden>
+      <h1 class="doc-h">Документы</h1>
+      <nav class="doc-tabs" aria-label="Документы"><a href="#offer">Оферта</a><a href="#privacy" aria-current="page">Конфиденциальность</a><a href="#consent">Согласие на данные</a></nav>
       <article class="legal">
-        <h1>Политика конфиденциальности</h1>
+        <h2 class="doc-t">Политика конфиденциальности</h2>
         <p class="lmeta">Политика обработки персональных данных. Редакция от 27 ноября 2026 г.</p>
         <h2>1. Общие положения</h2>
         <p>1.1. Политика составлена по Федеральному закону от 27.07.2006 № 152-ФЗ «О персональных данных» и описывает, какие данные пользователей обрабатываются на сайте tashercs.ru (далее — Сайт) и игровых серверах проекта «Tasher» (далее — Серверы), зачем, как долго и как пользователь может управлять своими данными.</p>
@@ -8612,9 +8633,11 @@ footer.ft{display:block;border:0;padding:0;color:#a9b09e;font-size:13px}
     </div>
 
     <!-- CONSENT -->
-    <div class="view" id="v-consent" hidden>
+    <div class="view doc-v" id="v-consent" hidden>
+      <h1 class="doc-h">Документы</h1>
+      <nav class="doc-tabs" aria-label="Документы"><a href="#offer">Оферта</a><a href="#privacy">Конфиденциальность</a><a href="#consent" aria-current="page">Согласие на данные</a></nav>
       <article class="legal">
-        <h1>Согласие на обработку персональных данных</h1>
+        <h2 class="doc-t">Согласие на обработку персональных данных</h2>
         <p class="lmeta">Редакция от 27 ноября 2026 г.</p>
         <p>Отмечая галочку «Я даю согласие на обработку персональных данных» на сайте tashercs.ru, я, пользователь, которого идентифицирует Steam ID, свободно, своей волей и в своём интересе даю согласие оператору — <span data-own="who"></span> (далее — Оператор) — на обработку моих персональных данных на следующих условиях.</p>
         <h2>1. Данные</h2>
@@ -8685,16 +8708,7 @@ footer.ft{display:block;border:0;padding:0;color:#a9b09e;font-size:13px}
       <div class="rules" id="rules"></div>
     </div>
 
-    <footer class="ft">
-      <div class="ft-top">
-        <div class="ft-br"><b>TASHER<i>//</i></b><p>Серверы Counter-Strike 2 с рейтингом, кейсами и боевым пропуском.</p>
-          <a class="ft-tg" href="https://t.me/tashercs" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 3.4 2.9 10.7c-1 .4-1 1.7 0 2l4.6 1.5 1.8 5.5c.3.9 1.4 1.1 2 .4l2.5-2.6 4.6 3.4c.7.5 1.7.1 1.9-.8l3-15.1c.2-1.1-.8-2-1.7-1.6zM9.6 14.3l8.3-7.6-6.6 8.6-.3 2.9z"/></svg>@tashercs</a></div>
-        <nav aria-label="Помощь"><h3>Помощь</h3><a href="#rules">Правила</a><a href="#bans">Баны</a><a href="#support">Поддержка</a></nav>
-        <nav aria-label="Документы"><h3>Документы</h3><a href="#offer">Договор оферты</a><a href="#privacy">Конфиденциальность</a><a href="#consent">Согласие на обработку ПДн</a></nav>
-        <div class="ft-own" data-own="line" hidden></div>
-      </div>
-      <div class="ft-bot"><span class="age-mark" title="Для лиц старше 18 лет">18+</span><p>© 2026 Tasher. Проект не связан с Valve Corporation. Озвучка серий убийств: Antti Saari, TripleSnail, <a href="https://opengameart.org/content/announcer-kill-sounds" target="_blank" rel="noopener noreferrer">Announcer kill sounds</a>, CC-BY 3.0.</p></div>
-    </footer>
+    <footer class="ft"><span class="age-mark" title="Для лиц старше 18 лет">18+</span><span data-own="line">© 2026 Tasher</span><a class="ft-doc" href="#offer">Документы</a></footer>
   </main>
 </div>
 
@@ -13264,7 +13278,7 @@ function drawChip(){
     :`<button class="me-chip guest" id="meBtn" aria-haspopup="menu" aria-expanded="false"><i class="av">${ico("steam")}</i><span class="nm">Войти<small>через Steam</small></span>${chev}</button>`;
   const items=(logged?`<div class="bal-row"><span>Баланс</span><b>${fmt(ME.balance)} ₽</b></div>${SRV?`<button type="button" class="um-top" data-topup>Пополнить баланс</button>`:""}<div class="bal-row"><span>TasherCoins</span><b class="tkc">${fmt(ME.tk)}${TKI}</b></div><a href="#me">${ico("u")}Мой профиль</a><a href="#quests">${ico("task")}Задания<span class="nv-qn" id="qNav" hidden></span></a>`:`<button class="login" data-login>${ico("steam")}Войти через Steam</button><div class="sep"></div>`)
     +`<a href="#ach">${ico("ach")}Достижения</a><a href="#settings" data-pfset>${ico("set")}Настройки</a>`
-    +`<div class="sep"></div><a href="#rules">${ico("rules")}Правила</a><a href="#bans">${ico("bans")}Баны</a><a href="#support">${ico("help")}Поддержка</a>`
+    +`<div class="sep"></div><a href="#offer">${ico("news")}Документы</a><a href="#rules">${ico("rules")}Правила</a><a href="#bans">${ico("bans")}Баны</a><a href="#support">${ico("help")}Поддержка</a>`
     +(logged?`<div class="sep"></div><button class="out" id="umOut">${ico("out")}Выйти</button>`:"");
   $("steamSlot").innerHTML=pill+chip+`<div class="umenu" id="umenu" role="menu" hidden>${items}</div>`;
   $("meBtn").onclick=e=>{e.stopPropagation();const m=$("umenu"),o=m.hidden;m.hidden=!o;$("meBtn").setAttribute("aria-expanded",o)};
@@ -13294,7 +13308,8 @@ document.addEventListener("pointerdown",e=>{const b=e.target.closest(".steam,.tm
   document.querySelectorAll('[data-own="card"]').forEach(e=>e.innerHTML=card);
   // телефон показываем в одном виде, как бы его ни вписали; в ссылке — только цифры
   const tel=(O.phone||"").replace(/\D/g,""),telT=/^[78]\d{10}$/.test(tel)?`+7 ${tel.slice(1,4)} ${tel.slice(4,7)}-${tel.slice(7,9)}-${tel.slice(9)}`:O.phone;
-  document.querySelectorAll('[data-own="line"]').forEach(e=>{if(!has)return;e.innerHTML=`<h3>Продавец</h3><b>${esc(O.kind==="ip"?"ИП "+O.name:O.name)}</b><span>${O.kind==="self"?"Самозанятый · ":""}ИНН ${esc(O.inn||"—")}</span>${O.ogrn?`<span>${O.kind==="org"?"ОГРН":"ОГРНИП"} ${esc(O.ogrn)}</span>`:""}${O.phone?`<a href="tel:+${tel.replace(/^8/,"7")}">${esc(telT)}</a>`:""}${O.email?`<a href="mailto:${esc(O.email)}">${esc(O.email)}</a>`:""}`;e.hidden=false});
+  // Robokassa требует ФИО и ИНН именно в подвале; остальное — во вкладке «Документы»
+  document.querySelectorAll('[data-own="line"]').forEach(e=>{if(!has)return;e.innerHTML=[esc(O.kind==="ip"?"ИП "+O.name:O.name)+(O.kind==="self"?" (самозанятый)":""),`ИНН ${esc(O.inn||"—")}`,O.phone?`<a href="tel:+${tel.replace(/^8/,"7")}">${esc(telT)}</a>`:"",O.email?`<a href="mailto:${esc(O.email)}">${esc(O.email)}</a>`:""].filter(Boolean).map(x=>`<span>${x}</span>`).join("")});
   // согласие
   const VER=(typeof SRV==="object"&&SRV&&SRV.pdVer)||"",M=$("pdModal"),chk=$("pdAgree"),go=$("pdGo");let mode="login";
   function openPd(m){mode=m;chk.checked=false;go.disabled=true;
