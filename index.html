@@ -4951,14 +4951,6 @@ button.sm-p{cursor:pointer}button.sm-p:hover{background:rgba(255,255,255,.04)}
 #mainnav a.on svg,#mainnav a.on .nv-ic svg{stroke:#0b1203!important;color:#0b1203!important;filter:none!important}
 #mainnav a.on .nv-t{color:#0b1203!important}
 #mainnav a.on .nv-qn{background:rgba(11,18,3,.15)!important;color:#0b1203!important}
-.rail-cm{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;gap:8px;margin-bottom:10px;padding:14px;border-radius:14px;background:linear-gradient(160deg,#151b11,#0c0f0a);border:1px solid rgba(181,232,83,.16)}
-.rail-cm .rc-sl{position:absolute;z-index:-1;top:-40%;right:-18%;width:55%;height:180%;background:linear-gradient(90deg,transparent,rgba(181,232,83,.28) 45%,rgba(181,232,83,.06) 62%,transparent);transform:skewX(-24deg);filter:blur(2px)}
-.rail-cm b{font:italic 900 21px/.95 var(--f-display);letter-spacing:-.01em;color:#fff}
-.rail-cm b em{font-style:inherit;color:var(--accent)}
-.rail-cm span{font-size:12px;line-height:1.4;color:var(--muted)}
-.rc-go{display:flex;align-items:center;justify-content:center;gap:7px;height:36px;border:0;border-radius:10px;background:var(--accent);color:#0b1203;font:800 13px var(--f-body);cursor:pointer;transition:background .15s,transform .1s}
-.rc-go:hover{background:#c4f06a}.rc-go:active{transform:scale(.97)}
-.rc-go svg{width:12px;height:12px;fill:currentColor}
 @media (min-width:1181px){.hm-top{contain:none;overflow:visible}.ht-list{grid-template-rows:repeat(5,auto);flex:0 0 auto}.ht-r{min-height:40px;padding-block:5px}}
 .hm-ft{width:42%}.hm-ft p{-webkit-line-clamp:2}.hm-qp{white-space:nowrap}
 .hm-cs{display:flex;flex-direction:column}.hc-g{flex:1}.hc-c{justify-content:center}
@@ -8066,6 +8058,58 @@ html:has(#tfDialog[open]){overflow:hidden}
 .tf-two{display:inline-flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:flex-end}.tf-two>i:not(.tki){font:600 11px var(--f-body);opacity:.55}
 .tf-pays{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center}.tf-pays .tf-desc{margin:0;text-align:center}
 .tf-cards .tf-two{flex-direction:column;align-items:flex-end;gap:3px;flex:none}.tf-cards .tf-two>i:not(.tki){display:none}
+/* 25.12.2026: Телеграм в меню, баланс в шапке, карточка игрока, пополнение, подвал */
+.rail-tg{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:14px;background:linear-gradient(120deg,rgba(42,171,238,.2),rgba(42,171,238,.05));border:1px solid rgba(42,171,238,.32);transition:border-color .18s,transform .18s}
+.rail-tg i{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:50%;background:linear-gradient(180deg,#37bbfe,#1e96d4)}.rail-tg svg{width:18px;height:18px;fill:#fff;margin-left:-2px}
+.rail-tg b{display:block;font:800 13px/1.2 var(--f-body);color:#fff}.rail-tg small{font-size:12px;font-weight:600;color:#8fd3f7}
+.rail-tg:active{transform:scale(.98)}@media (hover:hover){.rail-tg:hover{border-color:#37bbfe;transform:translateY(-1px)}}
+#steamSlot{display:flex;align-items:center;gap:8px}
+.rb-pill{display:flex;align-items:center;gap:9px;height:44px;padding:0 6px 0 16px;border:1px solid rgba(181,232,83,.3);border-radius:999px;background:linear-gradient(180deg,#1a2210,#10150b);color:#fff;font:800 14px/1 var(--f-body);white-space:nowrap;font-variant-numeric:tabular-nums;cursor:pointer;transition:border-color .18s,transform .1s}
+.rb-pill i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--accent);transition:transform .25s var(--ease)}.rb-pill svg{width:16px;height:16px;fill:none;stroke:#0d1404;stroke-width:3;stroke-linecap:round}
+.rb-pill:active{transform:scale(.97)}@media (hover:hover){.rb-pill:hover{border-color:var(--accent)}.rb-pill:hover i{transform:rotate(90deg)}}
+.me-chip:not(.guest){height:48px;border:1px solid color-mix(in srgb,var(--tc) 38%,transparent)!important;background:linear-gradient(100deg,color-mix(in srgb,var(--tc) 20%,#0e110c),#0e110c 62%)!important;padding:0 14px 0 6px!important}
+.me-chip:not(.guest):hover{border-color:var(--tc)!important}.me-chip:not(.guest) .av{width:36px;height:36px;box-shadow:0 0 0 2px #0e110c,0 0 0 3.5px var(--tc)}
+.me-chip .nm>b{display:block;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:italic 900 15px/1.15 var(--f-display);color:#fff;text-align:left}
+.me-chip .nm>small{display:flex;align-items:center;gap:7px;margin-top:3px;letter-spacing:0}.me-chip small em{font:800 10px/1 var(--f-body);letter-spacing:.04em;color:#0c0f08;background:var(--tc);padding:3px 6px;border-radius:5px}
+.me-chip small .bal{color:#ffd97a;font-weight:800;font-size:12px;font-variant-numeric:tabular-nums}
+.umenu .um-top{justify-content:center;background:var(--accent);color:#0d1404;font-weight:800;margin:2px 0 4px}.umenu .um-top:hover{background:#c4f06a;transform:none}
+@media (max-width:820px){.me-chip:not(.guest){height:40px;padding:0 4px!important}.me-chip:not(.guest) .av{width:30px;height:30px}.me-chip:not(.guest) .chev{display:none}#steamSlot{gap:6px}.rb-pill{height:40px;padding:0 4px 0 11px;gap:6px;font-size:12px}.rb-pill i{width:28px;height:28px}.rb-pill svg{width:14px;height:14px}main>header.top{max-width:calc(100% - 140px)}}
+@media (max-width:480px){.top .tb-acts{gap:4px!important}.top .tb-ic{width:36px!important;height:36px!important}.top{gap:4px!important}#steamSlot{gap:4px}.rb-pill{height:36px;padding:0 4px 0 9px;gap:5px}.rb-pill i{width:24px;height:24px}.me-chip:not(.guest){height:36px;padding:0 3px!important}.me-chip:not(.guest) .av{width:27px;height:27px}.rb-pill.lg{padding:0 6px}.rb-pill.lg span{display:none}}
+@media (max-width:380px){.rb-pill{padding:0 6px}.rb-pill span{display:none}}
+.sheet.tp-card{width:min(430px,100%);padding:0;gap:0;overflow:hidden;border:1px solid rgba(181,232,83,.28)!important;border-radius:22px;background:#0d110a!important}
+.tp-hd{position:relative;overflow:hidden;isolation:isolate;padding:24px 24px 20px;background:radial-gradient(120% 130% at 100% 0,rgba(181,232,83,.34),transparent 58%),linear-gradient(160deg,#1c2711,#0f140b)}
+.tp-sl{position:absolute;z-index:-1;top:-30%;right:4%;width:38%;height:170%;background:linear-gradient(90deg,transparent,rgba(181,232,83,.2) 45%,transparent);transform:skewX(-24deg)}
+.tp-hd h2{font:italic 900 25px/1 var(--f-display);margin:0 40px 7px 0}.tp-hd p{margin:0;font-size:13px;color:#c3cdb4}
+.tp-x{position:absolute;top:16px;right:16px;width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(0,0,0,.34);color:#fff;cursor:pointer}.tp-x svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.tp-sum{display:flex;align-items:baseline;justify-content:center;gap:8px;margin-top:20px;font:italic 900 58px/1 var(--f-display);color:#fff;cursor:text}.tp-sum b{color:var(--accent);font-size:.66em}
+.tp-sum input{min-width:.7em;max-width:3.6em;padding:0;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;outline:0;color:inherit;font:inherit;text-align:right;font-variant-numeric:tabular-nums}
+.tp-sum:focus-within{text-shadow:0 0 28px rgba(181,232,83,.35)}
+.tp-bd{display:flex;flex-direction:column;gap:12px;padding:18px 24px 22px}.tp-bd .top-q{margin:0;grid-template-columns:repeat(auto-fit,minmax(74px,1fr))}
+.tp-pr .tp-in{flex:1}.tp-in{flex:none;min-width:0;display:flex;align-items:center;gap:10px;height:48px;padding:0 14px;border-radius:14px;background:#070906;border:1px solid rgba(181,232,83,.16);transition:border-color .16s}.tp-in:focus-within{border-color:var(--accent)}
+.tp-in svg{width:19px;height:19px;flex:none;fill:none;stroke:var(--accent);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.tp-in input{flex:1;min-width:0;height:100%;padding:0;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;outline:0;color:#fff;font:700 15px var(--f-body)}
+.tp-pr{display:flex;gap:8px}.tp-pr button{height:48px;padding:0 16px;border-radius:14px;border:1px solid rgba(181,232,83,.4);background:rgba(181,232,83,.1);color:var(--accent);font:800 13px var(--f-body);cursor:pointer;transition:background .16s}.tp-pr button:hover{background:rgba(181,232,83,.2)}.tp-pr button:disabled{opacity:.5}
+#topCode:not(:placeholder-shown){text-transform:uppercase;letter-spacing:.05em}
+.tp-prm{margin:-3px 2px 0;font-size:13px;font-weight:700}.tp-prm.ok{color:var(--accent)}.tp-prm.bad{color:#ff8a78}
+.tp-card .fmsg{margin:0;font-size:13px}.tp-card .fmsg:empty{display:none}
+.tp-go{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:56px;border:0;border-radius:16px;background:linear-gradient(180deg,#c8f56b,#a5da3e);color:#0d1404;font:italic 900 18px/1 var(--f-display);cursor:pointer;box-shadow:0 10px 28px -10px rgba(181,232,83,.6);transition:filter .16s,transform .1s}.tp-go small{font:700 12px/1 var(--f-body)}
+.tp-go:hover{filter:brightness(1.06)}.tp-go:active{transform:scale(.985)}.tp-go:disabled{opacity:.6}.tp-card .top-note{margin:0;line-height:1.5}.top-note a{color:var(--accent)}
+.tp-card.nopay .tp-pay{display:none}
+@media (max-width:430px){.tp-hd{padding:20px 18px 16px}.tp-bd{padding:16px 18px 18px}.tp-sum{font-size:50px;margin-top:16px}}
+.pr-i.off{opacity:.55}.pr-i b,.pr-i small{white-space:normal!important;overflow:visible!important}.pr-i code{margin-right:10px;color:var(--accent);font:800 14px var(--f-mono)}.pr-i .btns2{flex-wrap:wrap;justify-content:flex-end}@media (max-width:640px){.pr-i{grid-template-columns:1fr}.pr-i .btns2{justify-content:flex-start}}
+footer.ft{display:block;border:0;padding:0;color:#a9b09e;font-size:13px}
+.ft-top{display:grid;grid-template-columns:minmax(0,1.5fr) auto auto minmax(0,1.1fr);gap:28px 56px;padding:30px 0 26px;border-top:1px solid transparent;border-image:linear-gradient(90deg,var(--accent),rgba(181,232,83,.12) 40%,transparent) 1}
+.ft-br>b{font:italic 900 30px/1 var(--f-display);color:#fff;letter-spacing:-.02em}.ft-br>b i{color:var(--accent)}.ft-br p{margin:12px 0 16px;max-width:300px;line-height:1.5}
+.ft .ft-tg{display:inline-flex;align-items:center;gap:9px;padding:9px 16px 9px 12px;border-radius:999px;background:rgba(42,171,238,.14);border:1px solid rgba(42,171,238,.36);color:#8fd3f7;font-weight:800}.ft-tg svg{width:17px;height:17px;fill:#37bbfe}.ft .ft-tg:hover{border-color:#37bbfe;color:#fff}
+.ft h3{margin:0 0 10px;font:italic 900 15px/1 var(--f-display);color:#fff}
+.ft nav,.ft-own:not([hidden]){display:flex;flex-direction:column;align-items:flex-start;gap:4px}.ft nav a,.ft-own a,.ft-own span,.ft-own b{padding:4px 0;color:#a9b09e;font-size:13px}
+.ft-own b{color:#fff;font-weight:700}.ft nav a:hover,.ft-own a:hover{color:var(--accent)}.ft-own a{overflow-wrap:anywhere}
+.ft-bot{display:flex;align-items:center;gap:14px;padding:16px 0 4px;border-top:1px solid rgba(255,255,255,.07);font-size:12px;line-height:1.5;color:#7f8678}.ft-bot p{margin:0}.ft-bot a{color:inherit;text-decoration:underline;text-underline-offset:3px}.ft .age-mark{border-color:rgba(181,232,83,.4);color:var(--accent)}
+@media (max-width:1100px){.ft-top{grid-template-columns:1fr 1fr;gap:26px 32px}}
+@media (max-width:640px){.ft-top{gap:24px 18px;padding-top:24px}.ft-br,.ft-own{grid-column:1/-1}.ft nav a,.ft-own a{min-height:32px;display:inline-flex;align-items:center}.ft-bot{align-items:flex-start}}
+/* эффекты убийства: своя картинка на каждой карточке */
+.ts-root .ts-card.ts-kill{aspect-ratio:1.24}.ts-kill .ts-thumb .ts-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%!important;transition:transform .5s var(--ease)}
+.ts-kill .ts-thumb::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,rgba(5,7,5,.82))}
+@media (hover:hover){.ts-kill:hover .ts-photo{transform:scale(1.05)}}
 </style>
 <!-- TASHER / Home 3D • 0a1c809b1711 -->
 <link rel="stylesheet" href="assets/home8.css?v=0a1c809b1711">
@@ -8106,10 +8150,10 @@ html:has(#tfDialog[open]){overflow:hidden}
       <a href="#market" data-v="market"><i class="nv-ic"><svg viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 13v7h14v-7"/></svg></i><span class="nv-t">Площадка</span></a>
     </nav>
     <div class="rail-foot">
-      <div class="rail-cm"><i class="rc-sl" aria-hidden="true"></i><b>Играй<br><em>с нами</em></b><span>Заходи на сервер, качай пропуск, забирай призы</span><button type="button" class="rc-go" data-lbq="public"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Играть</button></div>
+      <a class="rail-tg" href="https://t.me/tashercs" target="_blank" rel="noopener noreferrer"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 3.4 2.9 10.7c-1 .4-1 1.7 0 2l4.6 1.5 1.8 5.5c.3.9 1.4 1.1 2 .4l2.5-2.6 4.6 3.4c.7.5 1.7.1 1.9-.8l3-15.1c.2-1.1-.8-2-1.7-1.6zM9.6 14.3l8.3-7.6-6.6 8.6-.3 2.9z"/></svg></i><span><b>Телеграм</b><small>@tashercs</small></span></a>
       <a class="adm-link own-link" href="#tickets" data-v="tickets" hidden><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4z"/><path d="M14 5v14" stroke-dasharray="2 2"/></svg>Тикеты<span class="cnt" id="tkCnt"></span></a>
       <a class="adm-link" href="#admin" data-v="admin"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 14.1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 3.1V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Админ-панель</a>
-      <div class="socials"><button data-s="DS" data-n="Discord" title="Discord">DS</button><button data-s="VK" data-n="VK" title="VK">VK</button><button data-s="TG" data-n="Telegram" title="Telegram">TG</button></div>
+      <div class="socials"><button data-s="DS" data-n="Discord" title="Discord">DS</button><button data-s="VK" data-n="VK" title="VK">VK</button></div>
     </div>
   </aside>
 
@@ -8323,7 +8367,7 @@ html:has(#tfDialog[open]){overflow:hidden}
       <div class="note warn demo-only">Демо-версия. На настоящем сайте сюда попадут только администраторы: роль проверяется после входа через Steam. Изменения сейчас сразу видны на сайте, но пропадут после перезагрузки страницы.</div>
       <div class="adm-tiles" id="admTiles"></div>
       <div class="seg" id="admTabs" role="group" aria-label="Раздел">
-        <button data-t="srv" hidden>Сервер</button><button data-t="bans" aria-pressed="true">Баны</button><button data-t="vip">Статусы</button><button data-t="tk">Баланс</button><button data-t="ev" hidden>События</button><button data-t="rules">Правила</button><button data-t="img">Картинки</button>
+        <button data-t="srv" hidden>Сервер</button><button data-t="bans" aria-pressed="true">Баны</button><button data-t="vip">Статусы</button><button data-t="tk">Баланс</button><button data-t="promo">Промокоды</button><button data-t="ev" hidden>События</button><button data-t="rules">Правила</button><button data-t="img">Картинки</button>
       </div>
 
 
@@ -8405,6 +8449,23 @@ html:has(#tfDialog[open]){overflow:hidden}
         <div class="box"><div class="hdr"><h2>История операций</h2></div><div class="adm-list" id="aTk"></div></div>
       </section>
 
+      <section class="adm-pane" data-pane="promo" hidden>
+        <form class="box adm-form" id="fPromo" novalidate>
+          <h3>Новый промокод</h3>
+          <div class="fgrid">
+            <label class="fld">Что даёт<select id="prKind"><option value="pct">Процент к пополнению</option><option value="tk">TasherCoins</option><option value="rub">Рубли на баланс</option><option value="case">Кейсы</option></select></label>
+            <label class="fld" id="prKL" hidden>Кейс<select id="prK"></select></label>
+            <label class="fld"><span id="prValT">Процент</span><input id="prVal" type="number" min="1" step="1" inputmode="numeric" placeholder="10"></label>
+            <label class="fld" id="prMinL">От суммы, ₽<input id="prMin" type="number" min="0" step="1" inputmode="numeric" placeholder="0"></label>
+            <label class="fld">Сколько человек<input id="prMax" type="number" min="1" step="1" inputmode="numeric" value="100"></label>
+            <label class="fld">Срок<select id="prDays"><option value="1">1 день</option><option value="3">3 дня</option><option value="7" selected>7 дней</option><option value="30">30 дней</option><option value="0">Без срока</option></select></label>
+            <label class="fld">Код<input id="prCode" maxlength="24" placeholder="Пусто — придумаем сами" autocomplete="off" spellcheck="false"></label>
+          </div>
+          <div class="frow"><span class="fmsg" id="prMsg"></span><button class="steam" type="submit">Создать</button></div>
+        </form>
+        <div class="box"><div class="hdr"><h2>Промокоды</h2></div><p class="cu-msg">Один код — один раз на аккаунт. По ссылке код вводится сам, её удобно выкладывать в Телеграм.</p><div class="adm-list" id="aPromo"><div class="note">Загрузка…</div></div></div>
+      </section>
+
       <section class="adm-pane" data-pane="rules" hidden>
         <form class="box adm-form" id="fRule">
           <h3>Добавить правило</h3>
@@ -8457,7 +8518,7 @@ html:has(#tfDialog[open]){overflow:hidden}
     <div class="view" id="v-offer" hidden>
       <article class="legal">
         <h1>Публичная оферта</h1>
-        <p class="lmeta">Редакция от 23 декабря 2026 г.</p>
+        <p class="lmeta">Редакция от 25 декабря 2026 г.</p>
         <h2>1. Общие положения</h2>
         <p>1.1. <span data-own="who" data-cap></span> (далее — Исполнитель) предлагает любому дееспособному лицу (далее — Пользователь) заключить договор на условиях настоящей оферты. Несовершеннолетние в возрасте от 14 до 18 лет совершают покупки с согласия родителей или иных законных представителей.</p>
         <p>1.2. Акцептом оферты считается оплата любой услуги на сайте tashercs.ru (далее — Сайт). С момента оплаты договор считается заключённым.</p>
@@ -8474,7 +8535,7 @@ html:has(#tfDialog[open]){overflow:hidden}
         <p>3.3. Привилегия активируется автоматически в течение 5 минут после оплаты. Если этого не произошло, Пользователь обращается в поддержку.</p>
         <h2>4. Срок действия и возврат</h2>
         <p>4.1. Привилегия действует указанное при покупке количество календарных дней. Повторная покупка продлевает срок.</p>
-        <p>4.2. Пользователь вправе отказаться от Привилегии в любое время. Исполнитель возвращает её стоимость пропорционально неиспользованным дням, за вычетом фактически понесённых расходов на исполнение заказа. Неизрасходованный остаток баланса, внесённый деньгами, возвращается по заявлению. Призовые рубли возврату не подлежат.</p>
+        <p>4.2. Пользователь вправе отказаться от Привилегии в любое время. Исполнитель возвращает её стоимость пропорционально неиспользованным дням, за вычетом фактически понесённых расходов на исполнение заказа. Неизрасходованный остаток баланса, внесённый деньгами, возвращается по заявлению. Призовые и бонусные рубли, в том числе по промокодам, возврату не подлежат.</p>
         <p>4.2.1. Заявление на возврат подаётся в разделе «Поддержка» или на электронную почту Исполнителя. Деньги возвращаются тем же способом, которым была произведена оплата, в течение 10 дней со дня получения заявления.</p>
         <p>4.3. При блокировке аккаунта за нарушение правил серверов срок Привилегии не приостанавливается, средства не возвращаются.</p>
         <h2>5. Права и обязанности сторон</h2>
@@ -8624,10 +8685,15 @@ html:has(#tfDialog[open]){overflow:hidden}
       <div class="rules" id="rules"></div>
     </div>
 
-    <footer>
-      <span>© 2026 Tasher · tashercs.ru. Проект не связан с Valve Corporation. Озвучка серий убийств: Antti Saari, TripleSnail — <a href="https://opengameart.org/content/announcer-kill-sounds" target="_blank" rel="noopener noreferrer">«Announcer kill sounds»</a>, CC-BY 3.0.</span>
-      <span class="foot-own" data-own="line" hidden></span>
-      <nav><span class="age-mark" title="Для лиц старше 18 лет">18+</span><a href="#rules">Правила</a><a href="#offer">Договор оферты</a><a href="#privacy">Конфиденциальность</a><a href="#consent">Согласие на обработку ПДн</a></nav>
+    <footer class="ft">
+      <div class="ft-top">
+        <div class="ft-br"><b>TASHER<i>//</i></b><p>Серверы Counter-Strike 2 с рейтингом, кейсами и боевым пропуском.</p>
+          <a class="ft-tg" href="https://t.me/tashercs" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 3.4 2.9 10.7c-1 .4-1 1.7 0 2l4.6 1.5 1.8 5.5c.3.9 1.4 1.1 2 .4l2.5-2.6 4.6 3.4c.7.5 1.7.1 1.9-.8l3-15.1c.2-1.1-.8-2-1.7-1.6zM9.6 14.3l8.3-7.6-6.6 8.6-.3 2.9z"/></svg>@tashercs</a></div>
+        <nav aria-label="Помощь"><h3>Помощь</h3><a href="#rules">Правила</a><a href="#bans">Баны</a><a href="#support">Поддержка</a></nav>
+        <nav aria-label="Документы"><h3>Документы</h3><a href="#offer">Договор оферты</a><a href="#privacy">Конфиденциальность</a><a href="#consent">Согласие на обработку ПДн</a></nav>
+        <div class="ft-own" data-own="line" hidden></div>
+      </div>
+      <div class="ft-bot"><span class="age-mark" title="Для лиц старше 18 лет">18+</span><p>© 2026 Tasher. Проект не связан с Valve Corporation. Озвучка серий убийств: Antti Saari, TripleSnail, <a href="https://opengameart.org/content/announcer-kill-sounds" target="_blank" rel="noopener noreferrer">Announcer kill sounds</a>, CC-BY 3.0.</p></div>
     </footer>
   </main>
 </div>
@@ -8710,16 +8776,19 @@ html:has(#tfDialog[open]){overflow:hidden}
 </div>
 
 <div class="modal" id="topModal" hidden>
-  <form class="sheet buy-sheet" id="topForm" role="dialog" aria-modal="true" aria-labelledby="topT">
-    <h2 id="topT">Пополнить баланс</h2>
-    <p class="top-why" id="topWhy" hidden></p>
-    <div class="top-q" id="topQ" role="group" aria-label="Сумма"></div>
-    <label class="fld">Сумма, ₽<input id="topSum" type="number" inputmode="numeric" step="1" required></label>
-    <label class="fld">Почта для чека<input id="topMail" type="email" required maxlength="100" placeholder="you@mail.ru" autocomplete="email"></label>
-    <label class="chk"><input type="checkbox" id="topAgree" required> Принимаю <a href="#offer" style="color:var(--accent)">оферту</a></label>
-    <p class="fmsg" id="topMsg"></p>
-    <div class="row"><button type="button" id="topClose">Отмена</button><button class="primary" type="submit" id="topPay">Оплатить</button></div>
-    <p class="top-note">Картой или СБП, оплату принимает Robokassa. Данные карты к нам не попадают.</p>
+  <form class="sheet tp-card" id="topForm" role="dialog" aria-modal="true" aria-labelledby="topT" novalidate>
+    <div class="tp-hd"><i class="tp-sl" aria-hidden="true"></i><button type="button" class="tp-x" id="topClose" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <h2 id="topT">Пополнить баланс</h2><p id="topWhy"></p>
+      <label class="tp-sum tp-pay"><span class="sr-only">Сумма в рублях</span><input id="topSum" type="text" inputmode="numeric" maxlength="5" autocomplete="off"><b>₽</b></label></div>
+    <div class="tp-bd">
+      <div class="top-q tp-pay" id="topQ" role="group" aria-label="Сумма"></div>
+      <div class="tp-pr"><label class="tp-in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4zM10 9.5h.01M14 14.5h.01M14.5 9l-5 6"/></svg><input id="topCode" maxlength="24" placeholder="Промокод" aria-label="Промокод" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><button type="button" id="topCodeGo">Применить</button></div>
+      <p class="tp-prm" id="topCodeMsg" role="status" hidden></p>
+      <label class="tp-in tp-pay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg><input id="topMail" type="email" maxlength="100" placeholder="Почта для чека" aria-label="Почта для чека" autocomplete="email"></label>
+      <p class="fmsg" id="topMsg" role="status"></p>
+      <button class="tp-go tp-pay" type="submit" id="topPay">Оплатить</button>
+      <p class="top-note tp-pay">Карта или СБП через Robokassa. Нажимая «Оплатить», ты принимаешь <a href="#offer">оферту</a>.</p>
+    </div>
   </form>
 </div>
 
@@ -9471,7 +9540,7 @@ function pfPanel(p,own,tab){
   if(tab==="mine")return pfMine();
   return""}
 function rescueSet(){const g=document.querySelector(".set-grid"),h=$("setHome");if(g&&h&&g.parentElement!==h)h.appendChild(g)}
-function pfAfter(){const t=$("pfTop");if(t)t.onclick=()=>{if(payOn()){topOpen(0);return}toast("Оплата картой ещё не подключена. Напиши в поддержку, баланс пополнят вручную",5200);go("support")};const sl=$("setSlot");if(sl){sl.appendChild(document.querySelector(".set-grid"));drawSettings()}}
+function pfAfter(){const t=$("pfTop");if(t)t.onclick=()=>topOpen(0);const sl=$("setSlot");if(sl){sl.appendChild(document.querySelector(".set-grid"));drawSettings()}}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-pft]");if(!b)return;const box=b.closest("#meBody,#plBody");if(!box)return;const own=box.id==="meBody",p=own?ME:P(PFN);if(!p)return;PF={p,own};const k=b.dataset.pft;if(own)pfTab=k;else pfTabO=k;
   rescueSet();box.querySelectorAll("[data-pft]").forEach(x=>x.setAttribute("aria-selected",x===b));box.querySelector(".pf-panel").innerHTML=pfPanel(p,own,k);if(own)pfBigSet();pfAfter()});
 function drawPlayer(){rescueSet();const p=P(PFN);if(!p)return;PF={p,own:false};
@@ -9916,21 +9985,34 @@ function needLogin(){if(logged)return true;const d=$("tpModal");if(d&&d.open)d.c
 // ---------- оплата картой и СБП (Robokassa) ----------
 const payOn=()=>!!(SRV&&SRV.pay&&SRV.pay.on);
 // сервер создаёт подписанный заказ, браузер отправляет его формой на страницу оплаты
-async function payGo(body,mail){const r=await api("/api/pay/create",{...body,email:mail,agree:true});if(SET.mail!==mail){SET.mail=mail;saveSet()}
+async function payGo(body,mail){try{sessionStorage.setItem("payFrom",location.hash)}catch(e){}
+  const r=await api("/api/pay/create",{...body,email:mail,agree:true});if(SET.mail!==mail){SET.mail=mail;saveSet()}
   const f=document.createElement("form");f.method="POST";f.action=r.url;f.hidden=true;for(const [k,v] of Object.entries(r.fields)){const i=document.createElement("input");i.type="hidden";i.name=k;i.value=v;f.appendChild(i)}document.body.appendChild(f);f.submit()}
-// need — сколько не хватает на покупку (0 — просто пополнение)
-function topOpen(need){if(!needLogin())return;const P=SRV.pay,n=Math.max(P.min,need||0),q=[...new Set([need?n:100,300,500,1000].filter(x=>x>=(need||0)))].slice(0,4);
-  $("topForm").reset();$("topMsg").textContent=P.test?"Тестовый режим: деньги не списываются, оплату видит только администрация":"";
-  $("topWhy").hidden=!need;$("topWhy").textContent=need?`Не хватает ${fmt(need)} ₽. Пополни баланс и вернись к покупке.`:"";
+// need — сколько не хватает на покупку (0 — просто пополнение); code — промокод из ссылки. Без подключённой оплаты окно только для промокодов
+let TPR=null; // применённый промокод «% к пополнению»: {code,val,min}
+function topOpen(need,code){if(!needLogin())return;const on=payOn(),P=SRV.pay||{min:50,max:15000},n=Math.max(P.min,need||0),q=[...new Set([need?n:100,300,500,1000].filter(x=>x>=(need||0)))].slice(0,4);
+  $("topForm").reset();$("topForm").classList.toggle("nopay",!on);$("topMsg").className="fmsg";$("topMsg").textContent=!on?"Оплата картой скоро заработает. Промокод можно активировать уже сейчас.":P.test?"Тестовый режим: деньги не списываются, оплату видит только администрация.":"";
+  $("topWhy").textContent=need?`Не хватает ${fmt(need)} ₽. Пополни и вернись к покупке.`:`Сейчас на балансе ${fmt(ME.balance)} ₽`;
   $("topQ").innerHTML=q.map(x=>`<button type="button" data-v="${x}">${fmt(x)} ₽</button>`).join("");
-  const i=$("topSum");i.min=P.min;i.max=P.max;i.value=need?n:300;$("topMail").value=SET.mail||"";topDraw();document.querySelectorAll("dialog[open]").forEach(d=>d.close());document.body.appendChild($("topModal"));$("topModal").hidden=false;$("topSum").focus()}
-function topDraw(){const v=+$("topSum").value|0;$("topPay").textContent=v?`Оплатить ${fmt(v)} ₽`:"Оплатить";document.querySelectorAll("#topQ button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===v))}
+  $("topSum").value=need?n:300;$("topMail").value=SET.mail||"";$("topCode").value=code||(TPR&&TPR.code)||"";$("topCodeMsg").hidden=true;topDraw();
+  document.querySelectorAll("dialog[open]").forEach(d=>d.close());document.body.appendChild($("topModal"));$("topModal").hidden=false;
+  if(code)topCode();else if(on&&!matchMedia("(hover:none)").matches)$("topSum").select()}
+function topDraw(){const i=$("topSum"),v=+i.value.replace(/\D/g,"")|0;i.style.width=Math.max(1,String(v||0).length)*.66+.1+"em";
+  const b=TPR&&v>=TPR.min?Math.floor(v*TPR.val/100):0;$("topPay").innerHTML=v?`Оплатить ${fmt(v)} ₽${b?`<small>придёт ${fmt(v+b)} ₽</small>`:""}`:"Оплатить";
+  if(TPR){$("topCodeMsg").hidden=false;$("topCodeMsg").className="tp-prm ok";$("topCodeMsg").textContent=b?`${TPR.code}: +${TPR.val}%, ещё ${fmt(b)} ₽ сверху`:`${TPR.code}: +${TPR.val}% от ${fmt(TPR.min)} ₽`}
+  document.querySelectorAll("#topQ button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===v));return v}
+// промокод: подарок приходит сразу, «% к пополнению» запоминается до оплаты
+async function topCode(){const c=$("topCode").value.trim(),m=$("topCodeMsg"),b=$("topCodeGo");if(!c||b.disabled)return;b.disabled=true;TPR=null;topDraw();
+  try{const r=await api("/api/promo",{code:c});if(r.kind==="pct")TPR=r;else{ME.tk=r.tk;ME.balance=r.balance;if(r.freeCases)FREEC=r.freeCases;drawChip();$("topCode").value="";m.className="tp-prm ok";m.textContent=`Получено: ${r.what}${r.kind==="case"?". Открой бесплатно во вкладке «Кейсы»":""}`;m.hidden=false;toast(`Промокод сработал: ${r.what}`);try{if(curView==="skins")drawSkins()}catch(_){}}}
+  catch(e){m.className="tp-prm bad";m.textContent=e.message;m.hidden=false}finally{b.disabled=false;topDraw()}}
+document.addEventListener("click",e=>{if(e.target.closest("[data-topup]")){closeUm();topOpen(0)}});
 // вернулись со страницы оплаты: ждём, пока сервер получит подтверждение
 async function payBack(){const q=new URLSearchParams(location.search),ok=+q.get("pay"),no=q.has("payfail");if(!q.has("pay")&&!no)return;
-  history.replaceState(null,"",location.pathname+location.hash);
+  let from="";try{from=sessionStorage.getItem("payFrom")||"";sessionStorage.removeItem("payFrom")}catch(e){}
+  history.replaceState(null,"",location.pathname+location.hash);if(/^#[\w\/-]+$/.test(from)&&from!==location.hash)location.hash=from; // назад туда, откуда ушёл платить
   if(no){toast("Оплата не прошла, деньги не списаны. Можно попробовать ещё раз",5200);return}
   if(!logged||!ok)return;toast("Проверяем оплату…",4000);
-  for(let i=0;i<15;i++){try{const o=await api("/api/pay/order?id="+ok);if(o.state==="paid"){await srvSync();drawChip();try{if(curView==="me")drawMe()}catch(_){}toast(o.done?`${o.what}: оплачено, уже действует`:o.buy?`Деньги пришли на баланс: ${fmt(o.sum)} ₽. Привилегию выдать не вышло, купи её с баланса`:`Баланс пополнен на ${fmt(o.sum)} ₽`,5200);return}}catch(e){if(i>2)break}
+  for(let i=0;i<15;i++){try{const o=await api("/api/pay/order?id="+ok);if(o.state==="paid"){TPR=null;await srvSync();drawChip();try{if(curView==="me")drawMe()}catch(_){}toast(o.done?`${o.what}: оплачено, уже действует`:o.buy?`Деньги пришли на баланс: ${fmt(o.sum)} ₽. Привилегию выдать не вышло, купи её с баланса`:`Баланс пополнен на ${fmt(o.sum+(o.bonus||0))} ₽${o.bonus?` (бонус ${fmt(o.bonus)} ₽)`:""}`,5200);return}}catch(e){if(i>2)break}
     await new Promise(r=>setTimeout(r,i<5?2000:4000))}
   toast("Банк ещё подтверждает платёж. Деньги придут на баланс сами, ждать на странице не нужно",6000)}
 // рублей не хватает: пока оплата не подключена, честно говорим об этом
@@ -10091,7 +10173,7 @@ function cxHero(){const i=CASES.findIndex(c=>c.k==="daily"),c=CASES[i],el=$("cxH
   $("cxFreeC").onclick=()=>{openCasePage(i);setTimeout(()=>{const x=document.querySelector("#v-case .cz-cont");if(x)x.scrollIntoView({behavior:"smooth",block:"start"})},60)}}
 function drawCases(){cxHero();
   const q=($("cxQ").value||"").trim().toLowerCase(),srt=$("cxSort").value,psN=CASES.filter(c=>freeN(c)>0).length;
-  const F=[["all","Все",CXI.grid],...(psN?[["ps","Из пропуска",CXI.pass,psN]]:[]),["tasher","TASHER"],["chance","На шанс"],["color","По цвету"],["prem","Звания"],["luxe","Люкс"],["fav","Избранное",CXI.star,CXFAV.size]];
+  const F=[["all","Все",CXI.grid],...(psN?[["ps","Бесплатные",CXI.pass,psN]]:[]),["tasher","TASHER"],["chance","На шанс"],["color","По цвету"],["prem","Звания"],["luxe","Люкс"],["fav","Избранное",CXI.star,CXFAV.size]];
   if(cxF==="ps"&&!psN)cxF="all";
   $("cxF").innerHTML=F.map(([k,t,ic,n])=>`<button class="cx-chip" data-f="${k}" aria-pressed="${cxF===k}">${ic||""}${t}${n!=null?`<span>${n}</span>`:""}</button>`).join("");
   let l=CASES.map((c,i)=>[c,i]).filter(([c])=>cxF==="all"||(cxF==="ps"?freeN(c)>0:cxF==="fav"?CXFAV.has(c.k):c.sec===cxF)).filter(([c])=>!q||c.n.toLowerCase().includes(q));
@@ -10099,7 +10181,7 @@ function drawCases(){cxHero();
   $("cxN").textContent=l.length;
   $("csGrid").innerHTML=l.map(([c,i])=>{const free=!c.p,used=free&&csDay===mskDay(),fn=freeN(c),fav=CXFAV.has(c.k);
     return`<article class="cx-card${c.k==="king"||c.k==="croyal"?" gold":""}" style="--c:${c.c}"><button class="cx-open" data-cprev="${i}" aria-label="${esc(c.n)}${c.d?": "+esc(c.d):""}">${fn?`<span class="cx-badge">×${fn}</span>`:""}<img class="cx-pic v5" src="img/case/card/${c.k}.webp?v=1" alt="" loading="lazy" decoding="async" width="548" height="338"><h3>${c.n}</h3>
-    <span class="cx-price${free||fn?" free":""}">${fn?"Из пропуска":free?(used?`через <b class="csLeft">${csLeft()}</b>`:"Бесплатно"):`${fmt(c.p)}${TKI}`}</span></button><button class="cx-fav" data-fav="${c.k}" aria-pressed="${fav}" aria-label="${fav?"Убрать из избранного":"В избранное"}">${CXI.star}</button></article>`}).join("")||
+    <span class="cx-price${free||fn?" free":""}">${fn?"Бесплатно":free?(used?`через <b class="csLeft">${csLeft()}</b>`:"Бесплатно"):`${fmt(c.p)}${TKI}`}</span></button><button class="cx-fav" data-fav="${c.k}" aria-pressed="${fav}" aria-label="${fav?"Убрать из избранного":"В избранное"}">${CXI.star}</button></article>`}).join("")||
     `<div class="cx-empty">${cxF==="fav"&&!CXFAV.size?"Тут пока пусто. Нажми на звёздочку у кейса, чтобы добавить его в избранное.":"Ничего не нашлось."}<button class="cx-ghost" id="cxReset">Показать все кейсы</button></div>`;
   const r=$("cxReset");if(r)r.onclick=()=>{cxF="all";$("cxQ").value="";drawCases()}}
 $("cxF").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;cxF=b.dataset.f;drawCases()});
@@ -10197,8 +10279,8 @@ function czTopHTML(c,free,used){
   const sc=c.k==="croyal"?"royal":c.sec==="chance"?"chance":({luxe:"luxe",color:"color",prem:"prem"})[c.sec]||"tasher",sn=c.k==="croyal"?"Королевская коллекция":(CSEC.find(x=>x[0]===c.sec)||[,""])[1];
   return`<div class="cx-det v5" style="--c:${c.k==="daily"?"#ffad55":c.c};--bg:url(img/case/card/${c.k}.webp?v=1)"><div class="cx-disp"><i class="cx-scene" role="img" aria-label="${esc(c.n)}"></i></div><div class="cx-setup"><span class="cx-eb2">${sn}</span><h2>${c.n}</h2><p>${c.sec==="color"?"Скины в одной цветовой гамме":(c.d||"").replace("Люкс · ножи и перчатки","Ножи и перчатки")}</p>
     ${free?"":`<div class="cx-qty" id="czX" role="group" aria-label="Сколько открыть">${[1,2,3,4,5].map(n=>`<button data-n="${n}" aria-pressed="${n===czN}">×${n}</button>`).join("")}</div>`}
-    <div class="cx-acts"><button class="cx-btn" id="czGo" ${used?"disabled":""}>${used?`Следующий через <span class="csLeft">${csLeft()}</span>`:free?"Открыть бесплатно":`Открыть ×${czN} за ${fmt(c.p*czN)}${TKI}`}</button>${freeN(c)?`<button class="cx-btn grant" id="czPs" type="button">Из пропуска ×${Math.min(czN,freeN(c))}</button>`:""}<button class="cx-fast" id="czFastB" type="button" role="switch" aria-checked="${czFast}" title="Быстрое открытие: прокрутка за 1,5 секунды"><i></i>Быстро</button></div>
-    <span class="cx-funds">${logged?`Баланс <b>${fmt(ME.tk)}${TKI}</b>${freeN(c)?` · из пропуска <b>${freeN(c)}</b>`:""}`:"Войди через Steam, чтобы открывать кейсы"}</span></div></div>`}
+    <div class="cx-acts"><button class="cx-btn" id="czGo" ${used?"disabled":""}>${used?`Следующий через <span class="csLeft">${csLeft()}</span>`:free?"Открыть бесплатно":`Открыть ×${czN} за ${fmt(c.p*czN)}${TKI}`}</button>${freeN(c)?`<button class="cx-btn grant" id="czPs" type="button">Бесплатно ×${Math.min(czN,freeN(c))}</button>`:""}<button class="cx-fast" id="czFastB" type="button" role="switch" aria-checked="${czFast}" title="Быстрое открытие: прокрутка за 1,5 секунды"><i></i>Быстро</button></div>
+    <span class="cx-funds">${logged?`Баланс <b>${fmt(ME.tk)}${TKI}</b>${freeN(c)?` · бесплатных <b>${freeN(c)}</b>`:""}`:"Войди через Steam, чтобы открывать кейсы"}</span></div></div>`}
 function czRenderTop(){const c=CASES[CZ],free=!c.p,used=free&&csDay===mskDay();$("czTop").innerHTML=czTopHTML(c,free,used);czBind()}
 function czBind(){{const f=$("czFastB");if(f)f.onclick=()=>{czFast=!czFast;try{localStorage.setItem("czFast",czFast?"1":"0")}catch(e){}f.setAttribute("aria-checked",czFast)};const k=$("czSkip");if(k)k.onclick=czSkip}const x=$("czX");if(x)x.onclick=e=>{const b=e.target.closest("[data-n]");if(!b)return;czN=+b.dataset.n;czRenderTop()};
   const g=$("czGo");if(g)g.onclick=()=>czOpen(false);const gp=$("czPs");if(gp)gp.onclick=()=>czOpen(true);const a=$("czSell");if(a)a.onclick=()=>{const l=csCur.wins.filter(w=>INV.some(x=>x.id===w.id)),n=l.length,sum=dust(l);czState="idle";czRenderTop();drawInv();toast(`Продано сайту ${n} ${plural(n,"предмет","предмета","предметов")}: +${fmt(sum)} ${tcw(sum)}`)};
@@ -10214,7 +10296,7 @@ const sndWin=r=>{const base=r>=5?[523,659,784,1047,1319]:r>=4?[523,659,784,1047]
 let czFast=false;try{czFast=localStorage.getItem("czFast")==="1"}catch(e){}
 function czSkip(){if(czState!=="spin"||!csCur)return;czTok++;sndWin(Math.max(...csCur.wins.map(w=>w.r)));czBusy=false;czState="res";if(curView==="case")czRenderTop();drawSkins()}
 async function czOpen(ps){if(!needLogin()||czBusy)return;const D=czFast?1500:5600;const c=CASES[CZ],n=ps?Math.max(1,Math.min(czN,freeN(c))):c.p?czN:1;
-  if(ps&&!freeN(c)){toast("Бесплатных кейсов из пропуска нет");return}
+  if(ps&&!freeN(c)){toast("Бесплатных кейсов нет");return}
   if(!ps&&!c.p&&csDay===mskDay()){toast("Бесплатный кейс уже открыт сегодня");return}
   if(!ps&&c.p&&ME.tk<c.p*n){toast(`Не хватает ${fmt(c.p*n-ME.tk)} ${tcw(c.p*n-ME.tk)}. Их можно заработать в игре: за убийства, часы на сервере, достижения и Фортуну`);return}
   let wins;
@@ -10222,7 +10304,8 @@ async function czOpen(ps){if(!needLogin()||czBusy)return;const D=czFast?1500:560
   else{if(c.p){ME.tk-=c.p*n;walletSave();drawChip()}else csDay=mskDay();wins=Array.from({length:n},()=>rollCase(c))}
   INV.push(...wins);invSave();{const ci=CZ;setTimeout(()=>wins.forEach(it=>myDrop(it,ci)),D)}csCur={c,wins,i:CZ,n};czBusy=true;czState="spin";czN=n;czRenderTop();
   {const zr=$("czTop").getBoundingClientRect();if(zr.top<0||zr.bottom>innerHeight)$("czTop").scrollIntoView({behavior:"smooth",block:"nearest"})}
-  const tok=++czTok,N=matchMedia("(hover:none)").matches?28:34,rows=[...$("czTop").querySelectorAll(".st-row")];rows.forEach((row,k)=>{const items=Array.from({length:N+6},(_,q)=>q===N?wins[k]:rollCase(c));row.innerHTML=items.map(stSkin).join("")});
+  const tail=Math.ceil(innerWidth/2/100)+3; // сколько карточек после выигрышной: хватит, чтобы лента была полной до края
+  const tok=++czTok,N=matchMedia("(hover:none)").matches?28:34,rows=[...$("czTop").querySelectorAll(".st-row")];rows.forEach((row,k)=>{const items=Array.from({length:N+tail},(_,q)=>q===N?wins[k]:rollCase(c));row.innerHTML=items.map(stSkin).join("")});
   sndStart();requestAnimationFrame(()=>{let left=rows.length;rows.forEach((row,k)=>{const W2=row.children[1].offsetLeft-row.children[0].offsetLeft,IW=row.children[0].offsetWidth,box=row.parentElement.clientWidth,target=N*W2+IW/2-box/2+(Math.random()-.5)*W2*.7;let lastI=-1;
     tween(D+k*(czFast?120:350),e=>{if(tok!==czTok)return;row.style.transform=`translate3d(${-target*e}px,0,0)`;if(k===0){const ci=Math.floor((target*e+box/2)/W2);if(ci!==lastI){lastI=ci;sndTick()}}},()=>{if(tok!==czTok)return;row.children[N].classList.add("win");if(--left===0){sndWin(Math.max(...wins.map(w=>w.r)));setTimeout(()=>{if(tok!==czTok)return;czBusy=false;czState="res";if(curView==="case")czRenderTop();drawSkins()},czFast?350:900)}})})})}
 
@@ -10457,6 +10540,15 @@ const closeStk=()=>$("stkModal").hidden=true;
 function admImgDraw(list){const box=$("admImg");if(!box)return;box.innerHTML=list.length?list.map(x=>`<div class="ai"><img src="/api/cos/img?sid=${esc(x.sid)}&cat=${esc(x.cat)}&v=${x.at}" alt="" loading="lazy"><div><b>${esc(x.name||x.sid)}</b><small>${x.cat==="rbg"?"Фон на подиуме":"Полоска в таблице"} · ${new Date(x.at).toLocaleString("ru-RU")}</small></div><div class="row"><button class="steam" data-aiok="1" data-sid="${esc(x.sid)}" data-cat="${esc(x.cat)}">Одобрить</button><button class="ghost" data-aiok="0" data-sid="${esc(x.sid)}" data-cat="${esc(x.cat)}">Отклонить</button></div></div>`).join(""):`<p class="cu-msg">Новых картинок нет.</p>`}
 async function admImgLoad(){if(!SRV)return admImgDraw([]);try{admImgDraw((await api("/api/admin/cosimg")).list||[])}catch(e){$("admImg").innerHTML=`<p class="cu-msg err">${esc(e.message)}</p>`}}
 document.querySelector('#admTabs [data-t="img"]').addEventListener("click",admImgLoad);
+// промокоды
+function prDraw(l){$("aPromo").innerHTML=l.length?l.map(p=>{const end=p.until&&p.until<Date.now(),full=p.used>=p.max;return`<div class="ai pr-i${!p.on||end||full?" off":""}"><div><b><code>${esc(p.code)}</code>${esc(p.what)}</b><small>${fmt(p.used)} из ${fmt(p.max)}${p.min?` · от ${fmt(p.min)} ₽`:""} · ${!p.on?"выключен":end?"срок вышел":full?"разобрали":p.until?"до "+dts(new Date(p.until)):"без срока"}</small></div><span class="btns2"><button type="button" data-prc="${esc(p.code)}">Код</button><button type="button" data-prl="${esc(p.code)}">Ссылка</button><button type="button" data-prt="${esc(p.code)}" data-on="${p.on?0:1}">${p.on?"Выключить":"Включить"}</button>${p.used?"":`<button type="button" data-prd="${esc(p.code)}">Удалить</button>`}</span></div>`}).join(""):'<div class="note">Промокодов пока нет</div>'}
+async function prLoad(){if(!SRV)return;try{const r=await api("/api/admin/promo");$("prK").innerHTML=r.cases.map(c=>`<option value="${esc(c.k)}">${esc(c.n)}</option>`).join("");prDraw(r.list)}catch(e){$("aPromo").innerHTML=`<div class="note">${esc(e.message)}</div>`}}
+function prKind(){const k=$("prKind").value;$("prKL").hidden=k!=="case";$("prMinL").hidden=k!=="pct";$("prValT").textContent={pct:"Процент",tk:"Сколько ТК",rub:"Сколько рублей",case:"Сколько кейсов"}[k];$("prVal").placeholder={pct:10,tk:1000,rub:50,case:1}[k]}
+$("prKind").onchange=prKind;document.querySelector('#admTabs [data-t="promo"]').addEventListener("click",prLoad);
+const prCopy=async(t,m)=>{try{await navigator.clipboard.writeText(t);toast(m)}catch(e){toast(t,6000)}};
+$("fPromo").onsubmit=async e=>{e.preventDefault();const m=$("prMsg"),n=id=>+$(id).value||0;m.className="fmsg";m.textContent="";try{const r=await api("/api/admin/promo",{op:"create",kind:$("prKind").value,k:$("prK").value,val:n("prVal"),min:n("prMin"),max:n("prMax"),days:n("prDays"),code:$("prCode").value});prDraw(r.list);$("prCode").value="";m.className="fmsg ok";m.textContent=`Создан: ${r.code}`}catch(x){m.className="fmsg err";m.textContent=x.message}};
+$("aPromo").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;if(d.prc)return prCopy(d.prc,"Код скопирован");if(d.prl)return prCopy(location.origin+"/?promo="+encodeURIComponent(d.prl),"Ссылка скопирована");
+  if(d.prd&&!armed(b,"Удалить?"))return;b.disabled=true;try{prDraw((await api("/api/admin/promo",d.prd?{op:"delete",code:d.prd}:{op:"toggle",code:d.prt,on:d.on==="1"})).list)}catch(x){toast(x.message);b.disabled=false}});
 $("admImg").addEventListener("click",async e=>{const b=e.target.closest("[data-aiok]");if(!b)return;b.disabled=true;try{admImgDraw((await api("/api/admin/cosimg",{sid:b.dataset.sid,cat:b.dataset.cat,ok:b.dataset.aiok==="1"})).list||[]);toast(b.dataset.aiok==="1"?"Картинка одобрена":"Картинка отклонена")}catch(err){toast(err.message);b.disabled=false}});
 // свой фон / полоска: выбрать файл, обрезать под точный размер и отправить на проверку
 const CUSZ={rbg:[1200,660,"Свой фон рейтинга"],rrow:[1400,240,"Своя полоска в рейтинге"]};var CU=null;
@@ -10489,7 +10581,7 @@ $("stkSave").onclick=async()=>{if(!needLogin())return;if(stkIt){const it=stkIt,c
 
 // ---------- меню: бургер, «Ещё», соцсети ----------
 $("burger").onclick=()=>{const r=document.querySelector(".rail");const o=r.classList.toggle("open");$("burger").setAttribute("aria-expanded",o)};
-const SOCIAL={DS:"",VK:"",TG:""}; // ссылки на сообщества; пустые кнопки скрываются
+const SOCIAL={DS:"",VK:"",TG:"https://t.me/tashercs"}; // ссылки на сообщества; пустые кнопки скрываются
 document.querySelectorAll(".socials button").forEach(b=>{const u=SOCIAL[b.dataset.s];if(!u){b.hidden=true;return}b.onclick=()=>window.open(u,"_blank","noopener")});
 {const sc=document.querySelector(".socials");if(sc&&![...sc.querySelectorAll("button")].some(b=>!b.hidden))sc.hidden=true}
 
@@ -11617,9 +11709,12 @@ async function srvBuyTier(){const gift=!$("giftFld").hidden,to=gift?$("giftSid")
 $("buyForm").onsubmit=e=>{e.preventDefault();if(SRV){if(order&&order.tier)srvBuyTier();return}$("buyModal").hidden=true;if(buyHow==="bal"){if(ME.balance<order.p){toast(`Не хватает ${fmt(order.p-ME.balance)} ₽`);return}const gift=!$("giftFld").hidden;ME.balance-=order.p;walletSave();
   if(order.tier&&!gift){if(ME.vip&&ME.vip.tier===order.tier)ME.vip.until=new Date(Math.max(+ME.vip.until,+today)+order.days*864e5);else ME.vip={tier:order.tier,from:new Date(today),until:daysFwd(order.days)};try{vipSync()}catch(_){}}
   PURCHASES.unshift([new Date(),order.t+" ("+order.s+")"+(gift?" · в подарок":""),order.p]);drawChip();drawMe();try{notify("pay","Покупка оплачена",`${order.t} (${order.s}) за ${fmt(order.p)} ₽ с баланса`)}catch(e){}toast(`Оплачено с баланса: ${order.t}. Осталось ${fmt(ME.balance)} ₽`)}else toast(`Демо: здесь откроется оплата ${fmt(order.p)} ₽. Платёжная система ещё не подключена`)};
-$("topQ").onclick=e=>{const b=e.target.closest("button");if(b){$("topSum").value=b.dataset.v;topDraw()}};$("topSum").oninput=topDraw;
-$("topClose").onclick=()=>$("topModal").hidden=true;$("topModal").onclick=e=>{if(e.target.id==="topModal")$("topModal").hidden=true};
-$("topForm").onsubmit=async e=>{e.preventDefault();const b=$("topPay");b.disabled=true;$("topMsg").textContent="Открываем страницу оплаты…";try{await payGo({sum:+$("topSum").value},$("topMail").value.trim())}catch(err){$("topMsg").textContent=err.message}finally{b.disabled=false}};
+$("topQ").onclick=e=>{const b=e.target.closest("button");if(b){$("topSum").value=b.dataset.v;topDraw()}};$("topSum").oninput=e=>{e.target.value=e.target.value.replace(/\D/g,"");topDraw()};
+$("topClose").onclick=()=>$("topModal").hidden=true;$("topModal").onclick=e=>{if(e.target.id==="topModal"||e.target.closest('a[href="#offer"]'))$("topModal").hidden=true};
+$("topCodeGo").onclick=topCode;$("topCode").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();topCode()}};$("topCode").oninput=()=>{if(TPR){TPR=null;$("topCodeMsg").hidden=true;topDraw()}};
+$("topForm").onsubmit=async e=>{e.preventDefault();if(!payOn())return;const b=$("topPay"),m=$("topMsg"),v=topDraw(),P=SRV.pay,mail=$("topMail").value.trim(),err=t=>{m.className="fmsg err";m.textContent=t};
+  if(v<P.min||v>P.max)return err(`Сумма от ${fmt(P.min)} до ${fmt(P.max)} ₽`);if(!mail||!$("topMail").checkValidity())return err("Укажи почту, на неё придёт чек");
+  b.disabled=true;m.className="fmsg";m.textContent="Открываем страницу оплаты…";try{await payGo({sum:v,promo:TPR&&v>=TPR.min?TPR.code:undefined},mail)}catch(x){err(x.message)}finally{b.disabled=false}};
 drawTiers();
 
 // ---------- медали за топ-10 месяца ----------
@@ -12180,7 +12275,7 @@ function stSide(){let pv;COS_TRYON=true;try{pv=cosPreview()}finally{COS_TRYON=fa
   else info=`<p class="st-hint">Нажми на любую вещь — она примерится здесь, и ты увидишь её до покупки.</p>`;
   return`<h2 class="st-h">Как тебя видят</h2>${pv}${info}`}
 const S3PEAKS={};
-// эффекты убийства: короткие ролики из игры (img/killfx/<v>.mp4 + кадр .webp); играют, пока карточка на экране
+// эффекты убийства: короткие ролики из игры (img/killfx/<v>.mp4 + кадр .webp) играют только в окне примерки; на карточках — картинки img/killfx/card (tools/killfx/render.py)
 const KFXVID=new Set(["signal","torii","shard","claw","helix","regal","spark","bolt","conf","ring","frost","fire","tornado","star","rainbow","nova","storm"]);
 // старые звуки (синтез): форма волны считается из нот, карточка как у новых
 {const SD_META={sd_ding:["#87d9ff","Два звонких удара треугольника."],sd_drum:["#bafb61","Короткая восходящая тройка нот."],sd_bell:["#ffca58","Долгий колокол с мягким хвостом."],sd_8bit:["#f395e0","Четыре ноты в духе старых приставок."],sd_coin:["#ffd36a","Звон монетки, как при подборе."]};
@@ -12454,6 +12549,7 @@ function makeStudio(root,env){
  }
  const clock=it=>(env.peaks[it.track||it.wv].ms/1000).toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2})+' с'
  function frame(it,big=false){
+  if(it.cat==='kill'&&KFXVID.has(it.v)&&!big)return img(`img/killfx/card/${it.v}.webp?v=1`)
   if(it.cat==='kill'&&KFXVID.has(it.v))return `<span class="ts-kv"><img src="img/killfx/${it.v}.webp?v=1" alt="" loading="lazy" decoding="async"><video muted playsinline preload="none" data-kv="${it.v}" data-src="img/killfx/${it.v}.mp4?v=1" aria-hidden="true"></video></span>`
   if(it.scene)return `<canvas aria-hidden="true" data-fx="${it.scene}" width="${big?900:420}" height="${big?506:244}"></canvas>`
   if(it.track||it.wv)return `<span class="ts-music">${wave(it)}<small>${clock(it)}</small></span>`
@@ -12465,11 +12561,11 @@ function makeStudio(root,env){
  }
  function card(it){
   const p=have(it)||it.ex||it.previewOnly
-  return `<article class="ts-card ts-${it.cat}${it.scene?' ts-fx':''}" data-id="${it.id}" style="--ink:${it.color||'#bafd55'}">
+  return `<article class="ts-card ts-${it.cat}${it.scene&&it.cat!=='kill'?' ts-fx':''}" data-id="${it.id}" style="--ink:${it.color||'#bafd55'}">
    <button class="ts-pick" type="button" data-item="${it.id}" ${press(current===it.id)} aria-label="${it.cat==='snd'?'Послушать':'Примерить'} · ${esc(it.n)} · ${price(it)}" data-status="${it.id}">
     <span class="ts-thumb">${frame(it)}</span>
     <span class="ts-selected">${icon('check')}</span>
-    ${it.track||it.wv||it.scene||it.cat==='kill'&&KFXVID.has(it.v)?`<span class="ts-smallplay" data-play-icon>${icon('play')}</span>`:''}
+    ${it.cat!=='kill'&&(it.track||it.wv||it.scene)?`<span class="ts-smallplay" data-play-icon>${icon('play')}</span>`:''}
     <span class="ts-caption"><strong>${esc(it.n)}</strong><b class="${p?'ts-owned':''}">${wearing(it)?icon('check'):it.ex&&!have(it)?icon('lock'):''}${price(it)}</b></span>
    </button>
    ${heart(it)}
@@ -13163,13 +13259,14 @@ function applySet(){document.documentElement.classList.toggle("no-anim",!SET.ani
 let newsSeen=0;try{newsSeen=+localStorage.getItem("newsSeen")||0}catch(e){}
 function drawChip(){
   const chev='<svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>';
-  const chip=logged?`<button class="me-chip" id="meBtn" aria-haspopup="menu" aria-expanded="false"><i class="av${cosFrame(ME.n)}${cosAvInner(ME.n)?" hasav":""}" style="background:${ME.c}">${cosAvInner(ME.n)||ini(ME.n)}</i><span class="nm">${esc(ME.n)}<small>${ME.vip?ME.vip.tier:"Игрок"} · <span class="bal">${fmt(ME.tk)}${TKI}</span></small></span>${chev}</button>`
+  const pill=logged&&SRV?`<button type="button" class="rb-pill${ME.balance>9999?" lg":""}" data-topup title="Пополнить баланс" aria-label="Баланс ${fmt(ME.balance)} ₽, пополнить"><span>${fmt(ME.balance)} ₽</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i></button>`:"";
+  const chip=logged?`<button class="me-chip" style="--tc:${ME.vip?TCOL(ME.vip.tier):"var(--accent)"}" id="meBtn" aria-haspopup="menu" aria-expanded="false"><i class="av${cosFrame(ME.n)}${cosAvInner(ME.n)?" hasav":""}" style="background:${ME.c}">${cosAvInner(ME.n)||ini(ME.n)}</i><span class="nm"><b>${esc(ME.n)}</b><small><em>${ME.vip?ME.vip.tier:"Игрок"}</em><span class="bal">${fmt(ME.tk)}${TKI}</span></small></span>${chev}</button>`
     :`<button class="me-chip guest" id="meBtn" aria-haspopup="menu" aria-expanded="false"><i class="av">${ico("steam")}</i><span class="nm">Войти<small>через Steam</small></span>${chev}</button>`;
-  const items=(logged?`<div class="bal-row"><span>Баланс</span><b>${fmt(ME.balance)} ₽</b></div><div class="bal-row"><span>TasherCoins</span><b class="tkc">${fmt(ME.tk)}${TKI}</b></div><a href="#me">${ico("u")}Мой профиль</a><a href="#quests">${ico("task")}Задания<span class="nv-qn" id="qNav" hidden></span></a>`:`<button class="login" data-login>${ico("steam")}Войти через Steam</button><div class="sep"></div>`)
+  const items=(logged?`<div class="bal-row"><span>Баланс</span><b>${fmt(ME.balance)} ₽</b></div>${SRV?`<button type="button" class="um-top" data-topup>Пополнить баланс</button>`:""}<div class="bal-row"><span>TasherCoins</span><b class="tkc">${fmt(ME.tk)}${TKI}</b></div><a href="#me">${ico("u")}Мой профиль</a><a href="#quests">${ico("task")}Задания<span class="nv-qn" id="qNav" hidden></span></a>`:`<button class="login" data-login>${ico("steam")}Войти через Steam</button><div class="sep"></div>`)
     +`<a href="#ach">${ico("ach")}Достижения</a><a href="#settings" data-pfset>${ico("set")}Настройки</a>`
     +`<div class="sep"></div><a href="#rules">${ico("rules")}Правила</a><a href="#bans">${ico("bans")}Баны</a><a href="#support">${ico("help")}Поддержка</a>`
     +(logged?`<div class="sep"></div><button class="out" id="umOut">${ico("out")}Выйти</button>`:"");
-  $("steamSlot").innerHTML=chip+`<div class="umenu" id="umenu" role="menu" hidden>${items}</div>`;
+  $("steamSlot").innerHTML=pill+chip+`<div class="umenu" id="umenu" role="menu" hidden>${items}</div>`;
   $("meBtn").onclick=e=>{e.stopPropagation();const m=$("umenu"),o=m.hidden;m.hidden=!o;$("meBtn").setAttribute("aria-expanded",o)};
   const out=$("umOut");if(out)out.onclick=()=>setLogin(false);
   try{qsNav()}catch(e){}}
@@ -13195,7 +13292,9 @@ document.addEventListener("pointerdown",e=>{const b=e.target.closest(".steam,.tm
   const card=has?[O.kind==="self"?`${O.name} (самозанятый)`:O.kind==="org"?O.name:`ИП ${O.name}`,`ИНН ${O.inn||"—"}`+(O.ogrn?`, ${O.kind==="org"?"ОГРН":"ОГРНИП"} ${O.ogrn}`:""),O.addr?`Адрес: ${O.addr}`:"",O.phone?`Телефон: ${O.phone}`:"",O.email?`Электронная почта: <a href="mailto:${esc(O.email)}">${esc(O.email)}</a>`:""].filter(Boolean).map(x=>x.startsWith("Электронная")?x:esc(x)).join("<br>"):"Сведения о владельце будут опубликованы здесь после регистрации. До этого обращения принимаются в разделе «Поддержка».";
   document.querySelectorAll('[data-own="who"]').forEach(e=>e.textContent=e.hasAttribute("data-cap")?who[0].toUpperCase()+who.slice(1):who);
   document.querySelectorAll('[data-own="card"]').forEach(e=>e.innerHTML=card);
-  document.querySelectorAll('[data-own="line"]').forEach(e=>{if(has){e.textContent=(O.kind==="self"?`${O.name} (самозанятый)`:O.kind==="org"?O.name:`ИП ${O.name}`)+` · ИНН ${O.inn||"—"}`+(O.ogrn?` · ${O.kind==="org"?"ОГРН":"ОГРНИП"} ${O.ogrn}`:"")+(O.phone?` · ${O.phone}`:"")+(O.email?` · ${O.email}`:"");e.hidden=false}});
+  // телефон показываем в одном виде, как бы его ни вписали; в ссылке — только цифры
+  const tel=(O.phone||"").replace(/\D/g,""),telT=/^[78]\d{10}$/.test(tel)?`+7 ${tel.slice(1,4)} ${tel.slice(4,7)}-${tel.slice(7,9)}-${tel.slice(9)}`:O.phone;
+  document.querySelectorAll('[data-own="line"]').forEach(e=>{if(!has)return;e.innerHTML=`<h3>Продавец</h3><b>${esc(O.kind==="ip"?"ИП "+O.name:O.name)}</b><span>${O.kind==="self"?"Самозанятый · ":""}ИНН ${esc(O.inn||"—")}</span>${O.ogrn?`<span>${O.kind==="org"?"ОГРН":"ОГРНИП"} ${esc(O.ogrn)}</span>`:""}${O.phone?`<a href="tel:+${tel.replace(/^8/,"7")}">${esc(telT)}</a>`:""}${O.email?`<a href="mailto:${esc(O.email)}">${esc(O.email)}</a>`:""}`;e.hidden=false});
   // согласие
   const VER=(typeof SRV==="object"&&SRV&&SRV.pdVer)||"",M=$("pdModal"),chk=$("pdAgree"),go=$("pdGo");let mode="login";
   function openPd(m){mode=m;chk.checked=false;go.disabled=true;
@@ -13254,6 +13353,9 @@ let shopBack=null;try{shopBack=JSON.parse(sessionStorage.getItem("shopBack")||"n
 if(shopBack&&logged&&location.hash==="#shop"){if(["tiers","models","style"].includes(shopBack.t))shopTab=shopBack.t;if(tcList().includes(shopBack.i))TCI=shopBack.i}else shopBack=null;
 route();if(shopBack&&shopBack.m)try{mdlOpen(shopBack.m)}catch(e){}
 payBack();
+// ссылка с промокодом: tashercs.ru/?promo=КОД. Гость сначала входит, код ждёт его возвращения
+{let c="";try{c=new URLSearchParams(location.search).get("promo")||"";if(c){sessionStorage.setItem("promo",c.slice(0,24));history.replaceState(null,"",location.pathname+location.hash)}c=sessionStorage.getItem("promo")||"";if(c&&logged)sessionStorage.removeItem("promo")}catch(e){}
+if(c&&SRV){if(logged)topOpen(0,c);else needLogin()}}
 
 // ===== серверный режим: то, что ещё не перенесено на сервер =====
 if(SRV){try{srvPurchasesSet(SRV.purchases);SRV_EARN=SRV.earn||null;if(SRV.quests)QS=SRV.quests;if(SRV.pass)PS=SRV.pass;psNav();if(SRV.farm)fmSet(SRV.farm)}catch(e){}

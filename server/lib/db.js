@@ -285,7 +285,13 @@ function open(file) {
        test INTEGER NOT NULL DEFAULT 0, state TEXT NOT NULL DEFAULT 'new', done INTEGER NOT NULL DEFAULT 0, via TEXT, tries INTEGER NOT NULL DEFAULT 0, next_check INTEGER NOT NULL DEFAULT 0, created_at INTEGER NOT NULL, paid_at INTEGER);
      CREATE INDEX pay_orders_state ON pay_orders(state, next_check);`,
     // 36: видеокарты за Хэши — помним валюту покупки, чтобы при продаже вернуть её же
-    `ALTER TABLE farm_gpu ADD COLUMN cur TEXT NOT NULL DEFAULT 'tk';`
+    `ALTER TABLE farm_gpu ADD COLUMN cur TEXT NOT NULL DEFAULT 'tk';`,
+    // 37: промокоды (lib/promo.js) и бонус к платежу
+    `CREATE TABLE promo(code TEXT PRIMARY KEY, kind TEXT NOT NULL, val INTEGER NOT NULL CHECK(val>0), k TEXT, min INTEGER NOT NULL DEFAULT 0, max INTEGER NOT NULL, used INTEGER NOT NULL DEFAULT 0,
+       until INTEGER NOT NULL DEFAULT 0, active INTEGER NOT NULL DEFAULT 1, by_name TEXT, created_at INTEGER NOT NULL);
+     CREATE TABLE promo_use(code TEXT NOT NULL, user_id INTEGER NOT NULL, t INTEGER NOT NULL, PRIMARY KEY(code, user_id));
+     ALTER TABLE pay_orders ADD COLUMN promo TEXT;
+     ALTER TABLE pay_orders ADD COLUMN bonus INTEGER NOT NULL DEFAULT 0;`
   ];
   for (let v = ver; v < MIG.length; v++) {
     db.exec("BEGIN");
