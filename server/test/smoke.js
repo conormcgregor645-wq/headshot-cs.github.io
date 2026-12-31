@@ -430,7 +430,7 @@ const call = async (cookie, p, body, h = {}) => { const r = await fetch(B + p, b
     const says = RCMDS.filter(c => /^say /.test(c));
     ok(says.length === 1 && /^say \[TASHER\] Особый раунд «Все с ВХ» выиграл спецназ: \+50 TasherCoins каждому игроку команды$/.test(says[0]), "в чат игры — только итог особого раунда (эйс и серии молча)", RCMDS);
     const fu = (await call("", "/api/fun")).j;
-    ok(fu.modes.wh === "Все с ВХ" && Object.keys(fu.modes).length === 6 && fu.ace.tk === 100 && !fu.bounties && !fu.bounty, "/api/fun: правила бонусов, награды за голову нет", fu);
+    ok(fu.modes.wh === "Все с ВХ" && Object.keys(fu.modes).length === 7 && fu.ace.tk === 100 && !fu.bounties && !fu.bounty, "/api/fun: правила бонусов, награды за голову нет", fu);
   }
   // владельцы берутся из настроек: после перезапуска с другим списком роли меняются
   await new Promise(z => { srv.once("exit", z); srv.kill(); }); srv = start("76561190000000002"); await up();

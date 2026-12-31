@@ -1,6 +1,6 @@
 // Особые раунды и звуки серий убийств.
 // Особый раунд — после него минимум 2 обычных (не в разминку, не в пистолетный и не в овертайм).
-// Режимы (15.12.2026): все с ВХ, аим, паутинка, радархак, телепорт по метке, смертельные флешки — оружие и закупка обычные,
+// Режимы (15.12.2026): все с ВХ, аим, паутинка, радархак, телепорт по метке, смертельные флешки, в новогодние дни снежный бой — оружие и закупка обычные,
 // режим добавляет правило на один раунд (SpecialExtra.cs).
 // Итог раунда плагин пишет в консоль строкой «TASHERFUN special_win <режим> <ct|t>» — сайт читает журнал и начисляет TasherCoins победителям.
 // UPD: дополнительных звуков в игре нет (ни серий, ни начала особого раунда) — слышен только купленный звук убийства (Effects.cs).
@@ -25,7 +25,7 @@ public partial class TasherStyle
 {
     // Allow — номера предметов (item definition index), которые можно держать и подбирать, кроме ножа, бомбы, брони и щипцов.
     // Free — оружие обычное (закупка разрешена), режим меняет только правила.
-    private sealed record SpecialMode(string Name, string Hint, string[] Give, ushort[] Allow, bool Armor, int Hp = 0, float Gravity = 0f, bool Free = false, string NeedCvar = "", bool NoKnife = false);
+    private sealed record SpecialMode(string Name, string Hint, string[] Give, ushort[] Allow, bool Armor, int Hp = 0, float Gravity = 0f, bool Free = false, string NeedCvar = "", bool NoKnife = false, bool Winter = false);
 
     // 15.12.2026: оставлены только эти режимы; у всех оружие обычное, режим меняет только правила (SpecialExtra.cs)
     private static readonly Dictionary<string, SpecialMode> SpecialModes = new()
@@ -36,6 +36,8 @@ public partial class TasherStyle
         ["radar"] = new("Радархак", "все противники на радаре", Array.Empty<string>(), Array.Empty<ushort>(), false, Free: true),
         ["tp"] = new("Телепорт по метке", "ставь метку — телепорт на неё", Array.Empty<string>(), Array.Empty<ushort>(), false, Free: true),
         ["flash"] = new("Смертельные флешки", "только флешки: ослепил — убил", new[] { "weapon_flashbang", "weapon_flashbang" }, new ushort[] { 43 }, false, NoKnife: true),
+        // только в новогодние дни (Snow.cs)
+        ["snow"] = new("Снежный бой", "только снежки: два попадания — убил", new[] { "weapon_decoy" }, new[] { DefDecoy }, false, Hp: 100, NoKnife: true, Winter: true),
     };
     private const ushort DefC4 = 49, DefHe = 44;
     private static readonly ushort[] AlwaysAllowed = { DefC4, 50, 51, 55 }; // бомба, броня, броня со шлемом, щипцы
@@ -62,7 +64,7 @@ public partial class TasherStyle
         _specialGap = NextGap();
         LoadSpecialExtra();
         RegisterEventHandler<EventRoundStart>(FunRoundStart);
-        RegisterEventHandler<EventRoundFreezeEnd>((_, _) => { if (_special is { Free: false }) foreach (var p in Utilities.GetPlayers()) ArmPlayer(p, false); return HookResult.Continue; });
+        RegisterEventHandler<EventRoundFreezeEnd>((_, _) => { if (_special is { Free: false }) foreach (var p in Utilities.GetPlayers()) ArmPlayer(p, false, true); return HookResult.Continue; });
         RegisterEventHandler<EventRoundEnd>(FunRoundEnd);
         RegisterEventHandler<EventPlayerDeath>(FunPlayerDeath);
         RegisterEventHandler<EventPlayerSpawn>((e, _) =>
@@ -179,7 +181,7 @@ public partial class TasherStyle
 
     private static int HumansInTeams() => Utilities.GetPlayers().Count(p => p is { IsValid: true, IsBot: false, IsHLTV: false } && p.Team is CsTeam.Terrorist or CsTeam.CounterTerrorist);
 
-    private static bool ModeReady(SpecialMode m) => m.NeedCvar.Length == 0 || ConVar.Find(m.NeedCvar) != null;
+    private bool ModeReady(SpecialMode m) => (!m.Winter || SnowOn()) && (m.NeedCvar.Length == 0 || ConVar.Find(m.NeedCvar) != null);
 
     // ---------- начало раунда: решаем, особый ли он ----------
     private HookResult FunRoundStart(EventRoundStart e, GameEventInfo info)
@@ -252,8 +254,9 @@ public partial class TasherStyle
         Logger.LogInformation("Особый раунд: {Kind}", kind);
     }
 
-    // выдать оружие и свойства режима; force — заново, иначе только если есть лишнее или не хватает нужного
-    private void ArmPlayer(CCSPlayerController p, bool force)
+    // выдать оружие и свойства режима; force — заново, иначе только если есть лишнее или не хватает нужного;
+    // heal — выставить здоровье режима (не при отборе подобранного оружия: иначе подбор лечил бы посреди боя)
+    private void ArmPlayer(CCSPlayerController p, bool force, bool heal = false)
     {
         if (_special is not { } m || p is not { IsValid: true } || p.IsHLTV) return;
         if (p.Team is not (CsTeam.Terrorist or CsTeam.CounterTerrorist) || !IsAlive(p)) return;
@@ -270,7 +273,7 @@ public partial class TasherStyle
                     var d = w.AttributeManager.Item.ItemDefinitionIndex;
                     if (d == DefC4) hasC4 = true; else if (!AllowedIn(m, d)) extra = true; else have.Add(d);
                 }
-            var missing = m.Allow.Any(a => !have.Contains(a)) && _specialKind != "flash"; // флешки бросают — их отсутствие не повод всё перевыдавать
+            var missing = m.Allow.Any(a => !have.Contains(a)) && _specialKind is not ("flash" or "snow"); // флешки и снежки бросают — их отсутствие не повод всё перевыдавать
             if (force || extra || missing)
             {
                 p.RemoveWeapons();
@@ -280,7 +283,7 @@ public partial class TasherStyle
             }
             if (force && m.Armor) p.GiveNamedItem("item_assaultsuit");
         }
-        if (m.Hp > 0)
+        if (m.Hp > 0 && (force || heal))
         {
             pawn.Health = m.Hp; Utilities.SetStateChanged(pawn, "CBaseEntity", "m_iHealth");
             pawn.ArmorValue = 0; Utilities.SetStateChanged(pawn, "CCSPlayerPawn", "m_ArmorValue");
@@ -398,7 +401,7 @@ public partial class TasherStyle
             arg = keys[Random.Shared.Next(keys.Count)];
         }
         if (!SpecialModes.TryGetValue(arg, out var m)) { info.ReplyToCommand("[TASHER] Режимы: " + string.Join(", ", SpecialModes.Keys) + ", random, off"); return; }
-        if (!ModeReady(m)) { info.ReplyToCommand($"[TASHER] Режим {arg} на этом сервере недоступен (нет квара {m.NeedCvar})"); return; }
+        if (!ModeReady(m)) { info.ReplyToCommand($"[TASHER] Режим {arg} сейчас недоступен ({(m.Winter ? "только в новогодние дни или после css_snow on" : "нет квара " + m.NeedCvar)})"); return; }
         KingOrderDropped();
         _forcedSpecial = arg;
         info.ReplyToCommand($"[TASHER] Следующий раунд — особый: {m.Name} ({arg})");

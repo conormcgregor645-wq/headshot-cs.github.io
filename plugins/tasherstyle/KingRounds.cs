@@ -21,12 +21,13 @@ public partial class TasherStyle
     public static readonly PluginCapability<Func<CCSPlayerController, string, string>> SpecialRequestCap = new("tasher:special_request");
 
     // режимы, которые может заказать KING (порядок — как в меню)
-    private static readonly string[] KingModes = { "wh", "aim", "web", "radar", "tp", "flash" };
+    private static readonly string[] KingModes = { "wh", "aim", "web", "radar", "tp", "flash", "snow" };
 
     private void RegisterSpecialCaps()
     {
+        // в меню место на 6 карточек: в новогодние дни на месте флешек — снежный бой (флешки можно заказать командой !kinground flash)
         Func<(string Key, string Name, string Hint)[]> modes = () => KingModes
-            .Where(k => SpecialModes.TryGetValue(k, out var m) && ModeReady(m))
+            .Where(k => !(k == "flash" && SnowOn()) && SpecialModes.TryGetValue(k, out var m) && ModeReady(m))
             .Select(k => (k, SpecialModes[k].Name, SpecialModes[k].Hint)).ToArray();
         Func<CCSPlayerController, string> status = KingStatus;
         Func<CCSPlayerController, string, string> request = KingRequest;
