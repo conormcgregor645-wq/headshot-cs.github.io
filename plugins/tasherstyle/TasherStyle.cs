@@ -88,11 +88,6 @@ public class StyleConfig : BasePluginConfig
     // автобаланс: перевод игрока, если в одной команде на BalanceDiff людей больше
     [JsonPropertyName("AutoBalance")] public bool AutoBalance { get; set; } = true;
     [JsonPropertyName("BalanceDiff")] public int BalanceDiff { get; set; } = 2;
-    // новогодние снежки (Snow.cs): дни «месяц-число» по Москве, подарок каждую жизнь, урон врагу в обычном раунде
-    [JsonPropertyName("SnowFrom")] public string SnowFrom { get; set; } = "12-15";
-    [JsonPropertyName("SnowTo")] public string SnowTo { get; set; } = "01-14";
-    [JsonPropertyName("SnowFree")] public bool SnowFree { get; set; } = true;
-    [JsonPropertyName("SnowDamage")] public int SnowDamage { get; set; } = 10;
     // дамагер: цифра урона у прицела при попадании
     [JsonPropertyName("DamageEnabled")] public bool DamageEnabled { get; set; } = true;
     // надписи серий убийств (FIRST BLOOD, DOUBLE KILL…) посреди экрана; звук играет всегда
@@ -178,7 +173,6 @@ public partial class TasherStyle : BasePlugin, IPluginConfig<StyleConfig>
         LoadInfo();
         LoadPunish();
         LoadFun();
-        LoadSnow();
         LoadMatch();
         LoadDamage();
         LoadModels();

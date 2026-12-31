@@ -150,7 +150,7 @@ try: old = json.load(open(tsf, encoding="utf-8"))
 except Exception: old = {}
 ts = {"Host": "127.0.0.1", "Port": 3306, "User": "wp", "Password": os.environ["DB_PASS"], "Database": "weaponpaints", "ReloadSeconds": 20, "PremierScoreboardEnabled": True, "FunEnabled": False, "ConfigVersion": 1}
 # что владелец настроил сам (озвучка серий, реклама в чате) — не затираем при обновлении
-for k in ("VoiceEnabled", "VoiceSounds", "Adverts", "AdvertMinutes", "Models", "WeaponModels", "SnowFrom", "SnowTo", "SnowFree", "SnowDamage"):
+for k in ("VoiceEnabled", "VoiceSounds", "Adverts", "AdvertMinutes", "Models", "WeaponModels"):
     if k in old: ts[k] = old[k]
 # названия своих моделей оружия — из каталога сайта (в игре их видно в названии оружия)
 try:
