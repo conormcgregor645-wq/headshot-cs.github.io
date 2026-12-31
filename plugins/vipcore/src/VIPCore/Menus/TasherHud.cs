@@ -871,7 +871,7 @@ public class TasherHud(string title, BasePlugin plugin) : IMenu
     // Плагин TasherStyle зовёт её через возможность tasher:special_card; без аддона (вид меню не 2) — false,
     // и TasherStyle показывает обычную надпись по центру экрана.
     private const string SpecialPanel = "tm_special";
-    private static readonly string[] SpecialIcons = ["wh", "aim", "web", "radar", "tp", "flash", "snow"];
+    private static readonly string[] SpecialIcons = ["wh", "aim", "web", "radar", "tp", "flash"];
     private static readonly Dictionary<int, int> SpecialVer = new();
     // награда за победу в особом раунде — из последнего настоящего объявления (TasherStyle, SpecialWinTk); до первого — 50, как в конфиге
     private static int LastSpecialTk = 50;

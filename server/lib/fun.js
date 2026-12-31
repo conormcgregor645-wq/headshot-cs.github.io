@@ -13,7 +13,7 @@ const SPECIAL = { tk: 50, xp: 30 };
 const DAY_CAP = 0; // лимита на бонусы в сутки нет (0 — без лимита; было 1500)
 // режимы особых раундов — как в плагине (plugins/tasherstyle/Fun.cs)
 const MODES = {
-  wh: "Все с ВХ", aim: "У всех аим", web: "Паутинка у всех", radar: "Радархак", tp: "Телепорт по метке", flash: "Смертельные флешки", snow: "Снежный бой",
+  wh: "Все с ВХ", aim: "У всех аим", web: "Паутинка у всех", radar: "Радархак", tp: "Телепорт по метке", flash: "Смертельные флешки",
 };
 const MSK = 3 * 3600e3;
 const mskDay = t => new Date(t + MSK).toISOString().slice(0, 10);
